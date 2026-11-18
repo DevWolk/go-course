@@ -1,0 +1,45 @@
+{
+  "title": "Parallel Letter Frequency",
+  "kind": "exercise",
+  "sources": [
+    {
+      "title": "Exercism Go track: Parallel Letter Frequency",
+      "url": "https://github.com/exercism/go/tree/dafded5b8d89b1d289053efb9a7b2783a22a07b0/exercises/practice/parallel-letter-frequency",
+      "license": "MIT"
+    }
+  ],
+  "realCode": [
+    {
+      "title": "garminctl: internal/containers/health/daily.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/containers/health/daily.go#L65-L96",
+      "note": "One goroutine per day, at most four fetching at a time; each writes only its own element out[i], so no lock is needed, and wg.Wait comes before the slice is returned."
+    }
+  ],
+  "references": [
+    {
+      "title": "Package sync: WaitGroup",
+      "url": "https://pkg.go.dev/sync#WaitGroup"
+    },
+    {
+      "title": "The Go Blog: Go Concurrency Patterns: Pipelines and cancellation",
+      "url": "https://go.dev/blog/pipelines",
+      "note": "Fan-out and fan-in."
+    },
+    {
+      "title": "The Go Blog: Concurrency is not parallelism",
+      "url": "https://go.dev/blog/waza-talk"
+    },
+    {
+      "title": "Data Race Detector",
+      "url": "https://go.dev/doc/articles/race_detector"
+    },
+    {
+      "title": "Go by Example: WaitGroups",
+      "url": "https://gobyexample.com/waitgroups"
+    },
+    {
+      "title": "Go by Example: Channels",
+      "url": "https://gobyexample.com/channels"
+    }
+  ]
+}

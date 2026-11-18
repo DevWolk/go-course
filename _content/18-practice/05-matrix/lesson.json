@@ -1,0 +1,49 @@
+{
+  "title": "Matrix",
+  "kind": "exercise",
+  "sources": [
+    {
+      "title": "Exercism Go track: Matrix",
+      "url": "https://github.com/exercism/go/tree/dafded5b8d89b1d289053efb9a7b2783a22a07b0/exercises/practice/matrix",
+      "license": "MIT"
+    }
+  ],
+  "realCode": [
+    {
+      "title": "garminctl: internal/containers/connect/syncjob.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/containers/connect/syncjob.go#L70-L81",
+      "note": "Snapshot clones the Log slice before returning it, so a caller that changes the result does not change the job's state."
+    },
+    {
+      "title": "garminctl: internal/containers/connect/syncjob.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/containers/connect/syncjob.go#L114-L130",
+      "note": "cloneSyncResult copies the struct and each slice in it; copying only the struct would still share the slices' arrays."
+    }
+  ],
+  "references": [
+    {
+      "title": "Package strings: Fields",
+      "url": "https://pkg.go.dev/strings#Fields"
+    },
+    {
+      "title": "Package strconv: Atoi",
+      "url": "https://pkg.go.dev/strconv#Atoi"
+    },
+    {
+      "title": "Package slices: Clone",
+      "url": "https://pkg.go.dev/slices#Clone"
+    },
+    {
+      "title": "The Go Blog: Go Slices: usage and internals",
+      "url": "https://go.dev/blog/slices-intro"
+    },
+    {
+      "title": "Go by Example: Slices",
+      "url": "https://gobyexample.com/slices"
+    },
+    {
+      "title": "Go by Example: Number Parsing",
+      "url": "https://gobyexample.com/number-parsing"
+    }
+  ]
+}

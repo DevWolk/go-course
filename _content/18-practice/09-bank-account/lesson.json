@@ -1,0 +1,50 @@
+{
+  "title": "Bank Account",
+  "kind": "exercise",
+  "sources": [
+    {
+      "title": "Exercism Go track: Bank Account",
+      "url": "https://github.com/exercism/go/tree/dafded5b8d89b1d289053efb9a7b2783a22a07b0/exercises/practice/bank-account",
+      "license": "MIT"
+    }
+  ],
+  "realCode": [
+    {
+      "title": "garminctl: internal/ship/lifecycle/gate.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/lifecycle/gate.go#L39-L48",
+      "note": "Gate keeps its mutex directly above the state and counters it guards."
+    },
+    {
+      "title": "garminctl: internal/ship/lifecycle/gate.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/lifecycle/gate.go#L62-L91",
+      "note": "enter checks the gate's state and increments a counter in one critical section, so no caller is admitted after Stop."
+    },
+    {
+      "title": "garminctl: internal/ship/lifecycle/gate.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/lifecycle/gate.go#L204-L210",
+      "note": "Snapshot reads all fields under the lock and returns a copy, like Balance returning the balance and the open flag together."
+    }
+  ],
+  "references": [
+    {
+      "title": "Package sync: Mutex",
+      "url": "https://pkg.go.dev/sync#Mutex"
+    },
+    {
+      "title": "Package sync: RWMutex",
+      "url": "https://pkg.go.dev/sync#RWMutex"
+    },
+    {
+      "title": "Data Race Detector",
+      "url": "https://go.dev/doc/articles/race_detector"
+    },
+    {
+      "title": "The Go Memory Model",
+      "url": "https://go.dev/ref/mem"
+    },
+    {
+      "title": "Go by Example: Mutexes",
+      "url": "https://gobyexample.com/mutexes"
+    }
+  ]
+}

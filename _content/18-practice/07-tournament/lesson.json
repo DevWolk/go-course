@@ -1,0 +1,54 @@
+{
+  "title": "Tournament",
+  "kind": "exercise",
+  "sources": [
+    {
+      "title": "Exercism Go track: Tournament",
+      "url": "https://github.com/exercism/go/tree/dafded5b8d89b1d289053efb9a7b2783a22a07b0/exercises/practice/tournament",
+      "license": "MIT"
+    }
+  ],
+  "realCode": [
+    {
+      "title": "garminctl: internal/containers/application/recovery.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/containers/application/recovery.go#L118-L124",
+      "note": "slices.SortFunc with a descending first key (newest version first) and an ascending tie-break on the ID."
+    },
+    {
+      "title": "garminctl: internal/containers/watch/ui/cli/files.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/containers/watch/ui/cli/files.go#L78-L96",
+      "note": "Sorts directory entries by two keys, then writes one row per entry to an io.Writer through text/tabwriter and returns the Flush error."
+    }
+  ],
+  "references": [
+    {
+      "title": "Package bufio: Scanner",
+      "url": "https://pkg.go.dev/bufio#Scanner"
+    },
+    {
+      "title": "Package strings: Split",
+      "url": "https://pkg.go.dev/strings#Split"
+    },
+    {
+      "title": "Package slices: SortFunc",
+      "url": "https://pkg.go.dev/slices#SortFunc"
+    },
+    {
+      "title": "Package cmp: Compare",
+      "url": "https://pkg.go.dev/cmp#Compare"
+    },
+    {
+      "title": "Package fmt: Printing",
+      "url": "https://pkg.go.dev/fmt#hdr-Printing",
+      "note": "Width and the - flag pad a value to a column."
+    },
+    {
+      "title": "Go by Example: Sorting by Functions",
+      "url": "https://gobyexample.com/sorting-by-functions"
+    },
+    {
+      "title": "Go by Example: String Formatting",
+      "url": "https://gobyexample.com/string-formatting"
+    }
+  ]
+}
