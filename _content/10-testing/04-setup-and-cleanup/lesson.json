@@ -1,0 +1,47 @@
+{
+  "title": "Temporary files, environment and cleanup",
+  "kind": "exercise",
+  "realCode": [
+    {
+      "title": "garminctl: internal/app/application_state_owners_test.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/app/application_state_owners_test.go#L58-L63",
+      "note": "The test points the configuration directory at t.TempDir with t.Setenv, so the code under test writes there and not into the user's settings."
+    },
+    {
+      "title": "garminctl: internal/app/application_state_owners_test.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/app/application_state_owners_test.go#L83-L85",
+      "note": "The runtime starts with t.Context(); its cleanup closes it with context.WithoutCancel(t.Context()), because the test context is already canceled when cleanups run."
+    },
+    {
+      "title": "garminctl: internal/app/application_state_owners_test.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/app/application_state_owners_test.go#L98-L101",
+      "note": "A cleanup closes the watch session; the comment says why: Windows cannot remove the temporary directory while a file in it is open."
+    }
+  ],
+  "references": [
+    {
+      "title": "Package testing: T.Cleanup",
+      "url": "https://pkg.go.dev/testing#T.Cleanup"
+    },
+    {
+      "title": "Package testing: T.TempDir",
+      "url": "https://pkg.go.dev/testing#T.TempDir"
+    },
+    {
+      "title": "Package testing: T.Setenv",
+      "url": "https://pkg.go.dev/testing#T.Setenv"
+    },
+    {
+      "title": "Package testing: T.Context",
+      "url": "https://pkg.go.dev/testing#T.Context"
+    },
+    {
+      "title": "Go 1.24 Release Notes: testing",
+      "url": "https://go.dev/doc/go1.24#testingpkgtesting"
+    },
+    {
+      "title": "Package context: WithoutCancel",
+      "url": "https://pkg.go.dev/context#WithoutCancel"
+    }
+  ]
+}

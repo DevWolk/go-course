@@ -1,0 +1,46 @@
+{
+  "title": "Writing a test",
+  "kind": "exercise",
+  "realCode": [
+    {
+      "title": "garminctl: internal/app/application_test.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/app/application_test.go#L70-L82",
+      "note": "A complete test: it builds the input, calls the code once and fails with t.Fatalf when the result or the error is wrong."
+    }
+  ],
+  "references": [
+    {
+      "title": "Tutorial: Add a test",
+      "url": "https://go.dev/doc/tutorial/add-a-test"
+    },
+    {
+      "title": "Package testing",
+      "url": "https://pkg.go.dev/testing"
+    },
+    {
+      "title": "Go Test Comments: Got before Want",
+      "url": "https://go.dev/wiki/TestComments#got-before-want"
+    },
+    {
+      "title": "Go Test Comments: Identify the Function",
+      "url": "https://go.dev/wiki/TestComments#identify-the-function"
+    },
+    {
+      "title": "Go Code Review Comments: Useful Test Failures",
+      "url": "https://go.dev/wiki/CodeReviewComments#useful-test-failures"
+    },
+    {
+      "title": "Command go: Test packages",
+      "url": "https://pkg.go.dev/cmd/go#hdr-Test_packages",
+      "note": "test files, the package list mode and test caching"
+    },
+    {
+      "title": "Command go: Testing flags",
+      "url": "https://pkg.go.dev/cmd/go#hdr-Testing_flags"
+    },
+    {
+      "title": "Go by Example: Testing and Benchmarking",
+      "url": "https://gobyexample.com/testing-and-benchmarking"
+    }
+  ]
+}

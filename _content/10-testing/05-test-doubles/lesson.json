@@ -1,0 +1,48 @@
+{
+  "title": "Test doubles: a fake clock and a fake transport",
+  "kind": "exercise",
+  "realCode": [
+    {
+      "title": "garminctl: internal/ship/gc/cookies.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/gc/cookies.go#L23-L35",
+      "note": "The cookie jar takes the clock as a parameter, now func() time.Time, instead of calling time.Now itself."
+    },
+    {
+      "title": "garminctl: internal/ship/gc/cookies_test.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/gc/cookies_test.go#L85-L107",
+      "note": "The test restores the cookies with a clock two seconds later than the real one, so a cookie that lives one second has expired without any waiting."
+    },
+    {
+      "title": "garminctl: internal/app/application_test.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/app/application_test.go#L15-L45",
+      "note": "releaseRoundTrip is a function type with a RoundTrip method; the test passes a function that checks the request URL and returns a canned GitHub answer."
+    },
+    {
+      "title": "garminctl: internal/app/application_state_owners_test.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/app/application_state_owners_test.go#L24-L53",
+      "note": "signInTransport answers each step of the Garmin sign-in by path, using httptest.NewRecorder to build the responses."
+    }
+  ],
+  "references": [
+    {
+      "title": "Package net/http: RoundTripper",
+      "url": "https://pkg.go.dev/net/http#RoundTripper"
+    },
+    {
+      "title": "Package net/http/httptest",
+      "url": "https://pkg.go.dev/net/http/httptest"
+    },
+    {
+      "title": "Package testing/synctest",
+      "url": "https://pkg.go.dev/testing/synctest"
+    },
+    {
+      "title": "The Go Blog: Testing concurrent code with testing/synctest",
+      "url": "https://go.dev/blog/synctest"
+    },
+    {
+      "title": "Effective Go: Interfaces",
+      "url": "https://go.dev/doc/effective_go#interfaces"
+    }
+  ]
+}

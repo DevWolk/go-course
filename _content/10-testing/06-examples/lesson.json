@@ -1,0 +1,19 @@
+{
+  "title": "Example functions",
+  "kind": "exercise",
+  "references": [
+    {
+      "title": "Package testing: Examples",
+      "url": "https://pkg.go.dev/testing#hdr-Examples"
+    },
+    {
+      "title": "The Go Blog: Testable Examples in Go",
+      "url": "https://go.dev/blog/examples"
+    },
+    {
+      "title": "Command vet: tests analyzer",
+      "url": "https://pkg.go.dev/cmd/vet",
+      "note": "the tests check reports malformed test and example names"
+    }
+  ]
+}

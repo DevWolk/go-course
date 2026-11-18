@@ -1,0 +1,48 @@
+{
+  "title": "Helpers, t.Error and t.Fatal",
+  "kind": "exercise",
+  "realCode": [
+    {
+      "title": "garminctl: internal/ship/gc/cookies_test.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/gc/cookies_test.go#L12-L21",
+      "note": "cookieURL calls t.Helper and stops the test with t.Fatal when a URL in the test cannot be parsed."
+    },
+    {
+      "title": "garminctl: internal/ship/testdump/fixture.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/testdump/fixture.go#L12-L34",
+      "note": "A helper that takes testing.TB, compares a generated file with the one checked in, and tells the reader how to update it."
+    },
+    {
+      "title": "garminctl: internal/ship/testdump/contract.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/testdump/contract.go#L12-L20",
+      "note": "CheckDigest reports the digest it got, the data size, and the digest it wants."
+    }
+  ],
+  "references": [
+    {
+      "title": "Package testing: T.Helper",
+      "url": "https://pkg.go.dev/testing#T.Helper"
+    },
+    {
+      "title": "Package testing: TB",
+      "url": "https://pkg.go.dev/testing#TB"
+    },
+    {
+      "title": "Go Test Comments: Keep Going",
+      "url": "https://go.dev/wiki/TestComments#keep-going"
+    },
+    {
+      "title": "Go Test Comments: Mark Test Helpers",
+      "url": "https://go.dev/wiki/TestComments#mark-test-helpers"
+    },
+    {
+      "title": "Go Test Comments: Assert Libraries",
+      "url": "https://go.dev/wiki/TestComments#assert-libraries"
+    },
+    {
+      "title": "Command go: Test packages",
+      "url": "https://pkg.go.dev/cmd/go#hdr-Test_packages",
+      "note": "the go tool ignores directories named testdata"
+    }
+  ]
+}
