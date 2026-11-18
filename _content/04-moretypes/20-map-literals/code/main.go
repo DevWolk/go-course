@@ -7,10 +7,10 @@ type Vertex struct {
 }
 
 var m = map[string]Vertex{
-	"Bell Labs": {
+	"Bell Labs": Vertex{
 		40.68433, -74.39967,
 	},
-	"Google": {
+	"Google": Vertex{
 		37.42202, -122.08408,
 	},
 }
