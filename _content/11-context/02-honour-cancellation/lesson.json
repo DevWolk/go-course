@@ -1,0 +1,40 @@
+{
+  "title": "Honour cancellation",
+  "kind": "exercise",
+  "realCode": [
+    {
+      "title": "garminctl: internal/containers/connect/wait.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/containers/connect/wait.go#L12-L23",
+      "note": "sleepCtx is a sleep that stops early: a timer and ctx.Done() in one select, and ctx.Err() as the result."
+    },
+    {
+      "title": "garminctl: internal/containers/health/wait.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/containers/health/wait.go#L5-L13",
+      "note": "acquire waits for a free slot in a semaphore channel, or gives up when the context ends."
+    },
+    {
+      "title": "garminctl: internal/containers/health/activity_job.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/containers/health/activity_job.go#L195-L201",
+      "note": "Close waits for each job in turn, and every wait also watches ctx.Done()."
+    }
+  ],
+  "references": [
+    {
+      "title": "Package context: Context (Done and Err)",
+      "url": "https://pkg.go.dev/context#Context"
+    },
+    {
+      "title": "The Go Programming Language Specification: Select statements",
+      "url": "https://go.dev/ref/spec#Select_statements",
+      "note": "when several cases are ready, one is picked at random"
+    },
+    {
+      "title": "The Go Blog: Go Concurrency Patterns: Pipelines and cancellation",
+      "url": "https://go.dev/blog/pipelines"
+    },
+    {
+      "title": "Package time: NewTimer",
+      "url": "https://pkg.go.dev/time#NewTimer"
+    }
+  ]
+}

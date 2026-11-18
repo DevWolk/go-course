@@ -1,0 +1,35 @@
+{
+  "title": "Work that must finish",
+  "kind": "example",
+  "realCode": [
+    {
+      "title": "garminctl: internal/ship/device/device.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/device/device.go#L24-L35",
+      "note": "Detached keeps the caller's values, drops its cancellation and sets a timeout sized to the transfer, so replacing a file on the watch cannot stop halfway."
+    },
+    {
+      "title": "garminctl: internal/app/cli/cli.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/app/cli/cli.go#L181-L190",
+      "note": "After Ctrl+C has cancelled ctx, the deferred close still gets three seconds through WithoutCancel and WithTimeout."
+    },
+    {
+      "title": "garminctl: internal/app/process/runtime.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/app/process/runtime.go#L66-L77",
+      "note": "RequestContext uses AfterFunc to cancel a request when the runtime shuts down; the returned function calls stop to unregister it."
+    }
+  ],
+  "references": [
+    {
+      "title": "Package context: WithoutCancel",
+      "url": "https://pkg.go.dev/context#WithoutCancel"
+    },
+    {
+      "title": "Package context: AfterFunc",
+      "url": "https://pkg.go.dev/context#AfterFunc"
+    },
+    {
+      "title": "Go 1.21 Release Notes: context",
+      "url": "https://go.dev/doc/go1.21#contextpkgcontext"
+    }
+  ]
+}
