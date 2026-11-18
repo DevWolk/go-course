@@ -1,0 +1,47 @@
+{
+  "title": "Doing something once: sync.Once and OnceValue",
+  "kind": "example",
+  "realCode": [
+    {
+      "title": "garminctl: internal/ship/fit/profile.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/fit/profile.go#L84-L97",
+      "note": "A sync.Once and two package variables keep the parsed FIT profile and its error; sync.OnceValues would replace all three."
+    },
+    {
+      "title": "garminctl: internal/containers/settings/knowledge.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/containers/settings/knowledge.go#L42-L68",
+      "note": "The embedded notes are parsed once; DefaultKnowledge hands every caller a copy (snapshot), so no caller can change the shared value."
+    },
+    {
+      "title": "garminctl: internal/ship/desktop/app.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/desktop/app.go#L82-L95",
+      "note": "holdClose returns sync.OnceFunc(a.releaseClose), so a caller that releases twice does not decrement closeHolds twice."
+    }
+  ],
+  "references": [
+    {
+      "title": "Package sync: Once",
+      "url": "https://pkg.go.dev/sync#Once"
+    },
+    {
+      "title": "Package sync: OnceFunc",
+      "url": "https://pkg.go.dev/sync#OnceFunc"
+    },
+    {
+      "title": "Package sync: OnceValue",
+      "url": "https://pkg.go.dev/sync#OnceValue"
+    },
+    {
+      "title": "Package sync: OnceValues",
+      "url": "https://pkg.go.dev/sync#OnceValues"
+    },
+    {
+      "title": "Go 1.21 Release Notes: sync",
+      "url": "https://go.dev/doc/go1.21#syncpkgsync"
+    },
+    {
+      "title": "The Go Memory Model: Once",
+      "url": "https://go.dev/ref/mem#once"
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "title": "Mutex, RWMutex, atomics and the race detector",
+  "kind": "example",
+  "realCode": [
+    {
+      "title": "garminctl: internal/ship/desktop/app.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/desktop/app.go#L22-L38",
+      "note": "Two atomic.Bool flags need no lock; closeMu sits right above closeHolds and closeAsked, which change together, and the comment says what they mean."
+    },
+    {
+      "title": "garminctl: internal/ship/desktop/app.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/desktop/app.go#L97-L110",
+      "note": "releaseClose reads and resets the guarded fields under closeMu, unlocks, and only then calls FinishClose."
+    },
+    {
+      "title": "garminctl: internal/ship/device/wpd/client.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/device/wpd/client.go#L222-L242",
+      "note": "An atomic.Int32 holds running, replied or aborted; CompareAndSwap makes sure only one of \"the reply arrived\" and \"the context was cancelled\" wins."
+    },
+    {
+      "title": "garminctl: internal/ship/hostfile/restore.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/hostfile/restore.go#L43-L46",
+      "note": "One of the rare good uses of TryLock: a second restore is refused at once instead of waiting for the first to finish."
+    }
+  ],
+  "references": [
+    {
+      "title": "Package sync: Mutex",
+      "url": "https://pkg.go.dev/sync#Mutex"
+    },
+    {
+      "title": "Package sync: RWMutex",
+      "url": "https://pkg.go.dev/sync#RWMutex"
+    },
+    {
+      "title": "Package sync/atomic",
+      "url": "https://pkg.go.dev/sync/atomic"
+    },
+    {
+      "title": "Data Race Detector",
+      "url": "https://go.dev/doc/articles/race_detector"
+    },
+    {
+      "title": "The Go Blog: Introducing the Go Race Detector",
+      "url": "https://go.dev/blog/race-detector"
+    },
+    {
+      "title": "The Go Memory Model",
+      "url": "https://go.dev/ref/mem"
+    },
+    {
+      "title": "Go FAQ: Why are map operations not defined to be atomic?",
+      "url": "https://go.dev/doc/faq#atomic_maps"
+    },
+    {
+      "title": "Go by Example: Mutexes",
+      "url": "https://gobyexample.com/mutexes"
+    },
+    {
+      "title": "Go by Example: Atomic Counters",
+      "url": "https://gobyexample.com/atomic-counters"
+    }
+  ]
+}

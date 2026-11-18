@@ -1,0 +1,27 @@
+{
+  "title": "Pipelines: fan-out, fan-in and cancellation",
+  "kind": "exercise",
+  "references": [
+    {
+      "title": "The Go Blog: Go Concurrency Patterns: Pipelines and cancellation",
+      "url": "https://go.dev/blog/pipelines"
+    },
+    {
+      "title": "The Go Blog: Go Concurrency Patterns: Context",
+      "url": "https://go.dev/blog/context"
+    },
+    {
+      "title": "Package context: Context",
+      "url": "https://pkg.go.dev/context#Context",
+      "note": "the Stream example sends in a select with ctx.Done()"
+    },
+    {
+      "title": "The Go Programming Language Specification: Close",
+      "url": "https://go.dev/ref/spec#Close"
+    },
+    {
+      "title": "Go by Example: Closing Channels",
+      "url": "https://gobyexample.com/closing-channels"
+    }
+  ]
+}
