@@ -1,5 +1,11 @@
 {
   "kind": "example",
+  "references": [
+    {
+      "title": "Go by Example: Non-Blocking Channel Operations",
+      "url": "https://gobyexample.com/non-blocking-channel-operations"
+    }
+  ],
   "sources": [
     {
       "license": "BSD-3-Clause",

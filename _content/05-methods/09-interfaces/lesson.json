@@ -1,6 +1,12 @@
 {
   "expect": "build-error",
   "kind": "example",
+  "references": [
+    {
+      "title": "Go by Example: Interfaces",
+      "url": "https://gobyexample.com/interfaces"
+    }
+  ],
   "sources": [
     {
       "license": "BSD-3-Clause",

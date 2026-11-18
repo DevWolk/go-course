@@ -1,5 +1,11 @@
 {
   "kind": "example",
+  "references": [
+    {
+      "title": "Go by Example: Generics",
+      "url": "https://gobyexample.com/generics"
+    }
+  ],
   "sources": [
     {
       "license": "BSD-3-Clause",

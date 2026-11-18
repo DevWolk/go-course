@@ -1,5 +1,11 @@
 {
   "kind": "example",
+  "references": [
+    {
+      "title": "Go by Example: Values",
+      "url": "https://gobyexample.com/values"
+    }
+  ],
   "sources": [
     {
       "license": "BSD-3-Clause",

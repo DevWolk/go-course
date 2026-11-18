@@ -1,5 +1,11 @@
 {
   "kind": "example",
+  "references": [
+    {
+      "title": "Go by Example: Goroutines",
+      "url": "https://gobyexample.com/goroutines"
+    }
+  ],
   "sources": [
     {
       "license": "BSD-3-Clause",

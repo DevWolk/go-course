@@ -1,5 +1,11 @@
 {
   "kind": "example",
+  "references": [
+    {
+      "title": "Go by Example: Channel Buffering",
+      "url": "https://gobyexample.com/channel-buffering"
+    }
+  ],
   "sources": [
     {
       "license": "BSD-3-Clause",

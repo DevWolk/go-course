@@ -1,5 +1,11 @@
 {
   "kind": "example",
+  "references": [
+    {
+      "title": "Go by Example: Hello World",
+      "url": "https://gobyexample.com/hello-world"
+    }
+  ],
   "sources": [
     {
       "license": "BSD-3-Clause",
