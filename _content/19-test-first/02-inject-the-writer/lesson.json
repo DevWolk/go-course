@@ -1,0 +1,50 @@
+{
+  "title": "Inject the writer",
+  "kind": "exercise",
+  "sources": [
+    {
+      "title": "Learn Go with Tests: Dependency Injection",
+      "url": "https://github.com/quii/learn-go-with-tests/blob/592e9f747e9e851af40eb0a5cb0ac4fe86ef18a6/dependency-injection.md",
+      "license": "MIT"
+    }
+  ],
+  "realCode": [
+    {
+      "title": "garminctl: cmd/garminctl/main.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/cmd/garminctl/main.go#L14-L15",
+      "note": "main is the one place that names os.Stdin, os.Stdout and os.Stderr; the code below it gets an io.Reader and two io.Writers."
+    },
+    {
+      "title": "garminctl: internal/app/cli/cli.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/app/cli/cli.go#L127-L131",
+      "note": "Run writes program output to stdout and diagnostics to stderr, both io.Writer parameters."
+    },
+    {
+      "title": "garminctl: internal/app/cli/main_test.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/app/cli/main_test.go#L66-L77",
+      "note": "The test runs the version command with a bytes.Buffer as stdout and checks what it wrote."
+    }
+  ],
+  "references": [
+    {
+      "title": "Package io: Writer",
+      "url": "https://pkg.go.dev/io#Writer"
+    },
+    {
+      "title": "Package fmt: Fprintf",
+      "url": "https://pkg.go.dev/fmt#Fprintf"
+    },
+    {
+      "title": "Package net/http/httptest: ResponseRecorder",
+      "url": "https://pkg.go.dev/net/http/httptest#ResponseRecorder"
+    },
+    {
+      "title": "Go Code Review Comments: Interfaces",
+      "url": "https://go.dev/wiki/CodeReviewComments#interfaces"
+    },
+    {
+      "title": "Go by Example: Interfaces",
+      "url": "https://gobyexample.com/interfaces"
+    }
+  ]
+}
