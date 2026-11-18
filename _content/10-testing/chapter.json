@@ -1,0 +1,5 @@
+{
+  "title": "Testing",
+  "summary": "Write tests with the testing package: table-driven tests, helpers, cleanup, test doubles, examples, fuzz tests and benchmarks.",
+  "part": "Beyond the Tour"
+}

@@ -1,0 +1,50 @@
+{
+  "title": "Benchmarks and other test flags",
+  "kind": "example",
+  "realCode": [
+    {
+      "title": "garminctl: .make/quality.mk",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/.make/quality.mk#L6-L7",
+      "note": "The race target runs every test with the race detector and in random order: go test -race -shuffle=on."
+    },
+    {
+      "title": "garminctl: tests/architecture/build_race_test.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/tests/architecture/build_race_test.go#L1-L5",
+      "note": "A file built only with -race (the race build tag) tells the tests that the race detector is on; build_norace_test.go holds the other value."
+    }
+  ],
+  "references": [
+    {
+      "title": "The Go Blog: More predictable benchmarking with testing.B.Loop",
+      "url": "https://go.dev/blog/testing-b-loop"
+    },
+    {
+      "title": "Package testing: B.Loop",
+      "url": "https://pkg.go.dev/testing#B.Loop"
+    },
+    {
+      "title": "Package testing: Benchmark",
+      "url": "https://pkg.go.dev/testing#Benchmark"
+    },
+    {
+      "title": "Command go: Testing flags",
+      "url": "https://pkg.go.dev/cmd/go#hdr-Testing_flags"
+    },
+    {
+      "title": "Data Race Detector",
+      "url": "https://go.dev/doc/articles/race_detector"
+    },
+    {
+      "title": "The Go Blog: The cover story",
+      "url": "https://go.dev/blog/cover"
+    },
+    {
+      "title": "benchstat",
+      "url": "https://pkg.go.dev/golang.org/x/perf/cmd/benchstat"
+    },
+    {
+      "title": "Go by Example: Testing and Benchmarking",
+      "url": "https://gobyexample.com/testing-and-benchmarking"
+    }
+  ]
+}

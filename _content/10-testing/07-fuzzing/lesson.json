@@ -1,0 +1,27 @@
+{
+  "title": "Fuzz tests",
+  "kind": "exercise",
+  "references": [
+    {
+      "title": "Go Fuzzing",
+      "url": "https://go.dev/doc/security/fuzz/"
+    },
+    {
+      "title": "Tutorial: Getting started with fuzzing",
+      "url": "https://go.dev/doc/tutorial/fuzz"
+    },
+    {
+      "title": "Package testing: Fuzzing",
+      "url": "https://pkg.go.dev/testing#hdr-Fuzzing"
+    },
+    {
+      "title": "Package testing: F.Add",
+      "url": "https://pkg.go.dev/testing#F.Add"
+    },
+    {
+      "title": "Command go: Testing flags",
+      "url": "https://pkg.go.dev/cmd/go#hdr-Testing_flags",
+      "note": "-fuzz, -fuzztime and -parallel"
+    }
+  ]
+}

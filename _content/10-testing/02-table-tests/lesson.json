@@ -1,0 +1,42 @@
+{
+  "title": "Table-driven tests and subtests",
+  "kind": "exercise",
+  "realCode": [
+    {
+      "title": "garminctl: internal/ship/gc/cookies_test.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/gc/cookies_test.go#L61-L82",
+      "note": "A table of URLs and which cookies each one should see; every row runs as a named parallel subtest."
+    },
+    {
+      "title": "garminctl: tests/architecture/rules_test.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/tests/architecture/rules_test.go#L111-L137",
+      "note": "Each row names an import rule and says whether the import is forbidden; the subtest name is the rule."
+    }
+  ],
+  "references": [
+    {
+      "title": "Go Wiki: Table-driven tests",
+      "url": "https://go.dev/wiki/TableDrivenTests"
+    },
+    {
+      "title": "The Go Blog: Using Subtests and Sub-benchmarks",
+      "url": "https://go.dev/blog/subtests"
+    },
+    {
+      "title": "Package testing: T.Run",
+      "url": "https://pkg.go.dev/testing#T.Run"
+    },
+    {
+      "title": "Go Test Comments: Table-Driven Tests vs Multiple Test Functions",
+      "url": "https://go.dev/wiki/TestComments#table-driven-tests-vs-multiple-test-functions"
+    },
+    {
+      "title": "Go Test Comments: Choose Human-Readable Subtest Names",
+      "url": "https://go.dev/wiki/TestComments#choose-human-readable-subtest-names"
+    },
+    {
+      "title": "The Go Blog: Fixing For Loops in Go 1.22",
+      "url": "https://go.dev/blog/loopvar-preview"
+    }
+  ]
+}
