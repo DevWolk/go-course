@@ -1,11 +1,10 @@
 package main
 
 import (
+	"lesson/tree"
 	"slices"
 	"testing"
 	"time"
-
-	"lesson/tree"
 )
 
 // waitLimit bounds every wait for Walk or Same, so a deadlock fails the test

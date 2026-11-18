@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { outputNodes, lessonFromHash, progressText } from '../render.js';
+import { outputNodes, lessonFromHash, progressText, playgroundText } from '../render.js';
 
 const doc = {
   createElement(tag) {
@@ -41,4 +41,14 @@ test('lesson IDs come only from well-formed hashes', () => {
 
 test('progress text', () => {
   assert.equal(progressText(3, 10), '3 of 10 lessons done');
+});
+
+test('playground text puts main.go first and leaves tests and solutions out', () => {
+  const text = playgroundText([
+    { name: 'main.go', content: 'package main\n\nfunc main() {}' },
+    { name: 'main_test.go', content: 'package main' },
+    { name: 'pic/pic.go', content: 'package pic\n' },
+    { name: 'solution/main.go', content: 'package main // answer\n' },
+  ]);
+  assert.equal(text, 'package main\n\nfunc main() {}\n\n-- go.mod --\nmodule lesson\n\ngo 1.25\n\n-- pic/pic.go --\npackage pic\n');
 });

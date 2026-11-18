@@ -39,3 +39,18 @@ export function lessonFromHash(hash) {
 export function progressText(done, total) {
   return `${done} of ${total} lessons done`;
 }
+
+// playgroundText packs a lesson as the Go Playground's multi-file format
+// (txtar): main.go first without a header, then go.mod and the other files.
+// Tests stay out so the Playground runs main.
+export function playgroundText(files) {
+  const code = files.filter((f) => !f.name.endsWith('_test.go') && !f.name.startsWith('solution/'));
+  const main = code.find((f) => f.name === 'main.go');
+  const rest = code.filter((f) => f !== main);
+  const section = (name, content) => `-- ${name} --\n${content.endsWith('\n') ? content : `${content}\n`}`;
+  return [
+    main ? (main.content.endsWith('\n') ? main.content : `${main.content}\n`) : '',
+    section('go.mod', 'module lesson\n\ngo 1.25\n'),
+    ...rest.map((f) => section(f.name, f.content)),
+  ].join('\n');
+}

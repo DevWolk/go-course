@@ -18,10 +18,14 @@ import (
 	"strings"
 	"time"
 
+	"github.com/modelcontextprotocol/go-sdk/mcp"
+
 	course "github.com/DevWolk/go-course"
 	"github.com/DevWolk/go-course/internal/content"
+	"github.com/DevWolk/go-course/internal/practice"
 	"github.com/DevWolk/go-course/internal/runner"
 	"github.com/DevWolk/go-course/internal/server"
+	"github.com/DevWolk/go-course/internal/tutor"
 	"github.com/DevWolk/go-course/internal/workspace"
 )
 
@@ -35,6 +39,8 @@ Commands:
   path LESSON                           print the lesson's workspace directory
   run LESSON                            run the lesson's code
   check LESSON                          run the exercise tests
+  watch LESSON                          check (or run) again whenever a file changes
+  mcp                                   serve the tutor tools to an AI assistant over stdio
   reset LESSON                          restore the starting code
   version                               print the version
 
@@ -93,7 +99,9 @@ func run(args []string, stdout, stderr io.Writer) int {
 		err = serve(ctx, c, store, rest, errOut)
 	case "list":
 		err = list(c, store, out)
-	case "path", "run", "check", "reset":
+	case "mcp":
+		err = tutor.New(c, store, runner.Runner{}).Server(version).Run(ctx, &mcp.StdioTransport{})
+	case "path", "run", "check", "reset", "watch":
 		return lessonCommand(ctx, cmd, c, store, rest, out, errOut)
 	default:
 		errOut.printf("%s", usage)
@@ -249,8 +257,10 @@ func lessonCommand(ctx context.Context, cmd string, c *content.Course, store *wo
 			return 0
 		case "reset":
 			err = store.Reset(l)
+		case "watch":
+			return watch(ctx, l, store, dir, out, errOut)
 		default:
-			return runLesson(ctx, cmd == "check", l, store, dir, out, errOut)
+			return runLesson(ctx, cmd == "check", l, store, out, errOut)
 		}
 	}
 
@@ -262,35 +272,15 @@ func lessonCommand(ctx context.Context, cmd string, c *content.Course, store *wo
 	return 0
 }
 
-func runLesson(ctx context.Context, test bool, l *content.Lesson, store *workspace.Store, dir string, out, errOut *console) int {
-	if test && l.Kind != content.KindExercise {
-		errOut.printf("gocourse: %s is not an exercise; use run\n", l.ID)
-		return 1
-	}
-
-	r := runner.Runner{}
-	run := r.Run
-
-	if test {
-		run = r.Test
-	}
-
-	res, err := run(ctx, dir)
+func runLesson(ctx context.Context, test bool, l *content.Lesson, store *workspace.Store, out, errOut *console) int {
+	res, err := practice.Do(ctx, store, runner.Runner{}, l, test)
 	if err != nil {
-		errOut.printf("gocourse: %v\n", err)
+		errOut.printf("gocourse: %s: %v\n", l.ID, err)
 		return 1
 	}
 
 	out.printf("%s", res.Output)
 	printTests(out, res.Tests)
-
-	// Examples are done once run: some fail or never end on purpose.
-	if (test && res.Passed) || (!test && l.Kind == content.KindExample) {
-		if err := store.MarkDone(l.ID, time.Now()); err != nil {
-			errOut.printf("gocourse: %v\n", err)
-			return 1
-		}
-	}
 
 	if !res.Passed {
 		return 1

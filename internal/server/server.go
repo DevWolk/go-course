@@ -29,6 +29,7 @@ import (
 	"github.com/yuin/goldmark/extension"
 
 	"github.com/DevWolk/go-course/internal/content"
+	"github.com/DevWolk/go-course/internal/practice"
 	"github.com/DevWolk/go-course/internal/runner"
 	"github.com/DevWolk/go-course/internal/workspace"
 )
@@ -312,20 +313,10 @@ func (s *Server) check(_ http.ResponseWriter, r *http.Request) (any, error) {
 	return s.execute(r, true)
 }
 
-type runView struct {
-	runner.Result
-
-	Done bool `json:"done"`
-}
-
 func (s *Server) execute(r *http.Request, test bool) (any, error) {
 	l, err := s.lesson(r)
 	if err != nil {
 		return nil, err
-	}
-
-	if !l.HasCode() || (test && l.Kind != content.KindExercise) {
-		return nil, errStatus(http.StatusBadRequest, "this lesson has nothing to "+map[bool]string{false: "run", true: "check"}[test])
 	}
 
 	if _, running := s.busy.LoadOrStore(l.ID, struct{}{}); running {
@@ -340,37 +331,13 @@ func (s *Server) execute(r *http.Request, test bool) (any, error) {
 		return nil, r.Context().Err()
 	}
 
-	return s.runLesson(context.WithoutCancel(r.Context()), l, test) // finish and report even if the tab reloads
-}
-
-func (s *Server) runLesson(ctx context.Context, l *content.Lesson, test bool) (runView, error) {
-	dir, err := s.store.Prepare(l)
-	if err != nil {
-		return runView{}, err
+	// Finish and report even if the tab reloads.
+	out, err := practice.Do(context.WithoutCancel(r.Context()), s.store, s.runner, l, test)
+	if errors.Is(err, practice.ErrNoCode) || errors.Is(err, practice.ErrNotExercise) {
+		return nil, errStatus(http.StatusBadRequest, err.Error())
 	}
 
-	run := s.runner.Run
-	if test {
-		run = s.runner.Test
-	}
-
-	res, err := run(ctx, dir)
-	if err != nil {
-		return runView{}, err
-	}
-
-	v := runView{Result: res}
-
-	// Examples are done once run: some fail or never end on purpose.
-	if (test && res.Passed) || (!test && l.Kind == content.KindExample) {
-		if err := s.store.MarkDone(l.ID, time.Now()); err != nil {
-			return runView{}, err
-		}
-
-		v.Done = true
-	}
-
-	return v, nil
+	return out, err
 }
 
 func (s *Server) reset(_ http.ResponseWriter, r *http.Request) (any, error) {
