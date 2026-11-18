@@ -1,0 +1,27 @@
+{
+  "title": "Generic types and their methods",
+  "kind": "exercise",
+  "references": [
+    {
+      "title": "The Go Programming Language Specification: Method declarations",
+      "url": "https://go.dev/ref/spec#Method_declarations",
+      "note": "Receiver type parameters take their constraints from the type declaration; generic methods are marked [Go 1.27]."
+    },
+    {
+      "title": "Go 1.27 Release Notes: generic methods",
+      "url": "https://go.dev/doc/go1.27#language"
+    },
+    {
+      "title": "The Go Blog: When To Use Generics",
+      "url": "https://go.dev/blog/when-generics"
+    },
+    {
+      "title": "Package slices: Sort",
+      "url": "https://pkg.go.dev/slices#Sort"
+    },
+    {
+      "title": "Go by Example: Generics",
+      "url": "https://gobyexample.com/generics"
+    }
+  ]
+}

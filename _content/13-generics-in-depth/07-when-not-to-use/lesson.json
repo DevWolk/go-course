@@ -1,0 +1,29 @@
+{
+  "title": "When not to use generics",
+  "kind": "text",
+  "realCode": [
+    {
+      "title": "garminctl: internal/containers/application/ui/native/service.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/containers/application/ui/native/service.go#L48-L96",
+      "note": "invokeRead earns its type parameter: Info and History return different result types, and both go through the same scope, timeout and cancellation checks; each caller gets its own *T back without a type assertion."
+    }
+  ],
+  "references": [
+    {
+      "title": "The Go Blog: When To Use Generics",
+      "url": "https://go.dev/blog/when-generics"
+    },
+    {
+      "title": "The Go Blog: What's in an (Alias) Name?",
+      "url": "https://go.dev/blog/alias-names"
+    },
+    {
+      "title": "Go 1.24 Release Notes: generic type aliases",
+      "url": "https://go.dev/doc/go1.24#language"
+    },
+    {
+      "title": "The Go Programming Language Specification: Alias declarations",
+      "url": "https://go.dev/ref/spec#Alias_declarations"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "title": "Type parameters and type inference",
+  "kind": "example",
+  "realCode": [
+    {
+      "title": "garminctl: internal/ship/updatetransport/install_worker.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/updatetransport/install_worker.go#L229-L256",
+      "note": "readInstallFrameWithin[T any] uses T only in its result, so the callers at lines 86 and 214 write the type argument: readInstallFrameWithin[installRequest](ctx, reader)."
+    },
+    {
+      "title": "garminctl: internal/ship/watchsession/diagnostics.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/watchsession/diagnostics.go#L147-L161",
+      "note": "diagnosticCall is called without type arguments: T is inferred from the result type of the function literal, diagnosticHandles in one call and []device.MTPObject in the next."
+    },
+    {
+      "title": "garminctl: internal/containers/watch/ui/mcp/mcp.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/containers/watch/ui/mcp/mcp.go#L53-L59",
+      "note": "mcp.AddTool[In, Out any] gets its handler from mcpx.WithWatch, whose In, Out and L are all inferred from the function literal: empty, *watch.Summary and *watchsession.Lease."
+    }
+  ],
+  "references": [
+    {
+      "title": "The Go Blog: Everything You Always Wanted to Know About Type Inference - And a Little Bit More",
+      "url": "https://go.dev/blog/type-inference"
+    },
+    {
+      "title": "The Go Blog: Deconstructing Type Parameters",
+      "url": "https://go.dev/blog/deconstructing-type-parameters",
+      "note": "Why slices.Clone is declared with S ~[]E."
+    },
+    {
+      "title": "The Go Programming Language Specification: Type inference",
+      "url": "https://go.dev/ref/spec#Type_inference"
+    },
+    {
+      "title": "The Go Programming Language Specification: Instantiations",
+      "url": "https://go.dev/ref/spec#Instantiations"
+    },
+    {
+      "title": "Go 1.21 Release Notes: type inference changes",
+      "url": "https://go.dev/doc/go1.21#language"
+    },
+    {
+      "title": "Tutorial: Getting started with generics",
+      "url": "https://go.dev/doc/tutorial/generics"
+    },
+    {
+      "title": "Go by Example: Generics",
+      "url": "https://gobyexample.com/generics"
+    }
+  ]
+}
