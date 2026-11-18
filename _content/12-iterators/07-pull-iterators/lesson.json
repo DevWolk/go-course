@@ -1,0 +1,18 @@
+{
+  "title": "Pull iterators: merging two sequences",
+  "kind": "exercise",
+  "references": [
+    {
+      "title": "Package iter: Pulling Values",
+      "url": "https://pkg.go.dev/iter#hdr-Pulling_Values"
+    },
+    {
+      "title": "Package iter: Pull",
+      "url": "https://pkg.go.dev/iter#Pull"
+    },
+    {
+      "title": "The Go Blog: Range Over Function Types",
+      "url": "https://go.dev/blog/range-functions"
+    }
+  ]
+}

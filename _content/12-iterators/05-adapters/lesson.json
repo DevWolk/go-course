@@ -1,0 +1,22 @@
+{
+  "title": "Filter and Map adapters",
+  "kind": "exercise",
+  "references": [
+    {
+      "title": "The Go Blog: Range Over Function Types",
+      "url": "https://go.dev/blog/range-functions"
+    },
+    {
+      "title": "Package iter",
+      "url": "https://pkg.go.dev/iter"
+    },
+    {
+      "title": "Package strings: Lines",
+      "url": "https://pkg.go.dev/strings#Lines"
+    },
+    {
+      "title": "Go by Example: Generics",
+      "url": "https://gobyexample.com/generics"
+    }
+  ]
+}

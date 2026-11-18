@@ -1,0 +1,5 @@
+{
+  "title": "Iterators",
+  "summary": "Range over integers and functions, write iterators for your own types, use the iterator functions in slices and maps, and pull values one at a time with iter.Pull.",
+  "part": "Beyond the Tour"
+}

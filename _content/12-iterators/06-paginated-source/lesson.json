@@ -1,0 +1,34 @@
+{
+  "title": "A paginated source as an iterator",
+  "kind": "exercise",
+  "realCode": [
+    {
+      "title": "garminctl: internal/ship/updatetransport/github.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/updatetransport/github.go#L73-L106",
+      "note": "Releases asks for numbered pages until one reports that no next page exists, with a limit on the number of pages, and returns all releases as a slice or an error without partial data."
+    },
+    {
+      "title": "garminctl: internal/ship/updatetransport/github.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/updatetransport/github.go#L108-L127",
+      "note": "page, apart from its context argument, has the shape of FetchFunc in this lesson: it takes a page number and returns that page's items, whether a next page exists, and an error."
+    }
+  ],
+  "references": [
+    {
+      "title": "Package iter: Seq2",
+      "url": "https://pkg.go.dev/iter#Seq2"
+    },
+    {
+      "title": "Package iter: Single-Use Iterators",
+      "url": "https://pkg.go.dev/iter#hdr-Single_Use_Iterators"
+    },
+    {
+      "title": "The Go Blog: Range Over Function Types",
+      "url": "https://go.dev/blog/range-functions"
+    },
+    {
+      "title": "Package errors: Is",
+      "url": "https://pkg.go.dev/errors#Is"
+    }
+  ]
+}
