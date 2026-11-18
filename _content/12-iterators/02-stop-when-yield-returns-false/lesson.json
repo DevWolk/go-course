@@ -1,0 +1,21 @@
+{
+  "title": "Stop when yield returns false",
+  "kind": "example",
+  "expect": "no-run",
+  "references": [
+    {
+      "title": "The Go Programming Language Specification: For statements with range clause",
+      "url": "https://go.dev/ref/spec#For_range",
+      "note": "if the loop body terminates, yield returns false and must not be called again"
+    },
+    {
+      "title": "Package iter",
+      "url": "https://pkg.go.dev/iter",
+      "note": "Yield panics if called after it returns false."
+    },
+    {
+      "title": "The Go Blog: Range Over Function Types",
+      "url": "https://go.dev/blog/range-functions"
+    }
+  ]
+}

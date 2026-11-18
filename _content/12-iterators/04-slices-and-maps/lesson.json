@@ -1,0 +1,52 @@
+{
+  "title": "Iterators in slices and maps",
+  "kind": "example",
+  "realCode": [
+    {
+      "title": "garminctl: internal/ship/mcpx/http.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/mcpx/http.go#L236-L245",
+      "note": "Clients come out of a map in no particular order, so slices.SortFunc orders them by last request; slices.Backward lists recent calls newest first."
+    },
+    {
+      "title": "garminctl: internal/containers/apps/binary.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/containers/apps/binary.go#L159-L174",
+      "note": "slices.ContainsFunc with strings.EqualFold collects distinct app file names, ignoring case."
+    },
+    {
+      "title": "garminctl: internal/ship/watchsession/directories.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/watchsession/directories.go#L12-L39",
+      "note": "strings.SplitSeq walks the segments of a path and creates each missing directory on the watch."
+    },
+    {
+      "title": "garminctl: internal/ship/fit/types.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/fit/types.go#L280-L294",
+      "note": "slices.Backward reads a little-endian number from its last byte to its first."
+    }
+  ],
+  "references": [
+    {
+      "title": "Package slices",
+      "url": "https://pkg.go.dev/slices"
+    },
+    {
+      "title": "Package maps",
+      "url": "https://pkg.go.dev/maps"
+    },
+    {
+      "title": "Package iter: Standard Library Usage",
+      "url": "https://pkg.go.dev/iter#hdr-Standard_Library_Usage"
+    },
+    {
+      "title": "Package strings: SplitSeq",
+      "url": "https://pkg.go.dev/strings#SplitSeq"
+    },
+    {
+      "title": "Go 1.23 Release Notes: Iterators",
+      "url": "https://go.dev/doc/go1.23#iterators"
+    },
+    {
+      "title": "Go by Example: Sorting by Functions",
+      "url": "https://gobyexample.com/sorting-by-functions"
+    }
+  ]
+}

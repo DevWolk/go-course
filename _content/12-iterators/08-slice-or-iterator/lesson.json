@@ -1,0 +1,44 @@
+{
+  "title": "Slice or iterator?",
+  "kind": "text",
+  "realCode": [
+    {
+      "title": "garminctl: internal/containers/application/actions.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/containers/application/actions.go#L73-L99",
+      "note": "channelHistory needs every release at once: it rejects duplicate tags and sorts the whole history, so it takes and returns slices."
+    },
+    {
+      "title": "garminctl: internal/containers/application/actions.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/containers/application/actions.go#L64-L68",
+      "note": "The caller indexes the sorted history: history[0] is the newest release."
+    },
+    {
+      "title": "garminctl: internal/ship/updatetransport/github.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/updatetransport/github.go#L73-L106",
+      "note": "Releases reads every page and returns all releases or an error, never part of them, so it returns a slice rather than an iter.Seq2."
+    },
+    {
+      "title": "garminctl: internal/ship/mcpx/http.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/mcpx/http.go#L226-L233",
+      "note": "Snapshot ranges over the SDK's Sessions, which returns slices.Values of a copy made under the SDK's lock, and only after the loop takes its own lock h.mu."
+    }
+  ],
+  "references": [
+    {
+      "title": "Package iter: Single-Use Iterators",
+      "url": "https://pkg.go.dev/iter#hdr-Single_Use_Iterators"
+    },
+    {
+      "title": "Package iter: Mutation",
+      "url": "https://pkg.go.dev/iter#hdr-Mutation"
+    },
+    {
+      "title": "The Go Blog: Range Over Function Types",
+      "url": "https://go.dev/blog/range-functions"
+    },
+    {
+      "title": "Package slices: Collect",
+      "url": "https://pkg.go.dev/slices#Collect"
+    }
+  ]
+}

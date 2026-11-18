@@ -1,0 +1,18 @@
+{
+  "title": "Iterators for your own types",
+  "kind": "exercise",
+  "references": [
+    {
+      "title": "Package iter: Naming Conventions",
+      "url": "https://pkg.go.dev/iter#hdr-Naming_Conventions"
+    },
+    {
+      "title": "The Go Blog: Range Over Function Types",
+      "url": "https://go.dev/blog/range-functions"
+    },
+    {
+      "title": "Go by Example: Range over Iterators",
+      "url": "https://gobyexample.com/range-over-iterators"
+    }
+  ]
+}
