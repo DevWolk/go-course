@@ -1,0 +1,43 @@
+{
+  "title": "A package is a directory",
+  "kind": "example",
+  "realCode": [
+    {
+      "title": "garminctl: internal/app/serve.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/app/serve.go#L8-L36",
+      "note": "Many of these packages share a name (http, mcp), so the imports rename them, for example appshttp and appsmcp; the MCP SDK keeps its own name mcp."
+    },
+    {
+      "title": "garminctl: internal/ship/fit/profile.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/fit/profile.go#L15-L22",
+      "note": "Profile exports the fields callers read; byName, an index built while parsing, is unexported."
+    },
+    {
+      "title": "garminctl: internal/ship/fit/profile.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/fit/profile.go#L50-L54",
+      "note": "Other packages reach the unexported index only through the exported method MessageByName."
+    }
+  ],
+  "references": [
+    {
+      "title": "How to Write Go Code",
+      "url": "https://go.dev/doc/code"
+    },
+    {
+      "title": "The Go Programming Language Specification: Packages",
+      "url": "https://go.dev/ref/spec#Packages"
+    },
+    {
+      "title": "The Go Programming Language Specification: Import declarations",
+      "url": "https://go.dev/ref/spec#Import_declarations"
+    },
+    {
+      "title": "The Go Programming Language Specification: Exported identifiers",
+      "url": "https://go.dev/ref/spec#Exported_identifiers"
+    },
+    {
+      "title": "Effective Go: Names",
+      "url": "https://go.dev/doc/effective_go#names"
+    }
+  ]
+}

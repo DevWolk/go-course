@@ -1,0 +1,56 @@
+{
+  "title": "Naming and documenting packages",
+  "kind": "text",
+  "realCode": [
+    {
+      "title": "garminctl: internal/ship/paths/paths.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/paths/paths.go#L1-L19",
+      "note": "A package comment, a one-word package name and a function named for the call site: callers write paths.Cache()."
+    },
+    {
+      "title": "garminctl: internal/ship/gc/client.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/gc/client.go#L119-L120",
+      "note": "The package's main type is gc.Client, and its constructor is gc.New, not gc.NewGCClient."
+    },
+    {
+      "title": "garminctl: internal/containers/apps/ui/http/http.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/containers/apps/ui/http/http.go#L4-L11",
+      "note": "This file imports both net/http and the shared helpers in httpx; the x keeps the two names apart, so neither import needs renaming."
+    },
+    {
+      "title": "garminctl: internal/ship/hostexec/doc.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/hostexec/doc.go#L1-L3",
+      "note": "A doc.go file that holds only the package comment."
+    }
+  ],
+  "references": [
+    {
+      "title": "The Go Blog: Package names",
+      "url": "https://go.dev/blog/package-names"
+    },
+    {
+      "title": "Effective Go: Package names",
+      "url": "https://go.dev/doc/effective_go#package-names"
+    },
+    {
+      "title": "Go Code Review Comments: Package Names",
+      "url": "https://go.dev/wiki/CodeReviewComments#package-names"
+    },
+    {
+      "title": "Go Code Review Comments: Package Comments",
+      "url": "https://go.dev/wiki/CodeReviewComments#package-comments"
+    },
+    {
+      "title": "Go Doc Comments: Packages",
+      "url": "https://go.dev/doc/comment#package"
+    },
+    {
+      "title": "Go Doc Comments: Commands",
+      "url": "https://go.dev/doc/comment#cmd"
+    },
+    {
+      "title": "Command go: Show documentation for package or symbol",
+      "url": "https://pkg.go.dev/cmd/go#hdr-Show_documentation_for_package_or_symbol"
+    }
+  ]
+}

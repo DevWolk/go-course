@@ -1,0 +1,39 @@
+{
+  "title": "A registry filled by init",
+  "kind": "exercise",
+  "realCode": [
+    {
+      "title": "garminctl: internal/app/serve.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/app/serve.go#L118-L120",
+      "note": "The other approach: garminctl has no init functions; mcpTools lists every set of MCP tools explicitly, so reading this one function shows what the server offers."
+    }
+  ],
+  "references": [
+    {
+      "title": "Package database/sql: Register",
+      "url": "https://pkg.go.dev/database/sql#Register",
+      "note": "panics on a duplicate name or a nil driver"
+    },
+    {
+      "title": "Package database/sql: Drivers",
+      "url": "https://pkg.go.dev/database/sql#Drivers",
+      "note": "returns the registered names sorted"
+    },
+    {
+      "title": "Package image: RegisterFormat",
+      "url": "https://pkg.go.dev/image#RegisterFormat"
+    },
+    {
+      "title": "Effective Go: The init function",
+      "url": "https://go.dev/doc/effective_go#init"
+    },
+    {
+      "title": "Package slices: Sorted",
+      "url": "https://pkg.go.dev/slices#Sorted"
+    },
+    {
+      "title": "Package maps: Keys",
+      "url": "https://pkg.go.dev/maps#Keys"
+    }
+  ]
+}
