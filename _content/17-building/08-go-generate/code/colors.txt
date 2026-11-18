@@ -1,0 +1,5 @@
+# name     hex
+gopher     #00add8
+night      #1f2937
+paper      #f8f5ee
+signal     #e44d26

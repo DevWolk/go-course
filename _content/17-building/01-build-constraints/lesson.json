@@ -1,0 +1,59 @@
+{
+  "title": "Build constraints and per-OS files",
+  "kind": "example",
+  "realCode": [
+    {
+      "title": "garminctl: internal/ship/hostexec/console_windows.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/hostexec/console_windows.go#L1-L19",
+      "note": "No //go:build line: the _windows file name alone limits it to Windows, so it may use golang.org/x/sys/windows and the HideWindow field."
+    },
+    {
+      "title": "garminctl: internal/ship/hostexec/console_other.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/hostexec/console_other.go#L1-L8",
+      "note": "The fallback with //go:build !windows declares the same HideConsole as an empty function."
+    },
+    {
+      "title": "garminctl: internal/ship/device/mtp/usb_stub.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/device/mtp/usb_stub.go#L1-L20",
+      "note": "!linux || !cgo is the exact opposite of the linux && cgo constraint on usb_linux.go, so every build gets one of the two files."
+    },
+    {
+      "title": "garminctl: tests/architecture/testdata/buildmode/race.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/tests/architecture/testdata/buildmode/race.go#L1-L5",
+      "note": "A constant switched by a tag; norace.go in the same directory declares it false under //go:build !race."
+    },
+    {
+      "title": "garminctl: .make/build.mk",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/.make/build.mk#L11-L18",
+      "note": "Cross-compiles the Windows binaries from Linux with GOOS=windows GOARCH=amd64 CGO_ENABLED=0, and selects the desktop build with -tags."
+    },
+    {
+      "title": "garminctl: tools/desktopassets/main.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/tools/desktopassets/main.go#L65-L70",
+      "note": "Writes resources_windows_amd64.syso; the file name rule makes only Windows amd64 builds link it."
+    }
+  ],
+  "references": [
+    {
+      "title": "Command go: Build constraints",
+      "url": "https://pkg.go.dev/cmd/go#hdr-Build_constraints"
+    },
+    {
+      "title": "Command go: Compile packages and dependencies",
+      "url": "https://pkg.go.dev/cmd/go#hdr-Compile_packages_and_dependencies"
+    },
+    {
+      "title": "Package go/build: MatchFile",
+      "url": "https://pkg.go.dev/go/build#Context.MatchFile"
+    },
+    {
+      "title": "Package runtime: constants GOOS and GOARCH",
+      "url": "https://pkg.go.dev/runtime#pkg-constants"
+    },
+    {
+      "title": "Installing Go from source: Optional environment variables",
+      "url": "https://go.dev/doc/install/source#environment",
+      "note": "the valid GOOS and GOARCH combinations"
+    }
+  ]
+}

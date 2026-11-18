@@ -1,0 +1,34 @@
+{
+  "title": "Reading an embedded file system",
+  "kind": "exercise",
+  "realCode": [
+    {
+      "title": "garminctl: internal/containers/apps/knowledge.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/containers/apps/knowledge.go#L11-L32",
+      "note": "A JSON table of watch apps embedded into a []byte; AppHintsFor parses it once, with sync.Once, the first time it is called."
+    },
+    {
+      "title": "garminctl: internal/ship/web/ui_assets_test.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/web/ui_assets_test.go#L13-L19",
+      "note": "A test reads index.html straight from the embedded uiFS, the same files the binary will serve."
+    }
+  ],
+  "references": [
+    {
+      "title": "Package io/fs",
+      "url": "https://pkg.go.dev/io/fs"
+    },
+    {
+      "title": "Package io/fs: ValidPath",
+      "url": "https://pkg.go.dev/io/fs#ValidPath"
+    },
+    {
+      "title": "Package embed: Directives",
+      "url": "https://pkg.go.dev/embed#hdr-Directives"
+    },
+    {
+      "title": "Package testing: T.Chdir",
+      "url": "https://pkg.go.dev/testing#T.Chdir"
+    }
+  ]
+}

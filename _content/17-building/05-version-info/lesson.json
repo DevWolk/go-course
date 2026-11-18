@@ -1,0 +1,48 @@
+{
+  "title": "Version information",
+  "kind": "exercise",
+  "realCode": [
+    {
+      "title": "garminctl: cmd/garminctl/main.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/cmd/garminctl/main.go#L11-L12",
+      "note": "version defaults to \"dev\"; the comment shows the -ldflags that replace it."
+    },
+    {
+      "title": "garminctl: .make/variables.mk",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/.make/variables.mk#L3-L12",
+      "note": "VERSION comes from git describe --tags --always --dirty; LDFLAGS sets main.version and, with the full import path, two variables in another package."
+    },
+    {
+      "title": "garminctl: .goreleaser.yml",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/.goreleaser.yml#L22-L28",
+      "note": "The release build passes the same -X flags, next to -s -w, which leave the symbol table and DWARF debug information out of the binary."
+    }
+  ],
+  "references": [
+    {
+      "title": "Package runtime/debug: ReadBuildInfo",
+      "url": "https://pkg.go.dev/runtime/debug#ReadBuildInfo"
+    },
+    {
+      "title": "Package runtime/debug: BuildSetting",
+      "url": "https://pkg.go.dev/runtime/debug#BuildSetting"
+    },
+    {
+      "title": "Command link: -X flag",
+      "url": "https://pkg.go.dev/cmd/link"
+    },
+    {
+      "title": "Go 1.24 Release Notes: go command",
+      "url": "https://go.dev/doc/go1.24#go-command",
+      "note": "go build sets the main module's version from the VCS tag"
+    },
+    {
+      "title": "Go 1.18 Release Notes: go version -m and VCS information",
+      "url": "https://go.dev/doc/go1.18#go-version"
+    },
+    {
+      "title": "Go Modules Reference: Pseudo-versions",
+      "url": "https://go.dev/ref/mod#pseudo-versions"
+    }
+  ]
+}
