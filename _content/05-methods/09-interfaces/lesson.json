@@ -1,0 +1,12 @@
+{
+  "expect": "build-error",
+  "kind": "example",
+  "sources": [
+    {
+      "license": "BSD-3-Clause",
+      "title": "A Tour of Go: Methods and interfaces, Interfaces",
+      "url": "https://go.dev/tour/methods/9"
+    }
+  ],
+  "title": "Interfaces"
+}

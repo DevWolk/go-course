@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="course-token" content="{{.Token}}">
+<title>{{.Title}}</title>
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/vendor/codemirror/codemirror.min.css">
+<link rel="stylesheet" href="/static/style.css">
+<script src="/static/vendor/codemirror/codemirror.min.js" defer></script>
+<script src="/static/vendor/codemirror/go.min.js" defer></script>
+<script src="/static/vendor/codemirror/matchbrackets.min.js" defer></script>
+<script src="/static/vendor/codemirror/closebrackets.min.js" defer></script>
+<script src="/static/vendor/codemirror/comment.min.js" defer></script>
+<script src="/static/app.js" type="module"></script>
+</head>
+<body>
+<header class="Bar">
+  <button type="button" id="toc-open" class="Button" aria-controls="toc" aria-expanded="false">Contents</button>
+  <a class="Bar-title" href="#/">{{.Title}}</a>
+  <span class="Bar-progress" id="progress"></span>
+</header>
+
+<main class="Lesson" id="lesson" hidden>
+  <article class="Prose" aria-labelledby="lesson-title">
+    <p class="Prose-chapter" id="lesson-chapter"></p>
+    <h1 id="lesson-title"></h1>
+    <div id="lesson-body"></div>
+    <div id="lesson-links"></div>
+    <p class="Prose-read" id="read-row" hidden>
+      <button type="button" class="Button" id="mark-read">Mark as read</button>
+    </p>
+    <nav class="Pager" aria-label="Lessons">
+      <a id="prev" class="Pager-link" rel="prev" hidden></a>
+      <a id="next" class="Pager-link Pager-next" rel="next" hidden></a>
+    </nav>
+  </article>
+
+  <section class="Work" id="work" aria-label="Code" hidden>
+    <div class="Tabs" id="tabs" role="tablist" aria-label="Files"></div>
+    <div class="Editor" id="editor"></div>
+    <div class="Toolbar">
+      <button type="button" class="Button Button-primary" id="run" title="Ctrl+Enter">Run</button>
+      <button type="button" class="Button Button-primary" id="check" title="Ctrl+Shift+Enter">Check</button>
+      <button type="button" class="Button" id="format">Format</button>
+      <button type="button" class="Button" id="reset">Reset</button>
+      <button type="button" class="Button" id="solution">Solution</button>
+      <span class="Toolbar-state" id="save-state" aria-live="polite"></span>
+    </div>
+    <section class="Output" aria-labelledby="output-title">
+      <h2 class="Output-title" id="output-title">Output</h2>
+      <p class="Output-summary" id="summary" role="status"></p>
+      <ul class="Tests" id="tests"></ul>
+      <div class="Output-text" id="output"></div>
+      <p class="Output-dir" id="workdir"></p>
+    </section>
+  </section>
+</main>
+
+<p class="Loading" id="loading">Loading the course…</p>
+
+<dialog class="Toc" id="toc" aria-labelledby="toc-title" closedby="any">
+  <div class="Toc-head">
+    <h2 id="toc-title">Contents</h2>
+    <button type="button" class="Button" id="toc-close" autofocus>Close</button>
+  </div>
+  <nav id="toc-list" aria-labelledby="toc-title"></nav>
+</dialog>
+
+<dialog class="Confirm" id="confirm" aria-labelledby="confirm-title">
+  <h2 id="confirm-title"></h2>
+  <p id="confirm-text"></p>
+  <form method="dialog" class="Confirm-actions">
+    <button class="Button" id="confirm-ok" value="ok"></button>
+    <button class="Button" value="cancel" autofocus>Cancel</button>
+  </form>
+</dialog>
+</body>
+</html>

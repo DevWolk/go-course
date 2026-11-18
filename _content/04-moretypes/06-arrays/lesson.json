@@ -1,0 +1,11 @@
+{
+  "kind": "example",
+  "sources": [
+    {
+      "license": "BSD-3-Clause",
+      "title": "A Tour of Go: More types: structs, slices, and maps, Arrays",
+      "url": "https://go.dev/tour/moretypes/6"
+    }
+  ],
+  "title": "Arrays"
+}

@@ -1,0 +1,11 @@
+{
+  "kind": "example",
+  "sources": [
+    {
+      "license": "BSD-3-Clause",
+      "title": "A Tour of Go: Packages, variables, and functions, Numeric Constants",
+      "url": "https://go.dev/tour/basics/16"
+    }
+  ],
+  "title": "Numeric Constants"
+}

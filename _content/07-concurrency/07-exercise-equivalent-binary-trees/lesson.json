@@ -1,0 +1,11 @@
+{
+  "kind": "text",
+  "sources": [
+    {
+      "license": "BSD-3-Clause",
+      "title": "A Tour of Go: Concurrency, Exercise: Equivalent Binary Trees",
+      "url": "https://go.dev/tour/concurrency/7"
+    }
+  ],
+  "title": "Exercise: Equivalent Binary Trees"
+}

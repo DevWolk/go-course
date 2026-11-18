@@ -1,0 +1,11 @@
+{
+  "kind": "exercise",
+  "sources": [
+    {
+      "license": "BSD-3-Clause",
+      "title": "A Tour of Go: Concurrency, Exercise: Web Crawler",
+      "url": "https://go.dev/tour/concurrency/10"
+    }
+  ],
+  "title": "Exercise: Web Crawler"
+}

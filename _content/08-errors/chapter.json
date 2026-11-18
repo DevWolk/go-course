@@ -1,0 +1,5 @@
+{
+  "title": "Errors",
+  "summary": "Create errors, add context by wrapping them, check for specific failures with errors.Is and errors.As, and decide where to handle them.",
+  "part": "Beyond the Tour"
+}

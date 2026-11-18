@@ -1,0 +1,53 @@
+{
+  "title": "Error types and errors.As",
+  "kind": "exercise",
+  "realCode": [
+    {
+      "title": "garminctl: internal/ship/gc/client.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/gc/client.go#L645-L663",
+      "note": "HTTPError holds the status, body and URL of a failed request; Error has a pointer receiver."
+    },
+    {
+      "title": "garminctl: internal/ship/gc/client.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/gc/client.go#L593-L603",
+      "note": "errors.As finds the *HTTPError that the token exchange wrapped; only a 401 ends the session, other failures are returned unchanged."
+    },
+    {
+      "title": "garminctl: internal/containers/connect/cloud.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/containers/connect/cloud.go#L602-L611",
+      "note": "ack retries with POST when the PUT answers 405 or 404, using Go 1.26 errors.AsType."
+    },
+    {
+      "title": "garminctl: internal/ship/clix/errors.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/clix/errors.go#L10-L34",
+      "note": "UsageError marks command-line mistakes; ExitCode uses errors.As to exit with 2 for them and errors.Is for help and cancellation."
+    },
+    {
+      "title": "garminctl: internal/containers/health/activity_job.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/containers/health/activity_job.go#L21-L26",
+      "note": "WatchAcquireError has an Unwrap method, so errors.Is still finds the cause it carries."
+    }
+  ],
+  "references": [
+    {
+      "title": "Package errors: As",
+      "url": "https://pkg.go.dev/errors#As"
+    },
+    {
+      "title": "Package errors: AsType (Go 1.26)",
+      "url": "https://pkg.go.dev/errors#AsType"
+    },
+    {
+      "title": "The Go Blog: Working with Errors in Go 1.13, Examining errors with Is and As",
+      "url": "https://go.dev/blog/go1.13-errors#examining-errors-with-is-and-as"
+    },
+    {
+      "title": "Go FAQ: Why is my nil error value not equal to nil?",
+      "url": "https://go.dev/doc/faq#nil_error"
+    },
+    {
+      "title": "Package io/fs: PathError",
+      "url": "https://pkg.go.dev/io/fs#PathError"
+    }
+  ]
+}

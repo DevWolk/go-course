@@ -1,0 +1,36 @@
+{
+  "title": "Handle an error once",
+  "kind": "example",
+  "realCode": [
+    {
+      "title": "garminctl: cmd/garminctl/main.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/cmd/garminctl/main.go#L14-L23",
+      "note": "Every command returns its error to main, which prints it once and picks the exit code."
+    },
+    {
+      "title": "garminctl: internal/containers/connect/cloud.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/containers/connect/cloud.go#L946-L957",
+      "note": "sync handles an upload failure by recording it in the result and going on, but returns an ErrNotLoggedIn error to its caller at once."
+    },
+    {
+      "title": "garminctl: cmd/garmin-desktop/main.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/cmd/garmin-desktop/main.go#L59-L71",
+      "note": "This callback has no result to return an error through, so it logs a failed startup report with slog.Error and stops there."
+    }
+  ],
+  "references": [
+    {
+      "title": "The Go Blog: Error handling and Go",
+      "url": "https://go.dev/blog/error-handling-and-go",
+      "note": "the appHandler section handles errors from every HTTP handler in one place"
+    },
+    {
+      "title": "Go Code Review Comments: Handle Errors",
+      "url": "https://go.dev/wiki/CodeReviewComments#handle-errors"
+    },
+    {
+      "title": "Package log: Fatal",
+      "url": "https://pkg.go.dev/log#Fatal"
+    }
+  ]
+}

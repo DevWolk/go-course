@@ -1,0 +1,11 @@
+{
+  "kind": "example",
+  "sources": [
+    {
+      "license": "BSD-3-Clause",
+      "title": "A Tour of Go: Flow control statements: for, if, else, switch and defer, If and else",
+      "url": "https://go.dev/tour/flowcontrol/7"
+    }
+  ],
+  "title": "If and else"
+}

@@ -1,0 +1,11 @@
+{
+  "kind": "example",
+  "sources": [
+    {
+      "license": "BSD-3-Clause",
+      "title": "A Tour of Go: Flow control statements: for, if, else, switch and defer, Stacking defers",
+      "url": "https://go.dev/tour/flowcontrol/13"
+    }
+  ],
+  "title": "Stacking defers"
+}

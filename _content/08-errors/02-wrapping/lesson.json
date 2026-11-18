@@ -1,0 +1,34 @@
+{
+  "title": "Wrapping errors with context",
+  "kind": "example",
+  "realCode": [
+    {
+      "title": "garminctl: internal/ship/gc/client.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/gc/client.go#L533-L542",
+      "note": "The token exchange wraps a network error with \"oauth2: %w\" and a bad HTTP answer with \"oauth2 exchange: %w\"; callers can still examine both causes."
+    },
+    {
+      "title": "garminctl: internal/ship/device/mtp/device.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/device/mtp/device.go#L150-L153",
+      "note": "A missing path is reported as \"<path>: not found\" while device.ErrNotFound stays in the chain."
+    }
+  ],
+  "references": [
+    {
+      "title": "The Go Blog: Working with Errors in Go 1.13, Wrapping errors with %w",
+      "url": "https://go.dev/blog/go1.13-errors#wrapping-errors-with-w"
+    },
+    {
+      "title": "The Go Blog: Working with Errors in Go 1.13, Whether to wrap",
+      "url": "https://go.dev/blog/go1.13-errors#whether-to-wrap"
+    },
+    {
+      "title": "Package fmt: Errorf",
+      "url": "https://pkg.go.dev/fmt#Errorf"
+    },
+    {
+      "title": "Package errors: Unwrap",
+      "url": "https://pkg.go.dev/errors#Unwrap"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "expect": "no-run",
+  "kind": "example",
+  "sources": [
+    {
+      "license": "BSD-3-Clause",
+      "title": "A Tour of Go: Methods and interfaces, Nil interface values",
+      "url": "https://go.dev/tour/methods/13"
+    }
+  ],
+  "title": "Nil interface values"
+}

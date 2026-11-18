@@ -1,0 +1,40 @@
+{
+  "title": "Sentinel errors and errors.Is",
+  "kind": "exercise",
+  "realCode": [
+    {
+      "title": "garminctl: internal/ship/gc/client.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/gc/client.go#L33-L34",
+      "note": "ErrNotLoggedIn, the sentinel for a missing or rejected Garmin Connect session."
+    },
+    {
+      "title": "garminctl: internal/ship/gc/client.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/gc/client.go#L605-L609",
+      "note": "Wraps ErrNotLoggedIn with \"%w: the account changed during token refresh\", so callers still match it."
+    },
+    {
+      "title": "garminctl: internal/containers/connect/cloud.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/containers/connect/cloud.go#L130-L138",
+      "note": "Every error goes into the status message, but only one that matches ErrNotLoggedIn marks the user as signed out."
+    },
+    {
+      "title": "garminctl: internal/containers/apps/registry_write.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/containers/apps/registry_write.go#L250-L255",
+      "note": "isNotFound uses errors.Is; the comment explains why matching \"not found\" in the message would be a bug."
+    }
+  ],
+  "references": [
+    {
+      "title": "Package errors: Is",
+      "url": "https://pkg.go.dev/errors#Is"
+    },
+    {
+      "title": "The Go Blog: Working with Errors in Go 1.13, Examining errors with Is and As",
+      "url": "https://go.dev/blog/go1.13-errors#examining-errors-with-is-and-as"
+    },
+    {
+      "title": "The Go Blog: Working with Errors in Go 1.13, Errors and package APIs",
+      "url": "https://go.dev/blog/go1.13-errors#errors-and-package-apis"
+    }
+  ]
+}

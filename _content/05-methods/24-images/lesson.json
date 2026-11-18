@@ -1,0 +1,11 @@
+{
+  "kind": "example",
+  "sources": [
+    {
+      "license": "BSD-3-Clause",
+      "title": "A Tour of Go: Methods and interfaces, Images",
+      "url": "https://go.dev/tour/methods/24"
+    }
+  ],
+  "title": "Images"
+}

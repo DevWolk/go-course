@@ -1,0 +1,51 @@
+{
+  "title": "Errors are values",
+  "kind": "example",
+  "realCode": [
+    {
+      "title": "garminctl: internal/app/application_apply.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/app/application_apply.go#L19-L22",
+      "note": "Install returns errors.New with a fixed message that tells the user what to do first."
+    },
+    {
+      "title": "garminctl: internal/ship/device/mtp/device.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/device/mtp/device.go#L140-L143",
+      "note": "fmt.Errorf puts the requested path into the message, so the reader sees which lookup failed."
+    },
+    {
+      "title": "garminctl: internal/ship/clix/printer.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/clix/printer.go#L11-L52",
+      "note": "Printer keeps the first write error in a field and returns it from Err, so a command can print many lines and check for a failure once."
+    }
+  ],
+  "references": [
+    {
+      "title": "Effective Go: Errors",
+      "url": "https://go.dev/doc/effective_go#errors"
+    },
+    {
+      "title": "Go Code Review Comments: Error Strings",
+      "url": "https://go.dev/wiki/CodeReviewComments#error-strings"
+    },
+    {
+      "title": "Go Code Review Comments: Handle Errors",
+      "url": "https://go.dev/wiki/CodeReviewComments#handle-errors"
+    },
+    {
+      "title": "The Go Blog: Errors are values",
+      "url": "https://go.dev/blog/errors-are-values"
+    },
+    {
+      "title": "Go FAQ: Why does Go not have exceptions?",
+      "url": "https://go.dev/doc/faq#exceptions"
+    },
+    {
+      "title": "Package errors: New",
+      "url": "https://pkg.go.dev/errors#New"
+    },
+    {
+      "title": "Package fmt: Errorf",
+      "url": "https://pkg.go.dev/fmt#Errorf"
+    }
+  ]
+}

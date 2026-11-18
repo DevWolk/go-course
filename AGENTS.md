@@ -1,0 +1,22 @@
+# go-course
+
+Interactive Go course: a local web UI and CLI (`cmd/gocourse`) over lessons
+in `_content/`. See README.md for the layout and the lesson format.
+
+- Everything in the repository is English: code, comments, lessons, docs,
+  commit messages, issues and pull requests.
+- Build and test only in Docker: `make check` must pass before a commit.
+  Fix lint findings rather than silence them; a `//nolint` names its linter
+  and gives the reason.
+- Never edit `_content/01-…` to `_content/07-…` (A Tour of Go) by hand. Put
+  changes in `tools/importtour/overlay/<chapter>/<lesson-slug>/` and rerun
+  the importer.
+- Lessons use the standard library only and must pass `make lessons`.
+- Imported or adapted material keeps a `sources` link with its licence.
+  "In real code" links point to a tagged garminctl release with line anchors
+  that were checked against that tag.
+- The server runs code on the learner's machine: keep the loopback-only
+  listener, the Host check and the API token.
+- Web UI work follows modern web guidance; keep the UI free of npm and
+  bundlers (vendored CodeMirror 5, `node --test` for UI helpers).
+- One-line commit messages, no bodies. Branch from local `main`.

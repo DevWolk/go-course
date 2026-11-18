@@ -1,0 +1,11 @@
+{
+  "kind": "text",
+  "sources": [
+    {
+      "license": "BSD-3-Clause",
+      "title": "A Tour of Go: Generics, Congratulations!",
+      "url": "https://go.dev/tour/generics/3"
+    }
+  ],
+  "title": "Congratulations!"
+}

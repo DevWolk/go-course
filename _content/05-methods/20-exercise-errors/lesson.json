@@ -1,0 +1,11 @@
+{
+  "kind": "exercise",
+  "sources": [
+    {
+      "license": "BSD-3-Clause",
+      "title": "A Tour of Go: Methods and interfaces, Exercise: Errors",
+      "url": "https://go.dev/tour/methods/20"
+    }
+  ],
+  "title": "Exercise: Errors"
+}

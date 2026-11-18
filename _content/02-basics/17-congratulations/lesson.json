@@ -1,0 +1,11 @@
+{
+  "kind": "text",
+  "sources": [
+    {
+      "license": "BSD-3-Clause",
+      "title": "A Tour of Go: Packages, variables, and functions, Congratulations!",
+      "url": "https://go.dev/tour/basics/17"
+    }
+  ],
+  "title": "Congratulations!"
+}

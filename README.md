@@ -1,0 +1,97 @@
+# Go, interactively
+
+An interactive Go course that runs on your machine. It starts with
+[A Tour of Go](https://go.dev/tour/), adds tests to the Tour's exercises, and
+continues with chapters the Tour does not cover. Lessons link to the places in
+[garminctl](https://github.com/DevWolk/garminctl), a real Go application, where
+the same idea does real work.
+
+Each lesson has an explanation, code you can edit and run, and often an
+exercise that tests check. Your code lives in ordinary files, so you can also
+work in your own editor and terminal.
+
+## Run the course
+
+The course needs Go 1.25 or newer on `PATH`; it builds and runs lessons with
+your local toolchain.
+
+```sh
+go run ./cmd/gocourse serve -open
+```
+
+Then open <http://127.0.0.1:3999/> if the browser does not open by itself.
+
+The same binary works from a terminal:
+
+```sh
+gocourse list                         # lessons and progress
+gocourse path basics/packages         # the lesson's directory
+gocourse run basics/packages          # run the code
+gocourse check flowcontrol/exercise-loops-and-functions  # run the tests
+gocourse reset basics/packages        # restore the starting code
+```
+
+Your code and progress are kept under the user configuration directory
+(`~/.config/gocourse` on Linux, `%AppData%\gocourse` on Windows). Use
+`-workspace DIR` to keep them elsewhere.
+
+The server listens on loopback only and runs code on your machine: it refuses
+other host names, and every API request must carry a token that only the
+served page can read.
+
+## Content
+
+| Part | Source | Licence |
+| --- | --- | --- |
+| A Tour of Go: text, examples, helper packages | [golang/website](https://github.com/golang/website) `_content/tour`, [golang/tour](https://github.com/golang/tour) | BSD-3-Clause, [LICENSES](LICENSES) |
+| Tests for the Tour's exercises, course text, later chapters | this repository | MIT |
+| Editor | [CodeMirror 5](https://codemirror.net/5/) | MIT |
+
+Every imported lesson links to its original page. Lessons in later chapters
+link to the primary documentation they rely on.
+
+## Develop
+
+Build and test in Docker:
+
+```sh
+make check    # vet, lint, race tests, every lesson, UI tests, govulncheck
+make serve    # the course on http://127.0.0.1:3999 from the container
+```
+
+`make lessons` checks the course as a learner meets it: every example behaves
+as its lesson says, and every exercise fails with its starting code and passes
+with its solution.
+
+### Layout
+
+- `_content/`: the course, one directory per chapter and lesson. The `_`
+  prefix keeps the go tool away from the lesson code; each lesson builds as
+  its own module `lesson`.
+- `cmd/gocourse`: the command.
+- `internal/content`: loads and validates the course.
+- `internal/workspace`: the learner's files and progress.
+- `internal/runner`: `go run` and `go test` with a timeout and an output cap.
+- `internal/server`: the local web UI and its JSON API.
+- `tools/importtour`: imports A Tour of Go and applies `overlay/`, the
+  course's additions to it.
+
+### Lesson format
+
+```
+_content/NN-chapter/chapter.json        {"title", "summary", "part"}
+_content/NN-chapter/NN-lesson/lesson.json
+_content/NN-chapter/NN-lesson/lesson.md
+_content/NN-chapter/NN-lesson/code/      files the learner sees; top-level non-test .go files are editable
+_content/NN-chapter/NN-lesson/solution/  replacements for editable files
+```
+
+`lesson.json` holds `title`, `kind` (`text`, `example`, `exercise`), an
+optional `expect` for examples that fail on purpose (`build-error`, `no-run`),
+and links: `sources`, `realCode`, `references`. An exercise needs tests in
+`code/` and a `solution/`.
+
+To update the Tour, refresh `.cache/src/tour` (from `golang/website`) and
+`.cache/src/x-tour` (from `golang/tour`), then run
+`go run ./tools/importtour -tour .cache/src/tour -helpers .cache/src/x-tour`.
+Change Tour lessons only through `tools/importtour/overlay/`.

@@ -1,0 +1,53 @@
+{
+  "title": "Panic or return an error?",
+  "kind": "example",
+  "realCode": [
+    {
+      "title": "garminctl: internal/ship/updatetransport/matcher.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/updatetransport/matcher.go#L15-L17",
+      "note": "regexp.MustCompile on a pattern written in the source, in a package-level var."
+    },
+    {
+      "title": "garminctl: internal/ship/fit/profile.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/fit/profile.go#L90-L107",
+      "note": "DefaultProfile returns the error from parsing the embedded profile; MustProfile is the same call in a form that panics instead."
+    },
+    {
+      "title": "garminctl: internal/containers/apps/knowledge.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/containers/apps/knowledge.go#L26-L44",
+      "note": "AppHintsFor panics when ciqAppsKnowledge, a JSON file embedded into the binary at line 11, does not parse: the file ships with the program, so a parse failure is a programmer's mistake."
+    },
+    {
+      "title": "garminctl: internal/ship/device/mtp/usb_linux.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/device/mtp/usb_linux.go#L49-L62",
+      "note": "recover turns the panic that the gousb library raises when libusb fails to start into an error, wrapped with %w when the value is an error."
+    }
+  ],
+  "references": [
+    {
+      "title": "Effective Go: Panic",
+      "url": "https://go.dev/doc/effective_go#panic"
+    },
+    {
+      "title": "Effective Go: Recover",
+      "url": "https://go.dev/doc/effective_go#recover"
+    },
+    {
+      "title": "The Go Blog: Defer, Panic, and Recover",
+      "url": "https://go.dev/blog/defer-panic-and-recover"
+    },
+    {
+      "title": "Go Code Review Comments: Don't Panic",
+      "url": "https://go.dev/wiki/CodeReviewComments#dont-panic"
+    },
+    {
+      "title": "Package net/http: Handler",
+      "url": "https://pkg.go.dev/net/http#Handler",
+      "note": "what the server does when a handler panics"
+    },
+    {
+      "title": "Package regexp: MustCompile",
+      "url": "https://pkg.go.dev/regexp#MustCompile"
+    }
+  ]
+}

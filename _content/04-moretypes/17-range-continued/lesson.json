@@ -1,0 +1,11 @@
+{
+  "kind": "example",
+  "sources": [
+    {
+      "license": "BSD-3-Clause",
+      "title": "A Tour of Go: More types: structs, slices, and maps, Range continued",
+      "url": "https://go.dev/tour/moretypes/17"
+    }
+  ],
+  "title": "Range continued"
+}

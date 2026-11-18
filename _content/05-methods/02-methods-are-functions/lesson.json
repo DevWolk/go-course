@@ -1,0 +1,11 @@
+{
+  "kind": "example",
+  "sources": [
+    {
+      "license": "BSD-3-Clause",
+      "title": "A Tour of Go: Methods and interfaces, Methods are functions",
+      "url": "https://go.dev/tour/methods/2"
+    }
+  ],
+  "title": "Methods are functions"
+}

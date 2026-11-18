@@ -1,0 +1,11 @@
+{
+  "kind": "exercise",
+  "sources": [
+    {
+      "license": "BSD-3-Clause",
+      "title": "A Tour of Go: Methods and interfaces, Exercise: Readers",
+      "url": "https://go.dev/tour/methods/22"
+    }
+  ],
+  "title": "Exercise: Readers"
+}

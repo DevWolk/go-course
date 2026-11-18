@@ -1,0 +1,11 @@
+{
+  "kind": "example",
+  "sources": [
+    {
+      "license": "BSD-3-Clause",
+      "title": "A Tour of Go: Generics, Type parameters",
+      "url": "https://go.dev/tour/generics/1"
+    }
+  ],
+  "title": "Type parameters"
+}

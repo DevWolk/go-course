@@ -1,0 +1,11 @@
+{
+  "kind": "text",
+  "sources": [
+    {
+      "license": "BSD-3-Clause",
+      "title": "A Tour of Go: Welcome!, Go local",
+      "url": "https://go.dev/tour/welcome/2"
+    }
+  ],
+  "title": "Go local"
+}

@@ -1,0 +1,40 @@
+{
+  "title": "Several errors at once: errors.Join",
+  "kind": "exercise",
+  "realCode": [
+    {
+      "title": "garminctl: internal/app/process/runtime.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/app/process/runtime.go#L85-L90",
+      "note": "Close shuts down four parts and joins their errors, so one failure does not hide another."
+    },
+    {
+      "title": "garminctl: internal/app/application_apply.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/app/application_apply.go#L18-L35",
+      "note": "Install has a named result err; the deferred function on the last line joins the error from Close into it."
+    },
+    {
+      "title": "garminctl: internal/app/cli/cli.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/app/cli/cli.go#L133-L139",
+      "note": "Joins the command's own error with the first error from writing its output."
+    },
+    {
+      "title": "garminctl: internal/ship/gc/client.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/gc/client.go#L598-L600",
+      "note": "Joins a wrapped ErrNotLoggedIn with the result of logout; errors.Is still finds ErrNotLoggedIn if logout fails too."
+    }
+  ],
+  "references": [
+    {
+      "title": "Package errors: Join",
+      "url": "https://pkg.go.dev/errors#Join"
+    },
+    {
+      "title": "Go 1.20 Release Notes: Wrapping multiple errors",
+      "url": "https://go.dev/doc/go1.20#errors"
+    },
+    {
+      "title": "Package fmt: Errorf",
+      "url": "https://pkg.go.dev/fmt#Errorf"
+    }
+  ]
+}
