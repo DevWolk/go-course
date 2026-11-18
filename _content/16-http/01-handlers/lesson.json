@@ -1,0 +1,34 @@
+{
+  "title": "Handlers",
+  "kind": "example",
+  "realCode": [
+    {
+      "title": "garminctl: internal/ship/web/server.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/web/server.go#L245-L251",
+      "note": "Handlers registered as closures and as a method value, s.status; each one writes a JSON answer."
+    },
+    {
+      "title": "garminctl: internal/ship/httpx/body.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/httpx/body.go#L24-L32",
+      "note": "WriteJSON sets Content-Type, then calls WriteHeader, then encodes the body: the order the headers require."
+    }
+  ],
+  "references": [
+    {
+      "title": "Package net/http: Handler",
+      "url": "https://pkg.go.dev/net/http#Handler"
+    },
+    {
+      "title": "Package net/http: HandlerFunc",
+      "url": "https://pkg.go.dev/net/http#HandlerFunc"
+    },
+    {
+      "title": "Package net/http: ResponseWriter",
+      "url": "https://pkg.go.dev/net/http#ResponseWriter"
+    },
+    {
+      "title": "Go by Example: HTTP Server",
+      "url": "https://gobyexample.com/http-server"
+    }
+  ]
+}

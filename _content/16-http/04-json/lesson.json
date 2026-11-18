@@ -1,0 +1,40 @@
+{
+  "title": "JSON requests and responses",
+  "kind": "exercise",
+  "realCode": [
+    {
+      "title": "garminctl: internal/ship/httpx/body.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/httpx/body.go#L84-L98",
+      "note": "DecodeBody caps the body with MaxBytesReader and decodes a second time to refuse trailing data."
+    },
+    {
+      "title": "garminctl: internal/ship/httpx/body.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/httpx/body.go#L34-L50",
+      "note": "ReadBody answers 413 when the error is a *http.MaxBytesError. errors.AsType is the generic form of errors.As added in Go 1.26."
+    },
+    {
+      "title": "garminctl: internal/ship/httpx/body.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/httpx/body.go#L52-L82",
+      "note": "One error shape, {\"error\": msg}, and ErrorStatus, which maps sentinel errors to status codes with errors.Is."
+    }
+  ],
+  "references": [
+    {
+      "title": "Package net/http: MaxBytesReader",
+      "url": "https://pkg.go.dev/net/http#MaxBytesReader"
+    },
+    {
+      "title": "Package encoding/json: Decoder.DisallowUnknownFields",
+      "url": "https://pkg.go.dev/encoding/json#Decoder.DisallowUnknownFields"
+    },
+    {
+      "title": "Package encoding/json: Unmarshal",
+      "url": "https://pkg.go.dev/encoding/json#Unmarshal",
+      "note": "how JSON keys are matched to struct fields"
+    },
+    {
+      "title": "Package net/http: status code constants",
+      "url": "https://pkg.go.dev/net/http#pkg-constants"
+    }
+  ]
+}

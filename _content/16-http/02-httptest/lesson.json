@@ -1,0 +1,34 @@
+{
+  "title": "Testing handlers with httptest",
+  "kind": "example",
+  "realCode": [
+    {
+      "title": "garminctl: internal/ship/httpx/body_test.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/httpx/body_test.go#L17-L55",
+      "note": "A table of request bodies; each case builds a request with NewRequestWithContext, records the answer and checks the status and the JSON error."
+    },
+    {
+      "title": "garminctl: internal/app/application_inventory_test.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/app/application_inventory_test.go#L24-L50",
+      "note": "httptest.NewServer stands in for the backend and answers with a redirect; the test checks that the client does not follow it."
+    }
+  ],
+  "references": [
+    {
+      "title": "Package net/http/httptest",
+      "url": "https://pkg.go.dev/net/http/httptest"
+    },
+    {
+      "title": "Package net/http/httptest: NewRecorder",
+      "url": "https://pkg.go.dev/net/http/httptest#NewRecorder"
+    },
+    {
+      "title": "Package net/http/httptest: NewServer",
+      "url": "https://pkg.go.dev/net/http/httptest#NewServer"
+    },
+    {
+      "title": "Go Wiki: Go Test Comments",
+      "url": "https://go.dev/wiki/TestComments"
+    }
+  ]
+}

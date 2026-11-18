@@ -1,0 +1,44 @@
+{
+  "title": "Middleware",
+  "kind": "exercise",
+  "realCode": [
+    {
+      "title": "garminctl: internal/ship/web/server.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/web/server.go#L257-L267",
+      "note": "logRequests times the inner handler and logs API requests after it returns."
+    },
+    {
+      "title": "garminctl: internal/ship/web/server.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/web/server.go#L229",
+      "note": "The chain: logging outside the origin check, which is outside the router."
+    },
+    {
+      "title": "garminctl: internal/ship/httpx/security.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/httpx/security.go#L11-L43",
+      "note": "LocalOnly answers 403 and returns without calling next for foreign requests, and sets security headers before it calls next."
+    },
+    {
+      "title": "garminctl: internal/ship/httpx/watch.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/httpx/watch.go#L99-L112",
+      "note": "Admit is middleware over http.HandlerFunc: it reserves a slot before the handler and releases it with defer after."
+    }
+  ],
+  "references": [
+    {
+      "title": "Package net/http: ResponseController",
+      "url": "https://pkg.go.dev/net/http#ResponseController"
+    },
+    {
+      "title": "Package net/http: Request.WithContext",
+      "url": "https://pkg.go.dev/net/http#Request.WithContext"
+    },
+    {
+      "title": "Package crypto/subtle: ConstantTimeCompare",
+      "url": "https://pkg.go.dev/crypto/subtle#ConstantTimeCompare"
+    },
+    {
+      "title": "Package log: Logger",
+      "url": "https://pkg.go.dev/log#Logger"
+    }
+  ]
+}
