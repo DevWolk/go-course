@@ -1,0 +1,45 @@
+{
+  "title": "Bounded concurrency: a worker pool",
+  "kind": "exercise",
+  "realCode": [
+    {
+      "title": "garminctl: internal/containers/health/wait.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/containers/health/wait.go#L5-L13",
+      "note": "acquire takes a slot in the semaphore channel, or reports false when ctx ends first."
+    },
+    {
+      "title": "garminctl: internal/containers/health/daily.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/containers/health/daily.go#L65-L96",
+      "note": "One goroutine per day, at most four requests to Garmin Connect at a time; a day that never got a slot records ctx.Err() as its error."
+    },
+    {
+      "title": "garminctl: internal/containers/health/history.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/containers/health/history.go#L241-L270",
+      "note": "fetchWindow gets the WaitGroup (by pointer) and the semaphore channel from its caller, which made sem with room for six at line 213, so all windows share one limit."
+    }
+  ],
+  "references": [
+    {
+      "title": "Effective Go: Channels",
+      "url": "https://go.dev/doc/effective_go#channels",
+      "note": "uses a buffered channel as a semaphore to limit requests in flight"
+    },
+    {
+      "title": "The Go Programming Language Specification: Select statements",
+      "url": "https://go.dev/ref/spec#Select_statements",
+      "note": "a uniform pseudo-random choice among ready cases"
+    },
+    {
+      "title": "Package context",
+      "url": "https://pkg.go.dev/context"
+    },
+    {
+      "title": "Go by Example: Worker Pools",
+      "url": "https://gobyexample.com/worker-pools"
+    },
+    {
+      "title": "Go by Example: Rate Limiting",
+      "url": "https://gobyexample.com/rate-limiting"
+    }
+  ]
+}

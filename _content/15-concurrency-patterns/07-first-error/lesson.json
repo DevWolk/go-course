@@ -1,0 +1,37 @@
+{
+  "title": "The first error cancels the rest",
+  "kind": "exercise",
+  "realCode": [
+    {
+      "title": "garminctl: internal/ship/watchsession/epoch.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/watchsession/epoch.go#L28-L45",
+      "note": "A job's context is created with WithCancelCause; a goroutine cancels it with ErrSessionChanged and ErrDisconnected as the cause when the watch connection is retired, and a sync.Once makes release safe to call twice."
+    }
+  ],
+  "references": [
+    {
+      "title": "Package context: WithCancelCause",
+      "url": "https://pkg.go.dev/context#WithCancelCause"
+    },
+    {
+      "title": "Package context: Cause",
+      "url": "https://pkg.go.dev/context#Cause"
+    },
+    {
+      "title": "Go 1.20 Release Notes: context",
+      "url": "https://go.dev/doc/go1.20#contextpkgcontext"
+    },
+    {
+      "title": "Package golang.org/x/sync/errgroup",
+      "url": "https://pkg.go.dev/golang.org/x/sync/errgroup"
+    },
+    {
+      "title": "The Go Blog: Go Concurrency Patterns: Context",
+      "url": "https://go.dev/blog/context"
+    },
+    {
+      "title": "Go by Example: Context",
+      "url": "https://gobyexample.com/context"
+    }
+  ]
+}

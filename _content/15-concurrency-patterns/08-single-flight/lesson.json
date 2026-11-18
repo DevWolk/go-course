@@ -1,0 +1,36 @@
+{
+  "title": "Single-flight: one load, shared result",
+  "kind": "exercise",
+  "realCode": [
+    {
+      "title": "garminctl: internal/ship/gc/client.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/gc/client.go#L94-L98",
+      "note": "The comment on refreshMu: one caller exchanges an expired token while the others wait and use its result."
+    },
+    {
+      "title": "garminctl: internal/ship/gc/client.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/gc/client.go#L564-L621",
+      "note": "bearer returns a valid token at once; otherwise it takes refreshMu, checks again because another caller may have refreshed meanwhile, and only then exchanges the token."
+    },
+    {
+      "title": "garminctl: internal/ship/gc/mfa_test.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/gc/mfa_test.go#L431-L483",
+      "note": "Five callers start together after a WaitGroup barrier; an atomic.Int32 counts the token exchanges, and the test wants exactly one."
+    }
+  ],
+  "references": [
+    {
+      "title": "Package golang.org/x/sync/singleflight",
+      "url": "https://pkg.go.dev/golang.org/x/sync/singleflight"
+    },
+    {
+      "title": "The Go Memory Model: Channel communication",
+      "url": "https://go.dev/ref/mem#chan",
+      "note": "the closing of a channel is synchronized before a receive that returns a zero value because the channel is closed"
+    },
+    {
+      "title": "Package sync: Mutex",
+      "url": "https://pkg.go.dev/sync#Mutex"
+    }
+  ]
+}

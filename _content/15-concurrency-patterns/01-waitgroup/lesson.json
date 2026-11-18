@@ -1,0 +1,43 @@
+{
+  "title": "Waiting for goroutines: sync.WaitGroup",
+  "kind": "example",
+  "realCode": [
+    {
+      "title": "garminctl: internal/containers/health/daily.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/containers/health/daily.go#L65-L96",
+      "note": "One goroutine per day, started with wg.Go; each writes only out[i], and the function returns out after wg.Wait."
+    },
+    {
+      "title": "garminctl: internal/ship/web/auto.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/web/auto.go#L68-L99",
+      "note": "The polling loop starts an action with actions.Go each time a watch connects; defer actions.Wait() keeps watch from returning while an action still runs."
+    }
+  ],
+  "references": [
+    {
+      "title": "Package sync: WaitGroup",
+      "url": "https://pkg.go.dev/sync#WaitGroup"
+    },
+    {
+      "title": "Package sync: WaitGroup.Go",
+      "url": "https://pkg.go.dev/sync#WaitGroup.Go"
+    },
+    {
+      "title": "Go 1.25 Release Notes: sync",
+      "url": "https://go.dev/doc/go1.25#syncpkgsync"
+    },
+    {
+      "title": "Go 1.25 Release Notes: vet",
+      "url": "https://go.dev/doc/go1.25#vet",
+      "note": "the waitgroup analyzer"
+    },
+    {
+      "title": "Go 1.22 Release Notes: loop variables",
+      "url": "https://go.dev/doc/go1.22#language"
+    },
+    {
+      "title": "Go by Example: WaitGroups",
+      "url": "https://gobyexample.com/waitgroups"
+    }
+  ]
+}

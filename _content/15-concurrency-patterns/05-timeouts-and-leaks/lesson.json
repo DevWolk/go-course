@@ -1,0 +1,59 @@
+{
+  "title": "Timeouts and goroutine leaks",
+  "kind": "example",
+  "realCode": [
+    {
+      "title": "garminctl: internal/containers/connect/wait.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/containers/connect/wait.go#L12-L23",
+      "note": "sleepCtx waits on a timer or on ctx.Done(), whichever comes first, so a cancelled sync stops waiting at once."
+    },
+    {
+      "title": "garminctl: internal/ship/updatetransport/stager.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/updatetransport/stager.go#L146-L166",
+      "note": "A retry loop pauses with time.After(20 * time.Millisecond) inside a select that also watches ctx.Done()."
+    },
+    {
+      "title": "garminctl: internal/ship/device/wpd/lifecycle.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/device/wpd/lifecycle.go#L156-L166",
+      "note": "awaitExit gives the helper process a fixed time to exit and reports a timeout otherwise."
+    }
+  ],
+  "references": [
+    {
+      "title": "Package time: After",
+      "url": "https://pkg.go.dev/time#After"
+    },
+    {
+      "title": "Package time: NewTimer",
+      "url": "https://pkg.go.dev/time#NewTimer"
+    },
+    {
+      "title": "Go 1.23 Release Notes: Timer changes",
+      "url": "https://go.dev/doc/go1.23#timer-changes"
+    },
+    {
+      "title": "Package runtime: NumGoroutine",
+      "url": "https://pkg.go.dev/runtime#NumGoroutine"
+    },
+    {
+      "title": "Package testing/synctest",
+      "url": "https://pkg.go.dev/testing/synctest"
+    },
+    {
+      "title": "The Go Blog: Testing concurrent code with testing/synctest",
+      "url": "https://go.dev/blog/synctest"
+    },
+    {
+      "title": "Go Code Review Comments: Goroutine Lifetimes",
+      "url": "https://go.dev/wiki/CodeReviewComments#goroutine-lifetimes"
+    },
+    {
+      "title": "Go by Example: Timeouts",
+      "url": "https://gobyexample.com/timeouts"
+    },
+    {
+      "title": "Go by Example: Timers",
+      "url": "https://gobyexample.com/timers"
+    }
+  ]
+}
