@@ -1,0 +1,45 @@
+{
+  "title": "Server timeouts and graceful shutdown",
+  "kind": "example",
+  "realCode": [
+    {
+      "title": "garminctl: internal/ship/web/server.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/web/server.go#L111-L117",
+      "note": "ReadHeaderTimeout and IdleTimeout are set; the comment explains why there is no read or write timeout. BaseContext makes every request's context a child of ctx, whose end starts the shutdown."
+    },
+    {
+      "title": "garminctl: internal/ship/web/server.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/web/server.go#L121-L161",
+      "note": "A goroutine waits for the context, shuts down with a deadline from context.WithoutCancel, falls back to srv.Close, and the caller treats ErrServerClosed as success."
+    },
+    {
+      "title": "garminctl: internal/app/cli/cli.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/app/cli/cli.go#L159-L160",
+      "note": "signal.NotifyContext turns Ctrl+C and SIGTERM into a cancelled context for the command."
+    }
+  ],
+  "references": [
+    {
+      "title": "Package net/http: Server",
+      "url": "https://pkg.go.dev/net/http#Server",
+      "note": "the comments on each timeout field"
+    },
+    {
+      "title": "Package net/http: Server.Shutdown",
+      "url": "https://pkg.go.dev/net/http#Server.Shutdown"
+    },
+    {
+      "title": "Package os/signal: NotifyContext",
+      "url": "https://pkg.go.dev/os/signal#NotifyContext"
+    },
+    {
+      "title": "Package context: WithoutCancel",
+      "url": "https://pkg.go.dev/context#WithoutCancel"
+    },
+    {
+      "title": "Go by Example: Context",
+      "url": "https://gobyexample.com/context",
+      "note": "a handler that stops when the request's context is done"
+    }
+  ]
+}

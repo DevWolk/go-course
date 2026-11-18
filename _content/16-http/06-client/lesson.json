@@ -1,0 +1,48 @@
+{
+  "title": "HTTP clients",
+  "kind": "exercise",
+  "realCode": [
+    {
+      "title": "garminctl: internal/ship/gc/client.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/gc/client.go#L119-L121",
+      "note": "The Garmin Connect client gets its own http.Client with a Timeout instead of using http.DefaultClient."
+    },
+    {
+      "title": "garminctl: internal/ship/gc/client.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/gc/client.go#L472-L489",
+      "note": "NewRequestWithContext, Do, defer Body.Close, a body read through io.LimitReader and a status check."
+    },
+    {
+      "title": "garminctl: internal/ship/gc/client.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/gc/client.go#L533-L542",
+      "note": "A status other than 200 becomes an *HTTPError that carries the code, wrapped with %w."
+    },
+    {
+      "title": "garminctl: internal/app/application_inventory.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/app/application_inventory.go#L95-L123",
+      "note": "A per-call context.WithTimeout, a status check, and a read of 64 KiB + 1 bytes to tell an oversized answer apart."
+    }
+  ],
+  "references": [
+    {
+      "title": "Package net/http: Client",
+      "url": "https://pkg.go.dev/net/http#Client"
+    },
+    {
+      "title": "Package net/http: Client.Do",
+      "url": "https://pkg.go.dev/net/http#Client.Do"
+    },
+    {
+      "title": "Package net/http: NewRequestWithContext",
+      "url": "https://pkg.go.dev/net/http#NewRequestWithContext"
+    },
+    {
+      "title": "Package io: LimitReader",
+      "url": "https://pkg.go.dev/io#LimitReader"
+    },
+    {
+      "title": "Go by Example: HTTP Client",
+      "url": "https://gobyexample.com/http-client"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "title": "Routing with ServeMux",
+  "kind": "exercise",
+  "realCode": [
+    {
+      "title": "garminctl: internal/containers/apps/ui/http/http.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/containers/apps/ui/http/http.go#L23-L33",
+      "note": "Method patterns with an {ref} wildcard. DELETE /api/apps/pending sits beside DELETE /api/apps/{ref}; the literal segment is more specific, so it wins."
+    },
+    {
+      "title": "garminctl: internal/containers/apps/ui/http/http.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/containers/apps/ui/http/http.go#L41-L45",
+      "note": "The handler reads the wildcard with r.PathValue(\"ref\")."
+    },
+    {
+      "title": "garminctl: internal/ship/web/server.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/web/server.go#L216-L227",
+      "note": "GET /{tab} and GET /{tab}/{rest...} send the UI's page paths to index.html; any other path falls through to the file server registered at /."
+    }
+  ],
+  "references": [
+    {
+      "title": "Package net/http: ServeMux",
+      "url": "https://pkg.go.dev/net/http#ServeMux"
+    },
+    {
+      "title": "Package net/http: Request.PathValue",
+      "url": "https://pkg.go.dev/net/http#Request.PathValue"
+    },
+    {
+      "title": "The Go Blog: Routing Enhancements for Go 1.22",
+      "url": "https://go.dev/blog/routing-enhancements"
+    },
+    {
+      "title": "Go 1.22 Release Notes: Enhanced routing patterns",
+      "url": "https://go.dev/doc/go1.22#enhanced_routing_patterns"
+    }
+  ]
+}
