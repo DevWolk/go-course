@@ -1,0 +1,57 @@
+{
+  "title": "Decode FIT records",
+  "kind": "exercise",
+  "sources": [
+    {
+      "title": "garminctl v0.6.5: internal/ship/fit/decode.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/fit/decode.go#L16-L185",
+      "license": "MIT"
+    },
+    {
+      "title": "garminctl v0.6.5: internal/ship/fit/types.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/fit/types.go#L88-L191",
+      "license": "MIT"
+    }
+  ],
+  "realCode": [
+    {
+      "title": "garminctl: internal/ship/fit/decode.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/fit/decode.go#L65-L105",
+      "note": "decodeRecord dispatches on the header byte, including the compressed timestamp header that this lesson leaves out, and keeps definitions in a map by local number."
+    },
+    {
+      "title": "garminctl: internal/ship/fit/decode.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/fit/decode.go#L116-L159",
+      "note": "decodeDefinition picks the byte order from the architecture byte, checks the length before each slice and reads developer fields."
+    },
+    {
+      "title": "garminctl: internal/ship/fit/types.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/fit/types.go#L13-L36",
+      "note": "The base type codes; bit 7 marks the multi-byte types."
+    },
+    {
+      "title": "garminctl: internal/ship/fit/types.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/fit/types.go#L170-L191",
+      "note": "Record and File keep definitions and data records in file order."
+    }
+  ],
+  "references": [
+    {
+      "title": "Package encoding/binary: ByteOrder",
+      "url": "https://pkg.go.dev/encoding/binary#ByteOrder"
+    },
+    {
+      "title": "Package errors: ErrUnsupported",
+      "url": "https://pkg.go.dev/errors#ErrUnsupported"
+    },
+    {
+      "title": "The Go Programming Language Specification: Slice expressions",
+      "url": "https://go.dev/ref/spec#Slice_expressions",
+      "note": "Indices out of range at run time cause a run-time panic."
+    },
+    {
+      "title": "Go by Example: Maps",
+      "url": "https://gobyexample.com/maps"
+    }
+  ]
+}

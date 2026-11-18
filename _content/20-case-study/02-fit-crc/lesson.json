@@ -1,0 +1,53 @@
+{
+  "title": "Check a FIT file's CRC",
+  "kind": "exercise",
+  "sources": [
+    {
+      "title": "garminctl v0.6.5: internal/ship/fit/crc.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/fit/crc.go#L1-L27",
+      "license": "MIT"
+    },
+    {
+      "title": "garminctl v0.6.5: internal/ship/fit/decode.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/fit/decode.go#L11-L63",
+      "license": "MIT"
+    }
+  ],
+  "realCode": [
+    {
+      "title": "garminctl: internal/ship/fit/crc.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/fit/crc.go#L1-L27",
+      "note": "The 16-entry table and crcByte, which feeds the low four bits of a byte and then the high four bits."
+    },
+    {
+      "title": "garminctl: internal/ship/fit/decode.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/fit/decode.go#L48-L63",
+      "note": "checkCRCs skips a header CRC of 0 and checks the file CRC only when two bytes follow the data."
+    },
+    {
+      "title": "garminctl: internal/ship/fit/decode.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/fit/decode.go#L16-L46",
+      "note": "Decode checks the data size against the file size before it slices, and returns the decoded file together with a CRC error so damaged files can still be inspected."
+    },
+    {
+      "title": "garminctl: docs/formats.md",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/docs/formats.md#L63-L67",
+      "note": "What the decoder accepts and checks, and that Encode always writes a 14-byte header with fresh CRCs."
+    }
+  ],
+  "references": [
+    {
+      "title": "Package encoding/binary: ByteOrder",
+      "url": "https://pkg.go.dev/encoding/binary#ByteOrder"
+    },
+    {
+      "title": "The Go Programming Language Specification: Arithmetic operators",
+      "url": "https://go.dev/ref/spec#Arithmetic_operators",
+      "note": "Bitwise AND, XOR and shifts on unsigned integers."
+    },
+    {
+      "title": "Package errors: Is",
+      "url": "https://pkg.go.dev/errors#Is"
+    }
+  ]
+}
