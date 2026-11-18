@@ -1,0 +1,54 @@
+{
+  "title": "Composing readers and writers",
+  "kind": "example",
+  "realCode": [
+    {
+      "title": "garminctl: internal/app/application_inventory.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/app/application_inventory.go#L116-L123",
+      "note": "io.ReadAll over io.LimitReader with 64 KiB + 1, then a length check that rejects a longer answer."
+    },
+    {
+      "title": "garminctl: internal/ship/hostfile/snapshot_copy.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/hostfile/snapshot_copy.go#L61-L70",
+      "note": "One io.Copy writes the file and its SHA-256 through io.MultiWriter; the source is limited to the expected size + 1, so a file that grew during the copy is noticed."
+    }
+  ],
+  "references": [
+    {
+      "title": "Package io: Copy",
+      "url": "https://pkg.go.dev/io#Copy"
+    },
+    {
+      "title": "Package io: ReadAll",
+      "url": "https://pkg.go.dev/io#ReadAll"
+    },
+    {
+      "title": "Package io: LimitReader",
+      "url": "https://pkg.go.dev/io#LimitReader"
+    },
+    {
+      "title": "Package io: MultiWriter",
+      "url": "https://pkg.go.dev/io#MultiWriter"
+    },
+    {
+      "title": "Package io: TeeReader",
+      "url": "https://pkg.go.dev/io#TeeReader"
+    },
+    {
+      "title": "Package io: MultiReader",
+      "url": "https://pkg.go.dev/io#MultiReader"
+    },
+    {
+      "title": "Package io: Pipe",
+      "url": "https://pkg.go.dev/io#Pipe"
+    },
+    {
+      "title": "Package net/http: MaxBytesReader",
+      "url": "https://pkg.go.dev/net/http#MaxBytesReader"
+    },
+    {
+      "title": "Go by Example: SHA256 Hashes",
+      "url": "https://gobyexample.com/sha256-hashes"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "title": "A limited writer",
+  "kind": "exercise",
+  "realCode": [
+    {
+      "title": "garminctl: internal/ship/hostinfo/command.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/hostinfo/command.go#L76-L91",
+      "note": "probeOutput collects a command's output up to 8 KiB; a write that would pass the limit returns 0 and io.ErrShortBuffer and cancels the command."
+    },
+    {
+      "title": "garminctl: internal/ship/updatetransport/stage_output.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/updatetransport/stage_output.go#L103-L115",
+      "note": "stageDiagnostics keeps the first 8 KiB of a helper's error output and drops the rest on purpose: it returns len(data), nil, so the helper never sees a failed write."
+    },
+    {
+      "title": "garminctl: internal/ship/device/wpd/lifecycle.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/device/wpd/lifecycle.go#L188-L205",
+      "note": "bridgeDiagnostics keeps the last bytes instead of the first, under a mutex because os/exec writes to it from its own goroutine while other code reads it."
+    },
+    {
+      "title": "garminctl: internal/ship/updatetransport/install_protocol.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/updatetransport/install_protocol.go#L88-L93",
+      "note": "A caller that does not trust its Writer: a short write without an error is turned into io.ErrShortWrite."
+    },
+    {
+      "title": "garminctl: internal/ship/clix/printer.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/clix/printer.go#L11-L52",
+      "note": "Printer wraps a Writer, returns each write's n and err unchanged and keeps the first error for the command to report."
+    }
+  ],
+  "references": [
+    {
+      "title": "Package io: Writer",
+      "url": "https://pkg.go.dev/io#Writer"
+    },
+    {
+      "title": "Package io: ErrShortWrite",
+      "url": "https://pkg.go.dev/io#ErrShortWrite"
+    },
+    {
+      "title": "Package io: Discard",
+      "url": "https://pkg.go.dev/io#Discard"
+    },
+    {
+      "title": "Package io: LimitReader",
+      "url": "https://pkg.go.dev/io#LimitReader",
+      "note": "the reading counterpart of this exercise"
+    }
+  ]
+}

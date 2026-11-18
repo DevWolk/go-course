@@ -1,0 +1,38 @@
+{
+  "title": "A line filter with bufio",
+  "kind": "exercise",
+  "realCode": [
+    {
+      "title": "garminctl: internal/ship/updatetransport/install_worker.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/updatetransport/install_worker.go#L84",
+      "note": "The installer reads its input through a bufio.Reader whose buffer is the frame limit + 1 bytes."
+    },
+    {
+      "title": "garminctl: internal/ship/updatetransport/install_protocol.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/updatetransport/install_protocol.go#L63-L74",
+      "note": "readInstallFrame reads one line with ReadSlice, which fails with bufio.ErrBufferFull when no newline fits in the buffer, and then checks the length of the line it got."
+    }
+  ],
+  "references": [
+    {
+      "title": "Package bufio: Scanner",
+      "url": "https://pkg.go.dev/bufio#Scanner"
+    },
+    {
+      "title": "Package bufio: Scanner.Buffer",
+      "url": "https://pkg.go.dev/bufio#Scanner.Buffer"
+    },
+    {
+      "title": "Package bufio: Writer",
+      "url": "https://pkg.go.dev/bufio#Writer"
+    },
+    {
+      "title": "Package bufio: Reader.ReadString",
+      "url": "https://pkg.go.dev/bufio#Reader.ReadString"
+    },
+    {
+      "title": "Go by Example: Line Filters",
+      "url": "https://gobyexample.com/line-filters"
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "title": "Walking a file system",
+  "kind": "exercise",
+  "realCode": [
+    {
+      "title": "garminctl: internal/ship/hostfile/snapshot_source.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/hostfile/snapshot_source.go#L72-L89",
+      "note": "fs.WalkDir over an os.Root's FS: the callback stops on cancellation or a walk error and skips the root \".\" itself."
+    },
+    {
+      "title": "garminctl: internal/ship/hostfile/snapshot_read_validate.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/hostfile/snapshot_read_validate.go#L95-L154",
+      "note": "Checks a backup against its manifest: the walk counts entries against a limit, rejects anything the manifest does not list, and the code after it reports declared files that were never seen."
+    },
+    {
+      "title": "garminctl: internal/ship/web/server.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/web/server.go#L23-L24",
+      "note": "The web UI is embedded with //go:embed ui into an embed.FS."
+    },
+    {
+      "title": "garminctl: internal/ship/web/server.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/web/server.go#L177-L185",
+      "note": "fs.Sub turns the ui directory of the embedded FS into its own FS; fs.ReadFile reads index.html from it."
+    },
+    {
+      "title": "garminctl: internal/ship/web/ui_assets_test.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/web/ui_assets_test.go#L72-L96",
+      "note": "A test walks the embedded files, checks every stylesheet, and fails if it found none."
+    },
+    {
+      "title": "garminctl: internal/containers/apps/knowledge.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/containers/apps/knowledge.go#L11-L12",
+      "note": "A single JSON file embedded as a []byte."
+    }
+  ],
+  "references": [
+    {
+      "title": "Package io/fs",
+      "url": "https://pkg.go.dev/io/fs"
+    },
+    {
+      "title": "Package io/fs: WalkDir",
+      "url": "https://pkg.go.dev/io/fs#WalkDir"
+    },
+    {
+      "title": "Package io/fs: WalkDirFunc",
+      "url": "https://pkg.go.dev/io/fs#WalkDirFunc"
+    },
+    {
+      "title": "Package testing/fstest: MapFS",
+      "url": "https://pkg.go.dev/testing/fstest#MapFS"
+    },
+    {
+      "title": "Package testing/fstest: TestFS",
+      "url": "https://pkg.go.dev/testing/fstest#TestFS"
+    },
+    {
+      "title": "Package embed",
+      "url": "https://pkg.go.dev/embed"
+    },
+    {
+      "title": "Go by Example: Embed Directive",
+      "url": "https://gobyexample.com/embed-directive"
+    }
+  ]
+}

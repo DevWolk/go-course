@@ -1,0 +1,57 @@
+{
+  "title": "Binary records and a checksum",
+  "kind": "exercise",
+  "realCode": [
+    {
+      "title": "garminctl: internal/ship/fit/decode.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/fit/decode.go#L11-L46",
+      "note": "Decode checks the header size and the \".FIT\" tag, reads the header fields with Uint16 and Uint32, and rejects a data size larger than the file before it reads any record."
+    },
+    {
+      "title": "garminctl: internal/ship/fit/decode.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/fit/decode.go#L48-L63",
+      "note": "checkCRCs compares the header CRC and the file CRC with the values stored in the file."
+    },
+    {
+      "title": "garminctl: internal/ship/fit/decode.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/fit/decode.go#L116-L126",
+      "note": "Every FIT message definition says its own byte order, so the decoder picks binary.BigEndian or binary.LittleEndian per message."
+    },
+    {
+      "title": "garminctl: internal/ship/fit/crc.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/fit/crc.go#L1-L27",
+      "note": "The FIT CRC-16: a 16-entry table, applied four bits at a time."
+    },
+    {
+      "title": "garminctl: internal/ship/fit/encode.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/fit/encode.go#L17-L28",
+      "note": "Encode writes the 14-byte header with PutUint16 and PutUint32, then appends the CRC of everything before it."
+    }
+  ],
+  "references": [
+    {
+      "title": "Package encoding/binary",
+      "url": "https://pkg.go.dev/encoding/binary"
+    },
+    {
+      "title": "Package encoding/binary: ByteOrder",
+      "url": "https://pkg.go.dev/encoding/binary#ByteOrder"
+    },
+    {
+      "title": "Package encoding/binary: AppendByteOrder",
+      "url": "https://pkg.go.dev/encoding/binary#AppendByteOrder"
+    },
+    {
+      "title": "Package encoding/binary: Read",
+      "url": "https://pkg.go.dev/encoding/binary#Read"
+    },
+    {
+      "title": "Package hash/crc32",
+      "url": "https://pkg.go.dev/hash/crc32"
+    },
+    {
+      "title": "Package hash: Hash",
+      "url": "https://pkg.go.dev/hash#Hash"
+    }
+  ]
+}
