@@ -1,0 +1,47 @@
+{
+  "title": "Timeouts, deadlines and causes",
+  "kind": "example",
+  "realCode": [
+    {
+      "title": "garminctl: internal/ship/hostinfo/command.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/hostinfo/command.go#L18-L54",
+      "note": "runProbe gives a package query ten seconds with WithTimeout and defer cancel; after the run, ctx.Err() decides whether the error was a timeout."
+    },
+    {
+      "title": "garminctl: internal/ship/watchsession/epoch.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/watchsession/epoch.go#L28-L45",
+      "note": "WithCancelCause: when the watch connection is replaced, the job's context is cancelled with an error that says so; release cancels with a nil cause."
+    },
+    {
+      "title": "garminctl: internal/containers/health/activity_job.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/containers/health/activity_job.go#L152-L166",
+      "note": "decode reports context.Cause(bound), so a caller learns that the watch was disconnected, not only that the context was cancelled."
+    }
+  ],
+  "references": [
+    {
+      "title": "Package context: WithTimeout",
+      "url": "https://pkg.go.dev/context#WithTimeout"
+    },
+    {
+      "title": "Package context: WithDeadline",
+      "url": "https://pkg.go.dev/context#WithDeadline"
+    },
+    {
+      "title": "Package context: WithCancelCause",
+      "url": "https://pkg.go.dev/context#WithCancelCause"
+    },
+    {
+      "title": "Package context: Cause",
+      "url": "https://pkg.go.dev/context#Cause"
+    },
+    {
+      "title": "Package context: variables Canceled and DeadlineExceeded",
+      "url": "https://pkg.go.dev/context#pkg-variables"
+    },
+    {
+      "title": "Go by Example: Timeouts",
+      "url": "https://gobyexample.com/timeouts"
+    }
+  ]
+}

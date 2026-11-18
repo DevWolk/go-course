@@ -1,0 +1,38 @@
+{
+  "title": "Cancellation",
+  "kind": "example",
+  "realCode": [
+    {
+      "title": "garminctl: internal/app/cli/cli.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/app/cli/cli.go#L159-L178",
+      "note": "The CLI makes one root context that Ctrl+C cancels and passes it to every command it runs."
+    },
+    {
+      "title": "garminctl: internal/app/process/runtime.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/app/process/runtime.go#L30-L42",
+      "note": "New derives the runtime's context with WithCancel and keeps cancel; Stop at lines 79-83 calls it to stop every job started from that context."
+    }
+  ],
+  "references": [
+    {
+      "title": "The Go Blog: Go Concurrency Patterns: Context",
+      "url": "https://go.dev/blog/context"
+    },
+    {
+      "title": "Package context",
+      "url": "https://pkg.go.dev/context"
+    },
+    {
+      "title": "Package context: WithCancel",
+      "url": "https://pkg.go.dev/context#WithCancel"
+    },
+    {
+      "title": "go vet: lostcancel",
+      "url": "https://pkg.go.dev/golang.org/x/tools/go/analysis/passes/lostcancel"
+    },
+    {
+      "title": "Go by Example: Context",
+      "url": "https://gobyexample.com/context"
+    }
+  ]
+}

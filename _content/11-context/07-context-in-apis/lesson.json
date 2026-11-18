@@ -1,0 +1,57 @@
+{
+  "title": "Context in APIs",
+  "kind": "example",
+  "realCode": [
+    {
+      "title": "garminctl: internal/app/process/runtime.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/app/process/runtime.go#L18-L28",
+      "note": "The exception: Runtime owns, cancels and joins the context in its ctx field, and the //nolint:containedctx comment says so."
+    },
+    {
+      "title": "garminctl: internal/ship/gc/client.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/gc/client.go#L665-L682",
+      "note": "Do takes ctx first and builds the Garmin Connect request with http.NewRequestWithContext; the token refresh gets the same ctx."
+    },
+    {
+      "title": "garminctl: internal/ship/hostinfo/command.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/hostinfo/command.go#L22-L41",
+      "note": "exec.CommandContext with a timeout-bound context, and WaitDelay so a stuck process cannot hold Wait after the kill."
+    },
+    {
+      "title": "garminctl: cmd/garmin-desktop/main.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/cmd/garmin-desktop/main.go#L46-L57",
+      "note": "signal.NotifyContext makes the root context in main; the functions defined below take the ctx they are given rather than keeping one."
+    }
+  ],
+  "references": [
+    {
+      "title": "The Go Blog: Contexts and structs",
+      "url": "https://go.dev/blog/context-and-structs"
+    },
+    {
+      "title": "Go Code Review Comments: Contexts",
+      "url": "https://go.dev/wiki/CodeReviewComments#contexts"
+    },
+    {
+      "title": "Package net/http: Request.Context",
+      "url": "https://pkg.go.dev/net/http#Request.Context"
+    },
+    {
+      "title": "Package net/http: NewRequestWithContext",
+      "url": "https://pkg.go.dev/net/http#NewRequestWithContext"
+    },
+    {
+      "title": "Package os/exec: CommandContext",
+      "url": "https://pkg.go.dev/os/exec#CommandContext"
+    },
+    {
+      "title": "Package os/signal: NotifyContext",
+      "url": "https://pkg.go.dev/os/signal#NotifyContext"
+    },
+    {
+      "title": "Go by Example: Context",
+      "url": "https://gobyexample.com/context",
+      "note": "an HTTP handler that watches r.Context()"
+    }
+  ]
+}

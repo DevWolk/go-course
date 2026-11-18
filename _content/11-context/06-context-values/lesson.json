@@ -1,0 +1,29 @@
+{
+  "title": "Request-scoped values",
+  "kind": "exercise",
+  "realCode": [
+    {
+      "title": "garminctl: internal/ship/web/server_connections.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/web/server_connections.go#L20-L40",
+      "note": "An empty unexported struct as the key; ConnContext stores each request's connection under it, and the handler reads it back with the two-result type assertion."
+    }
+  ],
+  "references": [
+    {
+      "title": "Package context: WithValue",
+      "url": "https://pkg.go.dev/context#WithValue"
+    },
+    {
+      "title": "Package context: Context (the Value method and how to define keys)",
+      "url": "https://pkg.go.dev/context#Context"
+    },
+    {
+      "title": "The Go Blog: Go Concurrency Patterns: Context, Package userip",
+      "url": "https://go.dev/blog/context#package-userip"
+    },
+    {
+      "title": "The Go Programming Language Specification: Type assertions",
+      "url": "https://go.dev/ref/spec#Type_assertions"
+    }
+  ]
+}

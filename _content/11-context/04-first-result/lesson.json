@@ -1,0 +1,24 @@
+{
+  "title": "First answer wins",
+  "kind": "exercise",
+  "references": [
+    {
+      "title": "The Go Blog: Go Concurrency Patterns: Context",
+      "url": "https://go.dev/blog/context",
+      "note": "the Google search example cancels outstanding requests through one context"
+    },
+    {
+      "title": "The Go Blog: Go Concurrency Patterns: Pipelines and cancellation",
+      "url": "https://go.dev/blog/pipelines",
+      "note": "why goroutines blocked on a send leak, and how cancellation unblocks them"
+    },
+    {
+      "title": "Package errors: Join",
+      "url": "https://pkg.go.dev/errors#Join"
+    },
+    {
+      "title": "Package runtime: NumGoroutine",
+      "url": "https://pkg.go.dev/runtime#NumGoroutine"
+    }
+  ]
+}
