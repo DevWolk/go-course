@@ -1,0 +1,38 @@
+{
+  "title": "gofmt and go/format",
+  "kind": "exercise",
+  "realCode": [
+    {
+      "title": "garminctl: .golangci.yml",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/.golangci.yml#L147-L157",
+      "note": "The project formats with gofumpt, which applies gofmt's rules first, and goimports; plain gofmt stays off because gofumpt covers it."
+    },
+    {
+      "title": "garminctl: .make/quality.mk",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/.make/quality.mk#L27-L28",
+      "note": "make fmt runs the configured formatters over the whole module."
+    }
+  ],
+  "references": [
+    {
+      "title": "Command gofmt",
+      "url": "https://pkg.go.dev/cmd/gofmt"
+    },
+    {
+      "title": "Package go/format: Source",
+      "url": "https://pkg.go.dev/go/format#Source"
+    },
+    {
+      "title": "Effective Go: Formatting",
+      "url": "https://go.dev/doc/effective_go#formatting"
+    },
+    {
+      "title": "The Go Blog: go fmt your code",
+      "url": "https://go.dev/blog/gofmt"
+    },
+    {
+      "title": "Go Code Review Comments: Gofmt",
+      "url": "https://go.dev/wiki/CodeReviewComments#gofmt"
+    }
+  ]
+}

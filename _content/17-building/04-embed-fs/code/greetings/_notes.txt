@@ -1,0 +1,1 @@
+Translators: one greeting per file, named after the language code.

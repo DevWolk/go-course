@@ -1,0 +1,35 @@
+{
+  "title": "Reading build constraints",
+  "kind": "exercise",
+  "realCode": [
+    {
+      "title": "garminctl: internal/ship/updatetransport/install_owner_other.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/updatetransport/install_owner_other.go#L1-L9",
+      "note": "!linux && !windows covers every system that has neither install_owner_linux.go nor install_owner_windows.go."
+    },
+    {
+      "title": "garminctl: internal/ship/device/mtp/usb_linux.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/device/mtp/usb_linux.go#L1-L3",
+      "note": "linux && cgo: the libusb transport needs both, so the file builds only when both tags are true."
+    },
+    {
+      "title": "garminctl: tests/architecture/build_desktop_test.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/tests/architecture/build_desktop_test.go#L1-L5",
+      "note": "A custom tag in a test file: go test -tags desktop compiles this file, a plain go test compiles build_default_test.go with //go:build !desktop."
+    }
+  ],
+  "references": [
+    {
+      "title": "Package go/build/constraint",
+      "url": "https://pkg.go.dev/go/build/constraint"
+    },
+    {
+      "title": "Command go: Build constraints",
+      "url": "https://pkg.go.dev/cmd/go#hdr-Build_constraints"
+    },
+    {
+      "title": "Go 1.17 Release Notes: //go:build lines",
+      "url": "https://go.dev/doc/go1.17#build-lines"
+    }
+  ]
+}

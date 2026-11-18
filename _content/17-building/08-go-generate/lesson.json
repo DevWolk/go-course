@@ -1,0 +1,39 @@
+{
+  "title": "Generating code with go generate",
+  "kind": "example",
+  "realCode": [
+    {
+      "title": "garminctl: .make/package.mk",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/.make/package.mk#L3-L5",
+      "note": "make assets renders the icon from SVG and runs a Go generator with go run ./tools/desktopassets, the same job a //go:generate line does."
+    },
+    {
+      "title": "garminctl: tools/desktopassets/main.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/tools/desktopassets/main.go#L1-L51",
+      "note": "The generator reads the committed icon.png and writes a Windows icon; further down it writes the .syso resource file."
+    },
+    {
+      "title": "garminctl: .make/build.mk",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/.make/build.mk#L17-L18",
+      "note": "The Windows desktop build depends on assets, so the .syso, which .gitignore leaves out, is generated before every such build instead of being committed."
+    }
+  ],
+  "references": [
+    {
+      "title": "Command go: Generate Go files by processing source",
+      "url": "https://pkg.go.dev/cmd/go#hdr-Generate_Go_files_by_processing_source"
+    },
+    {
+      "title": "The Go Blog: Generating code",
+      "url": "https://go.dev/blog/generate"
+    },
+    {
+      "title": "Package go/ast: IsGenerated",
+      "url": "https://pkg.go.dev/go/ast#IsGenerated"
+    },
+    {
+      "title": "Go Modules Reference: tool directive",
+      "url": "https://go.dev/ref/mod#go-mod-file-tool"
+    }
+  ]
+}

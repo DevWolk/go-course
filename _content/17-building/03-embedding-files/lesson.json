@@ -1,0 +1,53 @@
+{
+  "title": "Embedding files with //go:embed",
+  "kind": "example",
+  "realCode": [
+    {
+      "title": "garminctl: internal/ship/web/server.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/web/server.go#L23-L24",
+      "note": "The whole browser UI directory goes into the binary as an embed.FS."
+    },
+    {
+      "title": "garminctl: internal/ship/web/server.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/web/server.go#L177-L185",
+      "note": "fs.Sub makes ui/ the root before the server reads index.html from it."
+    },
+    {
+      "title": "garminctl: internal/ship/web/ui_assets_test.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/web/ui_assets_test.go#L72-L89",
+      "note": "A test walks the embedded tree with fs.WalkDir and checks every stylesheet it finds."
+    },
+    {
+      "title": "garminctl: internal/ship/device/wpd/client.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/device/wpd/client.go#L31-L32",
+      "note": "A PowerShell script embedded as a string, ready to pass to powershell.exe."
+    },
+    {
+      "title": "garminctl: internal/ship/desktop/app.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/desktop/app.go#L16-L20",
+      "note": "A script and a PNG icon embedded as []byte."
+    }
+  ],
+  "references": [
+    {
+      "title": "Package embed",
+      "url": "https://pkg.go.dev/embed"
+    },
+    {
+      "title": "Package io/fs: Sub",
+      "url": "https://pkg.go.dev/io/fs#Sub"
+    },
+    {
+      "title": "Package net/http: FileServerFS",
+      "url": "https://pkg.go.dev/net/http#FileServerFS"
+    },
+    {
+      "title": "Go 1.16 Release Notes: Embedded files",
+      "url": "https://go.dev/doc/go1.16#library-embed"
+    },
+    {
+      "title": "Go by Example: Embed Directive",
+      "url": "https://gobyexample.com/embed-directive"
+    }
+  ]
+}

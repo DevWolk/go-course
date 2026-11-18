@@ -1,0 +1,44 @@
+{
+  "title": "go vet",
+  "kind": "exercise",
+  "realCode": [
+    {
+      "title": "garminctl: .make/quality.mk",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/.make/quality.mk#L30-L31",
+      "note": "go vet runs with the desktop tags, so the files behind //go:build desktop are checked too."
+    },
+    {
+      "title": "garminctl: .make/quality.mk",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/.make/quality.mk#L20-L22",
+      "note": "The Windows-only files are linted from Linux by running golangci-lint with GOOS=windows."
+    },
+    {
+      "title": "garminctl: .golangci.yml",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/.golangci.yml#L13-L16",
+      "note": "golangci-lint runs govet next to other linters."
+    }
+  ],
+  "references": [
+    {
+      "title": "Command vet",
+      "url": "https://pkg.go.dev/cmd/vet"
+    },
+    {
+      "title": "Command go: Test packages",
+      "url": "https://pkg.go.dev/cmd/go#hdr-Test_packages",
+      "note": "the vet checks that go test runs"
+    },
+    {
+      "title": "Package errors: As",
+      "url": "https://pkg.go.dev/errors#As"
+    },
+    {
+      "title": "Package fmt: Printing",
+      "url": "https://pkg.go.dev/fmt#hdr-Printing"
+    },
+    {
+      "title": "Package strconv: Itoa",
+      "url": "https://pkg.go.dev/strconv#Itoa"
+    }
+  ]
+}
