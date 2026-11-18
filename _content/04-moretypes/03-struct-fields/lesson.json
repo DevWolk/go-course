@@ -1,5 +1,11 @@
 {
   "kind": "example",
+  "references": [
+    {
+      "title": "Go by Example: Structs",
+      "url": "https://gobyexample.com/structs"
+    }
+  ],
   "sources": [
     {
       "license": "BSD-3-Clause",

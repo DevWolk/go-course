@@ -1,5 +1,11 @@
 {
   "kind": "example",
+  "references": [
+    {
+      "title": "Go by Example: Methods",
+      "url": "https://gobyexample.com/methods"
+    }
+  ],
   "sources": [
     {
       "license": "BSD-3-Clause",

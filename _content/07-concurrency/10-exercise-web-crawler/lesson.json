@@ -1,5 +1,15 @@
 {
   "kind": "exercise",
+  "references": [
+    {
+      "title": "Go by Example: WaitGroups",
+      "url": "https://gobyexample.com/waitgroups"
+    },
+    {
+      "title": "Go by Example: Mutexes",
+      "url": "https://gobyexample.com/mutexes"
+    }
+  ],
   "sources": [
     {
       "license": "BSD-3-Clause",

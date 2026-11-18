@@ -1,0 +1,500 @@
+{
+  "basics/basic-types": [
+    {
+      "title": "Go by Example: Values",
+      "url": "https://gobyexample.com/values"
+    }
+  ],
+  "basics/constants": [
+    {
+      "title": "Go by Example: Constants",
+      "url": "https://gobyexample.com/constants"
+    }
+  ],
+  "basics/functions": [
+    {
+      "title": "Go by Example: Functions",
+      "url": "https://gobyexample.com/functions"
+    }
+  ],
+  "basics/functions-continued": [
+    {
+      "title": "Go by Example: Functions",
+      "url": "https://gobyexample.com/functions"
+    }
+  ],
+  "basics/multiple-results": [
+    {
+      "title": "Go by Example: Multiple Return Values",
+      "url": "https://gobyexample.com/multiple-return-values"
+    }
+  ],
+  "basics/named-return-values": [
+    {
+      "title": "Go by Example: Multiple Return Values",
+      "url": "https://gobyexample.com/multiple-return-values"
+    }
+  ],
+  "basics/numeric-constants": [
+    {
+      "title": "Go by Example: Constants",
+      "url": "https://gobyexample.com/constants"
+    }
+  ],
+  "basics/short-variable-declarations": [
+    {
+      "title": "Go by Example: Variables",
+      "url": "https://gobyexample.com/variables"
+    }
+  ],
+  "basics/type-conversions": [
+    {
+      "title": "Go by Example: Values",
+      "url": "https://gobyexample.com/values"
+    }
+  ],
+  "basics/type-inference": [
+    {
+      "title": "Go by Example: Variables",
+      "url": "https://gobyexample.com/variables"
+    }
+  ],
+  "basics/variables": [
+    {
+      "title": "Go by Example: Variables",
+      "url": "https://gobyexample.com/variables"
+    }
+  ],
+  "basics/variables-with-initializers": [
+    {
+      "title": "Go by Example: Variables",
+      "url": "https://gobyexample.com/variables"
+    }
+  ],
+  "basics/zero-values": [
+    {
+      "title": "Go by Example: Variables",
+      "url": "https://gobyexample.com/variables"
+    }
+  ],
+  "concurrency/buffered-channels": [
+    {
+      "title": "Go by Example: Channel Buffering",
+      "url": "https://gobyexample.com/channel-buffering"
+    }
+  ],
+  "concurrency/channels": [
+    {
+      "title": "Go by Example: Channels",
+      "url": "https://gobyexample.com/channels"
+    },
+    {
+      "title": "Go by Example: Channel Synchronization",
+      "url": "https://gobyexample.com/channel-synchronization"
+    }
+  ],
+  "concurrency/default-selection": [
+    {
+      "title": "Go by Example: Non-Blocking Channel Operations",
+      "url": "https://gobyexample.com/non-blocking-channel-operations"
+    }
+  ],
+  "concurrency/exercise-web-crawler": [
+    {
+      "title": "Go by Example: WaitGroups",
+      "url": "https://gobyexample.com/waitgroups"
+    },
+    {
+      "title": "Go by Example: Mutexes",
+      "url": "https://gobyexample.com/mutexes"
+    }
+  ],
+  "concurrency/goroutines": [
+    {
+      "title": "Go by Example: Goroutines",
+      "url": "https://gobyexample.com/goroutines"
+    }
+  ],
+  "concurrency/range-and-close": [
+    {
+      "title": "Go by Example: Closing Channels",
+      "url": "https://gobyexample.com/closing-channels"
+    },
+    {
+      "title": "Go by Example: Range over Channels",
+      "url": "https://gobyexample.com/range-over-channels"
+    }
+  ],
+  "concurrency/select": [
+    {
+      "title": "Go by Example: Select",
+      "url": "https://gobyexample.com/select"
+    },
+    {
+      "title": "Go by Example: Timeouts",
+      "url": "https://gobyexample.com/timeouts"
+    }
+  ],
+  "concurrency/sync-mutex": [
+    {
+      "title": "Go by Example: Mutexes",
+      "url": "https://gobyexample.com/mutexes"
+    }
+  ],
+  "flowcontrol/defer": [
+    {
+      "title": "Go by Example: Defer",
+      "url": "https://gobyexample.com/defer"
+    }
+  ],
+  "flowcontrol/for": [
+    {
+      "title": "Go by Example: For",
+      "url": "https://gobyexample.com/for"
+    }
+  ],
+  "flowcontrol/for-continued": [
+    {
+      "title": "Go by Example: For",
+      "url": "https://gobyexample.com/for"
+    }
+  ],
+  "flowcontrol/for-is-go-s-while": [
+    {
+      "title": "Go by Example: For",
+      "url": "https://gobyexample.com/for"
+    }
+  ],
+  "flowcontrol/forever": [
+    {
+      "title": "Go by Example: For",
+      "url": "https://gobyexample.com/for"
+    }
+  ],
+  "flowcontrol/if": [
+    {
+      "title": "Go by Example: If/Else",
+      "url": "https://gobyexample.com/if-else"
+    }
+  ],
+  "flowcontrol/if-and-else": [
+    {
+      "title": "Go by Example: If/Else",
+      "url": "https://gobyexample.com/if-else"
+    }
+  ],
+  "flowcontrol/if-with-a-short-statement": [
+    {
+      "title": "Go by Example: If/Else",
+      "url": "https://gobyexample.com/if-else"
+    }
+  ],
+  "flowcontrol/stacking-defers": [
+    {
+      "title": "Go by Example: Defer",
+      "url": "https://gobyexample.com/defer"
+    }
+  ],
+  "flowcontrol/switch": [
+    {
+      "title": "Go by Example: Switch",
+      "url": "https://gobyexample.com/switch"
+    }
+  ],
+  "flowcontrol/switch-evaluation-order": [
+    {
+      "title": "Go by Example: Switch",
+      "url": "https://gobyexample.com/switch"
+    }
+  ],
+  "flowcontrol/switch-with-no-condition": [
+    {
+      "title": "Go by Example: Switch",
+      "url": "https://gobyexample.com/switch"
+    }
+  ],
+  "generics/generic-types": [
+    {
+      "title": "Go by Example: Generics",
+      "url": "https://gobyexample.com/generics"
+    }
+  ],
+  "generics/type-parameters": [
+    {
+      "title": "Go by Example: Generics",
+      "url": "https://gobyexample.com/generics"
+    }
+  ],
+  "methods/choosing-a-value-or-pointer-receiver": [
+    {
+      "title": "Go by Example: Methods",
+      "url": "https://gobyexample.com/methods"
+    }
+  ],
+  "methods/errors": [
+    {
+      "title": "Go by Example: Errors",
+      "url": "https://gobyexample.com/errors"
+    },
+    {
+      "title": "Go by Example: Custom Errors",
+      "url": "https://gobyexample.com/custom-errors"
+    }
+  ],
+  "methods/exercise-errors": [
+    {
+      "title": "Go by Example: Errors",
+      "url": "https://gobyexample.com/errors"
+    },
+    {
+      "title": "Go by Example: Custom Errors",
+      "url": "https://gobyexample.com/custom-errors"
+    }
+  ],
+  "methods/interface-values": [
+    {
+      "title": "Go by Example: Interfaces",
+      "url": "https://gobyexample.com/interfaces"
+    }
+  ],
+  "methods/interface-values-with-nil-underlying-values": [
+    {
+      "title": "Go by Example: Interfaces",
+      "url": "https://gobyexample.com/interfaces"
+    }
+  ],
+  "methods/interfaces": [
+    {
+      "title": "Go by Example: Interfaces",
+      "url": "https://gobyexample.com/interfaces"
+    }
+  ],
+  "methods/interfaces-are-implemented-implicitly": [
+    {
+      "title": "Go by Example: Interfaces",
+      "url": "https://gobyexample.com/interfaces"
+    }
+  ],
+  "methods/methods": [
+    {
+      "title": "Go by Example: Methods",
+      "url": "https://gobyexample.com/methods"
+    }
+  ],
+  "methods/methods-and-pointer-indirection": [
+    {
+      "title": "Go by Example: Methods",
+      "url": "https://gobyexample.com/methods"
+    }
+  ],
+  "methods/methods-and-pointer-indirection-2": [
+    {
+      "title": "Go by Example: Methods",
+      "url": "https://gobyexample.com/methods"
+    }
+  ],
+  "methods/methods-are-functions": [
+    {
+      "title": "Go by Example: Methods",
+      "url": "https://gobyexample.com/methods"
+    }
+  ],
+  "methods/methods-continued": [
+    {
+      "title": "Go by Example: Methods",
+      "url": "https://gobyexample.com/methods"
+    }
+  ],
+  "methods/nil-interface-values": [
+    {
+      "title": "Go by Example: Interfaces",
+      "url": "https://gobyexample.com/interfaces"
+    }
+  ],
+  "methods/pointer-receivers": [
+    {
+      "title": "Go by Example: Methods",
+      "url": "https://gobyexample.com/methods"
+    }
+  ],
+  "methods/pointers-and-functions": [
+    {
+      "title": "Go by Example: Methods",
+      "url": "https://gobyexample.com/methods"
+    }
+  ],
+  "methods/the-empty-interface": [
+    {
+      "title": "Go by Example: Interfaces",
+      "url": "https://gobyexample.com/interfaces"
+    }
+  ],
+  "methods/type-assertions": [
+    {
+      "title": "Go by Example: Interfaces",
+      "url": "https://gobyexample.com/interfaces"
+    }
+  ],
+  "methods/type-switches": [
+    {
+      "title": "Go by Example: Interfaces",
+      "url": "https://gobyexample.com/interfaces"
+    }
+  ],
+  "moretypes/appending-to-a-slice": [
+    {
+      "title": "Go by Example: Slices",
+      "url": "https://gobyexample.com/slices"
+    }
+  ],
+  "moretypes/arrays": [
+    {
+      "title": "Go by Example: Arrays",
+      "url": "https://gobyexample.com/arrays"
+    }
+  ],
+  "moretypes/creating-a-slice-with-make": [
+    {
+      "title": "Go by Example: Slices",
+      "url": "https://gobyexample.com/slices"
+    }
+  ],
+  "moretypes/exercise-fibonacci-closure": [
+    {
+      "title": "Go by Example: Closures",
+      "url": "https://gobyexample.com/closures"
+    }
+  ],
+  "moretypes/exercise-maps": [
+    {
+      "title": "Go by Example: Maps",
+      "url": "https://gobyexample.com/maps"
+    }
+  ],
+  "moretypes/function-closures": [
+    {
+      "title": "Go by Example: Closures",
+      "url": "https://gobyexample.com/closures"
+    }
+  ],
+  "moretypes/function-values": [
+    {
+      "title": "Go by Example: Functions",
+      "url": "https://gobyexample.com/functions"
+    }
+  ],
+  "moretypes/map-literals": [
+    {
+      "title": "Go by Example: Maps",
+      "url": "https://gobyexample.com/maps"
+    }
+  ],
+  "moretypes/map-literals-continued": [
+    {
+      "title": "Go by Example: Maps",
+      "url": "https://gobyexample.com/maps"
+    }
+  ],
+  "moretypes/maps": [
+    {
+      "title": "Go by Example: Maps",
+      "url": "https://gobyexample.com/maps"
+    }
+  ],
+  "moretypes/mutating-maps": [
+    {
+      "title": "Go by Example: Maps",
+      "url": "https://gobyexample.com/maps"
+    }
+  ],
+  "moretypes/nil-slices": [
+    {
+      "title": "Go by Example: Slices",
+      "url": "https://gobyexample.com/slices"
+    }
+  ],
+  "moretypes/pointers": [
+    {
+      "title": "Go by Example: Pointers",
+      "url": "https://gobyexample.com/pointers"
+    }
+  ],
+  "moretypes/pointers-to-structs": [
+    {
+      "title": "Go by Example: Pointers",
+      "url": "https://gobyexample.com/pointers"
+    }
+  ],
+  "moretypes/range": [
+    {
+      "title": "Go by Example: Range over Built-in Types",
+      "url": "https://gobyexample.com/range-over-built-in-types"
+    }
+  ],
+  "moretypes/range-continued": [
+    {
+      "title": "Go by Example: Range over Built-in Types",
+      "url": "https://gobyexample.com/range-over-built-in-types"
+    }
+  ],
+  "moretypes/slice-defaults": [
+    {
+      "title": "Go by Example: Slices",
+      "url": "https://gobyexample.com/slices"
+    }
+  ],
+  "moretypes/slice-length-and-capacity": [
+    {
+      "title": "Go by Example: Slices",
+      "url": "https://gobyexample.com/slices"
+    }
+  ],
+  "moretypes/slice-literals": [
+    {
+      "title": "Go by Example: Slices",
+      "url": "https://gobyexample.com/slices"
+    }
+  ],
+  "moretypes/slices": [
+    {
+      "title": "Go by Example: Slices",
+      "url": "https://gobyexample.com/slices"
+    }
+  ],
+  "moretypes/slices-are-like-references-to-arrays": [
+    {
+      "title": "Go by Example: Slices",
+      "url": "https://gobyexample.com/slices"
+    }
+  ],
+  "moretypes/slices-of-slices": [
+    {
+      "title": "Go by Example: Slices",
+      "url": "https://gobyexample.com/slices"
+    }
+  ],
+  "moretypes/struct-fields": [
+    {
+      "title": "Go by Example: Structs",
+      "url": "https://gobyexample.com/structs"
+    }
+  ],
+  "moretypes/struct-literals": [
+    {
+      "title": "Go by Example: Structs",
+      "url": "https://gobyexample.com/structs"
+    }
+  ],
+  "moretypes/structs": [
+    {
+      "title": "Go by Example: Structs",
+      "url": "https://gobyexample.com/structs"
+    }
+  ],
+  "welcome/hello": [
+    {
+      "title": "Go by Example: Hello World",
+      "url": "https://gobyexample.com/hello-world"
+    }
+  ]
+}

@@ -39,6 +39,7 @@ func main() {
 	helperRoot := flag.String("helpers", "", "path to a golang.org/x/tour checkout")
 	out := flag.String("out", "_content", "course content directory")
 	overlay := flag.String("overlay", "tools/importtour/overlay", "course additions copied over the import")
+	examples := flag.String("examples", "tools/importtour/gobyexample.json", "Go by Example pages per lesson ID")
 
 	flag.Parse()
 
@@ -47,14 +48,30 @@ func main() {
 		os.Exit(2)
 	}
 
-	if err := run(*tour, *helperRoot, *out, *overlay); err != nil {
+	if err := run(*tour, *helperRoot, *out, *overlay, *examples); err != nil {
 		fmt.Fprintln(os.Stderr, "importtour:", err)
 		os.Exit(1)
 	}
 }
 
-func run(tour, helperRoot, out, overlay string) error {
+// reference is a link added to an imported lesson.
+type reference struct {
+	Title string `json:"title"`
+	URL   string `json:"url"`
+}
+
+func run(tour, helperRoot, out, overlay, examples string) error {
 	ids := map[string]string{} // "chapter/n" -> lesson ID
+
+	data, err := readFile(examples)
+	if err != nil {
+		return err
+	}
+
+	refs := map[string][]reference{}
+	if err := json.Unmarshal(data, &refs); err != nil {
+		return fmt.Errorf("%s: %w", examples, err)
+	}
 
 	for i, ch := range chapters {
 		dir := filepath.Join(out, fmt.Sprintf("%02d-%s", i+1, ch))
@@ -62,13 +79,14 @@ func run(tour, helperRoot, out, overlay string) error {
 			return err
 		}
 
-		slugs, err := importChapter(tour, helperRoot, ch, dir)
+		slugs, err := importChapter(tour, helperRoot, ch, dir, refs)
 		if err != nil {
 			return fmt.Errorf("%s: %w", ch, err)
 		}
 
 		for n, slug := range slugs {
 			ids[fmt.Sprintf("%s/%d", ch, n+1)] = ch + "/" + slug
+			delete(refs, ch+"/"+slug)
 		}
 
 		if err := copyOverlay(filepath.Join(overlay, ch), dir); err != nil {
@@ -78,6 +96,10 @@ func run(tour, helperRoot, out, overlay string) error {
 		if err := markExercises(dir); err != nil {
 			return fmt.Errorf("%s: %w", ch, err)
 		}
+	}
+
+	for id := range refs {
+		return fmt.Errorf("%s: no imported lesson %s", examples, id)
 	}
 
 	return linkLessons(out, ids)
@@ -163,7 +185,7 @@ type slide struct {
 }
 
 // importChapter writes one Tour article and returns its lesson slugs in order.
-func importChapter(tour, helperRoot, ch, dir string) ([]string, error) {
+func importChapter(tour, helperRoot, ch, dir string, refs map[string][]reference) ([]string, error) {
 	title, slides, err := parseArticle(filepath.Join(tour, ch+".article"))
 	if err != nil {
 		return nil, err
@@ -183,7 +205,7 @@ func importChapter(tour, helperRoot, ch, dir string) ([]string, error) {
 		}
 
 		ldir := filepath.Join(dir, fmt.Sprintf("%02d-%s", n+1, slug))
-		if err := writeLesson(tour, helperRoot, ch, title, n+1, s, ldir); err != nil {
+		if err := writeLesson(tour, helperRoot, ch, title, n+1, s, ldir, refs[ch+"/"+slug]); err != nil {
 			return nil, fmt.Errorf("slide %d %q: %w", n+1, s.title, err)
 		}
 
@@ -193,7 +215,7 @@ func importChapter(tour, helperRoot, ch, dir string) ([]string, error) {
 	return slugs, nil
 }
 
-func writeLesson(tour, helperRoot, ch, chapterTitle string, n int, s slide, dir string) error {
+func writeLesson(tour, helperRoot, ch, chapterTitle string, n int, s slide, dir string, refs []reference) error {
 	kind := "text"
 	if s.play != "" {
 		kind = "example"
@@ -208,6 +230,10 @@ func writeLesson(tour, helperRoot, ch, chapterTitle string, n int, s slide, dir 
 			"license": license,
 		}},
 	}
+	if len(refs) > 0 {
+		meta["references"] = refs
+	}
+
 	if err := writeJSON(filepath.Join(dir, "lesson.json"), meta); err != nil {
 		return err
 	}

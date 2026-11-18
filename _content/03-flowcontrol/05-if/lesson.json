@@ -1,5 +1,11 @@
 {
   "kind": "example",
+  "references": [
+    {
+      "title": "Go by Example: If/Else",
+      "url": "https://gobyexample.com/if-else"
+    }
+  ],
   "sources": [
     {
       "license": "BSD-3-Clause",

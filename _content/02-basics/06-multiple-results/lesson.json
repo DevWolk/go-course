@@ -1,5 +1,11 @@
 {
   "kind": "example",
+  "references": [
+    {
+      "title": "Go by Example: Multiple Return Values",
+      "url": "https://gobyexample.com/multiple-return-values"
+    }
+  ],
   "sources": [
     {
       "license": "BSD-3-Clause",

@@ -1,5 +1,11 @@
 {
   "kind": "exercise",
+  "references": [
+    {
+      "title": "Go by Example: Closures",
+      "url": "https://gobyexample.com/closures"
+    }
+  ],
   "sources": [
     {
       "license": "BSD-3-Clause",

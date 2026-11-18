@@ -1,5 +1,11 @@
 {
   "kind": "example",
+  "references": [
+    {
+      "title": "Go by Example: Variables",
+      "url": "https://gobyexample.com/variables"
+    }
+  ],
   "sources": [
     {
       "license": "BSD-3-Clause",

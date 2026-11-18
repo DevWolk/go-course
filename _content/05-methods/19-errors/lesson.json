@@ -1,5 +1,15 @@
 {
   "kind": "example",
+  "references": [
+    {
+      "title": "Go by Example: Errors",
+      "url": "https://gobyexample.com/errors"
+    },
+    {
+      "title": "Go by Example: Custom Errors",
+      "url": "https://gobyexample.com/custom-errors"
+    }
+  ],
   "sources": [
     {
       "license": "BSD-3-Clause",

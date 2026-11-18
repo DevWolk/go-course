@@ -1,5 +1,11 @@
 {
   "kind": "example",
+  "references": [
+    {
+      "title": "Go by Example: Range over Built-in Types",
+      "url": "https://gobyexample.com/range-over-built-in-types"
+    }
+  ],
   "sources": [
     {
       "license": "BSD-3-Clause",
