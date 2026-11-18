@@ -1,0 +1,38 @@
+{
+  "title": "Clock",
+  "kind": "exercise",
+  "sources": [
+    {
+      "title": "Exercism Go track: Clock",
+      "url": "https://github.com/exercism/go/tree/dafded5b8d89b1d289053efb9a7b2783a22a07b0/exercises/practice/clock",
+      "license": "MIT"
+    }
+  ],
+  "references": [
+    {
+      "title": "Package fmt: Stringer",
+      "url": "https://pkg.go.dev/fmt#Stringer"
+    },
+    {
+      "title": "The Go Programming Language Specification: Comparison operators",
+      "url": "https://go.dev/ref/spec#Comparison_operators"
+    },
+    {
+      "title": "The Go Programming Language Specification: Arithmetic operators",
+      "url": "https://go.dev/ref/spec#Arithmetic_operators",
+      "note": "Integer division truncates toward zero, and the remainder has the sign of the dividend."
+    },
+    {
+      "title": "Package time: Time",
+      "url": "https://pkg.go.dev/time#Time"
+    },
+    {
+      "title": "Go Code Review Comments: Receiver Type",
+      "url": "https://go.dev/wiki/CodeReviewComments#receiver-type"
+    },
+    {
+      "title": "Go by Example: Methods",
+      "url": "https://gobyexample.com/methods"
+    }
+  ]
+}

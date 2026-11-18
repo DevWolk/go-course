@@ -1,0 +1,40 @@
+{
+  "title": "Isogram",
+  "kind": "exercise",
+  "sources": [
+    {
+      "title": "Exercism Go track: Isogram",
+      "url": "https://github.com/exercism/go/tree/dafded5b8d89b1d289053efb9a7b2783a22a07b0/exercises/practice/isogram",
+      "license": "MIT"
+    }
+  ],
+  "realCode": [
+    {
+      "title": "garminctl: internal/ship/hostfile/snapshot_read_validate.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/hostfile/snapshot_read_validate.go#L61-L85",
+      "note": "A case-insensitive duplicate check: each key is lowercased, looked up in a seen map and rejected if it was there before."
+    }
+  ],
+  "references": [
+    {
+      "title": "Package strings: ToLower",
+      "url": "https://pkg.go.dev/strings#ToLower"
+    },
+    {
+      "title": "Package unicode: ToLower",
+      "url": "https://pkg.go.dev/unicode#ToLower"
+    },
+    {
+      "title": "The Go Programming Language Specification: For statements with range clause",
+      "url": "https://go.dev/ref/spec#For_range"
+    },
+    {
+      "title": "The Go Blog: Strings, bytes, runes and characters in Go",
+      "url": "https://go.dev/blog/strings"
+    },
+    {
+      "title": "Go by Example: Strings and Runes",
+      "url": "https://gobyexample.com/strings-and-runes"
+    }
+  ]
+}

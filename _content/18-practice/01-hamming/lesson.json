@@ -1,0 +1,25 @@
+{
+  "title": "Hamming",
+  "kind": "exercise",
+  "sources": [
+    {
+      "title": "Exercism Go track: Hamming",
+      "url": "https://github.com/exercism/go/tree/dafded5b8d89b1d289053efb9a7b2783a22a07b0/exercises/practice/hamming",
+      "license": "MIT"
+    }
+  ],
+  "references": [
+    {
+      "title": "Package errors: New",
+      "url": "https://pkg.go.dev/errors#New"
+    },
+    {
+      "title": "The Go Blog: Strings, bytes, runes and characters in Go",
+      "url": "https://go.dev/blog/strings"
+    },
+    {
+      "title": "Go by Example: Errors",
+      "url": "https://gobyexample.com/errors"
+    }
+  ]
+}

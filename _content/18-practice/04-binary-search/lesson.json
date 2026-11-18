@@ -1,0 +1,21 @@
+{
+  "title": "Binary Search",
+  "kind": "exercise",
+  "sources": [
+    {
+      "title": "Exercism Go track: Binary Search",
+      "url": "https://github.com/exercism/go/tree/dafded5b8d89b1d289053efb9a7b2783a22a07b0/exercises/practice/binary-search",
+      "license": "MIT"
+    }
+  ],
+  "references": [
+    {
+      "title": "Package slices: BinarySearch",
+      "url": "https://pkg.go.dev/slices#BinarySearch"
+    },
+    {
+      "title": "Package sort: Search",
+      "url": "https://pkg.go.dev/sort#Search"
+    }
+  ]
+}

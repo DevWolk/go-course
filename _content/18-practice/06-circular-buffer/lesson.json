@@ -1,0 +1,26 @@
+{
+  "title": "Circular Buffer",
+  "kind": "exercise",
+  "sources": [
+    {
+      "title": "Exercism Go track: Circular Buffer",
+      "url": "https://github.com/exercism/go/tree/dafded5b8d89b1d289053efb9a7b2783a22a07b0/exercises/practice/circular-buffer",
+      "license": "MIT"
+    }
+  ],
+  "references": [
+    {
+      "title": "Package io: ByteReader",
+      "url": "https://pkg.go.dev/io#ByteReader"
+    },
+    {
+      "title": "Package io: ByteWriter",
+      "url": "https://pkg.go.dev/io#ByteWriter"
+    },
+    {
+      "title": "Package container/ring",
+      "url": "https://pkg.go.dev/container/ring",
+      "note": "The solution builds the buffer on a ring with one spare element."
+    }
+  ]
+}
