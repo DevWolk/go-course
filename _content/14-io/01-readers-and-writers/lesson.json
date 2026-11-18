@@ -1,0 +1,43 @@
+{
+  "title": "Readers and writers",
+  "kind": "example",
+  "realCode": [
+    {
+      "title": "garminctl: internal/ship/hostfile/snapshot_copy.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/hostfile/snapshot_copy.go#L14-L25",
+      "note": "snapshotReader wraps another Reader: it checks the context before each Read and otherwise passes n and err through unchanged."
+    },
+    {
+      "title": "garminctl: internal/ship/clix/printer.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/clix/printer.go#L20-L25",
+      "note": "Printer.Write returns the n and err of the Writer it wraps and only remembers the first error on the side."
+    }
+  ],
+  "references": [
+    {
+      "title": "Package io: Reader",
+      "url": "https://pkg.go.dev/io#Reader"
+    },
+    {
+      "title": "Package io: Writer",
+      "url": "https://pkg.go.dev/io#Writer"
+    },
+    {
+      "title": "Package io: ReadFull",
+      "url": "https://pkg.go.dev/io#ReadFull"
+    },
+    {
+      "title": "Package testing/iotest",
+      "url": "https://pkg.go.dev/testing/iotest",
+      "note": "readers that misbehave on purpose, for testing your read loops"
+    },
+    {
+      "title": "Package bytes: Buffer",
+      "url": "https://pkg.go.dev/bytes#Buffer"
+    },
+    {
+      "title": "Package strings: Builder",
+      "url": "https://pkg.go.dev/strings#Builder"
+    }
+  ]
+}

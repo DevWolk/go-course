@@ -1,0 +1,51 @@
+{
+  "title": "Confined file access with os.Root",
+  "kind": "example",
+  "realCode": [
+    {
+      "title": "garminctl: internal/ship/device/dirfs.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/device/dirfs.go#L15-L50",
+      "note": "DirFS serves a copied watch directory; the doc comment explains why every access goes through an os.Root, opened once in NewDirFS."
+    },
+    {
+      "title": "garminctl: internal/ship/device/wpd/client.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/device/wpd/client.go#L77-L102",
+      "note": "The PowerShell bridge script is written through an os.Root with ReadFile and WriteFile (Go 1.25), so a planted symbolic link cannot redirect the write."
+    },
+    {
+      "title": "garminctl: internal/ship/hostfile/snapshot_copy.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/hostfile/snapshot_copy.go#L27-L55",
+      "note": "A backup copy opens the source through one Root and creates the target through another, with O_EXCL so an existing file is never overwritten."
+    }
+  ],
+  "references": [
+    {
+      "title": "The Go Blog: Traversal-resistant file APIs",
+      "url": "https://go.dev/blog/osroot"
+    },
+    {
+      "title": "Package os: Root",
+      "url": "https://pkg.go.dev/os#Root"
+    },
+    {
+      "title": "Package os: OpenInRoot",
+      "url": "https://pkg.go.dev/os#OpenInRoot"
+    },
+    {
+      "title": "Package os: DirFS",
+      "url": "https://pkg.go.dev/os#DirFS"
+    },
+    {
+      "title": "Package path/filepath: IsLocal",
+      "url": "https://pkg.go.dev/path/filepath#IsLocal"
+    },
+    {
+      "title": "Go 1.24 Release Notes: Directory-limited filesystem access",
+      "url": "https://go.dev/doc/go1.24#directory-limited-filesystem-access"
+    },
+    {
+      "title": "Go 1.25 Release Notes: os",
+      "url": "https://go.dev/doc/go1.25#ospkgos"
+    }
+  ]
+}
