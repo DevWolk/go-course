@@ -1,0 +1,70 @@
+{
+  "title": "Enforce package boundaries in a test",
+  "kind": "exercise",
+  "sources": [
+    {
+      "title": "garminctl v0.6.5: tests/architecture/architecture_test.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/tests/architecture/architecture_test.go#L257-L404",
+      "license": "MIT"
+    },
+    {
+      "title": "garminctl v0.6.5: tests/architecture/rules_test.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/tests/architecture/rules_test.go#L27-L109",
+      "license": "MIT"
+    }
+  ],
+  "realCode": [
+    {
+      "title": "garminctl: AGENTS.md",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/AGENTS.md#L5-L11",
+      "note": "The three areas under internal, and that tests/architecture enforces who may import whom."
+    },
+    {
+      "title": "garminctl: tests/architecture/architecture_test.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/tests/architecture/architecture_test.go#L309-L404",
+      "note": "architectureImportViolation and the rules it calls; the third-party rule checks for a dot in the first path element."
+    },
+    {
+      "title": "garminctl: tests/architecture/architecture_test.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/tests/architecture/architecture_test.go#L37-L44",
+      "note": "The declared feature edges, each with the reason it exists."
+    },
+    {
+      "title": "garminctl: tests/architecture/architecture_test.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/tests/architecture/architecture_test.go#L136-L198",
+      "note": "TestArchitecture loads the packages of each shipped build with x/tools/go/packages and reports every forbidden import."
+    },
+    {
+      "title": "garminctl: tests/architecture/rules_test.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/tests/architecture/rules_test.go#L27-L109",
+      "note": "The rules have their own table test of allowed and forbidden edges."
+    },
+    {
+      "title": "garminctl: tests/architecture/rules_test.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/tests/architecture/rules_test.go#L204-L222",
+      "note": "Typed rules parse a code fragment with parser.ParseFile and type-check it with go/types."
+    }
+  ],
+  "references": [
+    {
+      "title": "Package go/parser: ParseFile",
+      "url": "https://pkg.go.dev/go/parser#ParseFile"
+    },
+    {
+      "title": "Package go/ast: ImportSpec",
+      "url": "https://pkg.go.dev/go/ast#ImportSpec"
+    },
+    {
+      "title": "Package strconv: Unquote",
+      "url": "https://pkg.go.dev/strconv#Unquote"
+    },
+    {
+      "title": "Command go: Import path syntax",
+      "url": "https://pkg.go.dev/cmd/go#hdr-Import_path_syntax"
+    },
+    {
+      "title": "Go Wiki: Go Test Comments, Table-driven tests vs multiple test functions",
+      "url": "https://go.dev/wiki/TestComments#table-driven-tests-vs-multiple-test-functions"
+    }
+  ]
+}

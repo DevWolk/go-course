@@ -1,0 +1,5 @@
+{
+  "title": "Case study: garminctl",
+  "summary": "Rebuild small pieces of a real Go application: check and decode a binary file format, write it back without losing data, keep file access inside a folder, refresh a shared token once and enforce package boundaries in a test.",
+  "part": "Beyond the Tour"
+}

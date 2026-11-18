@@ -1,0 +1,62 @@
+{
+  "title": "Write it back without losing anything",
+  "kind": "exercise",
+  "sources": [
+    {
+      "title": "garminctl v0.6.5: internal/ship/fit/encode.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/fit/encode.go#L1-L76",
+      "license": "MIT"
+    },
+    {
+      "title": "garminctl v0.6.5: internal/ship/fit/decode.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/fit/decode.go#L16-L63",
+      "license": "MIT"
+    }
+  ],
+  "realCode": [
+    {
+      "title": "garminctl: internal/ship/fit/encode.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/fit/encode.go#L1-L76",
+      "note": "Encode, appendDefinition and appendData; appendData also writes compressed timestamp headers and developer fields."
+    },
+    {
+      "title": "garminctl: internal/ship/fit/fit_test.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/fit/fit_test.go#L10-L38",
+      "note": "TestRoundTrip decodes and re-encodes every sample file and requires identical bytes."
+    },
+    {
+      "title": "garminctl: CLAUDE.md",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/CLAUDE.md#L12-L16",
+      "note": "The project rules: settings go through a change file, and binary edits keep unknown fields and record order."
+    },
+    {
+      "title": "garminctl: internal/containers/settings/fit.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/containers/settings/fit.go#L11-L93",
+      "note": "BuildChangeFile writes file_id with type 41, file_creator and one message 217 per changed setting."
+    },
+    {
+      "title": "garminctl: internal/ship/fit/builder.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/fit/builder.go#L26-L96",
+      "note": "Builder writes a definition only when the layout changes, fills absent fields with FIT invalid values and encodes with Encode."
+    },
+    {
+      "title": "garminctl: docs/formats.md",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/docs/formats.md#L79-L100",
+      "note": "The settings-change file format."
+    }
+  ],
+  "references": [
+    {
+      "title": "Package encoding/binary: AppendByteOrder",
+      "url": "https://pkg.go.dev/encoding/binary#AppendByteOrder"
+    },
+    {
+      "title": "Package bytes: Equal",
+      "url": "https://pkg.go.dev/bytes#Equal"
+    },
+    {
+      "title": "Go Wiki: Go Test Comments, Compare Full Structures",
+      "url": "https://go.dev/wiki/TestComments#compare-full-structures"
+    }
+  ]
+}

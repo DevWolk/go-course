@@ -1,0 +1,56 @@
+{
+  "title": "Refresh a shared token once",
+  "kind": "exercise",
+  "sources": [
+    {
+      "title": "garminctl v0.6.5: internal/ship/gc/client.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/gc/client.go#L564-L621",
+      "license": "MIT"
+    },
+    {
+      "title": "garminctl v0.6.5: internal/ship/gc/mfa_test.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/gc/mfa_test.go#L431-L483",
+      "license": "MIT"
+    }
+  ],
+  "realCode": [
+    {
+      "title": "garminctl: internal/ship/gc/client.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/gc/client.go#L564-L621",
+      "note": "bearer: the fast path, refreshMu, the second check, the 401 that ends the session, and the check that the account did not change during the exchange."
+    },
+    {
+      "title": "garminctl: internal/ship/gc/client.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/gc/client.go#L89-L105",
+      "note": "Client has a state mutex and a separate refreshMu, with a comment on what each one is for."
+    },
+    {
+      "title": "garminctl: internal/ship/gc/client.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/gc/client.go#L45-L58",
+      "note": "The access token and expired, which treats a token as expired a minute early."
+    },
+    {
+      "title": "garminctl: internal/ship/gc/mfa_test.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/gc/mfa_test.go#L431-L483",
+      "note": "Five callers start together against a slow fake server, and the test expects one token exchange."
+    }
+  ],
+  "references": [
+    {
+      "title": "Package sync: Mutex",
+      "url": "https://pkg.go.dev/sync#Mutex"
+    },
+    {
+      "title": "Package sync: WaitGroup.Go",
+      "url": "https://pkg.go.dev/sync#WaitGroup.Go"
+    },
+    {
+      "title": "The Go Memory Model",
+      "url": "https://go.dev/ref/mem"
+    },
+    {
+      "title": "Go by Example: Mutexes",
+      "url": "https://gobyexample.com/mutexes"
+    }
+  ]
+}

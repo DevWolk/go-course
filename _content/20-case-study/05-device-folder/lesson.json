@@ -1,0 +1,64 @@
+{
+  "title": "Keep file access inside a folder",
+  "kind": "exercise",
+  "sources": [
+    {
+      "title": "garminctl v0.6.5: internal/ship/device/dirfs.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/device/dirfs.go#L15-L135",
+      "license": "MIT"
+    },
+    {
+      "title": "garminctl v0.6.5: internal/ship/gc/store.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/gc/store.go#L65-L110",
+      "license": "MIT"
+    }
+  ],
+  "realCode": [
+    {
+      "title": "garminctl: internal/ship/device/dirfs.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/device/dirfs.go#L55-L124",
+      "note": "resolve, lookupError and findFold: case-insensitive lookup that rejects . and .. and keeps absence apart from read errors."
+    },
+    {
+      "title": "garminctl: internal/ship/device/dirfs.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/device/dirfs.go#L192-L210",
+      "note": "Read and Write go through the os.Root; Write uses root.WriteFile, the starting point of this exercise."
+    },
+    {
+      "title": "garminctl: internal/ship/gc/store.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/gc/store.go#L65-L110",
+      "note": "writeStore replaces the account file atomically: CreateTemp in the same folder, Write, Sync, Close, rename, and a deferred cleanup."
+    },
+    {
+      "title": "garminctl: internal/ship/device/dirfs_test.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/device/dirfs_test.go#L132-L162",
+      "note": "The test that .., a nested .. and a symbolic link cannot reach a file outside the folder."
+    }
+  ],
+  "references": [
+    {
+      "title": "Package os: Root",
+      "url": "https://pkg.go.dev/os#Root"
+    },
+    {
+      "title": "The Go Blog: Traversal-resistant file APIs",
+      "url": "https://go.dev/blog/osroot"
+    },
+    {
+      "title": "Package os: Rename",
+      "url": "https://pkg.go.dev/os#Rename"
+    },
+    {
+      "title": "Package os: File.Sync",
+      "url": "https://pkg.go.dev/os#File.Sync"
+    },
+    {
+      "title": "Package crypto/rand: Text",
+      "url": "https://pkg.go.dev/crypto/rand#Text"
+    },
+    {
+      "title": "Go by Example: Defer",
+      "url": "https://gobyexample.com/defer"
+    }
+  ]
+}

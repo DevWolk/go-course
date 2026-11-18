@@ -1,0 +1,21 @@
+{
+  "title": "garminctl and this chapter",
+  "kind": "text",
+  "realCode": [
+    {
+      "title": "garminctl: README.md",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/README.md#L8-L17",
+      "note": "What garminctl does, and the notice that it is not affiliated with Garmin."
+    },
+    {
+      "title": "garminctl: AGENTS.md",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/AGENTS.md#L5-L11",
+      "note": "The three areas under internal and who may import whom."
+    },
+    {
+      "title": "garminctl: LICENSE",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/LICENSE#L1-L3",
+      "note": "The MIT licence under which the lessons adapt its code."
+    }
+  ]
+}
