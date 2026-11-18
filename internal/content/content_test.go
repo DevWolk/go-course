@@ -158,3 +158,16 @@ func TestLoadRejectsUnorderedDirectories(t *testing.T) {
 		t.Fatalf("Load error = %v, want a directory naming error", err)
 	}
 }
+
+func TestLoadRejectsTwoChaptersWithOneSlug(t *testing.T) {
+	t.Parallel()
+
+	fsys := lessonFS(map[string]string{fMeta: `{"title":"T","kind":"text"}`, fBody: "x"})
+	fsys["02-intro/chapter.json"] = &fstest.MapFile{Data: []byte(`{"title":"Intro again"}`)}
+	fsys["02-intro/01-second/lesson.json"] = &fstest.MapFile{Data: []byte(`{"title":"T","kind":"text"}`)}
+	fsys["02-intro/01-second/lesson.md"] = &fstest.MapFile{Data: []byte("x")}
+
+	if _, err := content.Load(fsys); err == nil || !strings.Contains(err.Error(), `chapter slug "intro" is already used`) {
+		t.Fatalf("Load error = %v, want a duplicate chapter slug error", err)
+	}
+}

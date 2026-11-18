@@ -166,12 +166,23 @@ func Load(fsys fs.FS) (*Course, error) {
 
 	var errs []error
 
+	slugs := map[string]string{}
+
 	for _, dir := range chapters {
 		ch, err := loadChapter(fsys, dir)
 		if err != nil {
 			errs = append(errs, err)
 			continue
 		}
+
+		// Lesson IDs start with the chapter slug, so two chapters with one
+		// slug could give two lessons one ID.
+		if other, ok := slugs[ch.Slug]; ok {
+			errs = append(errs, fmt.Errorf("%s: chapter slug %q is already used by %s", dir, ch.Slug, other))
+			continue
+		}
+
+		slugs[ch.Slug] = dir
 
 		for _, l := range ch.Lessons {
 			c.byID[l.ID] = len(c.order)
