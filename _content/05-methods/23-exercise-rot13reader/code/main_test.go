@@ -25,10 +25,14 @@ func TestRot13Reader(t *testing.T) {
 		hint string
 	}{
 		{"a strings.Reader", func(r io.Reader) io.Reader { return r }, ""},
-		{"a reader that returns one byte per Read", iotest.OneByteReader,
-			"change only the n bytes that Read returned"},
-		{"a reader that returns its last bytes together with io.EOF", iotest.DataErrReader,
-			"change the n bytes that Read returned even when it also returns an error"},
+		{
+			"a reader that returns one byte per Read", iotest.OneByteReader,
+			"change only the n bytes that Read returned",
+		},
+		{
+			"a reader that returns its last bytes together with io.EOF", iotest.DataErrReader,
+			"change the n bytes that Read returned even when it also returns an error",
+		},
 	}
 
 	for _, src := range sources {

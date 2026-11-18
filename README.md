@@ -29,7 +29,29 @@ gocourse path basics/packages         # the lesson's directory
 gocourse run basics/packages          # run the code
 gocourse check flowcontrol/exercise-loops-and-functions  # run the tests
 gocourse reset basics/packages        # restore the starting code
+gocourse watch flowcontrol/exercise-loops-and-functions  # check again on every save
 ```
+
+`watch` suits learners who prefer their own editor: open the directory that
+`gocourse path` prints, and every save reruns the check (or the program, for
+examples).
+
+**Playground** in the web UI copies the lesson to the clipboard in the Go
+Playground's multi-file format and opens <https://go.dev/play/>; paste it there
+to share or run it on go.dev. Nothing is sent until you paste it.
+
+### With an AI assistant
+
+`gocourse mcp` serves tutor tools over stdio to an MCP client, for example:
+
+```sh
+claude mcp add gocourse -- gocourse mcp
+```
+
+The assistant can list lessons (`course_list`), read a lesson and your current
+code (`lesson_get`), run it (`lesson_run`) and run an exercise's tests
+(`lesson_check`). It cannot change your files or read solutions, and its
+instructions ask it to give hints rather than answers.
 
 Your code and progress are kept under the user configuration directory
 (`~/.config/gocourse` on Linux, `%AppData%\gocourse` on Windows). Use
@@ -72,7 +94,9 @@ with its solution.
 - `internal/content`: loads and validates the course.
 - `internal/workspace`: the learner's files and progress.
 - `internal/runner`: `go run` and `go test` with a timeout and an output cap.
+- `internal/practice`: runs or checks a lesson and records progress, for every front end.
 - `internal/server`: the local web UI and its JSON API.
+- `internal/tutor`: the MCP server for AI assistants.
 - `tools/importtour`: imports A Tour of Go and applies `overlay/`, the
   course's additions to it.
 

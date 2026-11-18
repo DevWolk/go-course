@@ -1,6 +1,6 @@
 // The course page: a table of contents, one lesson at a time, an editor for
 // the lesson's files and the output of Run and Check.
-import { outputNodes, lessonFromHash, progressText } from './render.js';
+import { outputNodes, lessonFromHash, progressText, playgroundText } from './render.js';
 
 const token = document.querySelector('meta[name="course-token"]').content;
 const $ = (id) => document.getElementById(id);
@@ -401,6 +401,23 @@ function setupActions() {
       }
     }
     showFile(`solution/${files[0].name}`);
+  });
+
+  $('playground').addEventListener('click', async () => {
+    const ok = await confirmAction(
+      'Open in the Go Playground?',
+      'Your code is copied to the clipboard and the Go Playground opens in a new tab. Paste it there and press Run. The Playground runs code on go.dev, not on this computer.',
+      'Copy and open',
+    );
+    if (!ok) return;
+    const files = [...state.docs.entries()].map(([name, entry]) => ({ name, content: entry.doc.getValue() }));
+    try {
+      await navigator.clipboard.writeText(playgroundText(files));
+      window.open('https://go.dev/play/', '_blank', 'noopener');
+      $('summary').textContent = 'Copied. Paste the code into the Playground tab.';
+    } catch (err) {
+      $('summary').textContent = `Could not copy the code: ${err.message}`;
+    }
   });
 
   $('mark-read').addEventListener('click', async () => {

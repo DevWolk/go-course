@@ -1,9 +1,8 @@
 package main
 
 import (
-	"strings"
-
 	"lesson/wc"
+	"strings"
 )
 
 func WordCount(s string) map[string]int {

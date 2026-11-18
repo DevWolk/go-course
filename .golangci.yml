@@ -162,3 +162,7 @@ formatters:
       - third_party$
       - builtin$
       - examples$
+      # Lesson code is the course's content: the Tour's own formatting, and
+      # starting code that does not build on purpose.
+      - _content/
+      - tools/importtour/overlay/
