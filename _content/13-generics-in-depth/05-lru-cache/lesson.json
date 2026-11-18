@@ -1,0 +1,35 @@
+{
+  "title": "A generic LRU cache",
+  "kind": "exercise",
+  "realCode": [
+    {
+      "title": "garminctl: internal/ship/mcpx/watch.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/mcpx/watch.go#L39-L44",
+      "note": "When the lease cannot be acquired, WithWatch has no Out to return, so it declares var zero Out and returns it with the error."
+    },
+    {
+      "title": "garminctl: internal/ship/updatetransport/install_worker.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/updatetransport/install_worker.go#L230-L254",
+      "note": "A generic function can declare a local type that uses T: frame holds a T and an error, and on timeout var none T is returned with ctx.Err()."
+    }
+  ],
+  "references": [
+    {
+      "title": "Package container/list",
+      "url": "https://pkg.go.dev/container/list"
+    },
+    {
+      "title": "The Go Programming Language Specification: The zero value",
+      "url": "https://go.dev/ref/spec#The_zero_value"
+    },
+    {
+      "title": "The Go Programming Language Specification: Type parameter declarations",
+      "url": "https://go.dev/ref/spec#Type_parameter_declarations"
+    },
+    {
+      "title": "The Go Blog: When To Use Generics",
+      "url": "https://go.dev/blog/when-generics",
+      "note": "General-purpose data structures are the first case it lists."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "title": "Ordered types and the cmp package",
+  "kind": "exercise",
+  "realCode": [
+    {
+      "title": "garminctl: internal/ship/updatetransport/package_retention.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/updatetransport/package_retention.go#L83-L85",
+      "note": "slices.SortFunc with cmp.Or: newest saved package first, and the package ID breaks ties."
+    }
+  ],
+  "references": [
+    {
+      "title": "Package cmp",
+      "url": "https://pkg.go.dev/cmp"
+    },
+    {
+      "title": "Package cmp: Ordered",
+      "url": "https://pkg.go.dev/cmp#Ordered"
+    },
+    {
+      "title": "Package cmp: Or",
+      "url": "https://pkg.go.dev/cmp#Or"
+    },
+    {
+      "title": "Package slices: SortFunc",
+      "url": "https://pkg.go.dev/slices#SortFunc"
+    },
+    {
+      "title": "Package builtin: max",
+      "url": "https://pkg.go.dev/builtin#max"
+    },
+    {
+      "title": "Go by Example: Sorting by Functions",
+      "url": "https://gobyexample.com/sorting-by-functions"
+    }
+  ]
+}

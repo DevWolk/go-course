@@ -1,0 +1,42 @@
+{
+  "title": "Constraints and type sets",
+  "kind": "example",
+  "realCode": [
+    {
+      "title": "garminctl: internal/ship/httpx/watch.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/httpx/watch.go#L41-L61",
+      "note": "WithCurrentWatch constrains L with an inline interface that embeds the method interface WatchLease and comparable, so the body can call lease methods and also compare lease == empty."
+    },
+    {
+      "title": "garminctl: internal/ship/mcpx/watch.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/mcpx/watch.go#L13-L25",
+      "note": "WatchLease is a method interface used as a constraint, and WatchOwner[L WatchLease] is a generic interface type built on it."
+    }
+  ],
+  "references": [
+    {
+      "title": "The Go Programming Language Specification: General interfaces",
+      "url": "https://go.dev/ref/spec#General_interfaces"
+    },
+    {
+      "title": "The Go Programming Language Specification: Satisfying a type constraint",
+      "url": "https://go.dev/ref/spec#Satisfying_a_type_constraint"
+    },
+    {
+      "title": "The Go Blog: An Introduction To Generics",
+      "url": "https://go.dev/blog/intro-generics"
+    },
+    {
+      "title": "The Go Blog: All your comparable types",
+      "url": "https://go.dev/blog/comparable"
+    },
+    {
+      "title": "The Go Blog: Generic interfaces",
+      "url": "https://go.dev/blog/generic-interfaces"
+    },
+    {
+      "title": "Package builtin: comparable",
+      "url": "https://pkg.go.dev/builtin#comparable"
+    }
+  ]
+}

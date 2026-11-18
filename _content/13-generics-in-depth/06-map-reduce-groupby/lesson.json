@@ -1,0 +1,23 @@
+{
+  "title": "Map, Reduce and GroupBy",
+  "kind": "exercise",
+  "references": [
+    {
+      "title": "Package slices",
+      "url": "https://pkg.go.dev/slices"
+    },
+    {
+      "title": "Package maps: EqualFunc",
+      "url": "https://pkg.go.dev/maps#EqualFunc"
+    },
+    {
+      "title": "Go 1.21 Release Notes: generic functions as arguments",
+      "url": "https://go.dev/doc/go1.21#language"
+    },
+    {
+      "title": "The Go Blog: When To Use Generics",
+      "url": "https://go.dev/blog/when-generics",
+      "note": "Functions that work on slices, maps and channels of any element type."
+    }
+  ]
+}
