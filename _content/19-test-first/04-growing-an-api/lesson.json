@@ -1,0 +1,40 @@
+{
+  "title": "Grow an API one test at a time",
+  "kind": "exercise",
+  "sources": [
+    {
+      "title": "Learn Go with Tests: Maps",
+      "url": "https://github.com/quii/learn-go-with-tests/blob/592e9f747e9e851af40eb0a5cb0ac4fe86ef18a6/maps.md",
+      "license": "MIT"
+    }
+  ],
+  "realCode": [
+    {
+      "title": "garminctl: internal/ship/device/dirfs_test.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/device/dirfs_test.go#L100-L130",
+      "note": "One test pins down a write into a missing folder, a write after Mkdir, a delete, and a Stat after the delete; both failures must match device.ErrNotFound."
+    }
+  ],
+  "references": [
+    {
+      "title": "The Go Blog: Go maps in action",
+      "url": "https://go.dev/blog/maps"
+    },
+    {
+      "title": "The Go Programming Language Specification: Map types",
+      "url": "https://go.dev/ref/spec#Map_types"
+    },
+    {
+      "title": "Package builtin: delete",
+      "url": "https://pkg.go.dev/builtin#delete"
+    },
+    {
+      "title": "Package errors: Is",
+      "url": "https://pkg.go.dev/errors#Is"
+    },
+    {
+      "title": "Go by Example: Maps",
+      "url": "https://gobyexample.com/maps"
+    }
+  ]
+}

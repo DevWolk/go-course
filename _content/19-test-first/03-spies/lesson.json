@@ -1,0 +1,41 @@
+{
+  "title": "Spies: test what you cannot see",
+  "kind": "exercise",
+  "sources": [
+    {
+      "title": "Learn Go with Tests: Mocking",
+      "url": "https://github.com/quii/learn-go-with-tests/blob/592e9f747e9e851af40eb0a5cb0ac4fe86ef18a6/mocking.md",
+      "license": "MIT"
+    }
+  ],
+  "realCode": [
+    {
+      "title": "garminctl: internal/containers/watch/actions_contract_test.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/containers/watch/actions_contract_test.go#L18-L65",
+      "note": "summaryFaultDevice wraps a test device; each method appends its step to steps before it answers."
+    },
+    {
+      "title": "garminctl: internal/containers/watch/actions_contract_test.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/containers/watch/actions_contract_test.go#L112-L118",
+      "note": "The test compares the recorded steps with the order the summary must read them in."
+    }
+  ],
+  "references": [
+    {
+      "title": "Package time: Sleep",
+      "url": "https://pkg.go.dev/time#Sleep"
+    },
+    {
+      "title": "Package slices: Equal",
+      "url": "https://pkg.go.dev/slices#Equal"
+    },
+    {
+      "title": "Go Code Review Comments: Interfaces",
+      "url": "https://go.dev/wiki/CodeReviewComments#interfaces"
+    },
+    {
+      "title": "Package io: Writer",
+      "url": "https://pkg.go.dev/io#Writer"
+    }
+  ]
+}

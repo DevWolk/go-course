@@ -1,0 +1,54 @@
+{
+  "title": "Racing servers with select",
+  "kind": "exercise",
+  "sources": [
+    {
+      "title": "Learn Go with Tests: Select",
+      "url": "https://github.com/quii/learn-go-with-tests/blob/592e9f747e9e851af40eb0a5cb0ac4fe86ef18a6/select.md",
+      "license": "MIT"
+    }
+  ],
+  "realCode": [
+    {
+      "title": "garminctl: internal/ship/desktop/download_test.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/desktop/download_test.go#L107-L125",
+      "note": "A test server sends part of a file and then blocks until the request is cancelled, so the test controls exactly when the download ends."
+    },
+    {
+      "title": "garminctl: internal/ship/desktop/download.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/desktop/download.go#L85-L101",
+      "note": "The download timeout is a field; zero means the 10-minute default, and the transfer runs under context.WithTimeout."
+    },
+    {
+      "title": "garminctl: internal/ship/desktop/download_test.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/desktop/download_test.go#L166-L182",
+      "note": "The test sets the timeout to one second and uses a transport that never answers; synctest's fake clock means it does not wait a real second."
+    }
+  ],
+  "references": [
+    {
+      "title": "The Go Programming Language Specification: Select statements",
+      "url": "https://go.dev/ref/spec#Select_statements"
+    },
+    {
+      "title": "Package time: After",
+      "url": "https://pkg.go.dev/time#After"
+    },
+    {
+      "title": "Package net/http/httptest: NewServer",
+      "url": "https://pkg.go.dev/net/http/httptest#NewServer"
+    },
+    {
+      "title": "Package net/http/httptest: Server.Close",
+      "url": "https://pkg.go.dev/net/http/httptest#Server.Close"
+    },
+    {
+      "title": "Go by Example: Select",
+      "url": "https://gobyexample.com/select"
+    },
+    {
+      "title": "Go by Example: Timeouts",
+      "url": "https://gobyexample.com/timeouts"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "title": "Red, green, refactor",
+  "kind": "exercise",
+  "sources": [
+    {
+      "title": "Learn Go with Tests: Hello, World",
+      "url": "https://github.com/quii/learn-go-with-tests/blob/592e9f747e9e851af40eb0a5cb0ac4fe86ef18a6/hello-world.md",
+      "license": "MIT"
+    }
+  ],
+  "references": [
+    {
+      "title": "Package testing",
+      "url": "https://pkg.go.dev/testing"
+    },
+    {
+      "title": "Go Wiki: Go Test Comments",
+      "url": "https://go.dev/wiki/TestComments"
+    },
+    {
+      "title": "The Go Programming Language Specification: Switch statements",
+      "url": "https://go.dev/ref/spec#Switch_statements"
+    },
+    {
+      "title": "Go by Example: Testing and Benchmarking",
+      "url": "https://gobyexample.com/testing-and-benchmarking"
+    }
+  ]
+}

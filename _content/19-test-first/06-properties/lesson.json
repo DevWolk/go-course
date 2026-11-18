@@ -1,0 +1,41 @@
+{
+  "title": "Properties instead of examples",
+  "kind": "exercise",
+  "sources": [
+    {
+      "title": "Learn Go with Tests: Roman Numerals",
+      "url": "https://github.com/quii/learn-go-with-tests/blob/592e9f747e9e851af40eb0a5cb0ac4fe86ef18a6/roman-numerals.md",
+      "license": "MIT"
+    }
+  ],
+  "realCode": [
+    {
+      "title": "garminctl: internal/ship/fit/fit_test.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/fit/fit_test.go#L10-L38",
+      "note": "A round-trip property checked on real files instead of random input: decoding every FIT fixture and encoding it again must give back the same bytes."
+    },
+    {
+      "title": "garminctl: internal/ship/ciq/ciq_test.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/ciq/ciq_test.go#L12-L40",
+      "note": "The same round trip for Connect IQ settings files."
+    }
+  ],
+  "references": [
+    {
+      "title": "Package testing/quick",
+      "url": "https://pkg.go.dev/testing/quick"
+    },
+    {
+      "title": "Package testing/quick: Check",
+      "url": "https://pkg.go.dev/testing/quick#Check"
+    },
+    {
+      "title": "Package testing/quick: Config",
+      "url": "https://pkg.go.dev/testing/quick#Config"
+    },
+    {
+      "title": "Go Fuzzing",
+      "url": "https://go.dev/doc/security/fuzz/"
+    }
+  ]
+}
