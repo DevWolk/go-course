@@ -1,0 +1,52 @@
+{
+  "title": "Package initialization and init",
+  "kind": "example",
+  "realCode": [
+    {
+      "title": "garminctl: internal/ship/fit/types.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/fit/types.go#L38-L52",
+      "note": "baseTypeByName is built from baseTypeNames by a function literal called in its initializer; the dependency makes Go fill baseTypeNames first, and no init function is needed."
+    },
+    {
+      "title": "garminctl: internal/ship/fit/profile.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/fit/profile.go#L3-L13",
+      "note": "The blank import of embed that //go:embed needs for a []byte variable."
+    },
+    {
+      "title": "garminctl: internal/ship/fit/profile.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/fit/profile.go#L84-L97",
+      "note": "The embedded FIT profile is parsed with sync.Once on the first call to DefaultProfile rather than in init: it is parsed only when something needs it, and the parse error goes back to the caller."
+    }
+  ],
+  "references": [
+    {
+      "title": "The Go Programming Language Specification: Package initialization",
+      "url": "https://go.dev/ref/spec#Package_initialization"
+    },
+    {
+      "title": "The Go Programming Language Specification: Program initialization",
+      "url": "https://go.dev/ref/spec#Program_initialization"
+    },
+    {
+      "title": "Effective Go: The init function",
+      "url": "https://go.dev/doc/effective_go#init"
+    },
+    {
+      "title": "Effective Go: Import for side effect",
+      "url": "https://go.dev/doc/effective_go#blank_import"
+    },
+    {
+      "title": "Package image: Decode",
+      "url": "https://pkg.go.dev/image#Decode",
+      "note": "formats are registered by the init functions of image/png, image/jpeg and others"
+    },
+    {
+      "title": "Package embed",
+      "url": "https://pkg.go.dev/embed"
+    },
+    {
+      "title": "Package sync: OnceValue",
+      "url": "https://pkg.go.dev/sync#OnceValue"
+    }
+  ]
+}

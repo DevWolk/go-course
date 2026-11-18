@@ -1,0 +1,40 @@
+{
+  "title": "What other packages see",
+  "kind": "exercise",
+  "realCode": [
+    {
+      "title": "garminctl: internal/ship/fit/types.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/fit/types.go#L60-L66",
+      "note": "BaseType has a String method, so fmt prints a FIT base type by name, such as uint16, instead of a number."
+    },
+    {
+      "title": "garminctl: internal/ship/updatetransport/history_cache.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/updatetransport/history_cache.go#L32-L37",
+      "note": "historyEnvelope is unexported, but its fields are exported and tagged, so encoding/json can write and read the cache file."
+    }
+  ],
+  "references": [
+    {
+      "title": "Package fmt: Stringer",
+      "url": "https://pkg.go.dev/fmt#Stringer"
+    },
+    {
+      "title": "Package encoding/json: Marshal",
+      "url": "https://pkg.go.dev/encoding/json#Marshal",
+      "note": "only exported fields are encoded; struct tags rename keys"
+    },
+    {
+      "title": "The Go Programming Language Specification: Uniqueness of identifiers",
+      "url": "https://go.dev/ref/spec#Uniqueness_of_identifiers",
+      "note": "why an unexported method never matches an interface from another package"
+    },
+    {
+      "title": "The Go Blog: JSON and Go",
+      "url": "https://go.dev/blog/json"
+    },
+    {
+      "title": "Go by Example: JSON",
+      "url": "https://gobyexample.com/json"
+    }
+  ]
+}

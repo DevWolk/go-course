@@ -1,0 +1,45 @@
+{
+  "title": "Unexported fields and constructors",
+  "kind": "exercise",
+  "realCode": [
+    {
+      "title": "garminctl: internal/ship/updatetransport/history_cache.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/updatetransport/history_cache.go#L28-L51",
+      "note": "HistoryCache keeps its directory in an unexported field; NewHistoryCache rejects an empty directory and stores an absolute path."
+    },
+    {
+      "title": "garminctl: internal/ship/updatetransport/history_cache.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/updatetransport/history_cache.go#L59-L61",
+      "note": "Load still handles a nil or zero HistoryCache, which other packages can create without the constructor, by returning an error."
+    },
+    {
+      "title": "garminctl: internal/ship/device/dirfs.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/device/dirfs.go#L15-L50",
+      "note": "NewDirFS checks that the path is a directory and opens it as an os.Root before it returns a DirFS; both fields are unexported."
+    }
+  ],
+  "references": [
+    {
+      "title": "Effective Go: Constructors and composite literals",
+      "url": "https://go.dev/doc/effective_go#composite_literals"
+    },
+    {
+      "title": "Effective Go: Allocation with new",
+      "url": "https://go.dev/doc/effective_go#allocation_new",
+      "note": "on designing types whose zero value is ready to use"
+    },
+    {
+      "title": "Effective Go: Generality",
+      "url": "https://go.dev/doc/effective_go#generality",
+      "note": "returning an interface instead of the concrete type"
+    },
+    {
+      "title": "Package errors: New",
+      "url": "https://pkg.go.dev/errors#New"
+    },
+    {
+      "title": "Package math: IsNaN",
+      "url": "https://pkg.go.dev/math#IsNaN"
+    }
+  ]
+}

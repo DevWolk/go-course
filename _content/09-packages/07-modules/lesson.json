@@ -1,0 +1,69 @@
+{
+  "title": "Modules and the go command",
+  "kind": "text",
+  "realCode": [
+    {
+      "title": "garminctl: go.mod",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/go.mod#L1-L15",
+      "note": "The module path is the repository URL, the go line names a full release (1.27.4), and the first require block lists the direct dependencies, among them github.com/wailsapp/wails/v3 with its major version suffix."
+    },
+    {
+      "title": "garminctl: go.mod",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/go.mod#L17-L31",
+      "note": "The second block holds the // indirect requirements: modules garminctl needs only because its dependencies use them."
+    },
+    {
+      "title": "garminctl: go.sum",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/go.sum#L1-L2",
+      "note": "Two hashes for one module version: one for its files, one for its go.mod alone."
+    },
+    {
+      "title": "garminctl: cmd/garmin-desktop/main.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/cmd/garmin-desktop/main.go#L19",
+      "note": "A package of a v3 module is imported with /v3 in its path; the code still calls it application."
+    }
+  ],
+  "references": [
+    {
+      "title": "Tutorial: Create a Go module",
+      "url": "https://go.dev/doc/tutorial/create-module"
+    },
+    {
+      "title": "Managing dependencies",
+      "url": "https://go.dev/doc/modules/managing-dependencies"
+    },
+    {
+      "title": "Go Modules Reference: go.mod files",
+      "url": "https://go.dev/ref/mod#go-mod-file"
+    },
+    {
+      "title": "Go Modules Reference: Major version suffixes",
+      "url": "https://go.dev/ref/mod#major-version-suffixes"
+    },
+    {
+      "title": "Go Modules Reference: Minimal version selection",
+      "url": "https://go.dev/ref/mod#minimal-version-selection"
+    },
+    {
+      "title": "Go Modules Reference: go.sum files",
+      "url": "https://go.dev/ref/mod#go-sum-files"
+    },
+    {
+      "title": "Go Modules Reference: go mod tidy",
+      "url": "https://go.dev/ref/mod#go-mod-tidy"
+    },
+    {
+      "title": "Go Toolchains",
+      "url": "https://go.dev/doc/toolchain",
+      "note": "what the go line requires and when the go command downloads a newer toolchain"
+    },
+    {
+      "title": "The Go Blog: Go Modules: v2 and Beyond",
+      "url": "https://go.dev/blog/v2-go-modules"
+    },
+    {
+      "title": "Command go",
+      "url": "https://pkg.go.dev/cmd/go"
+    }
+  ]
+}
