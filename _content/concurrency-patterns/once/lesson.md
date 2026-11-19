@@ -34,7 +34,7 @@ var DefaultProfile = sync.OnceValues(func() (*Profile, error) {
 
 Things to know:
 
-- The error is cached too. If the first call fails, every later call gets the same error and `f` is not run again. That fits data compiled into the program, which cannot get better on a second try. For something that can recover, such as a network call, use a cache that keeps successes only (lesson 8).
+- The error is cached too. If the first call fails, every later call gets the same error and `f` is not run again. That fits data compiled into the program, which cannot get better on a second try. For something that can recover, such as a network call, use a cache that keeps successes only ([Single-flight](#/concurrency-patterns/single-flight)).
 - Every caller gets the same value. If it is a map, slice or pointer, callers share it and must not modify it, or the function should return a copy.
 - Panics differ. When `f` panics inside `once.Do`, the `Once` counts as done and later calls return without doing anything. A function from `OnceFunc`, `OnceValue` or `OnceValues` panics again with the same value on every call.
 - A `Once` must not be copied after first use. Keep it in a struct you pass by pointer, as `Conn` in the example does.

@@ -42,7 +42,7 @@ The `wg.Wait()` runs in its own goroutine. Called directly, it would block the f
 
 ## Stopping early
 
-A pipeline must also stop when its consumer loses interest: the user cancelled, a later stage failed, or the first result was enough. If the consumer just stops reading, every stage before it blocks on its next send, and those goroutines leak (lesson 5).
+A pipeline must also stop when its consumer loses interest: the user cancelled, a later stage failed, or the first result was enough. If the consumer just stops reading, every stage before it blocks on its next send, and those goroutines leak ([Timeouts and goroutine leaks](#/concurrency-patterns/timeouts-and-leaks)).
 
 The fix is to make every blocking operation in a stage also wait on `ctx.Done()`:
 
@@ -77,4 +77,4 @@ The consumer then cancels the context, and every stage returns and closes its ou
 1. `Map` already works while everybody keeps reading, but it ignores `ctx`. Make both its receive from `in` and its send on `out` give up when `ctx` is done.
 2. `Merge` returns a closed channel. Make it forward every value from every input to `out`, close `out` once all inputs are closed, and stop all its goroutines when `ctx` is done.
 
-`main` fans out over three `Map` stages and fans in with `Merge`. Several tests check that no goroutine is left running after `ctx` is cancelled, by counting goroutines before and after as lesson 5 described; those tests take about a second when they fail.
+`main` fans out over three `Map` stages and fans in with `Merge`. Several tests check that no goroutine is left running after `ctx` is cancelled, by counting goroutines before and after as [Timeouts and goroutine leaks](#/concurrency-patterns/timeouts-and-leaks) described; those tests take about a second when they fail.

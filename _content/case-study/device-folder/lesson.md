@@ -6,7 +6,7 @@ garminctl can work on a folder instead of a watch: a mounted watch, or a copy of
 
 ## os.Root
 
-`os.OpenRoot(dir)` (Go 1.24) returns an `*os.Root`. Its methods (`Open`, `OpenFile`, `Stat`, `Remove`, and since Go 1.25 also `ReadFile`, `WriteFile`, `Rename` and more) take names relative to that directory and refuse any name that would lead out of it, through `..` or through a symbolic link:
+[Confined file access with os.Root](#/io/os-root) explains `os.Root`: its methods take names relative to one directory and refuse any name that would lead out of it, through `..` or through a symbolic link. `DirFS` opens the folder with `os.OpenRoot` and goes through the root for every file:
 
 ```go
 r, _ := os.OpenRoot("/media/watch")

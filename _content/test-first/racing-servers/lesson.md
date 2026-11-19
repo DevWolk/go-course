@@ -58,7 +58,7 @@ func ping(url string) chan struct{} {
 }
 ```
 
-The channel carries no data, so its element type is `struct{}`, and closing it is the signal. Closing never blocks. If `ping` sent a value on an unbuffered channel instead, the goroutine of the losing request would block on that send forever, because nobody receives from its channel once `select` has returned.
+The channel carries no data, so its element type is `struct{}`, and closing it is the signal. Closing never blocks, so the goroutine of the losing request ends when its request does, although nobody receives from its channel once `select` has returned. [First answer wins](#/context/first-result) explains the leak an unbuffered send would cause here, and how a context stops the losing requests early.
 
 Then wait for whichever comes first with `select`. `time.After(timeout)` returns a channel that receives a value once `timeout` has passed, so it fits in as the third case:
 

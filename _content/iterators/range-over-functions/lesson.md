@@ -39,4 +39,4 @@ Run the example and follow the prints:
 
 Nothing runs when you call `Countdown(5)`: it only returns a function. The values are produced one at a time while the loop asks for them, so an iterator can walk a sequence that is expensive to build, or has no end, and stop at any point.
 
-A `Seq2` gives the loop two variables, as a slice gives an index and a value. Use it for pairs: index and value, key and value, or a value and an error (lesson 6).
+A `Seq2` gives the loop two variables, as a slice gives an index and a value. Use it for pairs: index and value, key and value, or a value and an error ([A paginated source as an iterator](#/iterators/paginated-source)).

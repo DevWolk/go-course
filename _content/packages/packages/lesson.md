@@ -14,7 +14,7 @@ The files of a package share one namespace. In the example, `report.go` calls `i
 
 ## Import paths and package names
 
-The example is a module named `lesson` (the next-to-last lesson explains modules). A package's *import path* is the module path followed by the package's directory, so the directory `stock` has the import path `lesson/stock`. Standard library packages have short paths such as `fmt` or `net/http`.
+The example is a module named `lesson` ([Modules and the go command](#/packages/modules) explains modules). A package's *import path* is the module path followed by the package's directory, so the directory `stock` has the import path `lesson/stock`. Standard library packages have short paths such as `fmt` or `net/http`.
 
 The import path says where the package is. The *package name*, from the package clause, is the identifier you write in front of the dot: `stock.New`. By convention the name is the last element of the path: `net/http` is package `http`. When two imports have the same name, as `math/rand` and `crypto/rand` (both are package `rand`), give one of them another name in the import:
 

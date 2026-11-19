@@ -22,7 +22,7 @@ return c.refresh(ctx)
 
 The first caller takes the lock and refreshes. The others block in `Lock`. When they get the lock, they check again, find a fresh token and return it without a second refresh. The second check is what makes this work: without it, each waiter would refresh again in turn.
 
-Holding a lock during a network call is usually a mistake (lesson 3), but here every waiter needs exactly that result, so there is nothing else they could do in the meantime.
+Holding a lock during a network call is usually a mistake ([Mutex, RWMutex, atomics and the race detector](#/concurrency-patterns/locks-and-atomics)), but here every waiter needs exactly that result, so there is nothing else they could do in the meantime.
 
 ## Many keys: a record per load in progress
 
