@@ -36,8 +36,29 @@ export function lessonFromHash(hash) {
   return match ? match[1] : '';
 }
 
-export function progressText(done, total) {
-  return `${done} of ${total} lessons done`;
+// chapterProgress counts the lessons of one chapter and those done.
+export function chapterProgress(chapter, progress) {
+  const done = chapter.lessons.filter((l) => progress[l.id]?.done).length;
+  return { done, total: chapter.lessons.length };
+}
+
+// courseProgress counts the course and its practice problems separately:
+// a bank of problems would otherwise swamp the count of lessons.
+export function courseProgress(chapters, progress) {
+  const sum = { course: { done: 0, total: 0 }, practice: { done: 0, total: 0 } };
+  for (const chapter of chapters) {
+    const { done, total } = chapterProgress(chapter, progress);
+    const into = chapter.practice ? sum.practice : sum.course;
+    into.done += done;
+    into.total += total;
+  }
+  return sum;
+}
+
+export function progressText({ course, practice }) {
+  const lessons = `${course.done} of ${course.total} lessons done`;
+  if (practice.total === 0) return lessons;
+  return `${lessons}, ${practice.done} of ${practice.total} practice problems solved`;
 }
 
 // playgroundText packs a lesson as the Go Playground's multi-file format

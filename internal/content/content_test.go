@@ -187,7 +187,7 @@ func TestLoadFollowsTheLayout(t *testing.T) {
 
 	fsys := fstest.MapFS{"course.json": {Data: []byte(`{"title":"Test","parts":[` +
 		`{"title":"One","chapters":[{"slug":"b","title":"B","lessons":["z",{"slug":"a","from":["tour:x/a"]}]}]},` +
-		`{"title":"Two","chapters":[{"slug":"a","title":"A","summary":"S","lessons":["m"]}]}]}`)}}
+		`{"title":"Two","practice":true,"chapters":[{"slug":"a","title":"A","summary":"S","lessons":["m"]}]}]}`)}}
 	text(fsys, "b/z")
 	text(fsys, "b/a")
 	text(fsys, "a/m")
@@ -206,8 +206,12 @@ func TestLoadFollowsTheLayout(t *testing.T) {
 		t.Fatalf("lessons = %s, want the layout's order b/z,b/a,a/m", got)
 	}
 
-	if ch := c.Chapters[1]; ch.Part != "Two" || ch.Title != "A" || ch.Summary != "S" {
-		t.Fatalf("second chapter = %+v, want part Two, title A, summary S", ch)
+	if ch := c.Chapters[1]; ch.Part != "Two" || ch.Title != "A" || ch.Summary != "S" || !ch.Practice {
+		t.Fatalf("second chapter = %+v, want part Two, title A, summary S, practice", ch)
+	}
+
+	if c.Chapters[0].Practice {
+		t.Fatal("first chapter is marked practice; its part is not")
 	}
 
 	lay, err := content.ReadLayout(fsys)

@@ -236,6 +236,8 @@ dialog::backdrop { background: rgb(0 0 0 / 0.4); overflow: hidden; overscroll-be
   border-inline-end: 1px solid var(--line);
   background: var(--paper);
   color: var(--ink);
+  /* Keeps focused and scrolled-to entries clear of the sticky header. */
+  scroll-padding-block-start: 4rem;
 }
 @media (prefers-reduced-motion: no-preference) {
   .Toc[open] { animation: toc-in 160ms ease-out; }
@@ -252,8 +254,38 @@ dialog::backdrop { background: rgb(0 0 0 / 0.4); overflow: hidden; overscroll-be
 }
 .Toc-head h2 { margin: 0; font-size: 1.1rem; }
 .Toc-part { margin: 1.25rem 0 0.25rem; font-size: 0.8125rem; color: var(--muted); }
-.Toc-chapter { margin: 0.75rem 0 0.25rem; font-size: 0.9375rem; }
-.Toc ol { margin: 0; padding-inline-start: 1.5rem; }
+.Toc-chapter { margin: 0.25rem 0; }
+.Toc-chapter > summary {
+  /* The marker sits right before the title; the count follows it. */
+  list-style: none;
+  display: flex;
+  align-items: baseline;
+  gap: 0.5ch;
+  padding-block: 0.3rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.Toc-chapter > summary::-webkit-details-marker { display: none; }
+.Toc-chapter > summary::before {
+  content: "";
+  flex-shrink: 0;
+  inline-size: 0.75em;
+  block-size: 0.75em;
+  background-color: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 5.5l5 5 5-5' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center / contain;
+  /* Closed: point toward the inline end. */
+  rotate: -90deg;
+}
+.Toc-chapter > summary:dir(rtl)::before { rotate: 90deg; }
+.Toc-chapter[open] > summary::before { rotate: 0deg; }
+.Toc-chapter > summary:hover { color: var(--accent); }
+.Toc-count { margin-inline-start: auto; font-size: 0.8125rem; font-weight: 400; color: var(--muted); white-space: nowrap; }
+.Toc-count[data-done] { color: var(--pass); }
+@media (prefers-reduced-motion: no-preference) {
+  .Toc-chapter > summary::before { transition: rotate 0.2s; }
+}
+.Toc ol { margin: 0 0 0.5rem; padding-inline-start: 2rem; }
 .Toc li { margin: 0.1rem 0; }
 .Toc a { color: var(--ink); text-decoration: none; }
 .Toc a:hover { color: var(--accent); }

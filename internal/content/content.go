@@ -80,11 +80,13 @@ func (l *Lesson) HasCode() bool { return len(l.Files) > 0 }
 
 // Chapter groups lessons under a title.
 type Chapter struct {
-	Slug    string    `json:"slug"`
-	Title   string    `json:"title"`
-	Summary string    `json:"summary,omitempty"`
-	Part    string    `json:"part,omitempty"`
-	Lessons []*Lesson `json:"lessons"`
+	Slug    string `json:"slug"`
+	Title   string `json:"title"`
+	Summary string `json:"summary,omitempty"`
+	Part    string `json:"part,omitempty"`
+	// Practice is set for chapters of a practice part.
+	Practice bool      `json:"practice,omitempty"`
+	Lessons  []*Lesson `json:"lessons"`
 }
 
 // Course is the loaded content.
@@ -138,9 +140,11 @@ type Layout struct {
 	Parts []LayoutPart `json:"parts"`
 }
 
-// LayoutPart is a titled group of chapters.
+// LayoutPart is a titled group of chapters. A practice part holds problems
+// to solve rather than lessons; the UI counts its progress separately.
 type LayoutPart struct {
 	Title    string          `json:"title"`
+	Practice bool            `json:"practice,omitempty"`
 	Chapters []LayoutChapter `json:"chapters"`
 }
 
@@ -294,7 +298,7 @@ func Load(fsys fs.FS) (*Course, error) {
 
 	for _, p := range lay.Parts {
 		for _, lc := range p.Chapters {
-			ch := &Chapter{Slug: lc.Slug, Title: lc.Title, Summary: lc.Summary, Part: p.Title}
+			ch := &Chapter{Slug: lc.Slug, Title: lc.Title, Summary: lc.Summary, Part: p.Title, Practice: p.Practice}
 
 			for _, ll := range lc.Lessons {
 				l, err := loadLesson(fsys, ch.Slug, path.Join(ch.Slug, ll.Slug))

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { outputNodes, lessonFromHash, progressText, playgroundText } from '../render.js';
+import { outputNodes, lessonFromHash, progressText, playgroundText, chapterProgress, courseProgress } from '../render.js';
 
 const doc = {
   createElement(tag) {
@@ -39,8 +39,28 @@ test('lesson IDs come only from well-formed hashes', () => {
   assert.equal(lessonFromHash(''), '');
 });
 
-test('progress text', () => {
-  assert.equal(progressText(3, 10), '3 of 10 lessons done');
+const chapters = [
+  { slug: 'basics', lessons: [{ id: 'basics/a' }, { id: 'basics/b' }] },
+  { slug: 'errors', lessons: [{ id: 'errors/a' }] },
+  { slug: 'easy', practice: true, lessons: [{ id: 'easy/a' }, { id: 'easy/b' }, { id: 'easy/c' }] },
+];
+const progress = { 'basics/b': { done: true }, 'easy/c': { done: true }, 'easy/a': { done: false }, 'gone/x': { done: true } };
+
+test('chapter progress counts only that chapter', () => {
+  assert.deepEqual(chapterProgress(chapters[0], progress), { done: 1, total: 2 });
+  assert.deepEqual(chapterProgress(chapters[1], progress), { done: 0, total: 1 });
+});
+
+test('course progress keeps practice problems apart and ignores unknown lessons', () => {
+  assert.deepEqual(courseProgress(chapters, progress), {
+    course: { done: 1, total: 3 },
+    practice: { done: 1, total: 3 },
+  });
+});
+
+test('progress text names practice problems only when there are some', () => {
+  assert.equal(progressText(courseProgress(chapters, progress)), '1 of 3 lessons done, 1 of 3 practice problems solved');
+  assert.equal(progressText(courseProgress(chapters.slice(0, 2), progress)), '1 of 3 lessons done');
 });
 
 test('playground text puts main.go first and leaves tests and solutions out', () => {

@@ -337,6 +337,7 @@
     },
     {
       "title": "Practice",
+      "practice": true,
       "chapters": [
         {
           "slug": "practice",
