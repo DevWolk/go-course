@@ -40,7 +40,7 @@ resp, err := srv.Client().Get(srv.URL + "/greet?name=Bob")
 
 `srv.Client()` returns a client set up for this server. `srv.Close` stops the server and waits until all outstanding requests have finished, so a handler that never returns makes `Close` hang. Handlers in tests should stop when `r.Context()` is done.
 
-Go 1.27 adds `httptest.NewTestServer(t, handler)`, which serves over an in-memory network. This course builds with Go 1.25, so it uses `NewServer`.
+In a test, prefer `httptest.NewTestServer(t, handler)`, added in Go 1.27. It serves over an in-memory network, fails the test when the handler panics and shuts the server down when the test ends, so it needs no `t.Cleanup`. `NewServer` is what code written before Go 1.27 uses, and what a program without a `t` has to use.
 
 ## In this course
 

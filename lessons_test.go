@@ -11,6 +11,7 @@ import (
 
 	course "github.com/DevWolk/go-course"
 	"github.com/DevWolk/go-course/internal/content"
+	"github.com/DevWolk/go-course/internal/lessonfix"
 	"github.com/DevWolk/go-course/internal/runner"
 	"github.com/DevWolk/go-course/internal/workspace"
 )
@@ -119,7 +120,7 @@ func materialize(t *testing.T, l *content.Lesson, solved bool) string {
 		}
 	}
 
-	write("go.mod", []byte(workspace.GoMod))
+	write("go.mod", []byte(workspace.GoMod()))
 
 	for _, f := range l.Files {
 		write(f.Name, f.Data)
@@ -144,4 +145,58 @@ func goCmd(t *testing.T, dir string, args ...string) (string, error) {
 	out, err := cmd.CombinedOutput()
 
 	return strings.TrimSpace(string(out)), err
+}
+
+// TestLessonsModern checks that go fix has nothing to change in the lessons,
+// apart from those that keep an older form on purpose.
+func TestLessonsModern(t *testing.T) {
+	t.Parallel()
+
+	if !*lessons {
+		t.Skip("run with -lessons")
+	}
+
+	c, err := content.Load(course.Content())
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	keep, err := lessonfix.Keep()
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	chapters := map[string]bool{}
+	for _, ch := range c.Chapters {
+		chapters[ch.Slug+"/*"] = true
+	}
+
+	for key, reason := range keep {
+		if _, ok := c.Lesson(key); !ok && !chapters[key] {
+			t.Errorf("keep.json: %s is not a lesson or a chapter", key)
+		}
+
+		if reason == "" {
+			t.Errorf("keep.json: %s has no reason", key)
+		}
+	}
+
+	for _, l := range c.Lessons() {
+		if lessonfix.Kept(keep, l) {
+			continue
+		}
+
+		t.Run(l.ID, func(t *testing.T) {
+			t.Parallel()
+
+			changes, err := lessonfix.Fix(t.Context(), l)
+			if err != nil {
+				t.Fatal(err)
+			}
+
+			for _, ch := range changes {
+				t.Errorf("go fix changes %s (solution: %v); run make lessonfix or list the lesson in internal/lessonfix/keep.json with the reason", ch.Name, ch.Solution)
+			}
+		})
+	}
 }

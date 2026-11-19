@@ -226,8 +226,8 @@ func TestSet(t *testing.T) {
 		t.Fatalf("error in test setup: TestSet needs working Cols and valid matrix")
 	}
 	// test each corner, each side, and an interior element
-	for r := 0; r < 3; r++ {
-		for c := 0; c < 3; c++ {
+	for r := range 3 {
+		for c := range 3 {
 			m, _ = New(s)
 			val := 10 + r*3 + c
 			if ok := m.Set(r, c, val); !ok {

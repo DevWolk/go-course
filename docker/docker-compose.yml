@@ -6,6 +6,7 @@ services:
       context: ..
       dockerfile: docker/Dockerfile
       args:
+        GO_VERSION: "${GO_VERSION:?set by the Makefile from .go-version}"
         UID: "${HOST_UID:-1000}"
         GID: "${HOST_GID:-1000}"
     image: go-course-build:local

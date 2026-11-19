@@ -222,6 +222,7 @@ type courseView struct {
 	Title    string                      `json:"title"`
 	Chapters []*content.Chapter          `json:"chapters"`
 	Progress map[string]workspace.Status `json:"progress"`
+	GoMod    string                      `json:"goMod"`
 }
 
 func (s *Server) getCourse(_ http.ResponseWriter, _ *http.Request) (any, error) {
@@ -230,7 +231,7 @@ func (s *Server) getCourse(_ http.ResponseWriter, _ *http.Request) (any, error) 
 		return nil, err
 	}
 
-	return courseView{Title: s.course.Title, Chapters: s.course.Chapters, Progress: p}, nil
+	return courseView{Title: s.course.Title, Chapters: s.course.Chapters, Progress: p, GoMod: workspace.GoMod()}, nil
 }
 
 type lessonRef struct {

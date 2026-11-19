@@ -68,6 +68,6 @@ Give errors one shape across the API, such as `{"error": "..."}`, so clients han
 `create` adds a todo, and its comment lists the answers it should give.
 
 1. In `decodeJSON`, limit the body to `maxBody` bytes, refuse unknown fields and refuse anything after the first value.
-2. In `create`, answer 413 when `errors.As` finds a `*http.MaxBytesError`, and 400 for other decode errors.
+2. In `create`, answer 413 when `errors.AsType` finds a `*http.MaxBytesError`, and 400 for other decode errors.
 3. Answer 422 when the title is blank.
 4. On success, set `Location: /todos/ID` and answer 201 Created.

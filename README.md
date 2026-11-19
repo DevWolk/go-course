@@ -12,7 +12,7 @@ work in your own editor and terminal.
 
 ## Run the course
 
-The course needs Go 1.25 or newer on `PATH`; it builds and runs lessons with
+The course needs Go 1.27 or newer on `PATH`; it builds and runs lessons with
 your local toolchain.
 
 ```sh
@@ -89,6 +89,21 @@ make serve    # the course on http://127.0.0.1:3999 from the container
 as its lesson says, and every exercise fails with its starting code and passes
 with its solution.
 
+### Go version
+
+The course targets the latest stable Go release. The version is written in
+`.go-version` and nowhere else; a test checks the files that repeat it.
+
+```sh
+make go-update VERSION=1.28.0   # new image, go.mod files, go fix over the lessons, make check
+```
+
+`go fix` rewrites lesson code to the forms of that release. A lesson keeps an
+older form when it is the lesson's subject or when the code is bad on purpose;
+`internal/lessonfix/keep.json` lists these lessons with the reason. Code uses
+a newer form only after the lesson that introduces it. After an update, read
+the release notes for lessons worth adding.
+
 ### Layout
 
 - `_content/`: the course, one directory per chapter and lesson. The `_`
@@ -101,6 +116,7 @@ with its solution.
 - `internal/practice`: runs or checks a lesson and records progress, for every front end.
 - `internal/server`: the local web UI and its JSON API.
 - `internal/tutor`: the MCP server for AI assistants.
+- `internal/lessonfix`, `tools/lessonfix`: `go fix` over the lessons.
 - `tools/importtour`: imports A Tour of Go and applies `overlay/`, the
   course's additions to it.
 

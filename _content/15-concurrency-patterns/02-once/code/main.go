@@ -20,7 +20,7 @@ var limits = sync.OnceValues(func() (map[string]int, error) {
 
 	m := map[string]int{}
 
-	for _, field := range strings.Fields(rawLimits) {
+	for field := range strings.FieldsSeq(rawLimits) {
 		key, value, ok := strings.Cut(field, "=")
 		if !ok {
 			return nil, fmt.Errorf("limit %q has no '='", field)

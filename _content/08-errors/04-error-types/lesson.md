@@ -15,7 +15,17 @@ The standard library does the same: `*fs.PathError` holds the operation, the pat
 
 Give `Error` a pointer receiver and return a pointer, `&StatusError{...}`. Then only `*StatusError` is an error, and callers have exactly one type to look for. With a value receiver both `StatusError` and `*StatusError` satisfy `error`, and a check for one of them misses the other.
 
-To find an error of a given type anywhere in the chain, use `errors.As`:
+To find an error of a given type anywhere in the chain, use `errors.AsType`:
+
+```go
+if se, ok := errors.AsType[*StatusError](err); ok {
+	fmt.Println("status", se.Status)
+}
+```
+
+`errors.AsType` follows the chain like `errors.Is`. It returns the first error in the chain that has the type in the brackets, and whether it found one.
+
+`errors.AsType` came with Go 1.26. Code written before that uses `errors.As`, and you will meet it often:
 
 ```go
 var se *StatusError
@@ -24,11 +34,9 @@ if errors.As(err, &se) {
 }
 ```
 
-`errors.As` follows the chain like `errors.Is`. When it finds an error that can be stored in `se`, it stores it there and returns true. The second argument is a pointer to your variable: `&se`, a `**StatusError` here. `go vet` catches the common mistake of passing `se` instead of `&se`.
+When `errors.As` finds an error that can be stored in `se`, it stores it there and returns true. The second argument is a pointer to your variable: `&se`, a `**StatusError` here. `go vet` catches the common mistake of passing `se` instead of `&se`.
 
-Go 1.26 adds a generic form that returns the match: `se, ok := errors.AsType[*StatusError](err)`. This course targets Go 1.25, so the code here uses `errors.As`.
-
-If your error type has an underlying cause, add an `Unwrap() error` method that returns it. Then `errors.Is` and `errors.As` can look past your error to the cause.
+If your error type has an underlying cause, add an `Unwrap() error` method that returns it. Then `errors.Is`, `errors.AsType` and `errors.As` can look past your error to the cause.
 
 One trap: a function whose result type is `error` must return a literal `nil` when it succeeds. If it returns a `*StatusError` variable that happens to be nil, the caller gets a non-nil `error` that holds a nil pointer, and `err != nil` is true. The Go FAQ explains why.
 

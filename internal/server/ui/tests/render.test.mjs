@@ -49,6 +49,6 @@ test('playground text puts main.go first and leaves tests and solutions out', ()
     { name: 'main_test.go', content: 'package main' },
     { name: 'pic/pic.go', content: 'package pic\n' },
     { name: 'solution/main.go', content: 'package main // answer\n' },
-  ]);
+  ], 'module lesson\n\ngo 1.25\n');
   assert.equal(text, 'package main\n\nfunc main() {}\n\n-- go.mod --\nmodule lesson\n\ngo 1.25\n\n-- pic/pic.go --\npackage pic\n');
 });

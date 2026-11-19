@@ -12,8 +12,8 @@ import (
 func TestFieldsAreUnexported(t *testing.T) {
 	typ := reflect.TypeFor[Temperature]()
 
-	for i := range typ.NumField() {
-		if f := typ.Field(i); f.IsExported() {
+	for f := range typ.Fields() {
+		if f.IsExported() {
 			t.Errorf("Temperature has the exported field %s. Code in other packages could write "+
 				"Temperature{%s: -500} and skip the checks in NewCelsius; make the field unexported.", f.Name, f.Name)
 		}
