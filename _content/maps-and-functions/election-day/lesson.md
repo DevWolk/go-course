@@ -1,5 +1,12 @@
 This exercise uses [Pointers](#/pointers-and-structs/pointers) and [Pointers to structs](#/pointers-and-structs/pointers-to-structs), with maps and slices.
 
+`new` makes a pointer to a new variable that has no name. `new(int)` points to an `int` that holds 0, and since Go 1.26 `new` also takes a value: `new(10)` points to an `int` that holds 10. Code written before Go 1.26 declares a variable and takes its address:
+
+```go
+v := 10
+p := &v // the same as p := new(10)
+```
+
 A local school near you has a very active students' association.
 The students' association is managed by a president and once every 2 years,
 elections are run to elect a new president.

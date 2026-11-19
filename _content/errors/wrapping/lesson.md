@@ -12,7 +12,7 @@ The `%w` verb prints the error like `%v`, and also keeps the original error insi
 app.conf line 2: retries: strconv.Atoi: parsing "ten": invalid syntax
 ```
 
-Because the cause is still in the chain, code higher up can ask about it with `errors.Is` and `errors.As`, which the next two lessons cover. With `%v` instead of `%w`, only the text is copied and the chain ends there.
+Because the cause is still in the chain, code higher up can ask about it with `errors.Is` and `errors.AsType`, which [Sentinel errors and errors.Is](#/errors/sentinel-errors) and [Error types and errors.AsType](#/errors/error-types) cover. With `%v` instead of `%w`, only the text is copied and the chain ends there.
 
 When you add context:
 

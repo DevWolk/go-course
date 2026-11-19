@@ -2,6 +2,7 @@ package main
 
 import (
 	"slices"
+	"strconv"
 	"testing"
 )
 
@@ -125,4 +126,16 @@ func TestSorted(t *testing.T) {
 			t.Error("changing the slice from Sorted changed the set; Sorted must return a new slice")
 		}
 	})
+}
+
+func TestMap(t *testing.T) {
+	lengths := New("run", "bike", "swim").Map(func(tag string) int { return len(tag) })
+	if lengths == nil || lengths.Len() != 2 || !lengths.Has(3) || !lengths.Has(4) {
+		t.Errorf(`New("run", "bike", "swim").Map(len) should hold 3 and 4, one copy each`)
+	}
+
+	var empty Set[int]
+	if got := empty.Map(strconv.Itoa); got == nil || got.Len() != 0 {
+		t.Errorf("Map on the zero Set should return an empty set")
+	}
 }

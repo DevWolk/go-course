@@ -22,7 +22,7 @@ if err := dec.Decode(new(any)); !errors.Is(err, io.EOF) {
 }
 ```
 
-`http.MaxBytesReader` returns an error of type `*http.MaxBytesError` once the body goes past the limit, and asks the server to close the connection after the response. The decoder returns that error as it is, so `errors.As` finds it and the handler can answer 413 instead of 400.
+`http.MaxBytesReader` returns an error of type `*http.MaxBytesError` once the body goes past the limit, and asks the server to close the connection after the response. The decoder returns that error as it is, so `errors.AsType` finds it and the handler can answer 413 instead of 400.
 
 `DisallowUnknownFields` makes `Decode` fail with `json: unknown field "priorty"`.
 

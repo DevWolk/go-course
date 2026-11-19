@@ -43,6 +43,17 @@ func (s *Set[T]) Len() int {
 	return len(s.items)
 }
 
+// Map returns a new set holding f(v) for every value v of s. It is a generic
+// method: U is its own type parameter.
+func (s *Set[T]) Map[U comparable](f func(T) U) *Set[U] {
+	out := New[U]()
+	for v := range s.items {
+		out.Add(f(v))
+	}
+
+	return out
+}
+
 // Sorted returns the values of s in ascending order, in a new slice.
 // It is a function, not a method: a method of Set[T] cannot require more of
 // T than comparable.
@@ -61,6 +72,7 @@ func main() {
 	tags := New("run", "bike", "run", "swim")
 	fmt.Println(tags.Len(), tags.Has("bike"), tags.Has("row"))
 	fmt.Println(Sorted(tags))
+	fmt.Println(Sorted(tags.Map(func(tag string) int { return len(tag) })))
 
 	// No arguments, so T cannot be inferred: write it.
 	empty := New[int]()

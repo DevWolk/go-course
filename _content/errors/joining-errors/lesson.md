@@ -6,8 +6,8 @@ err := errors.Join(errName, errEmail)
 
 - `nil` arguments are dropped. If every argument is `nil`, the result is `nil`, so you can collect errors without checking each one and join them at the end.
 - The message has one line per joined error.
-- `errors.Is` and `errors.As` search every joined error: `errors.Is(err, ErrMissing)` is true if any of them matches.
-- A joined error has an `Unwrap() []error` method. `errors.Unwrap` only follows `Unwrap() error`, so it returns `nil` for a joined error. Use `errors.Is` and `errors.As` instead.
+- `errors.Is` and `errors.AsType` search every joined error: `errors.Is(err, ErrMissing)` is true if any of them matches.
+- A joined error has an `Unwrap() []error` method. `errors.Unwrap` only follows `Unwrap() error`, so it returns `nil` for a joined error. Use `errors.Is` and `errors.AsType` instead.
 
 The usual shape collects errors in a slice:
 

@@ -57,7 +57,7 @@ func TestCreate(t *testing.T) {
 		},
 		{
 			name: "too large", body: `{"title": "` + strings.Repeat("x", 2*maxBody) + `"}`, wantStatus: http.StatusRequestEntityTooLarge,
-			hint: "wrap r.Body with http.MaxBytesReader(w, r.Body, maxBody), then find *http.MaxBytesError with errors.As",
+			hint: "wrap r.Body with http.MaxBytesReader(w, r.Body, maxBody), then find *http.MaxBytesError with errors.AsType",
 		},
 		{
 			name: "blank title", body: `{"title": "  "}`, wantStatus: http.StatusUnprocessableEntity,
