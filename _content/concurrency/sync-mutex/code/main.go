@@ -30,7 +30,7 @@ func (c *SafeCounter) Value(key string) int {
 
 func main() {
 	c := SafeCounter{v: make(map[string]int)}
-	for i := 0; i < 1000; i++ {
+	for range 1000 {
 		go c.Inc("somekey")
 	}
 

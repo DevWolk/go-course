@@ -49,7 +49,7 @@ import: up
 # Rewrite lesson code to the forms of the Go release in .go-version. Lessons
 # in internal/lessonfix/keep.json keep their older form on purpose.
 lessonfix: up
-	$(GO) run ./tools/lessonfix -content _content
+	$(GO) run ./tools/lessonfix -content _content -overlay tools/importcourse/overlay
 
 # make go-update VERSION=1.28.0 moves the course to another Go release.
 # Afterwards read the release notes for lessons worth adding.

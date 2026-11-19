@@ -1,14 +1,10 @@
 {
-  "welcome/*": "A Tour of Go lessons are modernized through the import overlay when the course is regrouped (issue 4)",
-  "basics/*": "A Tour of Go lessons are modernized through the import overlay when the course is regrouped (issue 4)",
-  "flowcontrol/*": "A Tour of Go lessons are modernized through the import overlay when the course is regrouped (issue 4)",
-  "moretypes/*": "A Tour of Go lessons are modernized through the import overlay when the course is regrouped (issue 4)",
-  "methods/*": "A Tour of Go lessons are modernized through the import overlay when the course is regrouped (issue 4)",
-  "generics/*": "A Tour of Go lessons are modernized through the import overlay when the course is regrouped (issue 4)",
-  "concurrency/*": "A Tour of Go lessons are modernized through the import overlay when the course is regrouped (issue 4)",
   "flowcontrol/for": "the three-clause for loop is the subject of the lesson",
-  "methods/the-empty-interface": "the spelling interface{} is the subject of the lesson",
+  "flowcontrol/range-over-integers": "shows the three-part loop next to range over an integer on purpose",
+  "arrays-and-slices/slices-of-slices": "range over a slice is introduced in Range, later in the same chapter",
+  "maps-and-functions/exercise-maps": "strings.FieldsSeq returns an iterator, introduced in the Iterators chapter",
+  "interfaces/the-empty-interface": "the spelling interface{} is the subject of the lesson",
   "concurrency-patterns/waitgroup": "shows Add and Done next to wg.Go on purpose, as code written before Go 1.25",
-  "building/go-vet": "the task is to repair an errors.As call that go vet reports",
-  "testing/benchmarks": "the += concatenation is the slow case the benchmark measures against strings.Builder"
+  "testing/benchmarks": "the += concatenation is the slow case the benchmark measures against strings.Builder",
+  "building/go-vet": "the task is to repair an errors.As call that go vet reports"
 }

@@ -2,15 +2,14 @@
   "title": "Go, interactively",
   "parts": [
     {
-      "title": "A Tour of Go",
+      "title": "Language basics",
       "chapters": [
         {
           "slug": "welcome",
           "title": "Welcome!",
           "lessons": [
             {"slug": "hello", "from": ["tour:welcome/hello"]},
-            {"slug": "go-local", "from": ["tour:welcome/go-local"]},
-            {"slug": "congratulations", "from": ["tour:welcome/congratulations"]}
+            {"slug": "go-local", "from": ["tour:welcome/go-local"]}
           ]
         },
         {
@@ -32,8 +31,7 @@
             {"slug": "type-conversions", "from": ["tour:basics/type-conversions"]},
             {"slug": "type-inference", "from": ["tour:basics/type-inference"]},
             {"slug": "constants", "from": ["tour:basics/constants"]},
-            {"slug": "numeric-constants", "from": ["tour:basics/numeric-constants"]},
-            {"slug": "congratulations", "from": ["tour:basics/congratulations"]}
+            {"slug": "numeric-constants", "from": ["tour:basics/numeric-constants"]}
           ]
         },
         {
@@ -42,6 +40,7 @@
           "lessons": [
             {"slug": "for", "from": ["tour:flowcontrol/for"]},
             {"slug": "for-continued", "from": ["tour:flowcontrol/for-continued"]},
+            "range-over-integers",
             {"slug": "for-is-go-s-while", "from": ["tour:flowcontrol/for-is-go-s-while"]},
             {"slug": "forever", "from": ["tour:flowcontrol/forever"]},
             {"slug": "if", "from": ["tour:flowcontrol/if"]},
@@ -52,19 +51,24 @@
             {"slug": "switch-evaluation-order", "from": ["tour:flowcontrol/switch-evaluation-order"]},
             {"slug": "switch-with-no-condition", "from": ["tour:flowcontrol/switch-with-no-condition"]},
             {"slug": "defer", "from": ["tour:flowcontrol/defer"]},
-            {"slug": "stacking-defers", "from": ["tour:flowcontrol/stacking-defers"]},
-            {"slug": "congratulations", "from": ["tour:flowcontrol/congratulations"]}
+            {"slug": "stacking-defers", "from": ["tour:flowcontrol/stacking-defers"]}
           ]
         },
         {
-          "slug": "moretypes",
-          "title": "More types: structs, slices, and maps",
+          "slug": "pointers-and-structs",
+          "title": "Pointers and structs",
           "lessons": [
             {"slug": "pointers", "from": ["tour:moretypes/pointers"]},
             {"slug": "structs", "from": ["tour:moretypes/structs"]},
             {"slug": "struct-fields", "from": ["tour:moretypes/struct-fields"]},
             {"slug": "pointers-to-structs", "from": ["tour:moretypes/pointers-to-structs"]},
-            {"slug": "struct-literals", "from": ["tour:moretypes/struct-literals"]},
+            {"slug": "struct-literals", "from": ["tour:moretypes/struct-literals"]}
+          ]
+        },
+        {
+          "slug": "arrays-and-slices",
+          "title": "Arrays and slices",
+          "lessons": [
             {"slug": "arrays", "from": ["tour:moretypes/arrays"]},
             {"slug": "slices", "from": ["tour:moretypes/slices"]},
             {"slug": "slices-are-like-references-to-arrays", "from": ["tour:moretypes/slices-are-like-references-to-arrays"]},
@@ -77,7 +81,13 @@
             {"slug": "appending-to-a-slice", "from": ["tour:moretypes/appending-to-a-slice"]},
             {"slug": "range", "from": ["tour:moretypes/range"]},
             {"slug": "range-continued", "from": ["tour:moretypes/range-continued"]},
-            {"slug": "exercise-slices", "from": ["tour:moretypes/exercise-slices"]},
+            {"slug": "exercise-slices", "from": ["tour:moretypes/exercise-slices"]}
+          ]
+        },
+        {
+          "slug": "maps-and-functions",
+          "title": "Maps and function values",
+          "lessons": [
             {"slug": "maps", "from": ["tour:moretypes/maps"]},
             {"slug": "map-literals", "from": ["tour:moretypes/map-literals"]},
             {"slug": "map-literals-continued", "from": ["tour:moretypes/map-literals-continued"]},
@@ -85,13 +95,12 @@
             {"slug": "exercise-maps", "from": ["tour:moretypes/exercise-maps"]},
             {"slug": "function-values", "from": ["tour:moretypes/function-values"]},
             {"slug": "function-closures", "from": ["tour:moretypes/function-closures"]},
-            {"slug": "exercise-fibonacci-closure", "from": ["tour:moretypes/exercise-fibonacci-closure"]},
-            {"slug": "congratulations", "from": ["tour:moretypes/congratulations"]}
+            {"slug": "exercise-fibonacci-closure", "from": ["tour:moretypes/exercise-fibonacci-closure"]}
           ]
         },
         {
           "slug": "methods",
-          "title": "Methods and interfaces",
+          "title": "Methods",
           "lessons": [
             {"slug": "methods", "from": ["tour:methods/methods"]},
             {"slug": "methods-are-functions", "from": ["tour:methods/methods-are-functions"]},
@@ -100,7 +109,13 @@
             {"slug": "pointers-and-functions", "from": ["tour:methods/pointers-and-functions"]},
             {"slug": "methods-and-pointer-indirection", "from": ["tour:methods/methods-and-pointer-indirection"]},
             {"slug": "methods-and-pointer-indirection-2", "from": ["tour:methods/methods-and-pointer-indirection-2"]},
-            {"slug": "choosing-a-value-or-pointer-receiver", "from": ["tour:methods/choosing-a-value-or-pointer-receiver"]},
+            {"slug": "choosing-a-value-or-pointer-receiver", "from": ["tour:methods/choosing-a-value-or-pointer-receiver"]}
+          ]
+        },
+        {
+          "slug": "interfaces",
+          "title": "Interfaces",
+          "lessons": [
             {"slug": "interfaces", "from": ["tour:methods/interfaces"]},
             {"slug": "interfaces-are-implemented-implicitly", "from": ["tour:methods/interfaces-are-implemented-implicitly"]},
             {"slug": "interface-values", "from": ["tour:methods/interface-values"]},
@@ -108,7 +123,13 @@
             {"slug": "nil-interface-values", "from": ["tour:methods/nil-interface-values"]},
             {"slug": "the-empty-interface", "from": ["tour:methods/the-empty-interface"]},
             {"slug": "type-assertions", "from": ["tour:methods/type-assertions"]},
-            {"slug": "type-switches", "from": ["tour:methods/type-switches"]},
+            {"slug": "type-switches", "from": ["tour:methods/type-switches"]}
+          ]
+        },
+        {
+          "slug": "common-interfaces",
+          "title": "Common interfaces",
+          "lessons": [
             {"slug": "stringers", "from": ["tour:methods/stringers"]},
             {"slug": "exercise-stringers", "from": ["tour:methods/exercise-stringers"]},
             {"slug": "errors", "from": ["tour:methods/errors"]},
@@ -117,17 +138,23 @@
             {"slug": "exercise-readers", "from": ["tour:methods/exercise-readers"]},
             {"slug": "exercise-rot13reader", "from": ["tour:methods/exercise-rot13reader"]},
             {"slug": "images", "from": ["tour:methods/images"]},
-            {"slug": "exercise-images", "from": ["tour:methods/exercise-images"]},
-            {"slug": "congratulations", "from": ["tour:methods/congratulations"]}
+            {"slug": "exercise-images", "from": ["tour:methods/exercise-images"]}
           ]
         },
         {
           "slug": "generics",
           "title": "Generics",
+          "summary": "Write generic functions and types, choose constraints, use the cmp package, and decide when an interface or a concrete type is the better choice.",
           "lessons": [
             {"slug": "type-parameters", "from": ["tour:generics/type-parameters"]},
             {"slug": "generic-types", "from": ["tour:generics/generic-types"]},
-            {"slug": "congratulations", "from": ["tour:generics/congratulations"]}
+            "type-inference",
+            "constraints",
+            "cmp-ordered",
+            "generic-set",
+            "lru-cache",
+            "map-reduce-groupby",
+            "when-not-to-use"
           ]
         },
         {
@@ -150,7 +177,7 @@
       ]
     },
     {
-      "title": "Beyond the Tour",
+      "title": "The language in depth",
       "chapters": [
         {
           "slug": "errors",
@@ -182,35 +209,6 @@
           ]
         },
         {
-          "slug": "testing",
-          "title": "Testing",
-          "summary": "Write tests with the testing package: table-driven tests, helpers, cleanup, test doubles, examples, fuzz tests and benchmarks.",
-          "lessons": [
-            "first-test",
-            "table-tests",
-            "helpers",
-            "setup-and-cleanup",
-            "test-doubles",
-            "examples",
-            "fuzzing",
-            "benchmarks"
-          ]
-        },
-        {
-          "slug": "context",
-          "title": "Context",
-          "summary": "Stop work that nobody waits for: cancel it, give it a deadline, keep the work that must finish, and carry request-scoped values across API boundaries.",
-          "lessons": [
-            "cancellation",
-            "honour-cancellation",
-            "deadlines",
-            "first-result",
-            "work-that-must-finish",
-            "context-values",
-            "context-in-apis"
-          ]
-        },
-        {
           "slug": "iterators",
           "title": "Iterators",
           "summary": "Range over integers and functions, write iterators for your own types, use the iterator functions in slices and maps, and pull values one at a time with iter.Pull.",
@@ -226,22 +224,60 @@
           ]
         },
         {
-          "slug": "generics-in-depth",
-          "title": "Generics in depth",
-          "summary": "Write generic functions and types, choose constraints, use the cmp package, and decide when an interface or a concrete type is the better choice.",
+          "slug": "context",
+          "title": "Context",
+          "summary": "Stop work that nobody waits for: cancel it, give it a deadline, keep the work that must finish, and carry request-scoped values across API boundaries.",
           "lessons": [
-            "type-inference",
-            "constraints",
-            "cmp-ordered",
-            "generic-set",
-            "lru-cache",
-            "map-reduce-groupby",
-            "when-not-to-use"
+            "cancellation",
+            "honour-cancellation",
+            "deadlines",
+            "first-result",
+            "work-that-must-finish",
+            "context-values",
+            "context-in-apis"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Testing",
+      "chapters": [
+        {
+          "slug": "testing",
+          "title": "Testing",
+          "summary": "Write tests with the testing package: table-driven tests, helpers, cleanup, test doubles, examples, fuzz tests and benchmarks.",
+          "lessons": [
+            "first-test",
+            "table-tests",
+            "helpers",
+            "setup-and-cleanup",
+            "test-doubles",
+            "examples",
+            "fuzzing",
+            "benchmarks"
           ]
         },
         {
+          "slug": "test-first",
+          "title": "Test first",
+          "summary": "Design code in small red, green, refactor cycles: write a failing test, make it pass with the simplest code, then clean up while the tests stay green.",
+          "lessons": [
+            "red-green-refactor",
+            "inject-the-writer",
+            "spies",
+            "growing-an-api",
+            "racing-servers",
+            "properties"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "The standard library and programs",
+      "chapters": [
+        {
           "slug": "io",
-          "title": "I/O composition",
+          "title": "Files and I/O",
           "summary": "Use io.Reader and io.Writer correctly, combine them with the io, bufio and bytes packages, read binary formats, and work with file systems through io/fs and os.Root.",
           "lessons": [
             "readers-and-writers",
@@ -270,7 +306,7 @@
         },
         {
           "slug": "http",
-          "title": "HTTP",
+          "title": "Networking and HTTP",
           "summary": "Write HTTP servers and clients with net/http: handlers, routing, JSON, middleware, tests with httptest, client timeouts and graceful shutdown.",
           "lessons": [
             "handlers",
@@ -296,7 +332,12 @@
             "gofmt",
             "go-generate"
           ]
-        },
+        }
+      ]
+    },
+    {
+      "title": "Practice",
+      "chapters": [
         {
           "slug": "practice",
           "title": "Practice",
@@ -312,20 +353,12 @@
             "parallel-letter-frequency",
             "bank-account"
           ]
-        },
-        {
-          "slug": "test-first",
-          "title": "Test first",
-          "summary": "Design code in small red, green, refactor cycles: write a failing test, make it pass with the simplest code, then clean up while the tests stay green.",
-          "lessons": [
-            "red-green-refactor",
-            "inject-the-writer",
-            "spies",
-            "growing-an-api",
-            "racing-servers",
-            "properties"
-          ]
-        },
+        }
+      ]
+    },
+    {
+      "title": "Case study",
+      "chapters": [
         {
           "slug": "case-study",
           "title": "Case study: garminctl",

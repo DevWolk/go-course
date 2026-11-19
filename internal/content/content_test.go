@@ -1,6 +1,7 @@
 package content_test
 
 import (
+	"regexp"
 	"strings"
 	"testing"
 	"testing/fstest"
@@ -31,6 +32,35 @@ func TestShippedCourseLoads(t *testing.T) {
 		if len(l.Sources) == 0 && strings.HasPrefix(l.ID, "basics/") {
 			t.Errorf("%s: imported Tour lesson has no source link", l.ID)
 		}
+	}
+}
+
+var lessonLink = regexp.MustCompile(`\]\(#/([^)]*)\)`)
+
+// TestShippedLinksBetweenLessonsResolve checks every "#/chapter/lesson" link
+// in lesson text, so moving a lesson cannot leave a link behind.
+func TestShippedLinksBetweenLessonsResolve(t *testing.T) {
+	t.Parallel()
+
+	c, err := content.Load(course.Content())
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	links := 0
+
+	for _, l := range c.Lessons() {
+		for _, m := range lessonLink.FindAllStringSubmatch(l.Body, -1) {
+			links++
+
+			if _, ok := c.Lesson(m[1]); !ok {
+				t.Errorf("%s links to #/%s, which is not a lesson", l.ID, m[1])
+			}
+		}
+	}
+
+	if links == 0 {
+		t.Fatal("found no links between lessons; the pattern may be wrong")
 	}
 }
 

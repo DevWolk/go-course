@@ -5,7 +5,7 @@ import "fmt"
 func main() {
 	fmt.Println("counting")
 
-	for i := 0; i < 10; i++ {
+	for i := range 10 {
 		defer fmt.Println(i)
 	}
 
