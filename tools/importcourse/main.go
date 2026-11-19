@@ -18,6 +18,7 @@ import (
 	"io/fs"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 
 	"github.com/DevWolk/go-course/internal/content"
@@ -98,7 +99,7 @@ func run(cfg config) error {
 				switch kind, _, _ := strings.Cut(l.From[0], ":"); kind {
 				case "tour":
 					tour = append(tour, im)
-				case "gobyexample", "exercism":
+				case "gobyexample", "exercism", "lgwt":
 					other = append(other, im)
 				default:
 					return fmt.Errorf("%s: unknown source %q", im.id, l.From[0])
@@ -112,7 +113,12 @@ func run(cfg config) error {
 		return err
 	}
 
-	if err := importOther(cfg, other); err != nil {
+	books, err := lgwtLessons(cfg.out, lay)
+	if err != nil {
+		return err
+	}
+
+	if err := importOther(cfg, other, books); err != nil {
 		return err
 	}
 
@@ -273,26 +279,51 @@ func readFile(name string) ([]byte, error) {
 // Exercism exercise. With an exercise the lesson is that exercise, and the
 // examples are its explanation; without one, the lesson's program runs the
 // examples.
-func importOther(cfg config, lessons []imported) error {
-	if len(lessons) == 0 {
-		return nil
-	}
-
-	gbeRoot, exRoot := filepath.Join(cfg.src, "gobyexample"), filepath.Join(cfg.src, "exercism")
-
-	names, err := gbeNames(gbeRoot)
-	if err != nil {
-		return err
-	}
-
-	track, err := readTrack(exRoot)
-	if err != nil {
-		return err
-	}
+func importOther(cfg config, lessons []imported, books map[string]string) error {
+	up := upstream{lgwtLessons: books}
 
 	for _, l := range lessons {
-		if err := importLesson(cfg, l, names, track); err != nil {
+		if err := up.load(cfg, l.from); err != nil {
+			return err
+		}
+
+		if err := importLesson(cfg, l, up); err != nil {
 			return fmt.Errorf("%s: %w", l.id, err)
+		}
+	}
+
+	return nil
+}
+
+// upstream holds what the importers read once: the Go by Example names, the
+// Exercism track and the course lessons that teach Learn Go with Tests
+// chapters.
+type upstream struct {
+	names       map[string]string
+	track       *trackConfig
+	lgwtLessons map[string]string
+}
+
+// load reads what the sources in from need and has not been read yet.
+func (u *upstream) load(cfg config, from []string) error {
+	for _, f := range from {
+		kind, _, _ := strings.Cut(f, ":")
+
+		switch {
+		case kind == "gobyexample" && u.names == nil:
+			names, err := gbeNames(filepath.Join(cfg.src, "gobyexample"))
+			if err != nil {
+				return err
+			}
+
+			u.names = names
+		case kind == "exercism" && u.track == nil:
+			track, err := readTrack(filepath.Join(cfg.src, "exercism"))
+			if err != nil {
+				return err
+			}
+
+			u.track = track
 		}
 	}
 
@@ -303,9 +334,10 @@ func importOther(cfg config, lessons []imported) error {
 type lessonParts struct {
 	examples []*gbeExample
 	exercise *exercise
+	chapters []*lgwtChapter
 }
 
-func loadParts(cfg config, from []string, names map[string]string, track *trackConfig) (lessonParts, error) {
+func loadParts(cfg config, from []string, up upstream) (lessonParts, error) {
 	var p lessonParts
 
 	for _, f := range from {
@@ -313,7 +345,7 @@ func loadParts(cfg config, from []string, names map[string]string, track *trackC
 
 		switch kind {
 		case "gobyexample":
-			e, err := loadExample(filepath.Join(cfg.src, "gobyexample"), names, key)
+			e, err := loadExample(filepath.Join(cfg.src, "gobyexample"), up.names, key)
 			if err != nil {
 				return p, err
 			}
@@ -324,15 +356,26 @@ func loadParts(cfg config, from []string, names map[string]string, track *trackC
 				return p, errors.New("a lesson takes one Exercism exercise")
 			}
 
-			e, err := loadExercise(filepath.Join(cfg.src, "exercism"), track, key)
+			e, err := loadExercise(filepath.Join(cfg.src, "exercism"), up.track, key)
 			if err != nil {
 				return p, err
 			}
 
 			p.exercise = e
+		case "lgwt":
+			c, err := loadChapter(filepath.Join(cfg.src, "learn-go-with-tests"), key, cfg.commits["learn-go-with-tests"], up.lgwtLessons)
+			if err != nil {
+				return p, err
+			}
+
+			p.chapters = append(p.chapters, c)
 		default:
-			return p, fmt.Errorf("%q cannot be combined with Go by Example or Exercism", f)
+			return p, fmt.Errorf("%q cannot be combined with Go by Example, Exercism or Learn Go with Tests", f)
 		}
+	}
+
+	if slices.ContainsFunc(p.chapters, (*lgwtChapter).hasCode) && (p.exercise != nil || len(p.examples) > 0) {
+		return p, errors.New("a Learn Go with Tests exercise is a lesson of its own")
 	}
 
 	return p, nil
@@ -362,31 +405,55 @@ func (p lessonParts) text(intro string) (string, error) {
 			return "", err
 		}
 
-		b.WriteString(t)
+		b.WriteString(t + "\n")
+	}
+
+	for _, c := range p.chapters {
+		level := 0
+
+		if len(p.examples) > 0 || p.exercise != nil {
+			b.WriteString("## " + c.title + "\n\n")
+
+			level = 1
+		}
+
+		t, err := c.text(level)
+		if err != nil {
+			return "", err
+		}
+
+		b.WriteString(t + "\n\n")
 	}
 
 	return strings.TrimSpace(b.String()) + "\n", nil
 }
 
 // code is the lesson's code and solution: the exercise's when there is one,
-// otherwise the examples' programs.
+// otherwise the examples' programs. A text lesson has none.
 func (p lessonParts) code() (code, solution map[string][]byte, err error) {
+	if i := slices.IndexFunc(p.chapters, (*lgwtChapter).hasCode); i >= 0 {
+		return p.chapters[i].code()
+	}
+
 	switch {
 	case p.exercise != nil:
 		return p.exercise.code()
 	case len(p.examples) == 1:
 		return map[string][]byte{"main.go": p.examples[0].source}, nil, nil
-	default:
+	case len(p.examples) > 1:
 		code, err := mergePrograms(p.examples)
 
 		return code, nil, err
+	default:
+		return nil, nil, nil
 	}
 }
 
 func (p lessonParts) meta(commits map[string]string) lessonJSON {
-	m := lessonJSON{Kind: "example"}
+	m := lessonJSON{Kind: "text"}
 
 	for _, e := range p.examples {
+		m.Kind = "example"
 		m.Sources = append(m.Sources, e.sourceLink(commits["gobyexample"]))
 	}
 
@@ -395,17 +462,28 @@ func (p lessonParts) meta(commits map[string]string) lessonJSON {
 		m.Sources = append(m.Sources, p.exercise.source(commits["exercism"]))
 	}
 
-	if len(p.examples) > 0 {
+	for _, c := range p.chapters {
+		if c.hasCode() {
+			m.Kind = "exercise"
+		}
+
+		m.Sources = append(m.Sources, c.source())
+	}
+
+	switch {
+	case len(p.examples) > 0:
 		m.Title = p.examples[0].name
-	} else {
+	case p.exercise != nil:
 		m.Title = p.exercise.name
+	default:
+		m.Title = p.chapters[0].title
 	}
 
 	return m
 }
 
-func importLesson(cfg config, l imported, names map[string]string, track *trackConfig) error {
-	p, err := loadParts(cfg, l.from, names, track)
+func importLesson(cfg config, l imported, up upstream) error {
+	p, err := loadParts(cfg, l.from, up)
 	if err != nil {
 		return err
 	}

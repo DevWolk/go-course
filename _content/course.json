@@ -291,9 +291,12 @@
             "helpers",
             "setup-and-cleanup",
             "test-doubles",
+            {"slug": "synctest", "from": ["lgwt:revisiting-time-with-synctest:synctest/v5"]},
+            {"slug": "working-without-mocks", "from": ["lgwt:working-without-mocks"]},
             "examples",
             "fuzzing",
-            "benchmarks"
+            "benchmarks",
+            {"slug": "tdd-anti-patterns", "from": ["lgwt:anti-patterns"]}
           ]
         },
         {
@@ -306,7 +309,8 @@
             "spies",
             "growing-an-api",
             "racing-servers",
-            "properties"
+            "properties",
+            {"slug": "reflection", "from": ["lgwt:reflection:reflection/v10"]}
           ]
         }
       ]
@@ -371,7 +375,7 @@
             {"slug": "command-line", "from": ["gobyexample:command-line-arguments", "gobyexample:command-line-flags", "gobyexample:command-line-subcommands"]},
             {"slug": "environment-and-exit", "from": ["gobyexample:environment-variables", "gobyexample:exit"]},
             {"slug": "logging", "from": ["gobyexample:logging"]},
-            {"slug": "running-other-programs", "from": ["gobyexample:spawning-processes"]},
+            {"slug": "running-other-programs", "from": ["gobyexample:spawning-processes", "lgwt:os-exec"]},
             "build-constraints",
             "reading-constraints",
             "embedding-files",

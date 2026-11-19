@@ -5,6 +5,11 @@
       "license": "CC BY 3.0",
       "title": "Go by Example: Spawning Processes",
       "url": "https://github.com/mmcgrana/gobyexample/tree/294e50850147669c55a2beea9d98885ade54648b/examples/spawning-processes"
+    },
+    {
+      "license": "MIT",
+      "title": "Learn Go with Tests: OS Exec",
+      "url": "https://github.com/quii/learn-go-with-tests/blob/592e9f747e9e851af40eb0a5cb0ac4fe86ef18a6/os-exec.md"
     }
   ],
   "title": "Running other programs"

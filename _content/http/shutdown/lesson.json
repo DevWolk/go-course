@@ -40,6 +40,11 @@
       "title": "Go by Example: Context",
       "url": "https://gobyexample.com/context",
       "note": "a handler that stops when the request's context is done"
+    },
+    {
+      "title": "Learn Go with Tests: Build an application",
+      "url": "https://github.com/quii/learn-go-with-tests/blob/592e9f747e9e851af40eb0a5cb0ac4fe86ef18a6/app-intro.md",
+      "note": "a longer project: an HTTP server for a poker league, grown test first over six chapters"
     }
   ]
 }
