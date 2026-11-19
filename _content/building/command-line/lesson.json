@@ -1,0 +1,21 @@
+{
+  "kind": "example",
+  "sources": [
+    {
+      "license": "CC BY 3.0",
+      "title": "Go by Example: Command-Line Arguments",
+      "url": "https://github.com/mmcgrana/gobyexample/tree/294e50850147669c55a2beea9d98885ade54648b/examples/command-line-arguments"
+    },
+    {
+      "license": "CC BY 3.0",
+      "title": "Go by Example: Command-Line Flags",
+      "url": "https://github.com/mmcgrana/gobyexample/tree/294e50850147669c55a2beea9d98885ade54648b/examples/command-line-flags"
+    },
+    {
+      "license": "CC BY 3.0",
+      "title": "Go by Example: Command-Line Subcommands",
+      "url": "https://github.com/mmcgrana/gobyexample/tree/294e50850147669c55a2beea9d98885ade54648b/examples/command-line-subcommands"
+    }
+  ],
+  "title": "Command-line arguments, flags and subcommands"
+}

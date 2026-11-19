@@ -67,7 +67,8 @@ served page can read.
 | --- | --- | --- |
 | A Tour of Go: text, examples, helper packages | [golang/website](https://github.com/golang/website) `_content/tour`, [golang/tour](https://github.com/golang/tour) | BSD-3-Clause, [LICENSES](LICENSES) |
 | Tests for the Tour's exercises, course text, later chapters | this repository | MIT |
-| Practice: exercises, tests and their text | [Exercism Go track](https://github.com/exercism/go) | MIT, [LICENSES](LICENSES) |
+| Go by Example: text and programs of 34 examples | [Go by Example](https://github.com/mmcgrana/gobyexample) | CC BY 3.0, [LICENSES](LICENSES) |
+| Exercises, tests and their text | [Exercism Go track](https://github.com/exercism/go) | MIT, [LICENSES](LICENSES) |
 | Test first: adapted examples | [Learn Go with Tests](https://github.com/quii/learn-go-with-tests) | MIT, [LICENSES](LICENSES) |
 | Case study: adapted code | [garminctl](https://github.com/DevWolk/garminctl) v0.6.5 | MIT |
 | Editor | [CodeMirror 5](https://codemirror.net/5/) | MIT |

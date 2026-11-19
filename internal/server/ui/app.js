@@ -287,8 +287,11 @@ function linkList(title, links) {
     const a = document.createElement('a');
     a.href = link.url;
     a.textContent = link.title;
-    a.target = '_blank';
-    a.rel = 'noopener noreferrer';
+    // A link to another lesson ("#/chapter/lesson") stays in the course.
+    if (!link.url.startsWith('#/')) {
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+    }
     li.append(a);
     if (link.note) li.append(` — ${link.note}`);
     if (link.license) {

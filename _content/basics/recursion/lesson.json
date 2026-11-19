@@ -1,0 +1,11 @@
+{
+  "kind": "example",
+  "sources": [
+    {
+      "license": "CC BY 3.0",
+      "title": "Go by Example: Recursion",
+      "url": "https://github.com/mmcgrana/gobyexample/tree/294e50850147669c55a2beea9d98885ade54648b/examples/recursion"
+    }
+  ],
+  "title": "Recursion"
+}

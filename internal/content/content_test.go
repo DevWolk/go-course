@@ -50,11 +50,22 @@ func TestShippedLinksBetweenLessonsResolve(t *testing.T) {
 	links := 0
 
 	for _, l := range c.Lessons() {
+		targets := []string{}
 		for _, m := range lessonLink.FindAllStringSubmatch(l.Body, -1) {
+			targets = append(targets, m[1])
+		}
+
+		for _, r := range l.References {
+			if id, ok := strings.CutPrefix(r.URL, "#/"); ok {
+				targets = append(targets, id)
+			}
+		}
+
+		for _, id := range targets {
 			links++
 
-			if _, ok := c.Lesson(m[1]); !ok {
-				t.Errorf("%s links to #/%s, which is not a lesson", l.ID, m[1])
+			if _, ok := c.Lesson(id); !ok {
+				t.Errorf("%s links to #/%s, which is not a lesson", l.ID, id)
 			}
 		}
 	}
@@ -153,6 +164,10 @@ func TestLoadRejectsBrokenLessons(t *testing.T) {
 		},
 		"plain http link": {
 			files: map[string]string{fMeta: `{"title":"T","kind":"text","references":[{"title":"x","url":"http://example.com"}]}`, fBody: "x"},
+			want:  "https URL",
+		},
+		"lesson link as a source": {
+			files: map[string]string{fMeta: `{"title":"T","kind":"text","sources":[{"title":"x","url":"#/intro/first"}]}`, fBody: "x"},
 			want:  "https URL",
 		},
 		"retired expectation": {

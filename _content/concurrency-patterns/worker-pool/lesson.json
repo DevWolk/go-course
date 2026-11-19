@@ -38,8 +38,8 @@
       "url": "https://gobyexample.com/worker-pools"
     },
     {
-      "title": "Go by Example: Rate Limiting",
-      "url": "https://gobyexample.com/rate-limiting"
+      "title": "Tickers and rate limiting",
+      "url": "#/concurrency-patterns/tickers-and-rate-limiting"
     }
   ]
 }

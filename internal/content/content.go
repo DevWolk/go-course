@@ -451,7 +451,7 @@ func validate(dir string, l *Lesson) error {
 
 	for _, links := range [][]Link{l.Sources, l.RealCode, l.References} {
 		for _, k := range links {
-			if k.Title == "" || !strings.HasPrefix(k.URL, "https://") {
+			if k.Title == "" || !strings.HasPrefix(k.URL, "https://") && !isLessonLink(k, l.References) {
 				errs = append(errs, fmt.Errorf("link %q needs a title and an https URL", k.URL))
 			}
 		}
@@ -462,6 +462,12 @@ func validate(dir string, l *Lesson) error {
 	}
 
 	return nil
+}
+
+// isLessonLink reports whether k is a further-reading link to another lesson
+// of the course, "#/chapter/lesson".
+func isLessonLink(k Link, references []Link) bool {
+	return strings.HasPrefix(k.URL, "#/") && slices.Contains(references, k)
 }
 
 func validateKind(l *Lesson) []error {

@@ -6,5 +6,7 @@
   "interfaces/the-empty-interface": "the spelling interface{} is the subject of the lesson",
   "concurrency-patterns/waitgroup": "shows Add and Done next to wg.Go on purpose, as code written before Go 1.25",
   "testing/benchmarks": "the += concatenation is the slow case the benchmark measures against strings.Builder",
-  "building/go-vet": "the task is to repair an errors.As call that go vet reports"
+  "building/go-vet": "the task is to repair an errors.As call that go vet reports",
+  "methods/struct-embedding": "the text explains that a composite literal initializes the embedded struct explicitly",
+  "everyday/strings-and-runes": "the solution builds a string with +=; strings.Builder is introduced in a later lesson of this chapter"
 }

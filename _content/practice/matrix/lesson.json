@@ -42,8 +42,8 @@
       "url": "https://gobyexample.com/slices"
     },
     {
-      "title": "Go by Example: Number Parsing",
-      "url": "https://gobyexample.com/number-parsing"
+      "title": "String formatting and number parsing",
+      "url": "#/everyday/formatting-and-parsing"
     }
   ]
 }

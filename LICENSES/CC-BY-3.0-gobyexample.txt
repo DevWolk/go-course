@@ -1,0 +1,15 @@
+Go by Example
+
+The lessons built from Go by Example (https://gobyexample.com/,
+https://github.com/mmcgrana/gobyexample) use its text and programs, which are
+copyright Mark McGranaghan and licensed under a Creative Commons Attribution
+3.0 Unported License:
+
+    https://creativecommons.org/licenses/by/3.0/
+
+Changes: the prose and code of each example are laid out as lesson text; some
+lessons join several examples, whose main functions are renamed and run in
+order by a new main; a few lessons add a file that does what the example's
+shell session does (creating an input file, setting arguments, connecting a
+client). Each lesson names the examples it uses and links to them at the
+commit it was built from.
