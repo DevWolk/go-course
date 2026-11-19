@@ -1,0 +1,23 @@
+{
+  "website": {
+    "repo": "https://github.com/golang/website",
+    "commit": "0eef789c9f9a7cc074eab1b3fb2d96baea282546",
+    "paths": ["_content/tour"]
+  },
+  "tour": {
+    "repo": "https://github.com/golang/tour",
+    "commit": "11c9ad7eadf5e916a1137ad4dcc113f307f27874"
+  },
+  "gobyexample": {
+    "repo": "https://github.com/mmcgrana/gobyexample",
+    "commit": "294e50850147669c55a2beea9d98885ade54648b"
+  },
+  "exercism": {
+    "repo": "https://github.com/exercism/go",
+    "commit": "dafded5b8d89b1d289053efb9a7b2783a22a07b0"
+  },
+  "learn-go-with-tests": {
+    "repo": "https://github.com/quii/learn-go-with-tests",
+    "commit": "592e9f747e9e851af40eb0a5cb0ac4fe86ef18a6"
+  }
+}

@@ -1,5 +1,0 @@
-{
-  "title": "Context",
-  "summary": "Stop work that nobody waits for: cancel it, give it a deadline, keep the work that must finish, and carry request-scoped values across API boundaries.",
-  "part": "Beyond the Tour"
-}

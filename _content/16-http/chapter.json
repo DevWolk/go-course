@@ -1,5 +1,0 @@
-{
-  "title": "HTTP",
-  "summary": "Write HTTP servers and clients with net/http: handlers, routing, JSON, middleware, tests with httptest, client timeouts and graceful shutdown.",
-  "part": "Beyond the Tour"
-}

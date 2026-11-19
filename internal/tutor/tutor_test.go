@@ -20,13 +20,13 @@ func session(t *testing.T) (*mcp.ClientSession, *workspace.Store, *content.Cours
 	t.Helper()
 
 	c, err := content.Load(fstest.MapFS{
-		"course.json":                       {Data: []byte(`{"title":"Test course"}`)},
-		"01-intro/chapter.json":             {Data: []byte(`{"title":"Intro"}`)},
-		"01-intro/01-add/lesson.json":       {Data: []byte(`{"title":"Add","kind":"exercise"}`)},
-		"01-intro/01-add/lesson.md":         {Data: []byte("Write Add.\n")},
-		"01-intro/01-add/code/main.go":      {Data: []byte("package main\n\nfunc Add(a, b int) int { return 0 }\n\nfunc main() {}\n")},
-		"01-intro/01-add/code/main_test.go": {Data: []byte("package main\n\nimport \"testing\"\n\nfunc TestAdd(t *testing.T) {\n\tif got := Add(2, 3); got != 5 {\n\t\tt.Fatalf(\"Add(2, 3) = %d, want 5\", got)\n\t}\n}\n")},
-		"01-intro/01-add/solution/main.go":  {Data: []byte(solved)},
+		"course.json": {Data: []byte(`{"title":"Test course","parts":[{"title":"Part","chapters":[` +
+			`{"slug":"intro","title":"Intro","lessons":["add"]}]}]}`)},
+		"intro/add/lesson.json":       {Data: []byte(`{"title":"Add","kind":"exercise"}`)},
+		"intro/add/lesson.md":         {Data: []byte("Write Add.\n")},
+		"intro/add/code/main.go":      {Data: []byte("package main\n\nfunc Add(a, b int) int { return 0 }\n\nfunc main() {}\n")},
+		"intro/add/code/main_test.go": {Data: []byte("package main\n\nimport \"testing\"\n\nfunc TestAdd(t *testing.T) {\n\tif got := Add(2, 3); got != 5 {\n\t\tt.Fatalf(\"Add(2, 3) = %d, want 5\", got)\n\t}\n}\n")},
+		"intro/add/solution/main.go":  {Data: []byte(solved)},
 	})
 	if err != nil {
 		t.Fatal(err)

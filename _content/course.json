@@ -1,3 +1,346 @@
 {
-  "title": "Go, interactively"
+  "title": "Go, interactively",
+  "parts": [
+    {
+      "title": "A Tour of Go",
+      "chapters": [
+        {
+          "slug": "welcome",
+          "title": "Welcome!",
+          "lessons": [
+            {"slug": "hello", "from": ["tour:welcome/hello"]},
+            {"slug": "go-local", "from": ["tour:welcome/go-local"]},
+            {"slug": "congratulations", "from": ["tour:welcome/congratulations"]}
+          ]
+        },
+        {
+          "slug": "basics",
+          "title": "Packages, variables, and functions",
+          "lessons": [
+            {"slug": "packages", "from": ["tour:basics/packages"]},
+            {"slug": "imports", "from": ["tour:basics/imports"]},
+            {"slug": "exported-names", "from": ["tour:basics/exported-names"]},
+            {"slug": "functions", "from": ["tour:basics/functions"]},
+            {"slug": "functions-continued", "from": ["tour:basics/functions-continued"]},
+            {"slug": "multiple-results", "from": ["tour:basics/multiple-results"]},
+            {"slug": "named-return-values", "from": ["tour:basics/named-return-values"]},
+            {"slug": "variables", "from": ["tour:basics/variables"]},
+            {"slug": "variables-with-initializers", "from": ["tour:basics/variables-with-initializers"]},
+            {"slug": "short-variable-declarations", "from": ["tour:basics/short-variable-declarations"]},
+            {"slug": "basic-types", "from": ["tour:basics/basic-types"]},
+            {"slug": "zero-values", "from": ["tour:basics/zero-values"]},
+            {"slug": "type-conversions", "from": ["tour:basics/type-conversions"]},
+            {"slug": "type-inference", "from": ["tour:basics/type-inference"]},
+            {"slug": "constants", "from": ["tour:basics/constants"]},
+            {"slug": "numeric-constants", "from": ["tour:basics/numeric-constants"]},
+            {"slug": "congratulations", "from": ["tour:basics/congratulations"]}
+          ]
+        },
+        {
+          "slug": "flowcontrol",
+          "title": "Flow control statements: for, if, else, switch and defer",
+          "lessons": [
+            {"slug": "for", "from": ["tour:flowcontrol/for"]},
+            {"slug": "for-continued", "from": ["tour:flowcontrol/for-continued"]},
+            {"slug": "for-is-go-s-while", "from": ["tour:flowcontrol/for-is-go-s-while"]},
+            {"slug": "forever", "from": ["tour:flowcontrol/forever"]},
+            {"slug": "if", "from": ["tour:flowcontrol/if"]},
+            {"slug": "if-with-a-short-statement", "from": ["tour:flowcontrol/if-with-a-short-statement"]},
+            {"slug": "if-and-else", "from": ["tour:flowcontrol/if-and-else"]},
+            {"slug": "exercise-loops-and-functions", "from": ["tour:flowcontrol/exercise-loops-and-functions"]},
+            {"slug": "switch", "from": ["tour:flowcontrol/switch"]},
+            {"slug": "switch-evaluation-order", "from": ["tour:flowcontrol/switch-evaluation-order"]},
+            {"slug": "switch-with-no-condition", "from": ["tour:flowcontrol/switch-with-no-condition"]},
+            {"slug": "defer", "from": ["tour:flowcontrol/defer"]},
+            {"slug": "stacking-defers", "from": ["tour:flowcontrol/stacking-defers"]},
+            {"slug": "congratulations", "from": ["tour:flowcontrol/congratulations"]}
+          ]
+        },
+        {
+          "slug": "moretypes",
+          "title": "More types: structs, slices, and maps",
+          "lessons": [
+            {"slug": "pointers", "from": ["tour:moretypes/pointers"]},
+            {"slug": "structs", "from": ["tour:moretypes/structs"]},
+            {"slug": "struct-fields", "from": ["tour:moretypes/struct-fields"]},
+            {"slug": "pointers-to-structs", "from": ["tour:moretypes/pointers-to-structs"]},
+            {"slug": "struct-literals", "from": ["tour:moretypes/struct-literals"]},
+            {"slug": "arrays", "from": ["tour:moretypes/arrays"]},
+            {"slug": "slices", "from": ["tour:moretypes/slices"]},
+            {"slug": "slices-are-like-references-to-arrays", "from": ["tour:moretypes/slices-are-like-references-to-arrays"]},
+            {"slug": "slice-literals", "from": ["tour:moretypes/slice-literals"]},
+            {"slug": "slice-defaults", "from": ["tour:moretypes/slice-defaults"]},
+            {"slug": "slice-length-and-capacity", "from": ["tour:moretypes/slice-length-and-capacity"]},
+            {"slug": "nil-slices", "from": ["tour:moretypes/nil-slices"]},
+            {"slug": "creating-a-slice-with-make", "from": ["tour:moretypes/creating-a-slice-with-make"]},
+            {"slug": "slices-of-slices", "from": ["tour:moretypes/slices-of-slices"]},
+            {"slug": "appending-to-a-slice", "from": ["tour:moretypes/appending-to-a-slice"]},
+            {"slug": "range", "from": ["tour:moretypes/range"]},
+            {"slug": "range-continued", "from": ["tour:moretypes/range-continued"]},
+            {"slug": "exercise-slices", "from": ["tour:moretypes/exercise-slices"]},
+            {"slug": "maps", "from": ["tour:moretypes/maps"]},
+            {"slug": "map-literals", "from": ["tour:moretypes/map-literals"]},
+            {"slug": "map-literals-continued", "from": ["tour:moretypes/map-literals-continued"]},
+            {"slug": "mutating-maps", "from": ["tour:moretypes/mutating-maps"]},
+            {"slug": "exercise-maps", "from": ["tour:moretypes/exercise-maps"]},
+            {"slug": "function-values", "from": ["tour:moretypes/function-values"]},
+            {"slug": "function-closures", "from": ["tour:moretypes/function-closures"]},
+            {"slug": "exercise-fibonacci-closure", "from": ["tour:moretypes/exercise-fibonacci-closure"]},
+            {"slug": "congratulations", "from": ["tour:moretypes/congratulations"]}
+          ]
+        },
+        {
+          "slug": "methods",
+          "title": "Methods and interfaces",
+          "lessons": [
+            {"slug": "methods", "from": ["tour:methods/methods"]},
+            {"slug": "methods-are-functions", "from": ["tour:methods/methods-are-functions"]},
+            {"slug": "methods-continued", "from": ["tour:methods/methods-continued"]},
+            {"slug": "pointer-receivers", "from": ["tour:methods/pointer-receivers"]},
+            {"slug": "pointers-and-functions", "from": ["tour:methods/pointers-and-functions"]},
+            {"slug": "methods-and-pointer-indirection", "from": ["tour:methods/methods-and-pointer-indirection"]},
+            {"slug": "methods-and-pointer-indirection-2", "from": ["tour:methods/methods-and-pointer-indirection-2"]},
+            {"slug": "choosing-a-value-or-pointer-receiver", "from": ["tour:methods/choosing-a-value-or-pointer-receiver"]},
+            {"slug": "interfaces", "from": ["tour:methods/interfaces"]},
+            {"slug": "interfaces-are-implemented-implicitly", "from": ["tour:methods/interfaces-are-implemented-implicitly"]},
+            {"slug": "interface-values", "from": ["tour:methods/interface-values"]},
+            {"slug": "interface-values-with-nil-underlying-values", "from": ["tour:methods/interface-values-with-nil-underlying-values"]},
+            {"slug": "nil-interface-values", "from": ["tour:methods/nil-interface-values"]},
+            {"slug": "the-empty-interface", "from": ["tour:methods/the-empty-interface"]},
+            {"slug": "type-assertions", "from": ["tour:methods/type-assertions"]},
+            {"slug": "type-switches", "from": ["tour:methods/type-switches"]},
+            {"slug": "stringers", "from": ["tour:methods/stringers"]},
+            {"slug": "exercise-stringers", "from": ["tour:methods/exercise-stringers"]},
+            {"slug": "errors", "from": ["tour:methods/errors"]},
+            {"slug": "exercise-errors", "from": ["tour:methods/exercise-errors"]},
+            {"slug": "readers", "from": ["tour:methods/readers"]},
+            {"slug": "exercise-readers", "from": ["tour:methods/exercise-readers"]},
+            {"slug": "exercise-rot13reader", "from": ["tour:methods/exercise-rot13reader"]},
+            {"slug": "images", "from": ["tour:methods/images"]},
+            {"slug": "exercise-images", "from": ["tour:methods/exercise-images"]},
+            {"slug": "congratulations", "from": ["tour:methods/congratulations"]}
+          ]
+        },
+        {
+          "slug": "generics",
+          "title": "Generics",
+          "lessons": [
+            {"slug": "type-parameters", "from": ["tour:generics/type-parameters"]},
+            {"slug": "generic-types", "from": ["tour:generics/generic-types"]},
+            {"slug": "congratulations", "from": ["tour:generics/congratulations"]}
+          ]
+        },
+        {
+          "slug": "concurrency",
+          "title": "Concurrency",
+          "lessons": [
+            {"slug": "goroutines", "from": ["tour:concurrency/goroutines"]},
+            {"slug": "channels", "from": ["tour:concurrency/channels"]},
+            {"slug": "buffered-channels", "from": ["tour:concurrency/buffered-channels"]},
+            {"slug": "range-and-close", "from": ["tour:concurrency/range-and-close"]},
+            {"slug": "select", "from": ["tour:concurrency/select"]},
+            {"slug": "default-selection", "from": ["tour:concurrency/default-selection"]},
+            {"slug": "exercise-equivalent-binary-trees", "from": ["tour:concurrency/exercise-equivalent-binary-trees"]},
+            {"slug": "exercise-equivalent-binary-trees-2", "from": ["tour:concurrency/exercise-equivalent-binary-trees-2"]},
+            {"slug": "sync-mutex", "from": ["tour:concurrency/sync-mutex"]},
+            {"slug": "exercise-web-crawler", "from": ["tour:concurrency/exercise-web-crawler"]},
+            {"slug": "where-to-go-from-here", "from": ["tour:concurrency/where-to-go-from-here"]}
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Beyond the Tour",
+      "chapters": [
+        {
+          "slug": "errors",
+          "title": "Errors",
+          "summary": "Create errors, add context by wrapping them, check for specific failures with errors.Is and errors.As, and decide where to handle them.",
+          "lessons": [
+            "errors-are-values",
+            "wrapping",
+            "sentinel-errors",
+            "error-types",
+            "joining-errors",
+            "panic",
+            "handle-once"
+          ]
+        },
+        {
+          "slug": "packages",
+          "title": "Packages and modules",
+          "summary": "Split code into packages, decide what each package exports, control initialization, and manage dependencies with modules and the go command.",
+          "lessons": [
+            "packages",
+            "exported-names",
+            "initialization",
+            "registry",
+            "constructors",
+            "internal",
+            "modules",
+            "naming"
+          ]
+        },
+        {
+          "slug": "testing",
+          "title": "Testing",
+          "summary": "Write tests with the testing package: table-driven tests, helpers, cleanup, test doubles, examples, fuzz tests and benchmarks.",
+          "lessons": [
+            "first-test",
+            "table-tests",
+            "helpers",
+            "setup-and-cleanup",
+            "test-doubles",
+            "examples",
+            "fuzzing",
+            "benchmarks"
+          ]
+        },
+        {
+          "slug": "context",
+          "title": "Context",
+          "summary": "Stop work that nobody waits for: cancel it, give it a deadline, keep the work that must finish, and carry request-scoped values across API boundaries.",
+          "lessons": [
+            "cancellation",
+            "honour-cancellation",
+            "deadlines",
+            "first-result",
+            "work-that-must-finish",
+            "context-values",
+            "context-in-apis"
+          ]
+        },
+        {
+          "slug": "iterators",
+          "title": "Iterators",
+          "summary": "Range over integers and functions, write iterators for your own types, use the iterator functions in slices and maps, and pull values one at a time with iter.Pull.",
+          "lessons": [
+            "range-over-functions",
+            "stop-when-yield-returns-false",
+            "iterating-your-types",
+            "slices-and-maps",
+            "adapters",
+            "paginated-source",
+            "pull-iterators",
+            "slice-or-iterator"
+          ]
+        },
+        {
+          "slug": "generics-in-depth",
+          "title": "Generics in depth",
+          "summary": "Write generic functions and types, choose constraints, use the cmp package, and decide when an interface or a concrete type is the better choice.",
+          "lessons": [
+            "type-inference",
+            "constraints",
+            "cmp-ordered",
+            "generic-set",
+            "lru-cache",
+            "map-reduce-groupby",
+            "when-not-to-use"
+          ]
+        },
+        {
+          "slug": "io",
+          "title": "I/O composition",
+          "summary": "Use io.Reader and io.Writer correctly, combine them with the io, bufio and bytes packages, read binary formats, and work with file systems through io/fs and os.Root.",
+          "lessons": [
+            "readers-and-writers",
+            "composing",
+            "limited-writer",
+            "line-filter",
+            "binary-records",
+            "walking-a-file-system",
+            "os-root"
+          ]
+        },
+        {
+          "slug": "concurrency-patterns",
+          "title": "Concurrency patterns",
+          "summary": "Wait for goroutines, share state safely, bound concurrency, cancel pipelines, collect the first error, share one result between callers and find leaked goroutines.",
+          "lessons": [
+            "waitgroup",
+            "once",
+            "locks-and-atomics",
+            "worker-pool",
+            "timeouts-and-leaks",
+            "pipelines",
+            "first-error",
+            "single-flight"
+          ]
+        },
+        {
+          "slug": "http",
+          "title": "HTTP",
+          "summary": "Write HTTP servers and clients with net/http: handlers, routing, JSON, middleware, tests with httptest, client timeouts and graceful shutdown.",
+          "lessons": [
+            "handlers",
+            "httptest",
+            "routing",
+            "json",
+            "middleware",
+            "client",
+            "shutdown"
+          ]
+        },
+        {
+          "slug": "building",
+          "title": "Building programs",
+          "summary": "What the go command does with your code beyond go run: build constraints, embedded files, version stamps, vet, gofmt and go generate.",
+          "lessons": [
+            "build-constraints",
+            "reading-constraints",
+            "embedding-files",
+            "embed-fs",
+            "version-info",
+            "go-vet",
+            "gofmt",
+            "go-generate"
+          ]
+        },
+        {
+          "slug": "practice",
+          "title": "Practice",
+          "summary": "Exercises from the Exercism Go track, ordered from warm-up to concurrency.",
+          "lessons": [
+            "hamming",
+            "isogram",
+            "clock",
+            "binary-search",
+            "matrix",
+            "circular-buffer",
+            "tournament",
+            "parallel-letter-frequency",
+            "bank-account"
+          ]
+        },
+        {
+          "slug": "test-first",
+          "title": "Test first",
+          "summary": "Design code in small red, green, refactor cycles: write a failing test, make it pass with the simplest code, then clean up while the tests stay green.",
+          "lessons": [
+            "red-green-refactor",
+            "inject-the-writer",
+            "spies",
+            "growing-an-api",
+            "racing-servers",
+            "properties"
+          ]
+        },
+        {
+          "slug": "case-study",
+          "title": "Case study: garminctl",
+          "summary": "Rebuild small pieces of a real Go application: check and decode a binary file format, write it back without losing data, keep file access inside a folder, refresh a shared token once and enforce package boundaries in a test.",
+          "lessons": [
+            "garminctl",
+            "fit-crc",
+            "fit-records",
+            "round-trip",
+            "device-folder",
+            "token-refresh",
+            "import-rules"
+          ]
+        }
+      ]
+    }
+  ]
 }
