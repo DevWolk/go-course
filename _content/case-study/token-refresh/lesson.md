@@ -4,11 +4,7 @@ Several goroutines can use the client at once. When the token expires, all of th
 
 ## Check, lock, check again
 
-The fix in garminctl's `bearer` has three parts.
-
-1. **A fast path without waiting.** Read the token under the state mutex `mu`. If it is still valid, return it. Most calls end here.
-2. **One refresh at a time.** A second mutex, `refreshMu`, is held only by the caller doing a refresh. A caller that finds the token expired takes it, and the others queue behind it.
-3. **Look again after the lock.** When a waiting caller finally gets `refreshMu`, the caller before it has usually stored a new token already. So read the state again and return the new token if it is valid. Without this second check every waiting caller still runs its own exchange, one after another.
+[Single-flight: one load, shared result](#/concurrency-patterns/single-flight) shows the fix on this very token: a fast path that returns a valid token, a mutex held for the refresh, and a second check after the lock, without which every waiting caller would still run its own exchange in turn. garminctl's `bearer` uses two mutexes for it: the fast path reads the token under the state mutex `mu`, and `refreshMu` is held only by the caller doing a refresh.
 
 ```go
 c.refreshMu.Lock()

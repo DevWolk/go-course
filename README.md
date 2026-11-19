@@ -1,10 +1,14 @@
 # Go, interactively
 
-An interactive Go course that runs on your machine. It starts with
+An interactive Go course that runs on your machine, with 367 lessons: 230 in
+the course and 137 practice problems. It starts with
 [A Tour of Go](https://go.dev/tour/), adds tests to the Tour's exercises, and
-continues with chapters the Tour does not cover. Lessons link to the places in
-[garminctl](https://github.com/DevWolk/garminctl), a real Go application, where
-the same idea does real work.
+continues with chapters the Tour does not cover, built on
+[Go by Example](https://gobyexample.com/), the
+[Exercism Go track](https://exercism.org/tracks/go) and
+[Learn Go with Tests](https://quii.gitbook.io/learn-go-with-tests). Lessons
+link to the places in [garminctl](https://github.com/DevWolk/garminctl), a real
+Go application, where the same idea does real work.
 
 Each lesson has an explanation, code you can edit and run, and often an
 exercise that tests check. Your code lives in ordinary files, so you can also

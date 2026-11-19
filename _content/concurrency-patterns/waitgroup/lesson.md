@@ -31,9 +31,9 @@ Call `Add` before the `go` statement. If the goroutine calls `Add` itself, `Wait
 A few rules:
 
 - Everything a goroutine wrote before it finished is visible after `Wait` returns. The example reads `sizes` after `Wait` without a lock for that reason.
-- Each goroutine writes a different element of `sizes`. Separate elements are separate variables, so this needs no lock. Writing the same element, or appending to the same slice, from several goroutines is a data race (lesson 3).
+- Each goroutine writes a different element of `sizes`. Separate elements are separate variables, so this needs no lock. Writing the same element, or appending to the same slice, from several goroutines is a data race ([Mutex, RWMutex, atomics and the race detector](#/concurrency-patterns/locks-and-atomics)).
 - Since Go 1.22 every loop iteration has its own `i` and `url`, so the closures can use them directly.
 - A `WaitGroup` must not be copied after first use. Pass it by pointer if a helper needs it; `go vet` reports copies.
-- The function passed to `wg.Go` returns nothing. To collect errors, see lesson 7.
+- The function passed to `wg.Go` returns nothing. To collect errors, see [The first error cancels the rest](#/concurrency-patterns/first-error).
 
 Run the example. The three calls of `fetch` take 100ms each: run concurrently they finish in about 100ms instead of 300ms.

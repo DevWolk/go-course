@@ -1,5 +1,7 @@
 A Garmin watch keeps its settings, activities and workouts in FIT files, a binary format. Before garminctl trusts a FIT file, it checks the file's CRCs: 16-bit checksums that change when any bit of the covered bytes changes.
 
+[Binary records and a checksum](#/io/binary-records) covers byte order, `encoding/binary`, checksums and the checks a parser of untrusted input makes; this lesson applies them to FIT.
+
 A FIT file starts with a header of 12 or 14 bytes. Multi-byte header values are little-endian:
 
 | Bytes | Meaning |
@@ -32,7 +34,7 @@ This kind of CRC has a useful property: the CRC of some bytes followed by their 
 garminctl checks in this order:
 
 1. The data must start with a FIT header (`IsFIT`, given).
-2. Header size plus data size must not run past the end of the file. A damaged or hostile file can claim any size, so check before you slice.
+2. Header size plus data size must not run past the end of the file.
 3. A 14-byte header with a non-zero CRC field must match the CRC of bytes 0-11.
 4. If two bytes follow the data, they must match the CRC of everything before them.
 

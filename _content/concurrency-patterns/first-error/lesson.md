@@ -41,7 +41,7 @@ or a `sync.Once`, whose function runs only for the first caller. Store the error
 
 ## errgroup
 
-This is what the `errgroup` package in `golang.org/x/sync` provides, and that package is the usual choice in real projects. Its `WithContext` returns a `Group` and a context; the context is cancelled when a function passed to `Go` first returns an error, or when `Wait` returns. It also has `SetLimit`, which bounds the number of goroutines like the worker pool in lesson 4. The `golang.org/x` modules are part of the Go project but not of the standard library, so this course builds the core of `errgroup` from `sync` and `context`.
+This is what the `errgroup` package in `golang.org/x/sync` provides, and that package is the usual choice in real projects. Its `WithContext` returns a `Group` and a context; the context is cancelled when a function passed to `Go` first returns an error, or when `Wait` returns. It also has `SetLimit`, which bounds the number of goroutines like [the worker pool](#/concurrency-patterns/worker-pool). The `golang.org/x` modules are part of the Go project but not of the standard library, so this course builds the core of `errgroup` from `sync` and `context`.
 
 ## Your task
 
