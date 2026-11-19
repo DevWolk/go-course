@@ -1,0 +1,21 @@
+{
+  "kind": "exercise",
+  "sources": [
+    {
+      "license": "CC BY 3.0",
+      "title": "Go by Example: String Formatting",
+      "url": "https://github.com/mmcgrana/gobyexample/tree/294e50850147669c55a2beea9d98885ade54648b/examples/string-formatting"
+    },
+    {
+      "license": "CC BY 3.0",
+      "title": "Go by Example: Number Parsing",
+      "url": "https://github.com/mmcgrana/gobyexample/tree/294e50850147669c55a2beea9d98885ade54648b/examples/number-parsing"
+    },
+    {
+      "license": "MIT",
+      "title": "Exercism Go track: Party Robot",
+      "url": "https://github.com/exercism/go/tree/dafded5b8d89b1d289053efb9a7b2783a22a07b0/exercises/concept/party-robot"
+    }
+  ],
+  "title": "String formatting and number parsing"
+}

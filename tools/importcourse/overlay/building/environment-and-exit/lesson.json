@@ -1,0 +1,5 @@
+{
+  "title": "Environment variables and exit codes",
+  "exitCode": 3,
+  "reason": "The Exit example ends the program with os.Exit(3) to show the status a program returns; its deferred print does not run."
+}

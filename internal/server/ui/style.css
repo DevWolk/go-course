@@ -155,7 +155,7 @@ a { color: var(--accent); }
 .Prose h1:focus { outline: none; }
 .Prose-chapter { margin: 0; color: var(--muted); font-size: 0.875rem; }
 .Prose code { font: 0.9em var(--mono); background: var(--panel); padding: 0.1em 0.3em; border-radius: 4px; }
-.Prose pre { background: var(--panel); padding: 0.75rem 1rem; border-radius: 6px; overflow-x: auto; }
+.Prose pre { background: var(--panel); padding: 0.75rem 1rem; border-radius: 6px; overflow-x: auto; tab-size: 4; }
 .Prose pre code { background: none; padding: 0; }
 .Prose blockquote { margin-inline: 0; padding-inline-start: 1rem; border-inline-start: 3px solid var(--line); color: var(--muted); }
 

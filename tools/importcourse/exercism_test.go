@@ -1,0 +1,101 @@
+package main
+
+import (
+	"strings"
+	"testing"
+)
+
+const stubFile = "stub.go"
+
+func TestZeroStubsReturnZeroValues(t *testing.T) {
+	t.Parallel()
+
+	stub := `package main
+
+import "time"
+
+type Point struct{ X, Y int }
+
+type Level int
+
+func Name() string { panic("Please implement the Name function") }
+
+func Both() (int, error) {
+	panic("Please implement the Both function")
+}
+
+func Where() (Point, time.Time, Level, []string, bool) {
+	panic("Please implement the Where function")
+}
+
+func Named() (n int) {
+	panic("Please implement the Named function")
+}
+
+func Done(s string) {
+	panic("Please implement the Done function")
+}
+
+func Kept() int {
+	x := 1
+	return x
+}
+
+func First[T any](s []T) T {
+	panic("Please implement the First function")
+}
+`
+	code := map[string][]byte{stubFile: []byte(stub), "stub_test.go": []byte("package main\n\nthis is not even Go\n")}
+
+	if err := zeroStubs(code, []string{stubFile}); err != nil {
+		t.Fatal(err)
+	}
+
+	got := string(code[stubFile])
+
+	for _, want := range []string{
+		`return "" // TODO`,
+		"return 0, nil // TODO",
+		"return Point{}, time.Time{}, 0, nil, false // TODO",
+		"\treturn // TODO",
+		"func Done(s string) {\n\t// TODO: implement\n}",
+		"x := 1\n\treturn x",
+		"return *new(T) // TODO",
+	} {
+		if !strings.Contains(got, want) {
+			t.Errorf("stub lacks %q:\n%s", want, got)
+		}
+	}
+
+	if strings.Contains(got, "panic(") {
+		t.Errorf("a panic is left:\n%s", got)
+	}
+}
+
+func TestZeroStubsNeedAStubThatTypeChecks(t *testing.T) {
+	t.Parallel()
+
+	code := map[string][]byte{stubFile: []byte("package main\n\n// TODO: define the 'OvenTime' constant\n\nfunc Remaining(actual int) int {\n\treturn OvenTime - actual\n}\n")}
+
+	if err := zeroStubs(code, []string{stubFile}); err == nil {
+		t.Fatal("zeroStubs accepted a stub that does not type-check")
+	}
+}
+
+func TestDemoteMovesHeadingsDown(t *testing.T) {
+	t.Parallel()
+
+	md := "# Instructions\n\nIntro.\n\n## 1. Do it\n\n```go\n# not a heading\n```\n"
+	if got, want := demote(md, 1), "Intro.\n\n### 1. Do it\n\n```go\n# not a heading\n```"; got != want {
+		t.Fatalf("demote = %q, want %q", got, want)
+	}
+}
+
+func TestToMainRenamesOnlyThePackageClause(t *testing.T) {
+	t.Parallel()
+
+	got := string(toMain([]byte("// Package cards is about cards.\npackage cards\n\n// package cards in a comment stays.\n")))
+	if want := "// Package cards is about cards.\npackage main\n\n// package cards in a comment stays.\n"; got != want {
+		t.Fatalf("toMain = %q, want %q", got, want)
+	}
+}

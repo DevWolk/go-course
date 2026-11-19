@@ -1,0 +1,18 @@
+{
+  "exitCode": 3,
+  "kind": "example",
+  "reason": "The Exit example ends the program with os.Exit(3) to show the status a program returns; its deferred print does not run.",
+  "sources": [
+    {
+      "license": "CC BY 3.0",
+      "title": "Go by Example: Environment Variables",
+      "url": "https://github.com/mmcgrana/gobyexample/tree/294e50850147669c55a2beea9d98885ade54648b/examples/environment-variables"
+    },
+    {
+      "license": "CC BY 3.0",
+      "title": "Go by Example: Exit",
+      "url": "https://github.com/mmcgrana/gobyexample/tree/294e50850147669c55a2beea9d98885ade54648b/examples/exit"
+    }
+  ],
+  "title": "Environment variables and exit codes"
+}

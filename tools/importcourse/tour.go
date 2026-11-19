@@ -161,17 +161,15 @@ func writeLesson(tour, helperRoot, ch, chapterTitle string, n int, s slide, dir 
 		kind = "example"
 	}
 
-	meta := map[string]any{
-		"title": s.title,
-		"kind":  kind,
-		"sources": []map[string]string{{
-			"title":   fmt.Sprintf("A Tour of Go: %s, %s", chapterTitle, s.title),
-			"url":     fmt.Sprintf("https://go.dev/tour/%s/%d", ch, n),
-			"license": tourLicense,
+	meta := lessonJSON{
+		Title: s.title,
+		Kind:  kind,
+		Sources: []sourceLink{{
+			Title:   fmt.Sprintf("A Tour of Go: %s, %s", chapterTitle, s.title),
+			URL:     fmt.Sprintf("https://go.dev/tour/%s/%d", ch, n),
+			License: tourLicense,
 		}},
-	}
-	if len(refs) > 0 {
-		meta["references"] = refs
+		References: refs,
 	}
 
 	if err := writeJSON(filepath.Join(dir, "lesson.json"), meta); err != nil {
@@ -193,7 +191,7 @@ func writeLesson(tour, helperRoot, ch, chapterTitle string, n int, s slide, dir 
 
 	code, expect := stripBuildLine(string(src))
 	if expect != "" {
-		meta["expect"] = expect
+		meta.Expect = expect
 		if err := writeJSON(filepath.Join(dir, "lesson.json"), meta); err != nil {
 			return err
 		}
@@ -383,7 +381,7 @@ func nextIndented(lines []string, i int) bool {
 var (
 	presentLink = regexp.MustCompile(`\[\[([^\]]+)\](?:\[([^\]]+)\])?\]`)
 	// A link may hold spaces and sit inside a word: "([[url][the slides]])".
-	token = regexp.MustCompile(`[^\s\[]*\[\[[^\]]+\](?:\[[^\]]+\])?\][^\s]*|\s+|[^\s]+`)
+	presentToken = regexp.MustCompile(`[^\s\[]*\[\[[^\]]+\](?:\[[^\]]+\])?\][^\s]*|\s+|[^\s]+`)
 )
 
 // inline converts present inline markup in one line: [[url][text]] links and
@@ -391,7 +389,7 @@ var (
 func inline(line string) string {
 	var b strings.Builder
 
-	for _, tok := range token.FindAllString(line, -1) {
+	for _, tok := range presentToken.FindAllString(line, -1) {
 		switch {
 		case strings.TrimSpace(tok) == "":
 			b.WriteString(tok)

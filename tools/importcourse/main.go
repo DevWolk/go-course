@@ -24,10 +24,11 @@ import (
 )
 
 type config struct {
-	out      string // course content directory with course.json
-	src      string // upstream checkouts, one directory per source
-	overlay  string // course additions: <chapter>/<lesson>/<file>
-	tourRefs string // links added to Tour lessons, by lesson ID
+	out      string            // course content directory with course.json
+	src      string            // upstream checkouts, one directory per source
+	overlay  string            // course additions: <chapter>/<lesson>/<file>
+	tourRefs string            // links added to Tour lessons, by lesson ID
+	commits  map[string]string // pinned commit by source name, for source links
 }
 
 func main() {
@@ -50,15 +51,20 @@ func main() {
 }
 
 func importCourse(ctx context.Context, cfg config, sourcesFile string, doFetch bool) error {
-	if doFetch {
-		sources, err := readSources(sourcesFile)
-		if err != nil {
-			return err
-		}
+	sources, err := readSources(sourcesFile)
+	if err != nil {
+		return err
+	}
 
+	if doFetch {
 		if err := fetchAll(ctx, cfg.src, sources); err != nil {
 			return err
 		}
+	}
+
+	cfg.commits = map[string]string{}
+	for name, s := range sources {
+		cfg.commits[name] = s.Commit
 	}
 
 	return run(cfg)
@@ -77,7 +83,7 @@ func run(cfg config) error {
 		return err
 	}
 
-	var lessons, tour []imported
+	var lessons, tour, other []imported
 
 	for _, p := range lay.Parts {
 		for _, ch := range p.Chapters {
@@ -92,6 +98,8 @@ func run(cfg config) error {
 				switch kind, _, _ := strings.Cut(l.From[0], ":"); kind {
 				case "tour":
 					tour = append(tour, im)
+				case "gobyexample", "exercism":
+					other = append(other, im)
 				default:
 					return fmt.Errorf("%s: unknown source %q", im.id, l.From[0])
 				}
@@ -101,6 +109,10 @@ func run(cfg config) error {
 
 	slides, err := importTour(cfg, tour)
 	if err != nil {
+		return err
+	}
+
+	if err := importOther(cfg, other); err != nil {
 		return err
 	}
 
@@ -255,4 +267,195 @@ func writeFile(name string, data []byte) error {
 // given on the command line.
 func readFile(name string) ([]byte, error) {
 	return os.ReadFile(name) //nolint:gosec // G304: paths come from the developer's command-line flags and course.json
+}
+
+// importOther builds lessons from Go by Example examples and at most one
+// Exercism exercise. With an exercise the lesson is that exercise, and the
+// examples are its explanation; without one, the lesson's program runs the
+// examples.
+func importOther(cfg config, lessons []imported) error {
+	if len(lessons) == 0 {
+		return nil
+	}
+
+	gbeRoot, exRoot := filepath.Join(cfg.src, "gobyexample"), filepath.Join(cfg.src, "exercism")
+
+	names, err := gbeNames(gbeRoot)
+	if err != nil {
+		return err
+	}
+
+	track, err := readTrack(exRoot)
+	if err != nil {
+		return err
+	}
+
+	for _, l := range lessons {
+		if err := importLesson(cfg, l, names, track); err != nil {
+			return fmt.Errorf("%s: %w", l.id, err)
+		}
+	}
+
+	return nil
+}
+
+// lessonParts is the upstream material of one lesson.
+type lessonParts struct {
+	examples []*gbeExample
+	exercise *exercise
+}
+
+func loadParts(cfg config, from []string, names map[string]string, track *trackConfig) (lessonParts, error) {
+	var p lessonParts
+
+	for _, f := range from {
+		kind, key, _ := strings.Cut(f, ":")
+
+		switch kind {
+		case "gobyexample":
+			e, err := loadExample(filepath.Join(cfg.src, "gobyexample"), names, key)
+			if err != nil {
+				return p, err
+			}
+
+			p.examples = append(p.examples, e)
+		case "exercism":
+			if p.exercise != nil {
+				return p, errors.New("a lesson takes one Exercism exercise")
+			}
+
+			e, err := loadExercise(filepath.Join(cfg.src, "exercism"), track, key)
+			if err != nil {
+				return p, err
+			}
+
+			p.exercise = e
+		default:
+			return p, fmt.Errorf("%q cannot be combined with Go by Example or Exercism", f)
+		}
+	}
+
+	return p, nil
+}
+
+// text is the lesson text: each example, under its name when there are
+// several, then the exercise.
+func (p lessonParts) text() (string, error) {
+	var b strings.Builder
+
+	for _, e := range p.examples {
+		if len(p.examples) > 1 {
+			b.WriteString("## " + e.name + "\n\n")
+		}
+
+		t, err := e.text()
+		if err != nil {
+			return "", err
+		}
+
+		b.WriteString(t + "\n")
+	}
+
+	if p.exercise != nil {
+		t, err := p.exercise.text(len(p.examples) == 0)
+		if err != nil {
+			return "", err
+		}
+
+		b.WriteString(t)
+	}
+
+	return strings.TrimSpace(b.String()) + "\n", nil
+}
+
+// code is the lesson's code and solution: the exercise's when there is one,
+// otherwise the examples' programs.
+func (p lessonParts) code() (code, solution map[string][]byte, err error) {
+	switch {
+	case p.exercise != nil:
+		return p.exercise.code()
+	case len(p.examples) == 1:
+		return map[string][]byte{"main.go": p.examples[0].source}, nil, nil
+	default:
+		code, err := mergePrograms(p.examples)
+
+		return code, nil, err
+	}
+}
+
+func (p lessonParts) meta(commits map[string]string) lessonJSON {
+	m := lessonJSON{Kind: "example"}
+
+	for _, e := range p.examples {
+		m.Sources = append(m.Sources, e.sourceLink(commits["gobyexample"]))
+	}
+
+	if p.exercise != nil {
+		m.Kind = "exercise"
+		m.Sources = append(m.Sources, p.exercise.source(commits["exercism"]))
+	}
+
+	if len(p.examples) > 0 {
+		m.Title = p.examples[0].name
+	} else {
+		m.Title = p.exercise.name
+	}
+
+	return m
+}
+
+func importLesson(cfg config, l imported, names map[string]string, track *trackConfig) error {
+	p, err := loadParts(cfg, l.from, names, track)
+	if err != nil {
+		return err
+	}
+
+	text, err := p.text()
+	if err != nil {
+		return err
+	}
+
+	code, solution, err := p.code()
+	if err != nil {
+		return err
+	}
+
+	if err := os.RemoveAll(l.dir); err != nil {
+		return err
+	}
+
+	if err := writeJSON(filepath.Join(l.dir, "lesson.json"), p.meta(cfg.commits)); err != nil {
+		return err
+	}
+
+	if err := writeFile(filepath.Join(l.dir, "lesson.md"), []byte(text)); err != nil {
+		return err
+	}
+
+	for dir, files := range map[string]map[string][]byte{"code": code, "solution": solution} {
+		for name, data := range files {
+			if err := writeFile(filepath.Join(l.dir, dir, name), data); err != nil {
+				return err
+			}
+		}
+	}
+
+	return nil
+}
+
+// lessonJSON is lesson.json as the importer writes it. The fields are in
+// alphabetical order, the order the overlay merge writes them back in.
+type lessonJSON struct {
+	Expect     string       `json:"expect,omitempty"`
+	Kind       string       `json:"kind"`
+	References []reference  `json:"references,omitempty"`
+	Sources    []sourceLink `json:"sources"`
+	Title      string       `json:"title"`
+}
+
+// sourceLink is a lesson's link to the material it was built from.
+type sourceLink struct {
+	License string `json:"license"`
+	Title   string `json:"title"`
+	URL     string `json:"url"`
 }
