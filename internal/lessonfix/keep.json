@@ -10,5 +10,7 @@
   "testing/benchmarks": "the += concatenation is the slow case the benchmark measures against strings.Builder",
   "building/go-vet": "the task is to repair an errors.As call that go vet reports",
   "methods/struct-embedding": "the text explains that a composite literal initializes the embedded struct explicitly",
-  "everyday/strings-and-runes": "the solution builds a string with +=; strings.Builder is introduced in a later lesson of this chapter"
+  "everyday/strings-and-runes": "the solution builds a string with +=; strings.Builder is introduced in a later lesson of this chapter",
+  "harder/ledger": "the starting code is badly written on purpose: the exercise refactors it",
+  "harder/markdown": "the starting code is badly written on purpose: the exercise refactors it"
 }

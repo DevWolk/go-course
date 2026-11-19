@@ -1,0 +1,4 @@
+{
+  "expect": "tests-pass",
+  "reason": "A refactoring exercise: the starting code prints the ledger correctly and passes the tests; the task is to rewrite it so that they keep passing."
+}
