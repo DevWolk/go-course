@@ -12,5 +12,6 @@
   "methods/struct-embedding": "the text explains that a composite literal initializes the embedded struct explicitly",
   "everyday/strings-and-runes": "the solution builds a string with +=; strings.Builder is introduced in a later lesson of this chapter",
   "harder/ledger": "the starting code is badly written on purpose: the exercise refactors it",
-  "harder/markdown": "the starting code is badly written on purpose: the exercise refactors it"
+  "harder/markdown": "the starting code is badly written on purpose: the exercise refactors it",
+  "test-first/reflection": "the chapter explains interface{} by that name, and its code is the version the text builds step by step"
 }

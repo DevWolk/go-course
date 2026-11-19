@@ -69,7 +69,7 @@ served page can read.
 | Tests for the Tour's exercises, course text, later chapters | this repository | MIT |
 | Go by Example: text and programs of 34 examples | [Go by Example](https://github.com/mmcgrana/gobyexample) | CC BY 3.0, [LICENSES](LICENSES) |
 | Exercises and the Practice part: code, tests and their text | [Exercism Go track](https://github.com/exercism/go) | MIT, [LICENSES](LICENSES) |
-| Test first: adapted examples | [Learn Go with Tests](https://github.com/quii/learn-go-with-tests) | MIT, [LICENSES](LICENSES) |
+| Test first and Testing: adapted examples and five chapters | [Learn Go with Tests](https://github.com/quii/learn-go-with-tests) | MIT, [LICENSES](LICENSES) |
 | Case study: adapted code | [garminctl](https://github.com/DevWolk/garminctl) v0.6.5 | MIT |
 | Editor | [CodeMirror 5](https://codemirror.net/5/) | MIT |
 
@@ -158,7 +158,10 @@ moving a lesson in the layout keeps its ID and the learner's progress.
 ```
 
 A lesson written as its slug is hand-written. A lesson with `from` is
-imported: `make import` builds it from the upstream material named there.
+imported: `make import` builds it from the upstream material named there:
+`tour:<article>/<slide>`, `gobyexample:<example>`, `exercism:<exercise>`,
+and `lgwt:<chapter>` for a Learn Go with Tests chapter as text, or
+`lgwt:<chapter>:<code directory>` for an exercise from that chapter's code.
 
 `lesson.json` holds `title`, `kind` (`text`, `example`, `exercise`), links
 (`sources`, `realCode`, `references`) and, for code that does not finish
