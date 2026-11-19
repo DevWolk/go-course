@@ -1,6 +1,6 @@
 // The course page: a table of contents, one lesson at a time, an editor for
 // the lesson's files and the output of Run and Check.
-import { outputNodes, lessonFromHash, progressText, playgroundText } from './render.js';
+import { outputNodes, lessonFromHash, progressText, playgroundText, chapterProgress, courseProgress } from './render.js';
 
 const token = document.querySelector('meta[name="course-token"]').content;
 const $ = (id) => document.getElementById(id);
@@ -12,6 +12,7 @@ const state = {
   current: '',
   pending: new Map(), // file name -> timeout id
   busy: false,
+  openChapters: new Set(), // chapter slugs the learner expanded in the contents
 };
 
 async function api(path, options = {}) {
@@ -30,10 +31,12 @@ const lessonPath = (id) => `/api/lessons/${id}`;
 
 // ---- Contents ----
 
+// Each chapter is a <details>: the chapter of the open lesson is expanded,
+// and chapters the learner expanded stay so across re-renders.
 function renderContents() {
   const { course } = state;
   const list = $('toc-list');
-  const parts = [];
+  const nodes = [];
   let part = null;
   for (const chapter of course.chapters) {
     if (chapter.part && chapter.part !== part) {
@@ -41,12 +44,23 @@ function renderContents() {
       const h = document.createElement('h3');
       h.className = 'Toc-part';
       h.textContent = part;
-      parts.push(h);
+      nodes.push(h);
     }
-    const section = document.createElement('section');
-    const title = document.createElement('h4');
-    title.className = 'Toc-chapter';
+    const details = document.createElement('details');
+    details.className = 'Toc-chapter';
+    details.dataset.slug = chapter.slug;
+    details.open = chapter.slug === state.lesson?.chapter || state.openChapters.has(chapter.slug);
+    const summary = document.createElement('summary');
+    const title = document.createElement('span');
     title.textContent = chapter.title;
+    const count = document.createElement('span');
+    const { done, total } = chapterProgress(chapter, course.progress);
+    count.className = 'Toc-count';
+    count.textContent = `${done} of ${total}`;
+    if (done === total) count.dataset.done = '';
+    // The space keeps the title and the count apart in the accessible name;
+    // flex layout does not render it.
+    summary.append(title, ' ', count);
     const ol = document.createElement('ol');
     for (const lesson of chapter.lessons) {
       const li = document.createElement('li');
@@ -59,12 +73,11 @@ function renderContents() {
       li.append(a);
       ol.append(li);
     }
-    section.append(title, ol);
-    parts.push(section);
+    details.append(summary, ol);
+    nodes.push(details);
   }
-  list.replaceChildren(...parts);
-  const total = course.chapters.reduce((n, c) => n + c.lessons.length, 0);
-  $('progress').textContent = progressText(Object.values(course.progress).filter((p) => p.done).length, total);
+  list.replaceChildren(...nodes);
+  $('progress').textContent = progressText(courseProgress(course.chapters, course.progress));
 }
 
 function openContents() {
@@ -86,6 +99,13 @@ function setupContents() {
   $('toc-list').addEventListener('click', (event) => {
     if (event.target.closest('a')) toc.close();
   });
+  // toggle does not bubble, hence capture.
+  $('toc-list').addEventListener('toggle', (event) => {
+    const slug = event.target.dataset?.slug;
+    if (!slug) return;
+    if (event.target.open) state.openChapters.add(slug);
+    else state.openChapters.delete(slug);
+  }, { capture: true });
 }
 
 // ---- Confirmation ----
