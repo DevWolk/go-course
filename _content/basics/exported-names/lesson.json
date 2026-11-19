@@ -1,6 +1,7 @@
 {
   "expect": "build-error",
   "kind": "example",
+  "reason": "The code refers to math.pi, which is not exported, so it does not build until you rename it to math.Pi.",
   "sources": [
     {
       "license": "BSD-3-Clause",

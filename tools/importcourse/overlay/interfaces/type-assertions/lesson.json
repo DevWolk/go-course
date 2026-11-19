@@ -1,0 +1,4 @@
+{
+  "exitCode": 2,
+  "reason": "The last assertion asks for a float64 that the interface does not hold, so the program panics, as the text says it will."
+}

@@ -1,0 +1,4 @@
+{
+  "expect": "build-error",
+  "reason": "Image has no methods yet: giving it the methods of image.Image is the exercise."
+}

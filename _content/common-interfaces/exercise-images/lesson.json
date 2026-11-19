@@ -1,5 +1,7 @@
 {
+  "expect": "build-error",
   "kind": "exercise",
+  "reason": "Image has no methods yet: giving it the methods of image.Image is the exercise.",
   "sources": [
     {
       "license": "BSD-3-Clause",

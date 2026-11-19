@@ -1,7 +1,8 @@
 {
   "title": "Stop when yield returns false",
   "kind": "example",
-  "expect": "no-run",
+  "exitCode": 2,
+  "reason": "Evens ignores the result of yield, so the loop that stops early makes the runtime panic, as the text explains.",
   "references": [
     {
       "title": "The Go Programming Language Specification: For statements with range clause",

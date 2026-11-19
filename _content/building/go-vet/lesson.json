@@ -1,6 +1,8 @@
 {
   "title": "go vet",
   "kind": "exercise",
+  "exitCode": 2,
+  "reason": "FailedPath passes errors.As a value instead of a pointer, which panics: one of the go vet findings the exercise fixes.",
   "realCode": [
     {
       "title": "garminctl: .make/quality.mk",

@@ -1,6 +1,7 @@
 {
   "expect": "build-error",
   "kind": "example",
+  "reason": "Line 22 assigns a Vertex to an Abser, but only *Vertex has the Abs method, so the code does not build.",
   "references": [
     {
       "title": "Go by Example: Interfaces",

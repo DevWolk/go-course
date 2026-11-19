@@ -1,0 +1,4 @@
+{
+  "expect": "build-error",
+  "reason": "rot13Reader has no Read method yet: writing it is the exercise."
+}

@@ -112,6 +112,10 @@ func run(cfg config) error {
 		if err := markExercise(l.dir); err != nil {
 			return fmt.Errorf("%s: %w", l.id, err)
 		}
+
+		if err := mergeMeta(filepath.Join(cfg.overlay, filepath.FromSlash(l.id), "lesson.json"), l.dir); err != nil {
+			return fmt.Errorf("%s: %w", l.id, err)
+		}
 	}
 
 	return linkTourSlides(lessons, slides)
@@ -145,6 +149,10 @@ func copyOverlay(overlay, out string, lessons []imported) error {
 			return fmt.Errorf("overlay file %s is not inside an imported lesson's directory", rel)
 		}
 
+		if parts[2] == "lesson.json" {
+			return nil // merged by mergeMeta
+		}
+
 		data, err := readFile(name)
 		if err != nil {
 			return err
@@ -157,6 +165,47 @@ func copyOverlay(overlay, out string, lessons []imported) error {
 	}
 
 	return err
+}
+
+// mergeMeta merges the overlay's lesson.json, when there is one, into the
+// imported lesson.json key by key, so the overlay can add fields such as an
+// exit status without restating the source links. A null value removes the
+// key.
+func mergeMeta(overlay, dir string) error {
+	data, err := readFile(overlay)
+	if errors.Is(err, fs.ErrNotExist) {
+		return nil
+	}
+
+	if err != nil {
+		return err
+	}
+
+	var extra map[string]any
+	if err := json.Unmarshal(data, &extra); err != nil {
+		return fmt.Errorf("%s: %w", overlay, err)
+	}
+
+	name := filepath.Join(dir, "lesson.json")
+
+	if data, err = readFile(name); err != nil {
+		return err
+	}
+
+	var meta map[string]any
+	if err := json.Unmarshal(data, &meta); err != nil {
+		return fmt.Errorf("%s: %w", name, err)
+	}
+
+	for k, v := range extra {
+		if v == nil {
+			delete(meta, k)
+		} else {
+			meta[k] = v
+		}
+	}
+
+	return writeJSON(name, meta)
 }
 
 // markExercise turns a lesson whose code has tests into an exercise. An

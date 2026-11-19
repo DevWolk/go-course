@@ -1,6 +1,7 @@
 {
-  "expect": "no-run",
+  "exitCode": 2,
   "kind": "example",
+  "reason": "Calling a method on a nil interface value is a run-time error; the program shows it by panicking.",
   "references": [
     {
       "title": "Go by Example: Interfaces",

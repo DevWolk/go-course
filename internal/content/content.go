@@ -32,14 +32,16 @@ const (
 	KindExercise Kind = "exercise" // code checked by tests
 )
 
-// Expect describes an example that is not meant to run cleanly.
+// Expect describes code that is not meant to build.
 type Expect string
 
-// Expectations for examples.
+// Expectations for a lesson's code as the learner first gets it.
 const (
-	ExpectRuns       Expect = ""            // builds, runs and exits 0
-	ExpectBuildError Expect = "build-error" // shows a compile error on purpose
-	ExpectNoRun      Expect = "no-run"      // panics or never ends on purpose
+	ExpectRuns Expect = "" // builds and runs to its exit status
+	// ExpectBuildError marks an example that shows a compile error on
+	// purpose, or an exercise whose starting code does not build until the
+	// learner writes the missing part.
+	ExpectBuildError Expect = "build-error"
 )
 
 // Link is a titled URL: a source the lesson adapts, a place in real code or
@@ -62,11 +64,17 @@ type File struct {
 
 // Lesson is one page of the course.
 type Lesson struct {
-	ID         string `json:"id"`
-	Chapter    string `json:"chapter"`
-	Title      string `json:"title"`
-	Kind       Kind   `json:"kind"`
-	Expect     Expect `json:"expect,omitempty"`
+	ID      string `json:"id"`
+	Chapter string `json:"chapter"`
+	Title   string `json:"title"`
+	Kind    Kind   `json:"kind"`
+	Expect  Expect `json:"expect,omitempty"`
+	// ExitCode is the status the program ends with as the learner first gets
+	// it: an example that panics on purpose, or an exercise whose starting
+	// code fails in the way the exercise fixes. A solution always exits 0.
+	ExitCode int `json:"exitCode,omitempty"`
+	// Reason says why Expect or ExitCode is set.
+	Reason     string `json:"reason,omitempty"`
 	Sources    []Link `json:"sources,omitempty"`
 	RealCode   []Link `json:"realCode,omitempty"`
 	References []Link `json:"references,omitempty"`
@@ -280,6 +288,8 @@ type lessonMeta struct {
 	Title      string `json:"title"`
 	Kind       Kind   `json:"kind"`
 	Expect     Expect `json:"expect"`
+	ExitCode   int    `json:"exitCode"`
+	Reason     string `json:"reason"`
 	Sources    []Link `json:"sources"`
 	RealCode   []Link `json:"realCode"`
 	References []Link `json:"references"`
@@ -410,6 +420,8 @@ func loadLesson(fsys fs.FS, chapter, dir string) (*Lesson, error) {
 		Title:      meta.Title,
 		Kind:       meta.Kind,
 		Expect:     meta.Expect,
+		ExitCode:   meta.ExitCode,
+		Reason:     meta.Reason,
 		Sources:    meta.Sources,
 		RealCode:   meta.RealCode,
 		References: meta.References,
@@ -469,13 +481,22 @@ func validateKind(l *Lesson) []error {
 	}
 
 	switch l.Expect {
-	case ExpectRuns:
-	case ExpectBuildError, ExpectNoRun:
-		if l.Kind != KindExample {
-			errs = append(errs, fmt.Errorf("expect %q is only for examples", l.Expect))
-		}
+	case ExpectRuns, ExpectBuildError:
 	default:
 		errs = append(errs, fmt.Errorf("unknown expect %q", l.Expect))
+	}
+
+	switch {
+	case (l.Expect != ExpectRuns || l.ExitCode != 0) && l.Kind == KindText:
+		errs = append(errs, errors.New("a text lesson has no code to expect anything of"))
+	case l.ExitCode < 0 || l.ExitCode > 125:
+		errs = append(errs, fmt.Errorf("exitCode %d is not a program's exit status", l.ExitCode))
+	case l.ExitCode != 0 && l.Expect == ExpectBuildError:
+		errs = append(errs, errors.New("code that does not build has no exit status"))
+	}
+
+	if special := l.Expect != ExpectRuns || l.ExitCode != 0; special != (l.Reason != "") {
+		errs = append(errs, errors.New("expect and a non-zero exitCode need a reason, and a reason needs one of them"))
 	}
 
 	return errs

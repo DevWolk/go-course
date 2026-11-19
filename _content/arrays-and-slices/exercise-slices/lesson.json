@@ -1,5 +1,7 @@
 {
+  "expect": "build-error",
   "kind": "exercise",
+  "reason": "Pic has no body yet: writing it, with dy slices of dx values each, is the exercise.",
   "sources": [
     {
       "license": "BSD-3-Clause",

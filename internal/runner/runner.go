@@ -1,5 +1,5 @@
 // Package runner builds and runs lesson code with the local Go toolchain:
-// go run for examples and go test for exercises.
+// go build and the program for Run, go test for Test.
 package runner
 
 import (
@@ -10,6 +10,8 @@ import (
 	"errors"
 	"os"
 	"os/exec"
+	"path/filepath"
+	"runtime"
 	"strings"
 	"time"
 )
@@ -29,13 +31,16 @@ type Runner struct {
 
 // Result is the outcome of one run or test.
 type Result struct {
-	Output    string       `json:"output"`
-	ExitCode  int          `json:"exitCode"`
-	TimedOut  bool         `json:"timedOut"`
-	Truncated bool         `json:"truncated"`
-	Passed    bool         `json:"passed"`
-	Tests     []TestResult `json:"tests,omitempty"`
-	Millis    int64        `json:"millis"`
+	Output   string `json:"output"`
+	ExitCode int    `json:"exitCode"`
+	// BuildFailed is set when Run could not build the program; Output then
+	// holds the compiler's messages and ExitCode is the go command's.
+	BuildFailed bool         `json:"buildFailed"`
+	TimedOut    bool         `json:"timedOut"`
+	Truncated   bool         `json:"truncated"`
+	Passed      bool         `json:"passed"`
+	Tests       []TestResult `json:"tests,omitempty"`
+	Millis      int64        `json:"millis"`
 }
 
 // TestResult is one top-level test or subtest.
@@ -46,13 +51,48 @@ type TestResult struct {
 	Output  string `json:"output"`
 }
 
-// Run executes go run . in dir.
+// Run builds the program in dir and runs it there. Building first tells a
+// build failure from the program's own exit status, which go run reports as
+// 1 either way. The timeout covers both steps.
 func (r Runner) Run(ctx context.Context, dir string) (Result, error) {
-	res, _, err := r.exec(ctx, dir, true, "run", ".")
+	bin, err := os.MkdirTemp("", "gocourse-run")
+	if err != nil {
+		return Result{}, err
+	}
+
+	defer func() { _ = os.RemoveAll(bin) }()
+
+	exe := filepath.Join(bin, "lesson")
+	if runtime.GOOS == "windows" {
+		exe += ".exe"
+	}
+
+	ctx, cancel := context.WithTimeout(ctx, r.timeout())
+	defer cancel()
+
+	start := time.Now()
+
+	res, _, err := r.exec(ctx, dir, true, r.goBin(), "build", "-o", exe, ".")
 	if err != nil {
 		return res, err
 	}
 
+	if res.ExitCode != 0 || res.TimedOut {
+		res.BuildFailed = !res.TimedOut
+		res.Millis = time.Since(start).Milliseconds()
+
+		return res, nil
+	}
+
+	built := res.Output
+
+	res, _, err = r.exec(ctx, dir, true, exe)
+	if err != nil {
+		return res, err
+	}
+
+	res.Output = built + res.Output
+	res.Millis = time.Since(start).Milliseconds()
 	res.Passed = res.ExitCode == 0 && !res.TimedOut
 
 	return res, nil
@@ -60,7 +100,7 @@ func (r Runner) Run(ctx context.Context, dir string) (Result, error) {
 
 // Test executes go test in dir and reports each test.
 func (r Runner) Test(ctx context.Context, dir string) (Result, error) {
-	res, stdout, err := r.exec(ctx, dir, false, "test", "-json", "-count=1", ".")
+	res, stdout, err := r.exec(ctx, dir, false, r.goBin(), "test", "-json", "-count=1", ".")
 	if err != nil {
 		return res, err
 	}
@@ -79,29 +119,38 @@ func (r Runner) Test(ctx context.Context, dir string) (Result, error) {
 	return res, nil
 }
 
-// exec runs the go command. Result.Output holds stderr, or both streams in
-// write order when combined; otherwise stdout is returned separately. A
-// non-zero exit is a result, not an error.
-func (r Runner) exec(ctx context.Context, dir string, combined bool, args ...string) (Result, string, error) {
-	timeout := r.Timeout
-	if timeout <= 0 {
-		timeout = DefaultTimeout
+func (r Runner) timeout() time.Duration {
+	if r.Timeout <= 0 {
+		return DefaultTimeout
 	}
+
+	return r.Timeout
+}
+
+func (r Runner) goBin() string {
+	if r.Go == "" {
+		return "go"
+	}
+
+	return r.Go
+}
+
+// exec runs name in dir: the go command or the program it built.
+// Result.Output holds stderr, or both streams in write order when combined;
+// otherwise stdout is returned separately. A non-zero exit is a result, not
+// an error.
+func (r Runner) exec(ctx context.Context, dir string, combined bool, name string, args ...string) (Result, string, error) {
+	timeout := r.timeout()
 
 	limit := r.MaxOutput
 	if limit <= 0 {
 		limit = DefaultMaxOutput
 	}
 
-	goBin := r.Go
-	if goBin == "" {
-		goBin = "go"
-	}
-
 	ctx, cancel := context.WithTimeout(ctx, timeout)
 	defer cancel()
 
-	cmd := exec.CommandContext(ctx, goBin, args...) //nolint:gosec // G204: runs the go command on the learner's lesson, which is the point
+	cmd := exec.CommandContext(ctx, name, args...) //nolint:gosec // G204: runs the go command or the program it built from the learner's lesson, which is the point
 	cmd.Dir = dir
 
 	cmd.Env = append(os.Environ(),

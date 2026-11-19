@@ -28,7 +28,7 @@ type Outcome struct {
 
 // Do runs the lesson's code, or with check its tests, in the workspace.
 // A passing check completes an exercise; any run completes an example,
-// because some examples fail or never end on purpose.
+// because running it is the point and some examples fail on purpose.
 func Do(ctx context.Context, store *workspace.Store, r runner.Runner, l *content.Lesson, check bool) (Outcome, error) {
 	if !l.HasCode() {
 		return Outcome{}, ErrNoCode

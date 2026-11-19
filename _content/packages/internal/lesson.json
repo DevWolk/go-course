@@ -1,6 +1,7 @@
 {
   "title": "Internal packages",
   "kind": "example",
+  "reason": "main imports lesson/shop/internal/pricing from outside shop/, which the go command refuses.",
   "expect": "build-error",
   "realCode": [
     {

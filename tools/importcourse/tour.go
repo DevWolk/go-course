@@ -220,7 +220,9 @@ func writeLesson(tour, helperRoot, ch, chapterTitle string, n int, s slide, dir 
 
 // stripBuildLine removes the Tour's "//go:build OMIT" line, which hides a
 // file from the go tool, and reports what its tags mean for an example:
-// nobuild shows a compile error on purpose, norun panics or never ends.
+// nobuild shows a compile error on purpose. norun (the program panics or
+// never ends) says nothing about how: the overlay gives such a lesson its
+// exit status or a program that ends.
 func stripBuildLine(code string) (string, string) {
 	first, rest, _ := strings.Cut(code, "\n")
 	if !strings.HasPrefix(first, "//go:build ") || !strings.HasSuffix(first, "OMIT") {
@@ -228,12 +230,8 @@ func stripBuildLine(code string) (string, string) {
 	}
 
 	expect := ""
-
-	switch {
-	case strings.Contains(first, "nobuild"):
+	if strings.Contains(first, "nobuild") {
 		expect = "build-error"
-	case strings.Contains(first, "norun"):
-		expect = "no-run"
 	}
 
 	return strings.TrimLeft(rest, "\n"), expect

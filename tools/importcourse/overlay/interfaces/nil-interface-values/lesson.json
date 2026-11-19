@@ -1,0 +1,4 @@
+{
+  "exitCode": 2,
+  "reason": "Calling a method on a nil interface value is a run-time error; the program shows it by panicking."
+}
