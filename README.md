@@ -189,3 +189,8 @@ Change an imported lesson only through
 `tools/importcourse/overlay/<chapter>/<lesson>/`, whose files replace the
 imported ones, and rerun `make import`. To move to a newer upstream version,
 change its commit in `sources.json`.
+
+An Exercism exercise ships without a program; its overlay adds `code/main.go`,
+which calls the learner's functions so that Run shows what they return. An
+`intro.md` in the overlay opens the lesson text in place of Exercism's
+introduction, with links to the lessons that teach the concepts it uses.

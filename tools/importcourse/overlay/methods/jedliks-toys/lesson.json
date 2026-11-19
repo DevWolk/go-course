@@ -1,0 +1,4 @@
+{
+  "expect": "build-error",
+  "reason": "Car has none of the methods yet: declaring Drive, DisplayDistance, DisplayBattery and CanFinish is the exercise."
+}

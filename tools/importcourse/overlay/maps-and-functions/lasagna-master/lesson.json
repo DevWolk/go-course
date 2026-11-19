@@ -1,0 +1,4 @@
+{
+  "expect": "build-error",
+  "reason": "The starting code has only TODO comments: declaring PreparationTime, Quantities, AddSecretIngredient and ScaleRecipe is the exercise."
+}

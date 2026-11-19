@@ -1,0 +1,4 @@
+{
+  "expect": "build-error",
+  "reason": "The starting code uses the types Car and Track before they exist: declaring them is the first task."
+}

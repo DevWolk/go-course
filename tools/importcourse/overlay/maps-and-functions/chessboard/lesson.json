@@ -1,0 +1,4 @@
+{
+  "expect": "build-error",
+  "reason": "The starting code uses the types File and Chessboard before they exist: declaring them is the first task."
+}

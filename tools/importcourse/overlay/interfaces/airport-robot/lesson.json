@@ -1,0 +1,4 @@
+{
+  "expect": "build-error",
+  "reason": "The starting code is empty: declaring the Greeter interface, SayHello, Italian and Portuguese is the exercise."
+}
