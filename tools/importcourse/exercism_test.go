@@ -132,6 +132,22 @@ func TestExerciseTextOpening(t *testing.T) {
 	}
 }
 
+func TestDeclareMissingTakesDeclarationsFromTheSolution(t *testing.T) {
+	t.Parallel()
+
+	code := map[string][]byte{stubFile: []byte("package main\n\n// Define the Number type here.\n\nfunc (n Number) Turn(d Dir) (Number, error) {\n\treturn n, ErrNoTurn\n}\n")}
+	solution := map[string][]byte{stubFile: []byte("package main\n\nimport \"errors\"\n\n// Number is a complex number.\ntype Number struct {\n\tre, im float64\n}\n\n// Dir is a direction.\ntype Dir int\n\nvar (\n\tErrNoTurn = errors.New(\"no turn\")\n\tunused    = 1\n)\n")}
+
+	if err := declareMissing(code, []string{stubFile}, solution); err != nil {
+		t.Fatal(err)
+	}
+
+	want := "package main\n\nimport \"errors\"\n\n// Dir is a direction.\ntype Dir int\n\nvar (\n\tErrNoTurn = errors.New(\"no turn\")\n\tunused    = 1\n)\n\n// Define the Number type here.\ntype Number struct {\n\t// TODO: add the fields\n}\n\nfunc (n Number) Turn(d Dir) (Number, error) {\n\treturn n, ErrNoTurn\n}\n"
+	if got := string(code[stubFile]); got != want {
+		t.Fatalf("stub =\n%s\nwant\n%s", got, want)
+	}
+}
+
 func TestDemoteMovesHeadingsDown(t *testing.T) {
 	t.Parallel()
 

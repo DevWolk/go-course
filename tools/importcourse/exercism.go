@@ -1,18 +1,23 @@
 package main
 
 import (
+	"bytes"
 	"encoding/json"
 	"errors"
 	"fmt"
 	"go/ast"
+	"go/format"
 	"go/importer"
 	"go/parser"
 	"go/token"
 	"go/types"
 	"io/fs"
+	"maps"
+	"path"
 	"path/filepath"
 	"regexp"
 	"slices"
+	"strconv"
 	"strings"
 )
 
@@ -130,7 +135,29 @@ func toMain(src []byte) []byte {
 func (e *exercise) code() (code, solution map[string][]byte, err error) {
 	code, solution = map[string][]byte{}, map[string][]byte{}
 
-	for _, name := range slices.Concat(e.files.Solution, e.files.Test, e.files.Editor) {
+	names := slices.Concat(e.files.Solution, e.files.Test, e.files.Editor)
+
+	// The test runner takes every test file, and the config does not list
+	// all of them. A file behind a build tag never runs here.
+	tests, err := filepath.Glob(filepath.Join(e.dir, "*_test.go"))
+	if err != nil {
+		return nil, nil, err
+	}
+
+	for _, name := range tests {
+		data, err := readFile(name)
+		if err != nil {
+			return nil, nil, err
+		}
+
+		if !bytes.HasPrefix(data, []byte("//go:build")) {
+			names = append(names, filepath.Base(name))
+		}
+	}
+
+	slices.Sort(names)
+
+	for _, name := range slices.Compact(names) {
 		data, err := readFile(filepath.Join(e.dir, name))
 		if err != nil {
 			return nil, nil, err
@@ -157,9 +184,12 @@ func (e *exercise) code() (code, solution map[string][]byte, err error) {
 		solution[e.files.Solution[i]] = toMain(data)
 	}
 
-	// A stub that leaves a type for the learner to declare does not
-	// type-check; it keeps its panics, and its lesson declares that the
-	// starting code does not build.
+	if err := declareMissing(code, e.files.Solution, solution); err != nil {
+		return nil, nil, fmt.Errorf("%s: %w", e.slug, err)
+	}
+
+	// A stub that still does not type-check keeps its panics, and its lesson
+	// declares that the starting code does not build.
 	if err := zeroStubs(code, e.files.Solution); err != nil && !errors.Is(err, errUntyped) {
 		return nil, nil, fmt.Errorf("%s: %w", e.slug, err)
 	}
@@ -284,6 +314,257 @@ func demote(md string, n int) string {
 	}
 
 	return strings.TrimSpace(b.String())
+}
+
+// declareMissing adds to the first stub file the types, constants and
+// variables the stubs use but leave for the learner to declare, taken from the
+// solution, so that the starting code builds: a struct type comes without its
+// fields, anything else as the solution declares it.
+func declareMissing(code map[string][]byte, stubs []string, solution map[string][]byte) error {
+	if len(stubs) == 0 {
+		return nil
+	}
+
+	for range 10 {
+		names, err := undefinedNames(code)
+		if err != nil || len(names) == 0 {
+			return err
+		}
+
+		decls, err := solutionDecls(solution, names)
+		if err != nil || len(decls) == 0 {
+			return err // zeroStubs reports what is still undefined
+		}
+
+		src, err := insertDecls(code[stubs[0]], decls)
+		if err != nil {
+			return err
+		}
+
+		code[stubs[0]] = src
+	}
+
+	return errors.New("the declarations taken from the solution need more and more declarations")
+}
+
+// undefinedNames type-checks the non-test files of code and returns the
+// names reported as undefined.
+func undefinedNames(code map[string][]byte) (map[string]bool, error) {
+	fset := token.NewFileSet()
+
+	var files []*ast.File
+
+	for name, src := range code {
+		if strings.HasSuffix(name, "_test.go") || !strings.HasSuffix(name, ".go") {
+			continue
+		}
+
+		f, err := parser.ParseFile(fset, name, src, parser.ParseComments)
+		if err != nil {
+			return nil, err
+		}
+
+		files = append(files, f)
+	}
+
+	names := map[string]bool{}
+	conf := types.Config{
+		Importer: importer.ForCompiler(fset, "source", nil),
+		Error: func(err error) {
+			if te, ok := errors.AsType[types.Error](err); ok {
+				if name, ok := strings.CutPrefix(te.Msg, "undefined: "); ok {
+					names[name] = true
+				}
+			}
+		},
+	}
+
+	_, _ = conf.Check("lesson", fset, files, nil) // the errors went to conf.Error
+
+	return names, nil
+}
+
+// missingDecl is a declaration taken from the solution for names the stub
+// leaves undeclared.
+type missingDecl struct {
+	names    []string
+	doc      string // the solution's doc comment
+	code     string
+	isImport bool
+}
+
+// solutionDecls returns the solution's declarations of names, in the
+// solution's order: a struct type without its fields, a constant or variable
+// with the rest of its declaration, and the imports they use.
+func solutionDecls(solution map[string][]byte, names map[string]bool) ([]missingDecl, error) {
+	var decls []missingDecl
+
+	for _, name := range slices.Sorted(maps.Keys(solution)) {
+		fset := token.NewFileSet()
+
+		f, err := parser.ParseFile(fset, name, solution[name], parser.ParseComments)
+		if err != nil {
+			return nil, err
+		}
+
+		s := solutionFile{src: solution[name], fset: fset}
+
+		for _, is := range f.Imports {
+			if name := importName(is); names[name] {
+				decls = append(decls, missingDecl{names: []string{name}, code: "import " + s.text(is), isImport: true})
+			}
+		}
+
+		for _, d := range f.Decls {
+			if g, ok := d.(*ast.GenDecl); ok && g.Tok != token.IMPORT {
+				decls = append(decls, s.missing(g, names)...)
+			}
+		}
+	}
+
+	return decls, nil
+}
+
+// solutionFile is the source of a solution file, for taking declarations
+// out of it.
+type solutionFile struct {
+	src  []byte
+	fset *token.FileSet
+}
+
+func (s solutionFile) text(n ast.Node) string {
+	return string(s.src[s.fset.Position(n.Pos()).Offset:s.fset.Position(n.End()).Offset])
+}
+
+func (s solutionFile) doc(c *ast.CommentGroup) string {
+	if c == nil {
+		return ""
+	}
+
+	return s.text(c)
+}
+
+// missing returns the declarations of names in g.
+func (s solutionFile) missing(g *ast.GenDecl, names map[string]bool) []missingDecl {
+	if g.Tok != token.TYPE {
+		if wanted := slices.DeleteFunc(declNames(g), func(n string) bool { return !names[n] }); len(wanted) > 0 {
+			return []missingDecl{{names: wanted, code: s.text(g)}}
+		}
+
+		return nil
+	}
+
+	var decls []missingDecl
+
+	for _, spec := range g.Specs {
+		ts, ok := spec.(*ast.TypeSpec)
+		if !ok || !names[ts.Name.Name] {
+			continue
+		}
+
+		d := missingDecl{names: []string{ts.Name.Name}, doc: s.doc(ts.Doc), code: s.typeCode(ts)}
+		if d.doc == "" && len(g.Specs) == 1 {
+			d.doc = s.doc(g.Doc)
+		}
+
+		decls = append(decls, d)
+	}
+
+	return decls
+}
+
+// typeCode is the declaration of ts, without the fields of a struct.
+func (s solutionFile) typeCode(ts *ast.TypeSpec) string {
+	if _, isStruct := ts.Type.(*ast.StructType); !isStruct {
+		return "type " + s.text(ts)
+	}
+
+	params := ""
+	if ts.TypeParams != nil {
+		params = string(s.src[s.fset.Position(ts.TypeParams.Opening).Offset : s.fset.Position(ts.TypeParams.Closing).Offset+1])
+	}
+
+	return "type " + ts.Name.Name + params + " struct {\n\t// TODO: add the fields\n}"
+}
+
+// insertDecls puts each declaration right after a stub comment that names it,
+// such as "Define the Number type here.", or else after the stub's imports.
+func insertDecls(src []byte, decls []missingDecl) ([]byte, error) {
+	fset := token.NewFileSet()
+
+	f, err := parser.ParseFile(fset, "stub.go", src, parser.ParseComments)
+	if err != nil {
+		return nil, err
+	}
+
+	docs := map[*ast.CommentGroup]bool{}
+
+	for _, d := range f.Decls {
+		if doc := declDoc(d); doc != nil {
+			docs[doc] = true
+		}
+	}
+
+	end := f.Name.End()
+
+	for _, d := range f.Decls {
+		if g, ok := d.(*ast.GenDecl); ok && g.Tok == token.IMPORT {
+			end = g.End()
+		}
+	}
+
+	type insert struct {
+		at   int
+		text string
+	}
+
+	var inserts []insert
+
+	for _, d := range decls {
+		if d.isImport {
+			inserts = append(inserts, insert{fset.Position(f.Name.End()).Offset, "\n\n" + d.code + "\n"})
+			continue
+		}
+
+		ins := insert{fset.Position(end).Offset, "\n\n" + d.doc + "\n" + d.code + "\n"}
+
+		for _, c := range f.Comments {
+			if !docs[c] && slices.ContainsFunc(d.names, func(n string) bool { return wordIn(c.Text(), n) }) {
+				ins = insert{fset.Position(c.End()).Offset, "\n" + d.code + "\n"}
+				break
+			}
+		}
+
+		inserts = append(inserts, ins)
+	}
+
+	// Insert from the end, and declarations that share a place in reverse,
+	// so that they keep the solution's order.
+	slices.Reverse(inserts)
+	slices.SortStableFunc(inserts, func(a, b insert) int { return b.at - a.at })
+
+	out := slices.Clone(src)
+	for _, ins := range inserts {
+		out = slices.Concat(out[:ins.at], []byte(ins.text), out[ins.at:])
+	}
+
+	return format.Source(out)
+}
+
+// importName is the name an import declares in the file.
+func importName(is *ast.ImportSpec) string {
+	if is.Name != nil {
+		return is.Name.Name
+	}
+
+	p, _ := strconv.Unquote(is.Path.Value)
+
+	return path.Base(p)
+}
+
+// wordIn reports whether text has word as a whole word.
+func wordIn(text, word string) bool {
+	return regexp.MustCompile(`\b` + regexp.QuoteMeta(word) + `\b`).MatchString(text)
 }
 
 // errUntyped reports a stub that does not type-check, so its panics cannot
