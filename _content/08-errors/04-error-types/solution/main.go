@@ -45,12 +45,9 @@ func get(url string) error {
 // again: err's chain holds a *StatusError with status 429 (Too Many Requests)
 // or 500 and above (server errors).
 func Retryable(err error) bool {
-	var se *StatusError
-	if !errors.As(err, &se) {
-		return false
-	}
+	se, ok := errors.AsType[*StatusError](err)
 
-	return se.Status == 429 || se.Status >= 500
+	return ok && (se.Status == 429 || se.Status >= 500)
 }
 
 func main() {

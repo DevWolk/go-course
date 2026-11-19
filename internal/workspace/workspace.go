@@ -16,11 +16,13 @@ import (
 	"sync"
 	"time"
 
+	course "github.com/DevWolk/go-course"
 	"github.com/DevWolk/go-course/internal/content"
 )
 
-// GoMod is written into every lesson directory so it builds as its own module.
-const GoMod = "module lesson\n\ngo 1.25\n"
+// GoMod returns the go.mod written into every lesson directory, so the
+// lesson builds as its own module at the Go version the course targets.
+func GoMod() string { return "module lesson\n\ngo " + course.GoLanguage() + "\n" }
 
 // ErrReadOnly is returned when a write targets a file the learner may not edit.
 var ErrReadOnly = errors.New("file is read-only")
@@ -79,7 +81,7 @@ func (s *Store) Prepare(l *content.Lesson) (string, error) {
 	}
 	defer root.Close()
 
-	if err := writeFile(root, "go.mod", []byte(GoMod)); err != nil {
+	if err := writeFile(root, "go.mod", []byte(GoMod())); err != nil {
 		return "", err
 	}
 

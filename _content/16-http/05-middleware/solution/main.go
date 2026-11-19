@@ -7,6 +7,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"os"
+	"slices"
 )
 
 // requireKey returns middleware that lets a request through only when its
@@ -56,8 +57,8 @@ func logRequests(logger *log.Logger) func(http.Handler) http.Handler {
 // chain wraps h in the middleware so that the first one runs first:
 // chain(h, a, b) is a(b(h)).
 func chain(h http.Handler, middleware ...func(http.Handler) http.Handler) http.Handler {
-	for i := len(middleware) - 1; i >= 0; i-- {
-		h = middleware[i](h)
+	for _, m := range slices.Backward(middleware) {
+		h = m(h)
 	}
 
 	return h

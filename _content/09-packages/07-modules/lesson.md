@@ -3,7 +3,7 @@ A *module* is a tree of packages that is versioned and released together. Its ro
 ```
 module lesson
 
-go 1.25
+go 1.27
 ```
 
 The course cannot run the commands below, because it only runs `go run .` and `go test`. Try them in a project on your own machine.
@@ -12,7 +12,7 @@ The course cannot run the commands below, because it only runs `go run .` and `g
 
 **`module`** names the module. Import paths of its packages start with this path: `lesson/stock`. A module that others will download has a path where the go command can find it, usually the repository URL, such as `github.com/you/project`. A module nobody imports, like these lessons, can use any name.
 
-**`go`** sets the minimum Go version for the module and the language version of its code. Since Go 1.21 it is a requirement, not a hint: an older toolchain refuses the module, or by default downloads a newer one. The compiler also rejects language features added after that version. With `go 1.25`, this Go 1.26 feature fails to build:
+**`go`** sets the minimum Go version for the module and the language version of its code. Since Go 1.21 it is a requirement, not a hint: an older toolchain refuses the module, or by default downloads a newer one. The compiler also rejects language features added after that version. In a module that says `go 1.25`, this Go 1.26 feature fails to build:
 
 ```
 ./main.go:10:7: new(42) requires go1.26 or later (-lang was set to go1.25; check go.mod)

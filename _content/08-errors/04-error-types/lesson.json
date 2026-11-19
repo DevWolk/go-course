@@ -1,5 +1,5 @@
 {
-  "title": "Error types and errors.As",
+  "title": "Error types and errors.AsType",
   "kind": "exercise",
   "realCode": [
     {
@@ -30,12 +30,12 @@
   ],
   "references": [
     {
-      "title": "Package errors: As",
-      "url": "https://pkg.go.dev/errors#As"
+      "title": "Package errors: AsType",
+      "url": "https://pkg.go.dev/errors#AsType"
     },
     {
-      "title": "Package errors: AsType (Go 1.26)",
-      "url": "https://pkg.go.dev/errors#AsType"
+      "title": "Package errors: As, the form used before Go 1.26",
+      "url": "https://pkg.go.dev/errors#As"
     },
     {
       "title": "The Go Blog: Working with Errors in Go 1.13, Examining errors with Is and As",

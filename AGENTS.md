@@ -12,6 +12,11 @@ in `_content/`. See README.md for the layout and the lesson format.
   changes in `tools/importtour/overlay/<chapter>/<lesson-slug>/` and rerun
   the importer.
 - Lessons use the standard library only and must pass `make lessons`.
+- The Go version is written in `.go-version` only; change it with
+  `make go-update`. Lesson code uses the forms of that release
+  (`make lessonfix`), and a newer form only after the lesson that introduces
+  it. A lesson that keeps an older form on purpose is listed in
+  `internal/lessonfix/keep.json` with the reason.
 - Imported or adapted material keeps a `sources` link with its licence.
   "In real code" links point to a tagged garminctl release with line anchors
   that were checked against that tag.

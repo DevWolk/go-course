@@ -214,7 +214,7 @@ func TestConcClose(t *testing.T) {
 	}
 
 	// test competing close attempts
-	for rep := 0; rep < 1000; rep++ {
+	for range 1000 {
 		const openAmt = 10
 		a := Open(openAmt)
 		if a == nil {

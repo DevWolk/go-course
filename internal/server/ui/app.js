@@ -412,7 +412,7 @@ function setupActions() {
     if (!ok) return;
     const files = [...state.docs.entries()].map(([name, entry]) => ({ name, content: entry.doc.getValue() }));
     try {
-      await navigator.clipboard.writeText(playgroundText(files));
+      await navigator.clipboard.writeText(playgroundText(files, state.course.goMod));
       window.open('https://go.dev/play/', '_blank', 'noopener');
       $('summary').textContent = 'Copied. Paste the code into the Playground tab.';
     } catch (err) {

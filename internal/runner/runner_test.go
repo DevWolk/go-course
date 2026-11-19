@@ -8,6 +8,7 @@ import (
 	"time"
 
 	"github.com/DevWolk/go-course/internal/runner"
+	"github.com/DevWolk/go-course/internal/workspace"
 )
 
 const mainGo = "main.go"
@@ -16,7 +17,7 @@ func module(t *testing.T, files map[string]string) string {
 	t.Helper()
 
 	dir := t.TempDir()
-	files["go.mod"] = "module lesson\n\ngo 1.25\n"
+	files["go.mod"] = workspace.GoMod()
 
 	for name, data := range files {
 		if err := os.WriteFile(filepath.Join(dir, name), []byte(data), 0o600); err != nil {

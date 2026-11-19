@@ -1,4 +1,6 @@
-FROM golang:1.27.4-bookworm AS go
+# GO_VERSION comes from .go-version through the Makefile.
+ARG GO_VERSION
+FROM golang:${GO_VERSION}-bookworm AS go
 FROM node:24-bookworm-slim AS node
 FROM debian:bookworm-slim
 

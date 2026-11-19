@@ -1,13 +1,15 @@
 COMPOSE := docker compose -f docker/docker-compose.yml
 export HOST_UID ?= $(shell id -u)
 export HOST_GID ?= $(shell id -g)
+# The Go release the course targets is written in .go-version only.
+export GO_VERSION := $(shell cat .go-version)
 EXEC := $(COMPOSE) exec -T go
 GO := $(EXEC) go
 TOOL := $(GO) tool -modfile=tools.mod
 VERSION ?= $(shell git describe --tags --always --dirty 2>/dev/null || echo dev)
 LDFLAGS := -X main.version=$(VERSION)
 
-.PHONY: up down image-build build check fmt lint vet test lessons ui-test vuln serve
+.PHONY: up down image-build build check fmt lint vet test lessons lessonfix go-update go-version-files ui-test vuln serve
 
 up:
 	$(COMPOSE) up -d --wait go 2>/dev/null || $(COMPOSE) up -d go
@@ -37,6 +39,26 @@ test: up
 # with its solution.
 lessons: up
 	$(GO) test -count=1 -run '^TestLessons' -lessons .
+
+# Rewrite lesson code to the forms of the Go release in .go-version. Lessons
+# in internal/lessonfix/keep.json keep their older form on purpose.
+lessonfix: up
+	$(GO) run ./tools/lessonfix -content _content
+
+# make go-update VERSION=1.28.0 moves the course to another Go release.
+# Afterwards read the release notes for lessons worth adding.
+go-update:
+	@test -n "$(VERSION)" || { echo "usage: make go-update VERSION=1.28.0"; exit 2; }
+	printf '%s\n' "$(VERSION)" > .go-version
+	$(MAKE) down image-build up
+	$(MAKE) go-version-files lessonfix check
+
+# The files that repeat the Go version, checked by TestGoVersionIsWrittenOnce.
+go-version-files: up
+	$(GO) mod edit -go=$(basename $(GO_VERSION)).0
+	$(GO) mod edit -modfile=tools.mod -go=$(GO_VERSION)
+	sed -i -E 's/needs Go [0-9]+\.[0-9]+ or newer/needs Go $(basename $(GO_VERSION)) or newer/' README.md
+	sed -i -E '/^module lesson$$/,/^```$$/ s/^go [0-9]+\.[0-9]+$$/go $(basename $(GO_VERSION))/' _content/09-packages/07-modules/lesson.md
 
 ui-test: up
 	$(EXEC) node --test internal/server/ui/tests/*.test.mjs

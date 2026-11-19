@@ -31,10 +31,10 @@ func TestGetFailure(t *testing.T) {
 		t.Run(tt.name, func(t *testing.T) {
 			err := get(tt.url)
 
-			var se *StatusError
-			if !errors.As(err, &se) {
+			se, ok := errors.AsType[*StatusError](err)
+			if !ok {
 				t.Fatalf("get(%q) returned a %T; want a *StatusError, "+
-					"so that errors.As(err, &se) with var se *StatusError finds it", tt.url, err)
+					"so that errors.AsType[*StatusError](err) finds it", tt.url, err)
 			}
 
 			if se.URL != tt.url || se.Status != tt.wantStatus {

@@ -56,7 +56,7 @@ func TestPrepareKeepsEditsAndRefreshesReadOnlyFiles(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	if got := read(t, filepath.Join(dir, "go.mod")); got != workspace.GoMod {
+	if got := read(t, filepath.Join(dir, "go.mod")); got != workspace.GoMod() {
 		t.Fatalf("go.mod = %q", got)
 	}
 
