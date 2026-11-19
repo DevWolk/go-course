@@ -28,11 +28,15 @@
             {"slug": "variables-with-initializers", "from": ["tour:basics/variables-with-initializers"]},
             {"slug": "short-variable-declarations", "from": ["tour:basics/short-variable-declarations"]},
             {"slug": "basic-types", "from": ["tour:basics/basic-types"]},
+            {"slug": "annalyns-infiltration", "from": ["exercism:annalyns-infiltration"]},
             {"slug": "zero-values", "from": ["tour:basics/zero-values"]},
             {"slug": "type-conversions", "from": ["tour:basics/type-conversions"]},
+            {"slug": "cars-assemble", "from": ["exercism:cars-assemble"]},
             {"slug": "type-inference", "from": ["tour:basics/type-inference"]},
             {"slug": "constants", "from": ["tour:basics/constants"]},
-            {"slug": "numeric-constants", "from": ["tour:basics/numeric-constants"]}
+            {"slug": "numeric-constants", "from": ["tour:basics/numeric-constants"]},
+            {"slug": "weather-forecast", "from": ["exercism:weather-forecast"]},
+            {"slug": "lasagna", "from": ["exercism:lasagna"]}
           ]
         },
         {
@@ -47,10 +51,13 @@
             {"slug": "if", "from": ["tour:flowcontrol/if"]},
             {"slug": "if-with-a-short-statement", "from": ["tour:flowcontrol/if-with-a-short-statement"]},
             {"slug": "if-and-else", "from": ["tour:flowcontrol/if-and-else"]},
+            {"slug": "vehicle-purchase", "from": ["exercism:vehicle-purchase"]},
             {"slug": "exercise-loops-and-functions", "from": ["tour:flowcontrol/exercise-loops-and-functions"]},
+            {"slug": "interest-is-interesting", "from": ["exercism:interest-is-interesting"]},
             {"slug": "switch", "from": ["tour:flowcontrol/switch"]},
             {"slug": "switch-evaluation-order", "from": ["tour:flowcontrol/switch-evaluation-order"]},
             {"slug": "switch-with-no-condition", "from": ["tour:flowcontrol/switch-with-no-condition"]},
+            {"slug": "blackjack", "from": ["exercism:blackjack"]},
             {"slug": "defer", "from": ["tour:flowcontrol/defer"]},
             {"slug": "stacking-defers", "from": ["tour:flowcontrol/stacking-defers"]}
           ]
@@ -63,7 +70,8 @@
             {"slug": "structs", "from": ["tour:moretypes/structs"]},
             {"slug": "struct-fields", "from": ["tour:moretypes/struct-fields"]},
             {"slug": "pointers-to-structs", "from": ["tour:moretypes/pointers-to-structs"]},
-            {"slug": "struct-literals", "from": ["tour:moretypes/struct-literals"]}
+            {"slug": "struct-literals", "from": ["tour:moretypes/struct-literals"]},
+            {"slug": "need-for-speed", "from": ["exercism:need-for-speed"]}
           ]
         },
         {
@@ -83,6 +91,7 @@
             {"slug": "variadic-functions", "from": ["gobyexample:variadic-functions", "exercism:card-tricks"]},
             {"slug": "range", "from": ["tour:moretypes/range"]},
             {"slug": "range-continued", "from": ["tour:moretypes/range-continued"]},
+            {"slug": "bird-watcher", "from": ["exercism:bird-watcher"]},
             {"slug": "exercise-slices", "from": ["tour:moretypes/exercise-slices"]}
           ]
         },
@@ -94,10 +103,16 @@
             {"slug": "map-literals", "from": ["tour:moretypes/map-literals"]},
             {"slug": "map-literals-continued", "from": ["tour:moretypes/map-literals-continued"]},
             {"slug": "mutating-maps", "from": ["tour:moretypes/mutating-maps"]},
+            {"slug": "gross-store", "from": ["exercism:gross-store"]},
+            {"slug": "chessboard", "from": ["exercism:chessboard"]},
             {"slug": "exercise-maps", "from": ["tour:moretypes/exercise-maps"]},
             {"slug": "function-values", "from": ["tour:moretypes/function-values"]},
+            {"slug": "lasagna-master", "from": ["exercism:lasagna-master"]},
             {"slug": "function-closures", "from": ["tour:moretypes/function-closures"]},
+            {"slug": "expenses", "from": ["exercism:expenses"]},
             {"slug": "exercise-fibonacci-closure", "from": ["tour:moretypes/exercise-fibonacci-closure"]},
+            {"slug": "election-day", "from": ["exercism:election-day"]},
+            {"slug": "census", "from": ["exercism:census"]},
             {"slug": "random-numbers", "from": ["gobyexample:random-numbers", "exercism:animal-magic"]}
           ]
         },
@@ -113,7 +128,8 @@
             {"slug": "methods-and-pointer-indirection", "from": ["tour:methods/methods-and-pointer-indirection"]},
             {"slug": "methods-and-pointer-indirection-2", "from": ["tour:methods/methods-and-pointer-indirection-2"]},
             {"slug": "choosing-a-value-or-pointer-receiver", "from": ["tour:methods/choosing-a-value-or-pointer-receiver"]},
-            {"slug": "struct-embedding", "from": ["gobyexample:struct-embedding"]}
+            {"slug": "struct-embedding", "from": ["gobyexample:struct-embedding"]},
+            {"slug": "jedliks-toys", "from": ["exercism:jedliks-toys"]}
           ]
         },
         {
@@ -122,12 +138,14 @@
           "lessons": [
             {"slug": "interfaces", "from": ["tour:methods/interfaces"]},
             {"slug": "interfaces-are-implemented-implicitly", "from": ["tour:methods/interfaces-are-implemented-implicitly"]},
+            {"slug": "airport-robot", "from": ["exercism:airport-robot"]},
             {"slug": "interface-values", "from": ["tour:methods/interface-values"]},
             {"slug": "interface-values-with-nil-underlying-values", "from": ["tour:methods/interface-values-with-nil-underlying-values"]},
             {"slug": "nil-interface-values", "from": ["tour:methods/nil-interface-values"]},
             {"slug": "the-empty-interface", "from": ["tour:methods/the-empty-interface"]},
             {"slug": "type-assertions", "from": ["tour:methods/type-assertions"]},
-            {"slug": "type-switches", "from": ["tour:methods/type-switches"]}
+            {"slug": "type-switches", "from": ["tour:methods/type-switches"]},
+            {"slug": "sorting-room", "from": ["exercism:sorting-room"]}
           ]
         },
         {
@@ -206,6 +224,7 @@
           "lessons": [
             {"slug": "strings-and-runes", "from": ["gobyexample:strings-and-runes", "exercism:logs-logs-logs"]},
             {"slug": "string-functions", "from": ["gobyexample:string-functions", "exercism:welcome-to-tech-palace"]},
+            {"slug": "strings-builder", "from": ["exercism:sql-builder"]},
             {"slug": "formatting-and-parsing", "from": ["gobyexample:string-formatting", "gobyexample:number-parsing", "exercism:party-robot"]},
             {"slug": "regular-expressions", "from": ["gobyexample:regular-expressions", "exercism:parsing-log-files"]},
             {"slug": "text-templates", "from": ["gobyexample:text-templates"]},

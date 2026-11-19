@@ -161,8 +161,8 @@ func copyOverlay(overlay, out string, lessons []imported) error {
 			return fmt.Errorf("overlay file %s is not inside an imported lesson's directory", rel)
 		}
 
-		if parts[2] == "lesson.json" {
-			return nil // merged by mergeMeta
+		if parts[2] == "lesson.json" || parts[2] == "intro.md" {
+			return nil // merged by mergeMeta, or read into the lesson text
 		}
 
 		data, err := readFile(name)
@@ -339,8 +339,8 @@ func loadParts(cfg config, from []string, names map[string]string, track *trackC
 }
 
 // text is the lesson text: each example, under its name when there are
-// several, then the exercise.
-func (p lessonParts) text() (string, error) {
+// several, then the exercise. intro is the overlay's intro.md, if any.
+func (p lessonParts) text(intro string) (string, error) {
 	var b strings.Builder
 
 	for _, e := range p.examples {
@@ -357,7 +357,7 @@ func (p lessonParts) text() (string, error) {
 	}
 
 	if p.exercise != nil {
-		t, err := p.exercise.text(len(p.examples) == 0)
+		t, err := p.exercise.text(len(p.examples) > 0, intro)
 		if err != nil {
 			return "", err
 		}
@@ -410,7 +410,12 @@ func importLesson(cfg config, l imported, names map[string]string, track *trackC
 		return err
 	}
 
-	text, err := p.text()
+	intro, err := readFile(filepath.Join(cfg.overlay, filepath.FromSlash(l.id), "intro.md"))
+	if err != nil && !errors.Is(err, fs.ErrNotExist) {
+		return err
+	}
+
+	text, err := p.text(string(intro))
 	if err != nil {
 		return err
 	}

@@ -1,6 +1,9 @@
 package main
 
 import (
+	"errors"
+	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 )
@@ -77,8 +80,55 @@ func TestZeroStubsNeedAStubThatTypeChecks(t *testing.T) {
 
 	code := map[string][]byte{stubFile: []byte("package main\n\n// TODO: define the 'OvenTime' constant\n\nfunc Remaining(actual int) int {\n\treturn OvenTime - actual\n}\n")}
 
-	if err := zeroStubs(code, []string{stubFile}); err == nil {
-		t.Fatal("zeroStubs accepted a stub that does not type-check")
+	if err := zeroStubs(code, []string{stubFile}); !errors.Is(err, errUntyped) {
+		t.Fatalf("zeroStubs = %v, want errUntyped", err)
+	}
+}
+
+func TestExerciseTextOpening(t *testing.T) {
+	t.Parallel()
+
+	dir := t.TempDir()
+	docs := map[string]string{
+		"introduction.md": "# Introduction\n\nConstants.",
+		"instructions.md": "# Instructions\n\nCook.\n\n## 1. Bake",
+		"hints.md":        "# Hints\n\n## 1. Bake\n\nUse a constant.",
+	}
+
+	if err := os.MkdirAll(filepath.Join(dir, ".docs"), 0o750); err != nil {
+		t.Fatal(err)
+	}
+
+	for name, text := range docs {
+		if err := os.WriteFile(filepath.Join(dir, ".docs", name), []byte(text), 0o600); err != nil {
+			t.Fatal(err)
+		}
+	}
+
+	e := &exercise{name: "Lasagna", dir: dir}
+
+	for _, tc := range []struct {
+		name          string
+		afterExamples bool
+		intro         string
+		want          string
+	}{
+		{"after examples", true, "Ignored.", "## Exercise: Lasagna\n\nCook.\n\n### 1. Bake\n\n### Hints\n\n#### 1. Bake\n\nUse a constant.\n"},
+		{"with the course's intro", false, "See [Constants](#/basics/constants).\n", "See [Constants](#/basics/constants).\n\nCook.\n\n## 1. Bake\n\n## Hints\n\n### 1. Bake\n\nUse a constant.\n"},
+		{"with Exercism's introduction", false, "", "Constants.\n\nCook.\n\n## 1. Bake\n\n## Hints\n\n### 1. Bake\n\nUse a constant.\n"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			t.Parallel()
+
+			got, err := e.text(tc.afterExamples, tc.intro)
+			if err != nil {
+				t.Fatal(err)
+			}
+
+			if got != tc.want {
+				t.Fatalf("text =\n%s\nwant\n%s", got, tc.want)
+			}
+		})
 	}
 }
 
@@ -88,6 +138,25 @@ func TestDemoteMovesHeadingsDown(t *testing.T) {
 	md := "# Instructions\n\nIntro.\n\n## 1. Do it\n\n```go\n# not a heading\n```\n"
 	if got, want := demote(md, 1), "Intro.\n\n### 1. Do it\n\n```go\n# not a heading\n```"; got != want {
 		t.Fatalf("demote = %q, want %q", got, want)
+	}
+}
+
+func TestAdmonitionsBecomeBlockQuotes(t *testing.T) {
+	t.Parallel()
+
+	md := "Text.\n\n~~~~exercism/caution\n First line.\n\n Second line.\n ~~~~\n\nMore."
+
+	got, err := admonitions(md)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	if want := "Text.\n\n> **Caution**\n>\n> First line.\n>\n> Second line.\n\nMore."; got != want {
+		t.Fatalf("admonitions = %q, want %q", got, want)
+	}
+
+	if _, err := admonitions("~~~~exercism/note\nOpen."); err == nil {
+		t.Fatal("admonitions accepted a block that is not closed")
 	}
 }
 

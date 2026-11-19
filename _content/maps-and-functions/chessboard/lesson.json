@@ -1,0 +1,13 @@
+{
+  "expect": "build-error",
+  "kind": "exercise",
+  "reason": "The starting code uses the types File and Chessboard before they exist: declaring them is the first task.",
+  "sources": [
+    {
+      "license": "MIT",
+      "title": "Exercism Go track: Chessboard",
+      "url": "https://github.com/exercism/go/tree/dafded5b8d89b1d289053efb9a7b2783a22a07b0/exercises/concept/chessboard"
+    }
+  ],
+  "title": "Chessboard"
+}

@@ -1,0 +1,11 @@
+{
+  "kind": "exercise",
+  "sources": [
+    {
+      "license": "MIT",
+      "title": "Exercism Go track: Interest is Interesting",
+      "url": "https://github.com/exercism/go/tree/dafded5b8d89b1d289053efb9a7b2783a22a07b0/exercises/concept/interest-is-interesting"
+    }
+  ],
+  "title": "Interest is Interesting"
+}

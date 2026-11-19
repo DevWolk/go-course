@@ -157,22 +157,34 @@ func (e *exercise) code() (code, solution map[string][]byte, err error) {
 		solution[e.files.Solution[i]] = toMain(data)
 	}
 
-	if err := zeroStubs(code, e.files.Solution); err != nil {
+	// A stub that leaves a type for the learner to declare does not
+	// type-check; it keeps its panics, and its lesson declares that the
+	// starting code does not build.
+	if err := zeroStubs(code, e.files.Solution); err != nil && !errors.Is(err, errUntyped) {
 		return nil, nil, fmt.Errorf("%s: %w", e.slug, err)
 	}
 
 	return code, solution, nil
 }
 
-// text returns the exercise's instructions and hints as part of a lesson:
-// headings move down a level under a "## Exercise" heading.
-func (e *exercise) text(intro bool) (string, error) {
+// text returns the exercise's instructions and hints. After Go by Example
+// prose they sit under an "## Exercise" heading, one level down. On their own
+// they start with intro, the course's pointer to the lesson that teaches the
+// concept, or with Exercism's introduction when there is none.
+func (e *exercise) text(afterExamples bool, intro string) (string, error) {
 	var b strings.Builder
 
-	b.WriteString("## Exercise: " + e.name + "\n\n")
-
+	level := 0
 	parts := []string{"instructions.md", "instructions.append.md"}
-	if intro {
+
+	switch {
+	case afterExamples:
+		b.WriteString("## Exercise: " + e.name + "\n\n")
+
+		level = 1
+	case intro != "":
+		b.WriteString(strings.TrimSpace(intro) + "\n\n")
+	default:
 		parts = append([]string{"introduction.md", "introduction.append.md"}, parts...)
 	}
 
@@ -186,17 +198,64 @@ func (e *exercise) text(intro bool) (string, error) {
 			return "", err
 		}
 
-		b.WriteString(demote(string(data), 1) + "\n\n")
+		md, err := admonitions(string(data))
+		if err != nil {
+			return "", fmt.Errorf("%s %s: %w", e.slug, name, err)
+		}
+
+		b.WriteString(demote(md, level) + "\n\n")
 	}
 
 	hints, err := readFile(filepath.Join(e.dir, ".docs", "hints.md"))
 	if err == nil {
-		b.WriteString("### Hints\n\n" + demote(string(hints), 2) + "\n\n")
+		md, err := admonitions(string(hints))
+		if err != nil {
+			return "", fmt.Errorf("%s hints.md: %w", e.slug, err)
+		}
+
+		b.WriteString(strings.Repeat("#", level+2) + " Hints\n\n" + demote(md, level+1) + "\n\n")
 	} else if !errors.Is(err, fs.ErrNotExist) {
 		return "", err
 	}
 
 	return strings.TrimSpace(b.String()) + "\n", nil
+}
+
+var admonitionStart = regexp.MustCompile(`^\s*~~~~exercism/([a-z]+)\s*$`)
+
+// admonitions turns Exercism's callout blocks (~~~~exercism/note ... ~~~~),
+// which plain Markdown shows as code, into block quotes headed by the kind.
+func admonitions(md string) (string, error) {
+	var out, block []string
+
+	kind := ""
+
+	for line := range strings.SplitSeq(md, "\n") {
+		switch {
+		case kind == "":
+			if m := admonitionStart.FindStringSubmatch(line); m != nil {
+				kind, block = m[1], nil
+				continue
+			}
+
+			out = append(out, line)
+		case strings.TrimSpace(line) == "~~~~":
+			out = append(out, "> **"+strings.ToUpper(kind[:1])+kind[1:]+"**", ">")
+			for l := range strings.SplitSeq(dedent(strings.Trim(strings.Join(block, "\n"), "\n")), "\n") {
+				out = append(out, strings.TrimRight("> "+l, " "))
+			}
+
+			kind = ""
+		default:
+			block = append(block, line)
+		}
+	}
+
+	if kind != "" {
+		return "", fmt.Errorf("an ~~~~exercism/%s block is not closed", kind)
+	}
+
+	return strings.Join(out, "\n"), nil
 }
 
 var heading = regexp.MustCompile(`^(#+) `)
@@ -227,6 +286,10 @@ func demote(md string, n int) string {
 	return strings.TrimSpace(b.String())
 }
 
+// errUntyped reports a stub that does not type-check, so its panics cannot
+// become zero values.
+var errUntyped = errors.New("the stub does not type-check")
+
 // zeroStubs replaces the body of each stub function that only panics, as
 // Exercism stubs do, with a return of zero values, so the starting code runs
 // and its tests fail one by one. It needs the stubs to type-check.
@@ -256,7 +319,7 @@ func zeroStubs(code map[string][]byte, stubs []string) error {
 
 	pkg, err := conf.Check("lesson", fset, files, info)
 	if err != nil {
-		return fmt.Errorf("the stub does not type-check, so its panics cannot become zero values: %w", err)
+		return fmt.Errorf("%w: %w", errUntyped, err)
 	}
 
 	qualifier := types.RelativeTo(pkg)
