@@ -1,6 +1,8 @@
 {
   "title": "Request-scoped values",
   "kind": "exercise",
+  "exitCode": 2,
+  "reason": "UserFromContext asserts the value without checking it, so greeting a request without a user panics: that is the bug the exercise fixes.",
   "realCode": [
     {
       "title": "garminctl: internal/ship/web/server_connections.go",

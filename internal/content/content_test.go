@@ -155,9 +155,21 @@ func TestLoadRejectsBrokenLessons(t *testing.T) {
 			files: map[string]string{fMeta: `{"title":"T","kind":"text","references":[{"title":"x","url":"http://example.com"}]}`, fBody: "x"},
 			want:  "https URL",
 		},
-		"expectation on an exercise": {
-			files: map[string]string{fMeta: `{"title":"T","kind":"exercise","expect":"no-run"}`, fBody: "x", fMain: pkgMain, fTest: pkgMain, "solution/main.go": pkgMain},
-			want:  "only for examples",
+		"retired expectation": {
+			files: map[string]string{fMeta: `{"title":"T","kind":"example","expect":"no-run","reason":"r"}`, fBody: "x", fMain: pkgMain},
+			want:  `unknown expect "no-run"`,
+		},
+		"expectation without a reason": {
+			files: map[string]string{fMeta: `{"title":"T","kind":"example","exitCode":2}`, fBody: "x", fMain: pkgMain},
+			want:  "need a reason",
+		},
+		"reason without an expectation": {
+			files: map[string]string{fMeta: `{"title":"T","kind":"example","reason":"r"}`, fBody: "x", fMain: pkgMain},
+			want:  "need a reason",
+		},
+		"exit status of code that does not build": {
+			files: map[string]string{fMeta: `{"title":"T","kind":"example","expect":"build-error","exitCode":1,"reason":"r"}`, fBody: "x", fMain: pkgMain},
+			want:  "has no exit status",
 		},
 		"file name with a space": {
 			files: map[string]string{fMeta: `{"title":"T","kind":"example"}`, fBody: "x", "code/my file.go": pkgMain},

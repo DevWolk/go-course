@@ -282,6 +282,22 @@ func runLesson(ctx context.Context, test bool, l *content.Lesson, store *workspa
 	out.printf("%s", res.Output)
 	printTests(out, res.Tests)
 
+	// An example that fails to build or ends with the status its lesson
+	// declares, such as a panic it shows on purpose, did what it should.
+	if !test && res.BuildFailed && l.Kind == content.KindExample && l.Expect == content.ExpectBuildError {
+		out.printf("the code does not build, as this lesson expects\n")
+		return 0
+	}
+
+	if !test && !res.BuildFailed && !res.TimedOut && res.ExitCode != 0 {
+		if l.Kind == content.KindExample && res.ExitCode == l.ExitCode {
+			out.printf("exit status %d, as this lesson expects\n", res.ExitCode)
+			return 0
+		}
+
+		out.printf("exit status %d\n", res.ExitCode)
+	}
+
 	if !res.Passed {
 		return 1
 	}

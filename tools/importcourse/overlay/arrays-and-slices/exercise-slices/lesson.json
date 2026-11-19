@@ -1,0 +1,4 @@
+{
+  "expect": "build-error",
+  "reason": "Pic has no body yet: writing it, with dy slices of dx values each, is the exercise."
+}

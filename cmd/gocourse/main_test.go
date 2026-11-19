@@ -74,8 +74,20 @@ func TestCommandsFromTheTerminal(t *testing.T) {
 
 	out.Reset()
 
-	if code := run([]string{wsFlag, ws, "check", "flowcontrol/exercise-loops-and-functions"}, &out, &errOut); code != 1 || !strings.Contains(out.String(), "missing return") {
+	if code := run([]string{wsFlag, ws, "check", "flowcontrol/exercise-loops-and-functions"}, &out, &errOut); code != 1 || !strings.Contains(out.String(), "Sqrt(2) = 0, want within") {
 		t.Fatalf("check the starting code: %d %s %s", code, out.String(), errOut.String())
+	}
+
+	out.Reset()
+
+	if code := run([]string{wsFlag, ws, "run", "interfaces/type-assertions"}, &out, &errOut); code != 0 || !strings.Contains(out.String(), "exit status 2, as this lesson expects") {
+		t.Fatalf("run an example that panics on purpose: %d %s %s", code, out.String(), errOut.String())
+	}
+
+	out.Reset()
+
+	if code := run([]string{wsFlag, ws, "run", "basics/exported-names"}, &out, &errOut); code != 0 || !strings.Contains(out.String(), "does not build, as this lesson expects") {
+		t.Fatalf("run an example that does not build on purpose: %d %s %s", code, out.String(), errOut.String())
 	}
 
 	errOut.Reset()

@@ -1,6 +1,8 @@
 {
   "title": "Honour cancellation",
   "kind": "exercise",
+  "exitCode": 2,
+  "reason": "Drain ignores ctx and waits for a job that never comes, so the program deadlocks: that is the bug the exercise fixes.",
   "realCode": [
     {
       "title": "garminctl: internal/containers/connect/wait.go",

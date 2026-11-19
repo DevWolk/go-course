@@ -65,8 +65,56 @@ func TestRunReportsBuildErrors(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	if res.Passed || res.ExitCode == 0 || !strings.Contains(res.Output, "undefined") {
+	if res.Passed || !res.BuildFailed || res.ExitCode == 0 || !strings.Contains(res.Output, "undefined") {
 		t.Fatalf("result = %+v, want a failed build that names the error", res)
+	}
+}
+
+func TestRunReportsTheProgramsExitStatus(t *testing.T) {
+	t.Parallel()
+
+	dir := module(t, map[string]string{mainGo: "package main\n\nimport \"os\"\n\nfunc main() { os.Exit(3) }\n"})
+
+	res, err := runner.Runner{}.Run(t.Context(), dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	if res.Passed || res.BuildFailed || res.ExitCode != 3 {
+		t.Fatalf("result = %+v, want exit status 3 from a program that built", res)
+	}
+}
+
+func TestRunReportsAPanicAsStatus2(t *testing.T) {
+	t.Parallel()
+
+	dir := module(t, map[string]string{mainGo: "package main\n\nfunc main() { panic(\"boom\") }\n"})
+
+	res, err := runner.Runner{}.Run(t.Context(), dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	if res.BuildFailed || res.ExitCode != 2 || !strings.Contains(res.Output, "panic: boom") {
+		t.Fatalf("result = %+v, want exit status 2 and the panic message", res)
+	}
+}
+
+func TestRunWorksInTheLessonDirectory(t *testing.T) {
+	t.Parallel()
+
+	dir := module(t, map[string]string{
+		mainGo:     "package main\n\nimport (\n\t\"fmt\"\n\t\"os\"\n)\n\nfunc main() {\n\tb, _ := os.ReadFile(\"data.txt\")\n\tfmt.Print(string(b))\n}\n",
+		"data.txt": "from the lesson\n",
+	})
+
+	res, err := runner.Runner{}.Run(t.Context(), dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	if !res.Passed || res.Output != "from the lesson\n" {
+		t.Fatalf("result = %+v, want the program to read data.txt from the lesson directory", res)
 	}
 }
 

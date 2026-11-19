@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { outputNodes, lessonFromHash, progressText, playgroundText, chapterProgress, courseProgress } from '../render.js';
+import { outputNodes, lessonFromHash, progressText, playgroundText, chapterProgress, courseProgress, runSummary } from '../render.js';
 
 const doc = {
   createElement(tag) {
@@ -71,4 +71,27 @@ test('playground text puts main.go first and leaves tests and solutions out', ()
     { name: 'solution/main.go', content: 'package main // answer\n' },
   ], 'module lesson\n\ngo 1.25\n');
   assert.equal(text, 'package main\n\nfunc main() {}\n\n-- go.mod --\nmodule lesson\n\ngo 1.25\n\n-- pic/pic.go --\npackage pic\n');
+});
+
+test('run summary tells a failed build from a program that exits non-zero', () => {
+  const example = { kind: 'example' };
+  assert.deepEqual(runSummary({ millis: 40, exitCode: 0 }, false, example), { text: 'Finished in 40 ms.', pass: true });
+  assert.deepEqual(runSummary({ millis: 40, exitCode: 1, buildFailed: true }, false, example), { text: 'The code does not build.', pass: false });
+  assert.deepEqual(runSummary({ millis: 40, exitCode: 2 }, false, example), { text: 'Exited with status 2.', pass: false });
+  assert.deepEqual(runSummary({ millis: 40, exitCode: -1, timedOut: true }, false, example), { text: 'Stopped: the program ran too long.', pass: false });
+});
+
+test('run summary accepts the exit status an example declares', () => {
+  const panics = { kind: 'example', exitCode: 2 };
+  assert.deepEqual(runSummary({ millis: 40, exitCode: 2 }, false, panics), { text: 'Exited with status 2, as this lesson expects.', pass: true });
+  assert.deepEqual(runSummary({ millis: 40, exitCode: 0 }, false, panics), { text: 'Exited with status 0.', pass: false });
+  const brokenOnPurpose = { kind: 'example', expect: 'build-error' };
+  assert.deepEqual(runSummary({ millis: 40, exitCode: 1, buildFailed: true }, false, brokenOnPurpose), { text: 'The code does not build, as this lesson expects.', pass: true });
+  // An exercise's declared status describes the bug to fix, not a success.
+  assert.deepEqual(runSummary({ millis: 40, exitCode: 2 }, false, { kind: 'exercise', exitCode: 2 }), { text: 'Exited with status 2.', pass: false });
+});
+
+test('check summary', () => {
+  assert.deepEqual(runSummary({ millis: 1500, passed: true }, true, { kind: 'exercise' }), { text: 'All tests passed in 1.5 s.', pass: true });
+  assert.deepEqual(runSummary({ millis: 1500, passed: false }, true, { kind: 'exercise' }), { text: 'Some tests failed or the code does not build.', pass: false });
 });

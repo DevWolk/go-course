@@ -139,3 +139,23 @@ func TestImportRejectsAnUnknownSlide(t *testing.T) {
 		t.Fatalf("run error = %v, want the unknown slide named", err)
 	}
 }
+
+func TestImportMergesTheOverlaysLessonJSON(t *testing.T) {
+	t.Parallel()
+
+	cfg := fixture(t)
+	write(t, filepath.Join(cfg.overlay, "basics", "hello", "lesson.json"), `{"exitCode":2,"reason":"It panics on purpose.","references":null}`)
+
+	if err := run(cfg); err != nil {
+		t.Fatal(err)
+	}
+
+	var meta map[string]any
+	if err := json.Unmarshal([]byte(read(t, filepath.Join(cfg.out, "basics", "hello", "lesson.json"))), &meta); err != nil {
+		t.Fatal(err)
+	}
+
+	if meta["exitCode"] != 2.0 || meta["reason"] != "It panics on purpose." || meta["sources"] == nil || meta["references"] != nil {
+		t.Fatalf("lesson.json = %v, want exitCode and reason added, sources kept and references removed", meta)
+	}
+}

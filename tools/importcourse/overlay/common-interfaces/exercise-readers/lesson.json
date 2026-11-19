@@ -1,0 +1,4 @@
+{
+  "expect": "build-error",
+  "reason": "MyReader has no Read method yet: writing it is the exercise."
+}

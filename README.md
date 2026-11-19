@@ -159,10 +159,23 @@ moving a lesson in the layout keeps its ID and the learner's progress.
 A lesson written as its slug is hand-written. A lesson with `from` is
 imported: `make import` builds it from the upstream material named there.
 
-`lesson.json` holds `title`, `kind` (`text`, `example`, `exercise`), an
-optional `expect` for examples that fail on purpose (`build-error`, `no-run`),
-and links: `sources`, `realCode`, `references`. An exercise needs tests in
-`code/` and a `solution/`.
+`lesson.json` holds `title`, `kind` (`text`, `example`, `exercise`), links
+(`sources`, `realCode`, `references`) and, for code that does not finish
+cleanly on purpose, an expectation with its `reason`:
+
+- `"expect": "build-error"`: an example that shows a compile error, or an
+  exercise whose starting code does not build until the learner writes the
+  missing part.
+- `"exitCode": N`: the status the program ends with, such as 2 for an example
+  that panics to show a panic, or for an exercise whose starting code fails
+  with the bug the exercise fixes.
+
+Every other program ends on its own with status 0. An exercise needs tests in
+`code/` and a `solution/`; its solution builds, passes the tests and its
+program exits 0. `make lessons` checks all of this.
+
+An imported lesson gets these fields from a `lesson.json` in its overlay
+directory, which is merged into the imported one key by key.
 
 ### Imported lessons
 

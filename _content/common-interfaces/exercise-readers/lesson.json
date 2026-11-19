@@ -1,5 +1,7 @@
 {
+  "expect": "build-error",
   "kind": "exercise",
+  "reason": "MyReader has no Read method yet: writing it is the exercise.",
   "sources": [
     {
       "license": "BSD-3-Clause",

@@ -1,6 +1,6 @@
 // The course page: a table of contents, one lesson at a time, an editor for
 // the lesson's files and the output of Run and Check.
-import { outputNodes, lessonFromHash, progressText, playgroundText, chapterProgress, courseProgress } from './render.js';
+import { outputNodes, lessonFromHash, progressText, playgroundText, chapterProgress, courseProgress, runSummary } from './render.js';
 
 const token = document.querySelector('meta[name="course-token"]').content;
 const $ = (id) => document.getElementById(id);
@@ -244,14 +244,10 @@ function setBusy(busy) {
 }
 
 function showResult(result, test) {
-  const seconds = result.millis < 1000 ? `${result.millis} ms` : `${(result.millis / 1000).toFixed(1)} s`;
-  let summary;
-  if (result.timedOut) summary = 'Stopped: the program ran too long.';
-  else if (test) summary = result.passed ? `All tests passed in ${seconds}.` : 'Some tests failed or the code does not build.';
-  else summary = result.exitCode === 0 ? `Finished in ${seconds}.` : `Exited with status ${result.exitCode}.`;
-  if (result.truncated) summary += ' Output was cut.';
-  $('summary').textContent = summary;
-  $('summary').dataset.state = result.passed ? 'pass' : 'fail';
+  let { text, pass } = runSummary(result, test, state.lesson);
+  if (result.truncated) text += ' Output was cut.';
+  $('summary').textContent = text;
+  $('summary').dataset.state = pass ? 'pass' : 'fail';
 
   const tests = (result.tests || []).map((t) => {
     const li = document.createElement('li');

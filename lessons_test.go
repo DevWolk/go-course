@@ -57,38 +57,57 @@ func TestLessons(t *testing.T) {
 func checkExample(t *testing.T, r runner.Runner, l *content.Lesson) {
 	t.Helper()
 
-	dir := materialize(t, l, false)
+	checkStart(t, r, l, materialize(t, l, false))
+}
 
-	switch l.Expect {
-	case content.ExpectBuildError:
+// checkStart checks the lesson's code as the learner first gets it: it fails
+// to build when the lesson says so, and otherwise Run ends on its own with
+// the exit status the lesson declares.
+func checkStart(t *testing.T, r runner.Runner, l *content.Lesson, dir string) {
+	t.Helper()
+
+	if l.Expect == content.ExpectBuildError {
 		if out, err := goCmd(t, dir, "build", "-o", os.DevNull, "."); err == nil {
 			t.Fatalf("expected a build error, but it builds:\n%s", out)
 		}
-	case content.ExpectNoRun:
-		if out, err := goCmd(t, dir, "vet", "."); err != nil {
-			t.Fatalf("go vet:\n%s", out)
-		}
-	case content.ExpectRuns:
-		res, err := r.Run(t.Context(), dir)
-		if err != nil {
-			t.Fatal(err)
-		}
 
-		if !res.Passed {
-			t.Fatalf("run failed (exit %d, timed out %v):\n%s", res.ExitCode, res.TimedOut, res.Output)
-		}
+		return
+	}
+
+	checkRun(t, r, dir, l.ExitCode, "")
+}
+
+// checkRun runs the program in dir and wants it to end with status want.
+func checkRun(t *testing.T, r runner.Runner, dir string, want int, what string) {
+	t.Helper()
+
+	res, err := r.Run(t.Context(), dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	switch {
+	case res.BuildFailed:
+		t.Fatalf("Run%s: the program does not build:\n%s", what, res.Output)
+	case res.TimedOut:
+		t.Fatalf("Run%s: the program did not end on its own:\n%s", what, res.Output)
+	case res.ExitCode != want:
+		t.Fatalf("Run%s: exit status %d, want %d:\n%s", what, res.ExitCode, want, res.Output)
 	}
 }
 
 func checkExercise(t *testing.T, r runner.Runner, l *content.Lesson) {
 	t.Helper()
 
-	start, err := r.Test(t.Context(), materialize(t, l, false))
+	start := materialize(t, l, false)
+	checkStart(t, r, l, start)
+
+	res, err := r.Test(t.Context(), start)
 	if err != nil {
 		t.Fatal(err)
 	}
 
-	if start.Passed {
+	if res.Passed {
 		t.Fatal("the starting code already passes the tests")
 	}
 
@@ -101,6 +120,8 @@ func checkExercise(t *testing.T, r runner.Runner, l *content.Lesson) {
 	if out, err := goCmd(t, dir, "test", "-race", "-count=1", "."); err != nil {
 		t.Fatalf("the solution fails its tests:\n%s", out)
 	}
+
+	checkRun(t, r, dir, 0, " with the solution")
 }
 
 // materialize writes the lesson as a learner's workspace would hold it,

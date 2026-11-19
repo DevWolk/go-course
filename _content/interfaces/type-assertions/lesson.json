@@ -1,6 +1,7 @@
 {
-  "expect": "no-run",
+  "exitCode": 2,
   "kind": "example",
+  "reason": "The last assertion asks for a float64 that the interface does not hold, so the program panics, as the text says it will.",
   "references": [
     {
       "title": "Go by Example: Interfaces",
