@@ -1,4 +1,76 @@
 {
+  "arrays-and-slices/appending-to-a-slice": [
+    {
+      "title": "Go by Example: Slices",
+      "url": "https://gobyexample.com/slices"
+    }
+  ],
+  "arrays-and-slices/arrays": [
+    {
+      "title": "Go by Example: Arrays",
+      "url": "https://gobyexample.com/arrays"
+    }
+  ],
+  "arrays-and-slices/creating-a-slice-with-make": [
+    {
+      "title": "Go by Example: Slices",
+      "url": "https://gobyexample.com/slices"
+    }
+  ],
+  "arrays-and-slices/nil-slices": [
+    {
+      "title": "Go by Example: Slices",
+      "url": "https://gobyexample.com/slices"
+    }
+  ],
+  "arrays-and-slices/range": [
+    {
+      "title": "Go by Example: Range over Built-in Types",
+      "url": "https://gobyexample.com/range-over-built-in-types"
+    }
+  ],
+  "arrays-and-slices/range-continued": [
+    {
+      "title": "Go by Example: Range over Built-in Types",
+      "url": "https://gobyexample.com/range-over-built-in-types"
+    }
+  ],
+  "arrays-and-slices/slice-defaults": [
+    {
+      "title": "Go by Example: Slices",
+      "url": "https://gobyexample.com/slices"
+    }
+  ],
+  "arrays-and-slices/slice-length-and-capacity": [
+    {
+      "title": "Go by Example: Slices",
+      "url": "https://gobyexample.com/slices"
+    }
+  ],
+  "arrays-and-slices/slice-literals": [
+    {
+      "title": "Go by Example: Slices",
+      "url": "https://gobyexample.com/slices"
+    }
+  ],
+  "arrays-and-slices/slices": [
+    {
+      "title": "Go by Example: Slices",
+      "url": "https://gobyexample.com/slices"
+    }
+  ],
+  "arrays-and-slices/slices-are-like-references-to-arrays": [
+    {
+      "title": "Go by Example: Slices",
+      "url": "https://gobyexample.com/slices"
+    }
+  ],
+  "arrays-and-slices/slices-of-slices": [
+    {
+      "title": "Go by Example: Slices",
+      "url": "https://gobyexample.com/slices"
+    }
+  ],
   "basics/basic-types": [
     {
       "title": "Go by Example: Values",
@@ -75,6 +147,26 @@
     {
       "title": "Go by Example: Variables",
       "url": "https://gobyexample.com/variables"
+    }
+  ],
+  "common-interfaces/errors": [
+    {
+      "title": "Go by Example: Errors",
+      "url": "https://gobyexample.com/errors"
+    },
+    {
+      "title": "Go by Example: Custom Errors",
+      "url": "https://gobyexample.com/custom-errors"
+    }
+  ],
+  "common-interfaces/exercise-errors": [
+    {
+      "title": "Go by Example: Errors",
+      "url": "https://gobyexample.com/errors"
+    },
+    {
+      "title": "Go by Example: Custom Errors",
+      "url": "https://gobyexample.com/custom-errors"
     }
   ],
   "concurrency/buffered-channels": [
@@ -225,54 +317,106 @@
       "url": "https://gobyexample.com/generics"
     }
   ],
+  "interfaces/interface-values": [
+    {
+      "title": "Go by Example: Interfaces",
+      "url": "https://gobyexample.com/interfaces"
+    }
+  ],
+  "interfaces/interface-values-with-nil-underlying-values": [
+    {
+      "title": "Go by Example: Interfaces",
+      "url": "https://gobyexample.com/interfaces"
+    }
+  ],
+  "interfaces/interfaces": [
+    {
+      "title": "Go by Example: Interfaces",
+      "url": "https://gobyexample.com/interfaces"
+    }
+  ],
+  "interfaces/interfaces-are-implemented-implicitly": [
+    {
+      "title": "Go by Example: Interfaces",
+      "url": "https://gobyexample.com/interfaces"
+    }
+  ],
+  "interfaces/nil-interface-values": [
+    {
+      "title": "Go by Example: Interfaces",
+      "url": "https://gobyexample.com/interfaces"
+    }
+  ],
+  "interfaces/the-empty-interface": [
+    {
+      "title": "Go by Example: Interfaces",
+      "url": "https://gobyexample.com/interfaces"
+    }
+  ],
+  "interfaces/type-assertions": [
+    {
+      "title": "Go by Example: Interfaces",
+      "url": "https://gobyexample.com/interfaces"
+    }
+  ],
+  "interfaces/type-switches": [
+    {
+      "title": "Go by Example: Interfaces",
+      "url": "https://gobyexample.com/interfaces"
+    }
+  ],
+  "maps-and-functions/exercise-fibonacci-closure": [
+    {
+      "title": "Go by Example: Closures",
+      "url": "https://gobyexample.com/closures"
+    }
+  ],
+  "maps-and-functions/exercise-maps": [
+    {
+      "title": "Go by Example: Maps",
+      "url": "https://gobyexample.com/maps"
+    }
+  ],
+  "maps-and-functions/function-closures": [
+    {
+      "title": "Go by Example: Closures",
+      "url": "https://gobyexample.com/closures"
+    }
+  ],
+  "maps-and-functions/function-values": [
+    {
+      "title": "Go by Example: Functions",
+      "url": "https://gobyexample.com/functions"
+    }
+  ],
+  "maps-and-functions/map-literals": [
+    {
+      "title": "Go by Example: Maps",
+      "url": "https://gobyexample.com/maps"
+    }
+  ],
+  "maps-and-functions/map-literals-continued": [
+    {
+      "title": "Go by Example: Maps",
+      "url": "https://gobyexample.com/maps"
+    }
+  ],
+  "maps-and-functions/maps": [
+    {
+      "title": "Go by Example: Maps",
+      "url": "https://gobyexample.com/maps"
+    }
+  ],
+  "maps-and-functions/mutating-maps": [
+    {
+      "title": "Go by Example: Maps",
+      "url": "https://gobyexample.com/maps"
+    }
+  ],
   "methods/choosing-a-value-or-pointer-receiver": [
     {
       "title": "Go by Example: Methods",
       "url": "https://gobyexample.com/methods"
-    }
-  ],
-  "methods/errors": [
-    {
-      "title": "Go by Example: Errors",
-      "url": "https://gobyexample.com/errors"
-    },
-    {
-      "title": "Go by Example: Custom Errors",
-      "url": "https://gobyexample.com/custom-errors"
-    }
-  ],
-  "methods/exercise-errors": [
-    {
-      "title": "Go by Example: Errors",
-      "url": "https://gobyexample.com/errors"
-    },
-    {
-      "title": "Go by Example: Custom Errors",
-      "url": "https://gobyexample.com/custom-errors"
-    }
-  ],
-  "methods/interface-values": [
-    {
-      "title": "Go by Example: Interfaces",
-      "url": "https://gobyexample.com/interfaces"
-    }
-  ],
-  "methods/interface-values-with-nil-underlying-values": [
-    {
-      "title": "Go by Example: Interfaces",
-      "url": "https://gobyexample.com/interfaces"
-    }
-  ],
-  "methods/interfaces": [
-    {
-      "title": "Go by Example: Interfaces",
-      "url": "https://gobyexample.com/interfaces"
-    }
-  ],
-  "methods/interfaces-are-implemented-implicitly": [
-    {
-      "title": "Go by Example: Interfaces",
-      "url": "https://gobyexample.com/interfaces"
     }
   ],
   "methods/methods": [
@@ -305,12 +449,6 @@
       "url": "https://gobyexample.com/methods"
     }
   ],
-  "methods/nil-interface-values": [
-    {
-      "title": "Go by Example: Interfaces",
-      "url": "https://gobyexample.com/interfaces"
-    }
-  ],
   "methods/pointer-receivers": [
     {
       "title": "Go by Example: Methods",
@@ -323,169 +461,31 @@
       "url": "https://gobyexample.com/methods"
     }
   ],
-  "methods/the-empty-interface": [
-    {
-      "title": "Go by Example: Interfaces",
-      "url": "https://gobyexample.com/interfaces"
-    }
-  ],
-  "methods/type-assertions": [
-    {
-      "title": "Go by Example: Interfaces",
-      "url": "https://gobyexample.com/interfaces"
-    }
-  ],
-  "methods/type-switches": [
-    {
-      "title": "Go by Example: Interfaces",
-      "url": "https://gobyexample.com/interfaces"
-    }
-  ],
-  "moretypes/appending-to-a-slice": [
-    {
-      "title": "Go by Example: Slices",
-      "url": "https://gobyexample.com/slices"
-    }
-  ],
-  "moretypes/arrays": [
-    {
-      "title": "Go by Example: Arrays",
-      "url": "https://gobyexample.com/arrays"
-    }
-  ],
-  "moretypes/creating-a-slice-with-make": [
-    {
-      "title": "Go by Example: Slices",
-      "url": "https://gobyexample.com/slices"
-    }
-  ],
-  "moretypes/exercise-fibonacci-closure": [
-    {
-      "title": "Go by Example: Closures",
-      "url": "https://gobyexample.com/closures"
-    }
-  ],
-  "moretypes/exercise-maps": [
-    {
-      "title": "Go by Example: Maps",
-      "url": "https://gobyexample.com/maps"
-    }
-  ],
-  "moretypes/function-closures": [
-    {
-      "title": "Go by Example: Closures",
-      "url": "https://gobyexample.com/closures"
-    }
-  ],
-  "moretypes/function-values": [
-    {
-      "title": "Go by Example: Functions",
-      "url": "https://gobyexample.com/functions"
-    }
-  ],
-  "moretypes/map-literals": [
-    {
-      "title": "Go by Example: Maps",
-      "url": "https://gobyexample.com/maps"
-    }
-  ],
-  "moretypes/map-literals-continued": [
-    {
-      "title": "Go by Example: Maps",
-      "url": "https://gobyexample.com/maps"
-    }
-  ],
-  "moretypes/maps": [
-    {
-      "title": "Go by Example: Maps",
-      "url": "https://gobyexample.com/maps"
-    }
-  ],
-  "moretypes/mutating-maps": [
-    {
-      "title": "Go by Example: Maps",
-      "url": "https://gobyexample.com/maps"
-    }
-  ],
-  "moretypes/nil-slices": [
-    {
-      "title": "Go by Example: Slices",
-      "url": "https://gobyexample.com/slices"
-    }
-  ],
-  "moretypes/pointers": [
+  "pointers-and-structs/pointers": [
     {
       "title": "Go by Example: Pointers",
       "url": "https://gobyexample.com/pointers"
     }
   ],
-  "moretypes/pointers-to-structs": [
+  "pointers-and-structs/pointers-to-structs": [
     {
       "title": "Go by Example: Pointers",
       "url": "https://gobyexample.com/pointers"
     }
   ],
-  "moretypes/range": [
-    {
-      "title": "Go by Example: Range over Built-in Types",
-      "url": "https://gobyexample.com/range-over-built-in-types"
-    }
-  ],
-  "moretypes/range-continued": [
-    {
-      "title": "Go by Example: Range over Built-in Types",
-      "url": "https://gobyexample.com/range-over-built-in-types"
-    }
-  ],
-  "moretypes/slice-defaults": [
-    {
-      "title": "Go by Example: Slices",
-      "url": "https://gobyexample.com/slices"
-    }
-  ],
-  "moretypes/slice-length-and-capacity": [
-    {
-      "title": "Go by Example: Slices",
-      "url": "https://gobyexample.com/slices"
-    }
-  ],
-  "moretypes/slice-literals": [
-    {
-      "title": "Go by Example: Slices",
-      "url": "https://gobyexample.com/slices"
-    }
-  ],
-  "moretypes/slices": [
-    {
-      "title": "Go by Example: Slices",
-      "url": "https://gobyexample.com/slices"
-    }
-  ],
-  "moretypes/slices-are-like-references-to-arrays": [
-    {
-      "title": "Go by Example: Slices",
-      "url": "https://gobyexample.com/slices"
-    }
-  ],
-  "moretypes/slices-of-slices": [
-    {
-      "title": "Go by Example: Slices",
-      "url": "https://gobyexample.com/slices"
-    }
-  ],
-  "moretypes/struct-fields": [
+  "pointers-and-structs/struct-fields": [
     {
       "title": "Go by Example: Structs",
       "url": "https://gobyexample.com/structs"
     }
   ],
-  "moretypes/struct-literals": [
+  "pointers-and-structs/struct-literals": [
     {
       "title": "Go by Example: Structs",
       "url": "https://gobyexample.com/structs"
     }
   ],
-  "moretypes/structs": [
+  "pointers-and-structs/structs": [
     {
       "title": "Go by Example: Structs",
       "url": "https://gobyexample.com/structs"

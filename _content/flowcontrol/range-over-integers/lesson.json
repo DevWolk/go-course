@@ -1,0 +1,18 @@
+{
+  "title": "Range over an integer",
+  "kind": "example",
+  "references": [
+    {
+      "title": "The Go Programming Language Specification: For statements with range clause",
+      "url": "https://go.dev/ref/spec#For_range"
+    },
+    {
+      "title": "Go 1.22 Release Notes: Changes to the language",
+      "url": "https://go.dev/doc/go1.22#language"
+    },
+    {
+      "title": "Go by Example: For",
+      "url": "https://gobyexample.com/for"
+    }
+  ]
+}
