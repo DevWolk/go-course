@@ -42,7 +42,7 @@ defer resp.Body.Close()
 
 A response with status 404 or 500 is still a response: `Do` returns it with a `nil` error. The error only reports that no HTTP answer arrived at all. Check `resp.StatusCode` yourself before you trust the body. An error page can be valid JSON that decodes into your type with nonsense values, as one of the tests shows.
 
-Return an error type that carries the status, such as `StatusError` in the exercise, so callers can tell "not found" from "server down" with `errors.As`.
+Return an error type that carries the status, such as `StatusError` in the exercise, so callers can tell "not found" from "server down" with `errors.AsType`.
 
 ## Limit what you read
 
@@ -57,4 +57,4 @@ The server decides how big the body is. Wrap it in `io.LimitReader(resp.Body, n)
 3. Return a `*StatusError` for any status other than 200, before decoding.
 4. Read at most `maxResponse` bytes.
 
-The tests run a fake service with `httptest.NewServer`. Two of them use a fake `Transport` instead, a `RoundTripper` that answers without any network, to check that the body is closed.
+The tests run a fake service with `httptest.NewTestServer`; its `Client` reaches it over an in-memory network, and `srv.URL` is `http://example.com`. Two of them use a fake `Transport` instead, a `RoundTripper` that answers without any network, to check that the body is closed.

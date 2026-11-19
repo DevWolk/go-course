@@ -34,6 +34,8 @@ The fix for `leakyLookup` is a buffer of one: the goroutine's single send always
 - Goroutines that are about to finish need a moment to exit. Poll for a while (the example polls every 10ms for up to a second) and fail only if the count stays high.
 - Other tests running at the same time change the count. Don't call `t.Parallel` in such a test.
 
+Go 1.27 made the `goroutineleak` profile generally available. It lists goroutines blocked on a channel or lock that no running goroutine can reach any more, so nothing can ever wake them. `pprof.Lookup("goroutineleak").WriteTo(os.Stderr, 1)` from `runtime/pprof` runs the search and prints their stacks; a program that imports `net/http/pprof` serves the same at `/debug/pprof/goroutineleak`. It needs no count before and after, so it works on a long-running program too, but it misses a goroutine whose channel is still reachable, for example through a global variable.
+
 Go 1.25 added the `testing/synctest` package. `synctest.Test(t, f)` runs `f` in a "bubble" with its own fake clock and fails the test if goroutines started inside the bubble are still blocked when `f` returns. The fake clock also means sleeps and timeouts in the test take no real time.
 
 Run the example. Each lookup times out after 20ms. The three goroutines of `leakyLookup` stay blocked on their send; the three of `lookup` exit when `slowLookup` returns.

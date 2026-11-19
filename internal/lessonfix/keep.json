@@ -4,7 +4,7 @@
   "flowcontrol/vehicle-purchase": "the exercise practises if and else, which go fix would replace with the built-in min",
   "arrays-and-slices/slices-of-slices": "range over a slice is introduced in Range, later in the same chapter",
   "maps-and-functions/exercise-maps": "strings.FieldsSeq returns an iterator, introduced in the Iterators chapter",
-  "maps-and-functions/election-day": "the exercise practises taking the address of a variable with &; go fix would use new(expr), which the course does not introduce before",
+  "maps-and-functions/election-day": "go fix would mark NewVoteCounter //go:fix inline and replace its calls in the tests with new(...), removing the function the exercise asks for",
   "interfaces/the-empty-interface": "the spelling interface{} is the subject of the lesson",
   "concurrency-patterns/waitgroup": "shows Add and Done next to wg.Go on purpose, as code written before Go 1.25",
   "testing/benchmarks": "the += concatenation is the slow case the benchmark measures against strings.Builder",

@@ -13,10 +13,13 @@ import (
 	"time"
 )
 
-// newClient returns a client whose own timeout keeps a broken test from
-// hanging.
-func newClient() *http.Client {
-	return &http.Client{Timeout: 3 * time.Second}
+// newClient returns the test server's client with a timeout of its own,
+// which keeps a broken test from hanging.
+func newClient(srv *httptest.Server) *http.Client {
+	client := srv.Client()
+	client.Timeout = 3 * time.Second
+
+	return client
 }
 
 func TestFetchUser(t *testing.T) {
@@ -31,8 +34,7 @@ func TestFetchUser(t *testing.T) {
 		fmt.Fprintln(w, `{"id": 9, "name": `)
 	})
 
-	srv := httptest.NewServer(mux)
-	t.Cleanup(srv.Close)
+	srv := httptest.NewTestServer(t, mux)
 
 	tests := []struct {
 		name       string
@@ -59,7 +61,7 @@ func TestFetchUser(t *testing.T) {
 			ctx, cancel := context.WithTimeout(t.Context(), 5*time.Second)
 			defer cancel()
 
-			got, err := FetchUser(ctx, newClient(), srv.URL, tt.id)
+			got, err := FetchUser(ctx, newClient(srv), srv.URL, tt.id)
 			call := fmt.Sprintf("FetchUser(ctx, client, srv.URL, %d)", tt.id)
 
 			switch {
@@ -72,9 +74,9 @@ func TestFetchUser(t *testing.T) {
 			}
 
 			if tt.wantStatus != 0 {
-				var se *StatusError
-				if !errors.As(err, &se) {
-					t.Fatalf("%s returned %q; errors.As does not find a *StatusError. Hint: %s", call, err, tt.hint)
+				se, ok := errors.AsType[*StatusError](err)
+				if !ok {
+					t.Fatalf("%s returned %q; errors.AsType does not find a *StatusError. Hint: %s", call, err, tt.hint)
 				}
 
 				if se.Code != tt.wantStatus {
@@ -87,20 +89,19 @@ func TestFetchUser(t *testing.T) {
 
 func TestFetchUserStopsWithContext(t *testing.T) {
 	release := make(chan struct{})
-	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+	srv := httptest.NewTestServer(t, http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		select {
 		case <-r.Context().Done(): // the client went away
 		case <-release: // the test is over
 		}
 	}))
-	t.Cleanup(srv.Close)
-	t.Cleanup(func() { close(release) }) // runs before srv.Close
+	t.Cleanup(func() { close(release) }) // runs before the server's own cleanup closes it
 
 	ctx, cancel := context.WithTimeout(t.Context(), 50*time.Millisecond)
 	defer cancel()
 
 	start := time.Now()
-	_, err := FetchUser(ctx, newClient(), srv.URL, 1)
+	_, err := FetchUser(ctx, newClient(srv), srv.URL, 1)
 	took := time.Since(start)
 
 	if !errors.Is(err, context.DeadlineExceeded) {
