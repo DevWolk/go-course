@@ -10,8 +10,8 @@ type List[T comparable] struct {
 	// TODO: add the fields
 }
 
-// NewNode constructs a new Node with the given value & no next/prev links.
-func NewList[T comparable](elements ...T) *Node[T] {
+// NewList constructs a list that holds elements in order.
+func NewList[T comparable](elements ...T) *List[T] {
 	return nil // TODO: implement
 }
 
@@ -27,6 +27,7 @@ func (n *Node[T]) Prev() *Node[T] {
 
 // Unshift pushes a new value before Head.
 func (l *List[T]) Unshift(v T) {
+	// TODO: implement
 }
 
 // Push pushes a new value after Tail.
@@ -34,7 +35,7 @@ func (l *List[T]) Push(v T) {
 	// TODO: implement
 }
 
-// Shift posp the element at Head. It returns error if the linked list is empty.
+// Shift pops the element at Head. It returns error if the linked list is empty.
 func (l *List[T]) Shift() (T, error) {
 	return *new(T), nil // TODO: implement
 }
@@ -50,12 +51,12 @@ func (l *List[T]) Reverse() {
 }
 
 // First returns a pointer to the first node in the linked list (head).
-func (n *Node[T]) First() *Node[T] {
+func (l *List[T]) First() *Node[T] {
 	return nil // TODO: implement
 }
 
 // Last returns a pointer to the last node in the linked list (tail).
-func (n *Node[T]) Last() *Node[T] {
+func (l *List[T]) Last() *Node[T] {
 	return nil // TODO: implement
 }
 

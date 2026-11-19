@@ -184,8 +184,12 @@ func (e *exercise) code() (code, solution map[string][]byte, err error) {
 		solution[e.files.Solution[i]] = toMain(data)
 	}
 
-	if err := declareMissing(code, e.files.Solution, solution); err != nil {
-		return nil, nil, fmt.Errorf("%s: %w", e.slug, err)
+	// A learning exercise may teach declaring the types it needs; a practice
+	// exercise is about the code that uses them.
+	if e.kind == "practice" {
+		if err := declareMissing(code, e.files.Solution, solution); err != nil {
+			return nil, nil, fmt.Errorf("%s: %w", e.slug, err)
+		}
 	}
 
 	// A stub that still does not type-check keeps its panics, and its lesson

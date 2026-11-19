@@ -2,7 +2,6 @@ package main
 
 import (
 	"errors"
-	"slices"
 	"strconv"
 	"strings"
 )
@@ -142,8 +141,8 @@ func FormatLedger(currency string, locale string, entries []Entry) (string, erro
 				if negative {
 					a += "-"
 				}
-				for _, part := range slices.Backward(parts) {
-					a += part + "."
+				for i := len(parts) - 1; i >= 0; i-- {
+					a += parts[i] + "."
 				}
 				a = a[:len(a)-1]
 				a += ","
@@ -180,8 +179,8 @@ func FormatLedger(currency string, locale string, entries []Entry) (string, erro
 				if len(rest) > 0 {
 					parts = append(parts, rest)
 				}
-				for _, part := range slices.Backward(parts) {
-					a += part + ","
+				for i := len(parts) - 1; i >= 0; i-- {
+					a += parts[i] + ","
 				}
 				a = a[:len(a)-1]
 				a += "."

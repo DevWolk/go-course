@@ -68,7 +68,7 @@ served page can read.
 | A Tour of Go: text, examples, helper packages | [golang/website](https://github.com/golang/website) `_content/tour`, [golang/tour](https://github.com/golang/tour) | BSD-3-Clause, [LICENSES](LICENSES) |
 | Tests for the Tour's exercises, course text, later chapters | this repository | MIT |
 | Go by Example: text and programs of 34 examples | [Go by Example](https://github.com/mmcgrana/gobyexample) | CC BY 3.0, [LICENSES](LICENSES) |
-| Exercises, tests and their text | [Exercism Go track](https://github.com/exercism/go) | MIT, [LICENSES](LICENSES) |
+| Exercises and the Practice part: code, tests and their text | [Exercism Go track](https://github.com/exercism/go) | MIT, [LICENSES](LICENSES) |
 | Test first: adapted examples | [Learn Go with Tests](https://github.com/quii/learn-go-with-tests) | MIT, [LICENSES](LICENSES) |
 | Case study: adapted code | [garminctl](https://github.com/DevWolk/garminctl) v0.6.5 | MIT |
 | Editor | [CodeMirror 5](https://codemirror.net/5/) | MIT |
@@ -87,8 +87,8 @@ make serve    # the course on http://127.0.0.1:3999 from the container
 ```
 
 `make lessons` checks the course as a learner meets it: every example behaves
-as its lesson says, and every exercise fails with its starting code and passes
-with its solution.
+as its lesson says, and every exercise fails with its starting code (a
+refactoring exercise passes) and passes with its solution.
 
 ### Go version
 
@@ -170,6 +170,8 @@ cleanly on purpose, an expectation with its `reason`:
 - `"exitCode": N`: the status the program ends with, such as 2 for an example
   that panics to show a panic, or for an exercise whose starting code fails
   with the bug the exercise fixes.
+- `"expect": "tests-pass"`: a refactoring exercise, whose starting code works
+  and passes the tests; the learner rewrites it so that they keep passing.
 
 Every other program ends on its own with status 0. An exercise needs tests in
 `code/` and a `solution/`; its solution builds, passes the tests and its

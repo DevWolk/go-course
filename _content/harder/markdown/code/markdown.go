@@ -17,7 +17,7 @@ func Render(markdown string) string {
 	pos := 0
 	list := 0
 	listOpened := false
-	var html strings.Builder
+	html := ""
 	he := false
 	for {
 		char := markdown[pos]
@@ -28,12 +28,12 @@ func Render(markdown string) string {
 				char = markdown[pos]
 			}
 			if header == 7 {
-				html.WriteString(fmt.Sprintf("<p>%s ", strings.Repeat("#", header)))
+				html += fmt.Sprintf("<p>%s ", strings.Repeat("#", header))
 			} else if he {
-				html.WriteString("# ")
+				html += "# "
 				header--
 			} else {
-				html.WriteString(fmt.Sprintf("<h%d>", header))
+				html += fmt.Sprintf("<h%d>", header)
 			}
 			pos++
 			continue
@@ -41,36 +41,36 @@ func Render(markdown string) string {
 		he = true
 		if char == '*' && header == 0 && strings.Contains(markdown, "\n") {
 			if list == 0 {
-				html.WriteString("<ul>")
+				html += "<ul>"
 			}
 			list++
 			if !listOpened {
-				html.WriteString("<li>")
+				html += "<li>"
 				listOpened = true
 			} else {
-				html.WriteString(string(char) + " ")
+				html += string(char) + " "
 			}
 			pos += 2
 			continue
 		}
 		if char == '\n' {
 			if listOpened && strings.LastIndex(markdown, "\n") == pos && strings.LastIndex(markdown, "\n") > strings.LastIndex(markdown, "*") {
-				html.WriteString("</li></ul><p>")
+				html += "</li></ul><p>"
 				listOpened = false
 				list = 0
 			}
 			if list > 0 && listOpened {
-				html.WriteString("</li>")
+				html += "</li>"
 				listOpened = false
 			}
 			if header > 0 {
-				html.WriteString(fmt.Sprintf("</h%d>", header))
+				html += fmt.Sprintf("</h%d>", header)
 				header = 0
 			}
 			pos++
 			continue
 		}
-		html.WriteString(string(char))
+		html += string(char)
 		pos++
 		if pos >= len(markdown) {
 			break
@@ -78,15 +78,15 @@ func Render(markdown string) string {
 	}
 	switch {
 	case header == 7:
-		return html.String() + "</p>"
+		return html + "</p>"
 	case header > 0:
-		return html.String() + fmt.Sprintf("</h%d>", header)
+		return html + fmt.Sprintf("</h%d>", header)
 	}
 	if list > 0 {
-		return html.String() + "</li></ul>"
+		return html + "</li></ul>"
 	}
-	if strings.Contains(html.String(), "<p>") {
-		return html.String() + "</p>"
+	if strings.Contains(html, "<p>") {
+		return html + "</p>"
 	}
-	return "<p>" + html.String() + "</p>"
+	return "<p>" + html + "</p>"
 }

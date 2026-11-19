@@ -1,5 +1,7 @@
 {
+  "expect": "tests-pass",
   "kind": "exercise",
+  "reason": "A refactoring exercise: the starting code renders Markdown correctly and passes the tests; the task is to rewrite it so that they keep passing.",
   "sources": [
     {
       "license": "MIT",

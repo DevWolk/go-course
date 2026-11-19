@@ -10,11 +10,11 @@ package main
 type Kind string
 
 const (
-	// Pick values for the following identifiers used by the test program.
-	NaT // not a triangle
-	Equ // equilateral
-	Iso // isosceles
-	Sca // scalene
+	// Values for the identifiers the tests use; pick others if you like.
+	NaT Kind = "not a triangle"
+	Equ Kind = "equilateral"
+	Iso Kind = "isosceles"
+	Sca Kind = "scalene"
 )
 
 // KindFromSides should have a comment documenting it.

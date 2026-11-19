@@ -32,16 +32,23 @@ const (
 	KindExercise Kind = "exercise" // code checked by tests
 )
 
-// Expect describes code that is not meant to build.
+// Expect describes starting code that does not behave as usual: it does
+// not build, or an exercise's tests already pass.
 type Expect string
 
 // Expectations for a lesson's code as the learner first gets it.
 const (
-	ExpectRuns Expect = "" // builds and runs to its exit status
+	// ExpectRuns is the usual case: the code builds and runs to its exit
+	// status, and an exercise's tests fail.
+	ExpectRuns Expect = ""
 	// ExpectBuildError marks an example that shows a compile error on
 	// purpose, or an exercise whose starting code does not build until the
 	// learner writes the missing part.
 	ExpectBuildError Expect = "build-error"
+	// ExpectTestsPass marks a refactoring exercise: the starting code works
+	// and passes the tests, and the learner rewrites it so that they still
+	// pass.
+	ExpectTestsPass Expect = "tests-pass"
 )
 
 // Link is a titled URL: a source the lesson adapts, a place in real code or
@@ -486,8 +493,19 @@ func validateKind(l *Lesson) []error {
 		errs = append(errs, fmt.Errorf("unknown kind %q", l.Kind))
 	}
 
+	return append(errs, validateExpect(l)...)
+}
+
+// validateExpect checks the expectation, exit status and reason of a lesson.
+func validateExpect(l *Lesson) []error {
+	var errs []error
+
 	switch l.Expect {
 	case ExpectRuns, ExpectBuildError:
+	case ExpectTestsPass:
+		if l.Kind != KindExercise {
+			errs = append(errs, errors.New("only an exercise has tests to pass"))
+		}
 	default:
 		errs = append(errs, fmt.Errorf("unknown expect %q", l.Expect))
 	}

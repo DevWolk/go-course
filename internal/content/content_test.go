@@ -186,6 +186,10 @@ func TestLoadRejectsBrokenLessons(t *testing.T) {
 			files: map[string]string{fMeta: `{"title":"T","kind":"example","expect":"build-error","exitCode":1,"reason":"r"}`, fBody: "x", fMain: pkgMain},
 			want:  "has no exit status",
 		},
+		"passing tests in an example": {
+			files: map[string]string{fMeta: `{"title":"T","kind":"example","expect":"tests-pass","reason":"r"}`, fBody: "x", fMain: pkgMain},
+			want:  "only an exercise has tests to pass",
+		},
 		"file name with a space": {
 			files: map[string]string{fMeta: `{"title":"T","kind":"example"}`, fBody: "x", "code/my file.go": pkgMain},
 			want:  "unsupported file name",

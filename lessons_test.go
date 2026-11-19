@@ -19,8 +19,8 @@ import (
 var lessons = flag.Bool("lessons", false, "build and run every lesson")
 
 // TestLessons checks the course as a learner meets it: every example behaves
-// as its lesson says, every exercise fails with its starting code and passes
-// with its solution.
+// as its lesson says, every exercise fails with its starting code (or passes,
+// when the lesson is about refactoring it) and passes with its solution.
 func TestLessons(t *testing.T) {
 	t.Parallel()
 
@@ -107,8 +107,11 @@ func checkExercise(t *testing.T, r runner.Runner, l *content.Lesson) {
 		t.Fatal(err)
 	}
 
-	if res.Passed {
+	switch wantPass := l.Expect == content.ExpectTestsPass; {
+	case res.Passed && !wantPass:
 		t.Fatal("the starting code already passes the tests")
+	case !res.Passed && wantPass:
+		t.Fatalf("the starting code fails the tests, but the lesson says they pass:\n%s", res.Output)
 	}
 
 	dir := materialize(t, l, true)

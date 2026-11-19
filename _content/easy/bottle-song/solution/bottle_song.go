@@ -2,6 +2,7 @@ package main
 
 import (
 	"fmt"
+	"strings"
 )
 
 func Recite(startBottles, takeDown int) []string {
@@ -47,10 +48,15 @@ func verse(n int) []string {
 		}
 	default:
 		return []string{
-			fmt.Sprintf("%s green bottles hanging on the wall,", Title(numberToWord[n])),
-			fmt.Sprintf("%s green bottles hanging on the wall,", Title(numberToWord[n])),
+			fmt.Sprintf("%s green bottles hanging on the wall,", capitalize(numberToWord[n])),
+			fmt.Sprintf("%s green bottles hanging on the wall,", capitalize(numberToWord[n])),
 			"And if one green bottle should accidentally fall,",
 			fmt.Sprintf("There'll be %s green bottles hanging on the wall.", numberToWord[n-1]),
 		}
 	}
+}
+
+// capitalize returns word with its first letter in upper case.
+func capitalize(word string) string {
+	return strings.ToUpper(word[:1]) + word[1:]
 }
