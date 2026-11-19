@@ -106,9 +106,9 @@ the release notes for lessons worth adding.
 
 ### Layout
 
-- `_content/`: the course, one directory per chapter and lesson. The `_`
-  prefix keeps the go tool away from the lesson code; each lesson builds as
-  its own module `lesson`.
+- `_content/`: the course: `course.json` and one directory per chapter and
+  lesson. The `_` prefix keeps the go tool away from the lesson code; each
+  lesson builds as its own module `lesson`.
 - `cmd/gocourse`: the command.
 - `internal/content`: loads and validates the course.
 - `internal/workspace`: the learner's files and progress.
@@ -117,25 +117,61 @@ the release notes for lessons worth adding.
 - `internal/server`: the local web UI and its JSON API.
 - `internal/tutor`: the MCP server for AI assistants.
 - `internal/lessonfix`, `tools/lessonfix`: `go fix` over the lessons.
-- `tools/importtour`: imports A Tour of Go and applies `overlay/`, the
-  course's additions to it.
+- `tools/importcourse`: builds the imported lessons from upstream sources and
+  applies `overlay/`, the course's additions to them.
 
 ### Lesson format
 
 ```
-_content/NN-chapter/chapter.json        {"title", "summary", "part"}
-_content/NN-chapter/NN-lesson/lesson.json
-_content/NN-chapter/NN-lesson/lesson.md
-_content/NN-chapter/NN-lesson/code/      files the learner sees; top-level non-test .go files are editable
-_content/NN-chapter/NN-lesson/solution/  replacements for editable files
+_content/course.json                     the layout: title, parts, chapters and lessons in order
+_content/chapter/lesson/lesson.json
+_content/chapter/lesson/lesson.md
+_content/chapter/lesson/code/            files the learner sees; top-level non-test .go files are editable
+_content/chapter/lesson/solution/        replacements for editable files
 ```
+
+`course.json` is the only place that orders the course and names its parts
+and chapters. A lesson ID is `chapter/lesson`, the two directory names, so
+moving a lesson in the layout keeps its ID and the learner's progress.
+
+```json
+{
+  "title": "Go, interactively",
+  "parts": [
+    {
+      "title": "A Tour of Go",
+      "chapters": [
+        {
+          "slug": "basics",
+          "title": "Packages, variables, and functions",
+          "summary": "optional",
+          "lessons": [
+            {"slug": "packages", "from": ["tour:basics/packages"]},
+            "hand-written-lesson"
+          ]
+        }
+      ]
+    }
+  ]
+}
+```
+
+A lesson written as its slug is hand-written. A lesson with `from` is
+imported: `make import` builds it from the upstream material named there.
 
 `lesson.json` holds `title`, `kind` (`text`, `example`, `exercise`), an
 optional `expect` for examples that fail on purpose (`build-error`, `no-run`),
 and links: `sources`, `realCode`, `references`. An exercise needs tests in
 `code/` and a `solution/`.
 
-To update the Tour, refresh `.cache/src/tour` (from `golang/website`) and
-`.cache/src/x-tour` (from `golang/tour`), then run
-`go run ./tools/importtour -tour .cache/src/tour -helpers .cache/src/x-tour`.
-Change Tour lessons only through `tools/importtour/overlay/`.
+### Imported lessons
+
+`make import` checks out the upstream repositories at the commits pinned in
+`tools/importcourse/sources.json` into `.cache/src`, then rewrites the
+directories of the imported lessons. It does not touch hand-written lessons.
+The imported lessons are committed; CI checks them and does not import.
+
+Change an imported lesson only through
+`tools/importcourse/overlay/<chapter>/<lesson>/`, whose files replace the
+imported ones, and rerun `make import`. To move to a newer upstream version,
+change its commit in `sources.json`.

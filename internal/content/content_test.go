@@ -43,13 +43,12 @@ const (
 	pkgMain = "package main"
 )
 
+const oneLesson = `{"title":"Test","parts":[{"title":"Part","chapters":[{"slug":"intro","title":"Intro","lessons":["first"]}]}]}`
+
 func lessonFS(files map[string]string) fstest.MapFS {
-	fsys := fstest.MapFS{
-		"course.json":           {Data: []byte(`{"title":"Test"}`)},
-		"01-intro/chapter.json": {Data: []byte(`{"title":"Intro"}`)},
-	}
+	fsys := fstest.MapFS{"course.json": {Data: []byte(oneLesson)}}
 	for name, data := range files {
-		fsys["01-intro/01-first/"+name] = &fstest.MapFile{Data: []byte(data)}
+		fsys["intro/first/"+name] = &fstest.MapFile{Data: []byte(data)}
 	}
 
 	return fsys
@@ -148,26 +147,108 @@ func TestLoadRejectsBrokenLessons(t *testing.T) {
 	}
 }
 
-func TestLoadRejectsUnorderedDirectories(t *testing.T) {
+func TestLoadFollowsTheLayout(t *testing.T) {
 	t.Parallel()
 
-	fsys := lessonFS(map[string]string{fMeta: `{"title":"T","kind":"text"}`, fBody: "x"})
-	fsys["intro/chapter.json"] = &fstest.MapFile{Data: []byte(`{"title":"X"}`)}
+	text := func(fsys fstest.MapFS, dir string) {
+		fsys[dir+"/lesson.json"] = &fstest.MapFile{Data: []byte(`{"title":"T","kind":"text"}`)}
+		fsys[dir+"/lesson.md"] = &fstest.MapFile{Data: []byte("x")}
+	}
 
-	if _, err := content.Load(fsys); err == nil || !strings.Contains(err.Error(), "NN-slug") {
-		t.Fatalf("Load error = %v, want a directory naming error", err)
+	fsys := fstest.MapFS{"course.json": {Data: []byte(`{"title":"Test","parts":[` +
+		`{"title":"One","chapters":[{"slug":"b","title":"B","lessons":["z",{"slug":"a","from":["tour:x/a"]}]}]},` +
+		`{"title":"Two","chapters":[{"slug":"a","title":"A","summary":"S","lessons":["m"]}]}]}`)}}
+	text(fsys, "b/z")
+	text(fsys, "b/a")
+	text(fsys, "a/m")
+
+	c, err := content.Load(fsys)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	var ids []string
+	for _, l := range c.Lessons() {
+		ids = append(ids, l.ID)
+	}
+
+	if got := strings.Join(ids, ","); got != "b/z,b/a,a/m" {
+		t.Fatalf("lessons = %s, want the layout's order b/z,b/a,a/m", got)
+	}
+
+	if ch := c.Chapters[1]; ch.Part != "Two" || ch.Title != "A" || ch.Summary != "S" {
+		t.Fatalf("second chapter = %+v, want part Two, title A, summary S", ch)
+	}
+
+	lay, err := content.ReadLayout(fsys)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	if from := lay.Parts[0].Chapters[0].Lessons[1].From; len(from) != 1 || from[0] != "tour:x/a" {
+		t.Fatalf("from = %v, want [tour:x/a]", from)
 	}
 }
 
-func TestLoadRejectsTwoChaptersWithOneSlug(t *testing.T) {
+func TestLoadRejectsLayoutMismatches(t *testing.T) {
 	t.Parallel()
 
-	fsys := lessonFS(map[string]string{fMeta: `{"title":"T","kind":"text"}`, fBody: "x"})
-	fsys["02-intro/chapter.json"] = &fstest.MapFile{Data: []byte(`{"title":"Intro again"}`)}
-	fsys["02-intro/01-second/lesson.json"] = &fstest.MapFile{Data: []byte(`{"title":"T","kind":"text"}`)}
-	fsys["02-intro/01-second/lesson.md"] = &fstest.MapFile{Data: []byte("x")}
+	tests := map[string]struct {
+		edit func(fstest.MapFS)
+		want string
+	}{
+		"lesson directory not in the layout": {
+			edit: func(fsys fstest.MapFS) {
+				fsys["intro/stray/lesson.json"] = &fstest.MapFile{Data: []byte(`{"title":"T","kind":"text"}`)}
+			},
+			want: "directory intro/stray is not a lesson in course.json",
+		},
+		"chapter directory not in the layout": {
+			edit: func(fsys fstest.MapFS) {
+				fsys["extra/lesson/lesson.md"] = &fstest.MapFile{Data: []byte("x")}
+			},
+			want: "directory extra is not a chapter in course.json",
+		},
+		"layout entry without a directory": {
+			edit: func(fsys fstest.MapFS) {
+				fsys["course.json"] = &fstest.MapFile{Data: []byte(`{"title":"Test","parts":[{"title":"P","chapters":` +
+					`[{"slug":"intro","title":"Intro","lessons":["first","missing"]}]}]}`)}
+			},
+			want: "lesson intro/missing is in course.json but has no directory",
+		},
+		"two chapters with one slug": {
+			edit: func(fsys fstest.MapFS) {
+				fsys["course.json"] = &fstest.MapFile{Data: []byte(`{"title":"Test","parts":[{"title":"P","chapters":` +
+					`[{"slug":"intro","title":"Intro","lessons":["first"]},{"slug":"intro","title":"Again","lessons":["first"]}]}]}`)}
+			},
+			want: `chapter slug "intro" is already used`,
+		},
+		"slug that is not a URL path segment": {
+			edit: func(fsys fstest.MapFS) {
+				fsys["course.json"] = &fstest.MapFile{Data: []byte(`{"title":"Test","parts":[{"title":"P","chapters":` +
+					`[{"slug":"Intro_1","title":"Intro","lessons":["first"]}]}]}`)}
+			},
+			want: "lower-case words joined by hyphens",
+		},
+		"imported entry without from": {
+			edit: func(fsys fstest.MapFS) {
+				fsys["course.json"] = &fstest.MapFile{Data: []byte(`{"title":"Test","parts":[{"title":"P","chapters":` +
+					`[{"slug":"intro","title":"Intro","lessons":[{"slug":"first"}]}]}]}`)}
+			},
+			want: `needs "from"`,
+		},
+	}
 
-	if _, err := content.Load(fsys); err == nil || !strings.Contains(err.Error(), `chapter slug "intro" is already used`) {
-		t.Fatalf("Load error = %v, want a duplicate chapter slug error", err)
+	for name, tc := range tests {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+
+			fsys := lessonFS(map[string]string{fMeta: `{"title":"T","kind":"text"}`, fBody: "x"})
+			tc.edit(fsys)
+
+			if _, err := content.Load(fsys); err == nil || !strings.Contains(err.Error(), tc.want) {
+				t.Fatalf("Load error = %v, want it to mention %q", err, tc.want)
+			}
+		})
 	}
 }

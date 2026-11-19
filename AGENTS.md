@@ -8,9 +8,9 @@ in `_content/`. See README.md for the layout and the lesson format.
 - Build and test only in Docker: `make check` must pass before a commit.
   Fix lint findings rather than silence them; a `//nolint` names its linter
   and gives the reason.
-- Never edit `_content/01-…` to `_content/07-…` (A Tour of Go) by hand. Put
-  changes in `tools/importtour/overlay/<chapter>/<lesson-slug>/` and rerun
-  the importer.
+- `_content/course.json` orders the course. A lesson with `from` there is
+  imported: never edit its directory by hand. Put changes in
+  `tools/importcourse/overlay/<chapter>/<lesson>/` and run `make import`.
 - Lessons use the standard library only and must pass `make lessons`.
 - The Go version is written in `.go-version` only; change it with
   `make go-update`. Lesson code uses the forms of that release

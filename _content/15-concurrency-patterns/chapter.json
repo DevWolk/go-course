@@ -1,5 +1,0 @@
-{
-  "title": "Concurrency patterns",
-  "summary": "Wait for goroutines, share state safely, bound concurrency, cancel pipelines, collect the first error, share one result between callers and find leaked goroutines.",
-  "part": "Beyond the Tour"
-}

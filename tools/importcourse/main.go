@@ -1,0 +1,209 @@
+// Command importcourse builds the course's imported lessons from upstream
+// material pinned in sources.json, at the places course.json gives them,
+// then copies the course's own additions from the overlay over them.
+//
+//	go run ./tools/importcourse -fetch
+//
+// A lesson is imported when its course.json entry has "from"; the importer
+// rewrites only those lesson directories and leaves hand-written lessons
+// alone.
+package main
+
+import (
+	"context"
+	"encoding/json"
+	"errors"
+	"flag"
+	"fmt"
+	"io/fs"
+	"os"
+	"path/filepath"
+	"strings"
+
+	"github.com/DevWolk/go-course/internal/content"
+)
+
+type config struct {
+	out      string // course content directory with course.json
+	src      string // upstream checkouts, one directory per source
+	overlay  string // course additions: <chapter>/<lesson>/<file>
+	tourRefs string // links added to Tour lessons, by lesson ID
+}
+
+func main() {
+	var cfg config
+
+	flag.StringVar(&cfg.out, "out", "_content", "course content directory with course.json")
+	flag.StringVar(&cfg.src, "src", ".cache/src", "directory holding the upstream checkouts")
+	flag.StringVar(&cfg.overlay, "overlay", "tools/importcourse/overlay", "course additions copied over imported lessons")
+	flag.StringVar(&cfg.tourRefs, "tour-references", "tools/importcourse/tour-references.json", "links added to Tour lessons, by lesson ID")
+
+	sources := flag.String("sources", "tools/importcourse/sources.json", "upstream repositories and their pinned commits")
+	doFetch := flag.Bool("fetch", false, "check out every source at its pinned commit first")
+
+	flag.Parse()
+
+	if err := importCourse(context.Background(), cfg, *sources, *doFetch); err != nil {
+		fmt.Fprintln(os.Stderr, "importcourse:", err)
+		os.Exit(1)
+	}
+}
+
+func importCourse(ctx context.Context, cfg config, sourcesFile string, doFetch bool) error {
+	if doFetch {
+		sources, err := readSources(sourcesFile)
+		if err != nil {
+			return err
+		}
+
+		if err := fetchAll(ctx, cfg.src, sources); err != nil {
+			return err
+		}
+	}
+
+	return run(cfg)
+}
+
+// imported is a lesson that course.json builds from upstream material.
+type imported struct {
+	id   string // chapter/lesson
+	dir  string // its directory under the content directory
+	from []string
+}
+
+func run(cfg config) error {
+	lay, err := content.ReadLayout(os.DirFS(cfg.out))
+	if err != nil {
+		return err
+	}
+
+	var lessons, tour []imported
+
+	for _, p := range lay.Parts {
+		for _, ch := range p.Chapters {
+			for _, l := range ch.Lessons {
+				if len(l.From) == 0 {
+					continue
+				}
+
+				im := imported{id: ch.Slug + "/" + l.Slug, dir: filepath.Join(cfg.out, ch.Slug, l.Slug), from: l.From}
+				lessons = append(lessons, im)
+
+				switch kind, _, _ := strings.Cut(l.From[0], ":"); kind {
+				case "tour":
+					tour = append(tour, im)
+				default:
+					return fmt.Errorf("%s: unknown source %q", im.id, l.From[0])
+				}
+			}
+		}
+	}
+
+	slides, err := importTour(cfg, tour)
+	if err != nil {
+		return err
+	}
+
+	if err := copyOverlay(cfg.overlay, cfg.out, lessons); err != nil {
+		return err
+	}
+
+	for _, l := range lessons {
+		if err := markExercise(l.dir); err != nil {
+			return fmt.Errorf("%s: %w", l.id, err)
+		}
+	}
+
+	return linkTourSlides(lessons, slides)
+}
+
+// copyOverlay copies overlay/<chapter>/<lesson>/<path> over the imported
+// lesson chapter/lesson. Files at the top of the overlay, such as the go.mod
+// that keeps the go tool out of it, are not lesson files.
+func copyOverlay(overlay, out string, lessons []imported) error {
+	ids := map[string]bool{}
+	for _, l := range lessons {
+		ids[l.id] = true
+	}
+
+	err := filepath.WalkDir(overlay, func(name string, d fs.DirEntry, err error) error {
+		if err != nil || d.IsDir() {
+			return err
+		}
+
+		rel, err := filepath.Rel(overlay, name)
+		if err != nil {
+			return err
+		}
+
+		parts := strings.SplitN(filepath.ToSlash(rel), "/", 3)
+		if len(parts) == 1 {
+			return nil
+		}
+
+		if len(parts) < 3 || !ids[parts[0]+"/"+parts[1]] {
+			return fmt.Errorf("overlay file %s is not inside an imported lesson's directory", rel)
+		}
+
+		data, err := readFile(name)
+		if err != nil {
+			return err
+		}
+
+		return writeFile(filepath.Join(out, filepath.FromSlash(rel)), data)
+	})
+	if errors.Is(err, fs.ErrNotExist) {
+		return nil
+	}
+
+	return err
+}
+
+// markExercise turns a lesson whose code has tests into an exercise. An
+// exercise's starting code may not build; that is not an expectation.
+func markExercise(dir string) error {
+	tests, err := filepath.Glob(filepath.Join(dir, "code", "*_test.go"))
+	if err != nil || len(tests) == 0 {
+		return err
+	}
+
+	name := filepath.Join(dir, "lesson.json")
+
+	data, err := readFile(name)
+	if err != nil {
+		return err
+	}
+
+	var meta map[string]any
+	if err := json.Unmarshal(data, &meta); err != nil {
+		return fmt.Errorf("%s: %w", name, err)
+	}
+
+	meta["kind"] = "exercise"
+	delete(meta, "expect")
+
+	return writeJSON(name, meta)
+}
+
+func writeJSON(name string, v any) error {
+	data, err := json.MarshalIndent(v, "", "  ")
+	if err != nil {
+		return err
+	}
+
+	return writeFile(name, append(data, '\n'))
+}
+
+func writeFile(name string, data []byte) error {
+	if err := os.MkdirAll(filepath.Dir(name), 0o750); err != nil {
+		return err
+	}
+
+	return os.WriteFile(name, data, 0o600)
+}
+
+// readFile reads upstream checkouts, the overlay and the content directory
+// given on the command line.
+func readFile(name string) ([]byte, error) {
+	return os.ReadFile(name) //nolint:gosec // G304: paths come from the developer's command-line flags and course.json
+}

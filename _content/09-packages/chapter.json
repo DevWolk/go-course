@@ -1,5 +1,0 @@
-{
-  "title": "Packages and modules",
-  "summary": "Split code into packages, decide what each package exports, control initialization, and manage dependencies with modules and the go command.",
-  "part": "Beyond the Tour"
-}

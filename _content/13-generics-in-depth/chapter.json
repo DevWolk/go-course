@@ -1,5 +1,0 @@
-{
-  "title": "Generics in depth",
-  "summary": "Write generic functions and types, choose constraints, use the cmp package, and decide when an interface or a concrete type is the better choice.",
-  "part": "Beyond the Tour"
-}

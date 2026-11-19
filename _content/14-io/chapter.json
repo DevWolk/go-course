@@ -1,5 +1,0 @@
-{
-  "title": "I/O composition",
-  "summary": "Use io.Reader and io.Writer correctly, combine them with the io, bufio and bytes packages, read binary formats, and work with file systems through io/fs and os.Root.",
-  "part": "Beyond the Tour"
-}

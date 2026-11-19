@@ -25,7 +25,7 @@ func TestGoVersionIsWrittenOnce(t *testing.T) {
 		"README.md":         "needs Go " + language + " or newer",
 		"docker/Dockerfile": "FROM golang:${GO_VERSION}-",
 		// The lesson on modules quotes the lessons' own go.mod.
-		"_content/09-packages/07-modules/lesson.md": "module lesson\n\ngo " + language + "\n```",
+		"_content/packages/modules/lesson.md": "module lesson\n\ngo " + language + "\n```",
 	} {
 		data, err := os.ReadFile(name) //nolint:gosec // G304: the names are the constants above
 		if err != nil {

@@ -1,5 +1,0 @@
-{
-  "title": "Test first",
-  "summary": "Design code in small red, green, refactor cycles: write a failing test, make it pass with the simplest code, then clean up while the tests stay green.",
-  "part": "Beyond the Tour"
-}

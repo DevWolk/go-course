@@ -1,14 +1,14 @@
 // Package content loads the course from a directory tree:
 //
-//	course.json
-//	NN-chapter/chapter.json
-//	NN-chapter/NN-lesson/lesson.json
-//	NN-chapter/NN-lesson/lesson.md
-//	NN-chapter/NN-lesson/code/...      files the learner sees and runs
-//	NN-chapter/NN-lesson/solution/...  replacements for editable files
+//	course.json                    title, then parts, chapters and lessons in order
+//	chapter/lesson/lesson.json
+//	chapter/lesson/lesson.md
+//	chapter/lesson/code/...        files the learner sees and runs
+//	chapter/lesson/solution/...    replacements for editable files
 //
-// The numeric prefixes order chapters and lessons and are not part of the
-// lesson ID, which is "chapter/lesson".
+// course.json is the layout: the only place that orders the course and
+// names its parts and chapters. A lesson ID is "chapter/lesson", the slugs of
+// its two directories.
 package content
 
 import (
@@ -127,18 +127,149 @@ func (c *Course) Neighbours(id string) (prev, next *Lesson) {
 }
 
 var (
-	orderedName = regexp.MustCompile(`^[0-9]{2,3}-([a-z0-9]+(?:-[a-z0-9]+)*)$`)
-	fileName    = regexp.MustCompile(`^[A-Za-z0-9_][A-Za-z0-9_.-]*$`)
+	slugName = regexp.MustCompile(`^[a-z0-9]+(?:-[a-z0-9]+)*$`)
+	fileName = regexp.MustCompile(`^[A-Za-z0-9_][A-Za-z0-9_.-]*$`)
 )
 
-type courseMeta struct {
-	Title string `json:"title"`
+// Layout is course.json: the course title and every part, chapter and
+// lesson in order.
+type Layout struct {
+	Title string       `json:"title"`
+	Parts []LayoutPart `json:"parts"`
 }
 
-type chapterMeta struct {
-	Title   string `json:"title"`
-	Summary string `json:"summary"`
-	Part    string `json:"part"`
+// LayoutPart is a titled group of chapters.
+type LayoutPart struct {
+	Title    string          `json:"title"`
+	Chapters []LayoutChapter `json:"chapters"`
+}
+
+// LayoutChapter is a chapter and its lessons in order.
+type LayoutChapter struct {
+	Slug    string         `json:"slug"`
+	Title   string         `json:"title"`
+	Summary string         `json:"summary,omitempty"`
+	Lessons []LayoutLesson `json:"lessons"`
+}
+
+// LayoutLesson names a lesson directory. From lists the upstream material
+// an imported lesson is built from, such as "tour:basics/packages"; it is
+// empty for a hand-written lesson. Only the importer reads From.
+type LayoutLesson struct {
+	Slug string
+	From []string
+}
+
+// UnmarshalJSON reads a hand-written lesson as its slug and an imported one
+// as {"slug": ..., "from": [...]}.
+func (l *LayoutLesson) UnmarshalJSON(data []byte) error {
+	if err := json.Unmarshal(data, &l.Slug); err == nil {
+		return nil
+	}
+
+	var v struct {
+		Slug string   `json:"slug"`
+		From []string `json:"from"`
+	}
+
+	dec := json.NewDecoder(strings.NewReader(string(data)))
+	dec.DisallowUnknownFields()
+
+	if err := dec.Decode(&v); err != nil {
+		return err
+	}
+
+	if len(v.From) == 0 {
+		return fmt.Errorf("lesson %q: an object entry needs \"from\"; write a hand-written lesson as its slug", v.Slug)
+	}
+
+	l.Slug, l.From = v.Slug, v.From
+
+	return nil
+}
+
+// MarshalJSON writes the form UnmarshalJSON reads.
+func (l LayoutLesson) MarshalJSON() ([]byte, error) {
+	if len(l.From) == 0 {
+		return json.Marshal(l.Slug)
+	}
+
+	return json.Marshal(struct {
+		Slug string   `json:"slug"`
+		From []string `json:"from"`
+	}{l.Slug, l.From})
+}
+
+// ReadLayout reads and checks course.json without loading the lessons.
+func ReadLayout(fsys fs.FS) (*Layout, error) {
+	var lay Layout
+	if err := readJSON(fsys, "course.json", &lay); err != nil {
+		return nil, err
+	}
+
+	var errs []error
+
+	if lay.Title == "" {
+		errs = append(errs, errors.New("course.json: no title"))
+	}
+
+	chapters := map[string]bool{}
+
+	for _, p := range lay.Parts {
+		if p.Title == "" {
+			errs = append(errs, errors.New("course.json: a part has no title"))
+		}
+
+		for _, ch := range p.Chapters {
+			errs = append(errs, checkChapter(ch, chapters)...)
+		}
+	}
+
+	if len(chapters) == 0 && len(errs) == 0 {
+		errs = append(errs, errors.New("course.json: no chapters"))
+	}
+
+	if err := errors.Join(errs...); err != nil {
+		return nil, err
+	}
+
+	return &lay, nil
+}
+
+func checkChapter(ch LayoutChapter, seen map[string]bool) []error {
+	var errs []error
+
+	switch {
+	case !slugName.MatchString(ch.Slug):
+		errs = append(errs, fmt.Errorf("course.json: chapter slug %q must be lower-case words joined by hyphens", ch.Slug))
+	case seen[ch.Slug]:
+		errs = append(errs, fmt.Errorf("course.json: chapter slug %q is already used", ch.Slug))
+	}
+
+	seen[ch.Slug] = true
+
+	if ch.Title == "" {
+		errs = append(errs, fmt.Errorf("course.json: chapter %s has no title", ch.Slug))
+	}
+
+	if len(ch.Lessons) == 0 {
+		errs = append(errs, fmt.Errorf("course.json: chapter %s has no lessons", ch.Slug))
+	}
+
+	lessons := map[string]bool{}
+
+	for _, l := range ch.Lessons {
+		switch {
+		case !slugName.MatchString(l.Slug):
+			errs = append(errs, fmt.Errorf("course.json: lesson slug %q in %s must be lower-case words joined by hyphens", l.Slug, ch.Slug))
+		case lessons[l.Slug]:
+			errs = append(errs, fmt.Errorf("course.json: lesson %s/%s is listed twice", ch.Slug, l.Slug))
+		}
+
+		lessons[l.Slug] = true
+	}
+
+	return errs
 }
 
 type lessonMeta struct {
@@ -152,48 +283,33 @@ type lessonMeta struct {
 
 // Load reads and validates the course in fsys.
 func Load(fsys fs.FS) (*Course, error) {
-	var meta courseMeta
-	if err := readJSON(fsys, "course.json", &meta); err != nil {
-		return nil, err
-	}
-
-	c := &Course{Title: meta.Title, byID: map[string]int{}}
-
-	chapters, err := orderedDirs(fsys, ".")
+	lay, err := ReadLayout(fsys)
 	if err != nil {
 		return nil, err
 	}
 
-	var errs []error
+	c := &Course{Title: lay.Title, byID: map[string]int{}}
 
-	slugs := map[string]string{}
+	errs := unlistedDirs(fsys, lay)
 
-	for _, dir := range chapters {
-		ch, err := loadChapter(fsys, dir)
-		if err != nil {
-			errs = append(errs, err)
-			continue
+	for _, p := range lay.Parts {
+		for _, lc := range p.Chapters {
+			ch := &Chapter{Slug: lc.Slug, Title: lc.Title, Summary: lc.Summary, Part: p.Title}
+
+			for _, ll := range lc.Lessons {
+				l, err := loadLesson(fsys, ch.Slug, path.Join(ch.Slug, ll.Slug))
+				if err != nil {
+					errs = append(errs, err)
+					continue
+				}
+
+				ch.Lessons = append(ch.Lessons, l)
+				c.byID[l.ID] = len(c.order)
+				c.order = append(c.order, l)
+			}
+
+			c.Chapters = append(c.Chapters, ch)
 		}
-
-		// Lesson IDs start with the chapter slug, so two chapters with one
-		// slug could give two lessons one ID.
-		if other, ok := slugs[ch.Slug]; ok {
-			errs = append(errs, fmt.Errorf("%s: chapter slug %q is already used by %s", dir, ch.Slug, other))
-			continue
-		}
-
-		slugs[ch.Slug] = dir
-
-		for _, l := range ch.Lessons {
-			c.byID[l.ID] = len(c.order)
-			c.order = append(c.order, l)
-		}
-
-		c.Chapters = append(c.Chapters, ch)
-	}
-
-	if len(c.order) == 0 && len(errs) == 0 {
-		errs = append(errs, errors.New("course has no lessons"))
 	}
 
 	if err := errors.Join(errs...); err != nil {
@@ -203,51 +319,77 @@ func Load(fsys fs.FS) (*Course, error) {
 	return c, nil
 }
 
-func loadChapter(fsys fs.FS, dir string) (*Chapter, error) {
-	var meta chapterMeta
-	if err := readJSON(fsys, path.Join(dir, "chapter.json"), &meta); err != nil {
-		return nil, err
-	}
+// unlistedDirs reports chapter and lesson directories that course.json does
+// not list: they would never be shown.
+func unlistedDirs(fsys fs.FS, lay *Layout) []error {
+	listed := map[string]map[string]bool{}
 
-	if meta.Title == "" {
-		return nil, fmt.Errorf("%s: chapter.json has no title", dir)
-	}
-
-	ch := &Chapter{Slug: slug(dir), Title: meta.Title, Summary: meta.Summary, Part: meta.Part}
-
-	lessons, err := orderedDirs(fsys, dir)
-	if err != nil {
-		return nil, err
+	for _, p := range lay.Parts {
+		for _, ch := range p.Chapters {
+			listed[ch.Slug] = map[string]bool{}
+			for _, l := range ch.Lessons {
+				listed[ch.Slug][l.Slug] = true
+			}
+		}
 	}
 
 	var errs []error
 
-	seen := map[string]bool{}
+	for chapter, lessons := range dirs(fsys, ".", &errs) {
+		if listed[chapter] == nil {
+			errs = append(errs, fmt.Errorf("directory %s is not a chapter in course.json", chapter))
+			continue
+		}
 
-	for _, ld := range lessons {
-		l, err := loadLesson(fsys, ch.Slug, path.Join(dir, ld))
+		for lesson := range lessons {
+			if !listed[chapter][lesson] {
+				errs = append(errs, fmt.Errorf("directory %s/%s is not a lesson in course.json", chapter, lesson))
+			}
+		}
+	}
+
+	return errs
+}
+
+// dirs returns the subdirectories of dir and, for each, its own
+// subdirectories.
+func dirs(fsys fs.FS, dir string, errs *[]error) map[string]map[string]bool {
+	entries, err := fs.ReadDir(fsys, dir)
+	if err != nil {
+		*errs = append(*errs, err)
+		return nil
+	}
+
+	out := map[string]map[string]bool{}
+
+	for _, e := range entries {
+		if !e.IsDir() {
+			continue
+		}
+
+		sub, err := fs.ReadDir(fsys, path.Join(dir, e.Name()))
 		if err != nil {
-			errs = append(errs, err)
+			*errs = append(*errs, err)
 			continue
 		}
 
-		if seen[l.ID] {
-			errs = append(errs, fmt.Errorf("%s: duplicate lesson ID %s", dir, l.ID))
-			continue
+		out[e.Name()] = map[string]bool{}
+
+		for _, s := range sub {
+			if s.IsDir() {
+				out[e.Name()][s.Name()] = true
+			}
 		}
-
-		seen[l.ID] = true
-		ch.Lessons = append(ch.Lessons, l)
 	}
 
-	if len(ch.Lessons) == 0 && len(errs) == 0 {
-		errs = append(errs, fmt.Errorf("%s: chapter has no lessons", dir))
-	}
-
-	return ch, errors.Join(errs...)
+	return out
 }
 
 func loadLesson(fsys fs.FS, chapter, dir string) (*Lesson, error) {
+	if _, err := fs.Stat(fsys, dir); err != nil {
+		return nil, fmt.Errorf("lesson %s is in course.json but has no directory", dir)
+	}
+
 	var meta lessonMeta
 	if err := readJSON(fsys, path.Join(dir, "lesson.json"), &meta); err != nil {
 		return nil, err
@@ -259,7 +401,7 @@ func loadLesson(fsys fs.FS, chapter, dir string) (*Lesson, error) {
 	}
 
 	l := &Lesson{
-		ID:         chapter + "/" + slug(path.Base(dir)),
+		ID:         chapter + "/" + path.Base(dir),
 		Chapter:    chapter,
 		Title:      meta.Title,
 		Kind:       meta.Kind,
@@ -406,33 +548,6 @@ func readTree(fsys fs.FS, dir string, markEditable bool) ([]File, error) {
 
 	return files, err
 }
-
-func orderedDirs(fsys fs.FS, dir string) ([]string, error) {
-	entries, err := fs.ReadDir(fsys, dir)
-	if err != nil {
-		return nil, err
-	}
-
-	var dirs []string
-
-	for _, e := range entries {
-		if !e.IsDir() {
-			continue
-		}
-
-		if !orderedName.MatchString(e.Name()) {
-			return nil, fmt.Errorf("%s: directory %q must be named NN-slug", dir, e.Name())
-		}
-
-		dirs = append(dirs, e.Name())
-	}
-
-	slices.Sort(dirs)
-
-	return dirs, nil
-}
-
-func slug(dir string) string { return orderedName.FindStringSubmatch(dir)[1] }
 
 func readJSON(fsys fs.FS, name string, v any) error {
 	data, err := fs.ReadFile(fsys, name)

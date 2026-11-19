@@ -1,5 +1,0 @@
-{
-  "title": "Building programs",
-  "summary": "What the go command does with your code beyond go run: build constraints, embedded files, version stamps, vet, gofmt and go generate.",
-  "part": "Beyond the Tour"
-}

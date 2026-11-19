@@ -9,7 +9,7 @@ TOOL := $(GO) tool -modfile=tools.mod
 VERSION ?= $(shell git describe --tags --always --dirty 2>/dev/null || echo dev)
 LDFLAGS := -X main.version=$(VERSION)
 
-.PHONY: up down image-build build check fmt lint vet test lessons lessonfix go-update go-version-files ui-test vuln serve
+.PHONY: up down image-build build check fmt lint vet test lessons import lessonfix go-update go-version-files ui-test vuln serve
 
 up:
 	$(COMPOSE) up -d --wait go 2>/dev/null || $(COMPOSE) up -d go
@@ -40,6 +40,12 @@ test: up
 lessons: up
 	$(GO) test -count=1 -run '^TestLessons' -lessons .
 
+# Check out the upstream sources at the commits pinned in
+# tools/importcourse/sources.json and rebuild the imported lessons that
+# _content/course.json lists. Hand-written lessons are not touched.
+import: up
+	$(GO) run ./tools/importcourse -fetch
+
 # Rewrite lesson code to the forms of the Go release in .go-version. Lessons
 # in internal/lessonfix/keep.json keep their older form on purpose.
 lessonfix: up
@@ -58,7 +64,7 @@ go-version-files: up
 	$(GO) mod edit -go=$(basename $(GO_VERSION)).0
 	$(GO) mod edit -modfile=tools.mod -go=$(GO_VERSION)
 	sed -i -E 's/needs Go [0-9]+\.[0-9]+ or newer/needs Go $(basename $(GO_VERSION)) or newer/' README.md
-	sed -i -E '/^module lesson$$/,/^```$$/ s/^go [0-9]+\.[0-9]+$$/go $(basename $(GO_VERSION))/' _content/09-packages/07-modules/lesson.md
+	sed -i -E '/^module lesson$$/,/^```$$/ s/^go [0-9]+\.[0-9]+$$/go $(basename $(GO_VERSION))/' _content/packages/modules/lesson.md
 
 ui-test: up
 	$(EXEC) node --test internal/server/ui/tests/*.test.mjs

@@ -31,18 +31,18 @@ func newHarness(t *testing.T) harness {
 	t.Helper()
 
 	c, err := content.Load(fstest.MapFS{
-		"course.json":                       {Data: []byte(`{"title":"Test course"}`)},
-		"01-intro/chapter.json":             {Data: []byte(`{"title":"Intro"}`)},
-		"01-intro/01-hello/lesson.json":     {Data: []byte(`{"title":"Hello","kind":"example"}`)},
-		"01-intro/01-hello/lesson.md":       {Data: []byte("Say *hello*.\n\n<script>alert(1)</script>\n")},
-		"01-intro/01-hello/code/main.go":    {Data: []byte("package main\n\nimport \"fmt\"\n\nfunc main() { fmt.Println(\"hello\") }\n")},
-		"01-intro/02-add/lesson.json":       {Data: []byte(`{"title":"Add","kind":"exercise"}`)},
-		"01-intro/02-add/lesson.md":         {Data: []byte("Write Add.\n")},
-		"01-intro/02-add/code/main.go":      {Data: []byte("package main\n\nfunc Add(a, b int) int { return 0 }\n\nfunc main() {}\n")},
-		"01-intro/02-add/code/main_test.go": {Data: []byte("package main\n\nimport \"testing\"\n\nfunc TestAdd(t *testing.T) {\n\tif Add(2, 3) != 5 {\n\t\tt.Fatal(\"Add(2, 3) != 5\")\n\t}\n}\n")},
-		"01-intro/02-add/solution/main.go":  {Data: []byte("package main\n\nfunc Add(a, b int) int { return a + b }\n\nfunc main() {}\n")},
-		"01-intro/03-read/lesson.json":      {Data: []byte(`{"title":"Read","kind":"text"}`)},
-		"01-intro/03-read/lesson.md":        {Data: []byte("Just text.\n")},
+		"course.json": {Data: []byte(`{"title":"Test course","parts":[{"title":"Part","chapters":[` +
+			`{"slug":"intro","title":"Intro","lessons":["hello","add","read"]}]}]}`)},
+		"intro/hello/lesson.json":     {Data: []byte(`{"title":"Hello","kind":"example"}`)},
+		"intro/hello/lesson.md":       {Data: []byte("Say *hello*.\n\n<script>alert(1)</script>\n")},
+		"intro/hello/code/main.go":    {Data: []byte("package main\n\nimport \"fmt\"\n\nfunc main() { fmt.Println(\"hello\") }\n")},
+		"intro/add/lesson.json":       {Data: []byte(`{"title":"Add","kind":"exercise"}`)},
+		"intro/add/lesson.md":         {Data: []byte("Write Add.\n")},
+		"intro/add/code/main.go":      {Data: []byte("package main\n\nfunc Add(a, b int) int { return 0 }\n\nfunc main() {}\n")},
+		"intro/add/code/main_test.go": {Data: []byte("package main\n\nimport \"testing\"\n\nfunc TestAdd(t *testing.T) {\n\tif Add(2, 3) != 5 {\n\t\tt.Fatal(\"Add(2, 3) != 5\")\n\t}\n}\n")},
+		"intro/add/solution/main.go":  {Data: []byte("package main\n\nfunc Add(a, b int) int { return a + b }\n\nfunc main() {}\n")},
+		"intro/read/lesson.json":      {Data: []byte(`{"title":"Read","kind":"text"}`)},
+		"intro/read/lesson.md":        {Data: []byte("Just text.\n")},
 	})
 	if err != nil {
 		t.Fatal(err)
