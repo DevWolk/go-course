@@ -10,6 +10,7 @@
 package main
 
 import (
+	"bytes"
 	"context"
 	"encoding/json"
 	"errors"
@@ -84,28 +85,9 @@ func run(cfg config) error {
 		return err
 	}
 
-	var lessons, tour, other []imported
-
-	for _, p := range lay.Parts {
-		for _, ch := range p.Chapters {
-			for _, l := range ch.Lessons {
-				if len(l.From) == 0 {
-					continue
-				}
-
-				im := imported{id: ch.Slug + "/" + l.Slug, dir: filepath.Join(cfg.out, ch.Slug, l.Slug), from: l.From}
-				lessons = append(lessons, im)
-
-				switch kind, _, _ := strings.Cut(l.From[0], ":"); kind {
-				case "tour":
-					tour = append(tour, im)
-				case "gobyexample", "exercism", "lgwt":
-					other = append(other, im)
-				default:
-					return fmt.Errorf("%s: unknown source %q", im.id, l.From[0])
-				}
-			}
-		}
+	lessons, tour, other, gbe, err := imports(cfg, lay)
+	if err != nil {
+		return err
 	}
 
 	slides, err := importTour(cfg, tour)
@@ -118,7 +100,7 @@ func run(cfg config) error {
 		return err
 	}
 
-	if err := importOther(cfg, other, books); err != nil {
+	if err := importOther(cfg, other, upstream{lgwtLessons: books, gbeLessons: gbe}); err != nil {
 		return err
 	}
 
@@ -127,16 +109,65 @@ func run(cfg config) error {
 	}
 
 	for _, l := range lessons {
-		if err := markExercise(l.dir); err != nil {
-			return fmt.Errorf("%s: %w", l.id, err)
-		}
-
-		if err := mergeMeta(filepath.Join(cfg.overlay, filepath.FromSlash(l.id), "lesson.json"), l.dir); err != nil {
+		if err := finish(cfg, l); err != nil {
 			return fmt.Errorf("%s: %w", l.id, err)
 		}
 	}
 
 	return linkTourSlides(lessons, slides)
+}
+
+// imports lists the lessons of the layout that are imported, split by the
+// importer that builds them, and maps each Go by Example slug to the lesson
+// that imports it.
+func imports(cfg config, lay *content.Layout) (lessons, tour, other []imported, gbe map[string]string, err error) {
+	gbe = map[string]string{}
+
+	for _, p := range lay.Parts {
+		for _, ch := range p.Chapters {
+			for _, l := range ch.Lessons {
+				if len(l.From) == 0 {
+					continue
+				}
+
+				im := imported{id: ch.Slug + "/" + l.Slug, dir: filepath.Join(cfg.out, ch.Slug, l.Slug), from: l.From}
+				lessons = append(lessons, im)
+
+				for _, f := range l.From {
+					if slug, ok := strings.CutPrefix(f, "gobyexample:"); ok {
+						gbe[slug] = im.id
+					}
+				}
+
+				switch kind, _, _ := strings.Cut(l.From[0], ":"); kind {
+				case "tour":
+					tour = append(tour, im)
+				case "gobyexample", "exercism", "lgwt":
+					other = append(other, im)
+				default:
+					return nil, nil, nil, nil, fmt.Errorf("%s: unknown source %q", im.id, l.From[0])
+				}
+			}
+		}
+	}
+
+	return lessons, tour, other, gbe, nil
+}
+
+// finish applies the overlay's edits to the imported lesson l, makes it an
+// exercise when its code has tests and merges the overlay's lesson.json.
+func finish(cfg config, l imported) error {
+	overlay := filepath.Join(cfg.overlay, filepath.FromSlash(l.id))
+
+	if err := applyEdits(filepath.Join(overlay, "edits.json"), l.dir); err != nil {
+		return err
+	}
+
+	if err := markExercise(l.dir); err != nil {
+		return err
+	}
+
+	return mergeMeta(filepath.Join(overlay, "lesson.json"), l.dir)
 }
 
 // copyOverlay copies overlay/<chapter>/<lesson>/<path> over the imported
@@ -167,8 +198,9 @@ func copyOverlay(overlay, out string, lessons []imported) error {
 			return fmt.Errorf("overlay file %s is not inside an imported lesson's directory", rel)
 		}
 
-		if parts[2] == "lesson.json" || parts[2] == "intro.md" {
-			return nil // merged by mergeMeta, or read into the lesson text
+		switch parts[2] {
+		case "lesson.json", "intro.md", "edits.json":
+			return nil // merged by mergeMeta, read into the lesson text or applied by applyEdits
 		}
 
 		data, err := readFile(name)
@@ -183,6 +215,61 @@ func copyOverlay(overlay, out string, lessons []imported) error {
 	}
 
 	return err
+}
+
+// edit replaces Old with New in File, a path inside the lesson's directory.
+type edit struct {
+	File string `json:"file"`
+	Old  string `json:"old"`
+	New  string `json:"new"`
+}
+
+// applyEdits applies the overlay's edits.json, when there is one, to the
+// imported lesson in dir. It fixes a few lines of an upstream file without
+// copying the whole file into the overlay. Each Old must occur exactly once,
+// so a change upstream that moves the text stops the import instead of
+// dropping the fix.
+func applyEdits(overlay, dir string) error {
+	data, err := readFile(overlay)
+	if errors.Is(err, fs.ErrNotExist) {
+		return nil
+	}
+
+	if err != nil {
+		return err
+	}
+
+	var edits []edit
+
+	dec := json.NewDecoder(bytes.NewReader(data))
+	dec.DisallowUnknownFields()
+
+	if err := dec.Decode(&edits); err != nil {
+		return fmt.Errorf("%s: %w", overlay, err)
+	}
+
+	for i, e := range edits {
+		if !filepath.IsLocal(filepath.FromSlash(e.File)) || e.Old == "" {
+			return fmt.Errorf("%s: edit %d: want a file inside the lesson and a non-empty old text", overlay, i)
+		}
+
+		name := filepath.Join(dir, filepath.FromSlash(e.File))
+
+		data, err := readFile(name)
+		if err != nil {
+			return fmt.Errorf("%s: edit %d: %w", overlay, i, err)
+		}
+
+		if n := strings.Count(string(data), e.Old); n != 1 {
+			return fmt.Errorf("%s: edit %d: the old text occurs %d times in %s, want once", overlay, i, n, e.File)
+		}
+
+		if err := writeFile(name, []byte(strings.Replace(string(data), e.Old, e.New, 1))); err != nil {
+			return err
+		}
+	}
+
+	return nil
 }
 
 // mergeMeta merges the overlay's lesson.json, when there is one, into the
@@ -279,9 +366,7 @@ func readFile(name string) ([]byte, error) {
 // Exercism exercise. With an exercise the lesson is that exercise, and the
 // examples are its explanation; without one, the lesson's program runs the
 // examples.
-func importOther(cfg config, lessons []imported, books map[string]string) error {
-	up := upstream{lgwtLessons: books}
-
+func importOther(cfg config, lessons []imported, up upstream) error {
 	for _, l := range lessons {
 		if err := up.load(cfg, l.from); err != nil {
 			return err
@@ -297,11 +382,12 @@ func importOther(cfg config, lessons []imported, books map[string]string) error 
 
 // upstream holds what the importers read once: the Go by Example names, the
 // Exercism track and the course lessons that teach Learn Go with Tests
-// chapters.
+// chapters and Go by Example examples.
 type upstream struct {
 	names       map[string]string
 	track       *trackConfig
 	lgwtLessons map[string]string
+	gbeLessons  map[string]string
 }
 
 // load reads what the sources in from need and has not been read yet.
@@ -460,6 +546,7 @@ func (p lessonParts) meta(commits map[string]string) lessonJSON {
 	if p.exercise != nil {
 		m.Kind = "exercise"
 		m.Sources = append(m.Sources, p.exercise.source(commits["exercism"]))
+		m.ReadOnly = p.exercise.readOnly()
 	}
 
 	for _, c := range p.chapters {
@@ -498,6 +585,8 @@ func importLesson(cfg config, l imported, up upstream) error {
 		return err
 	}
 
+	text = fixLinks(text, linkResolver{self: l.id, gbe: up.gbeLessons}.resolve)
+
 	code, solution, err := p.code()
 	if err != nil {
 		return err
@@ -531,6 +620,7 @@ func importLesson(cfg config, l imported, up upstream) error {
 type lessonJSON struct {
 	Expect     string       `json:"expect,omitempty"`
 	Kind       string       `json:"kind"`
+	ReadOnly   []string     `json:"readOnly,omitempty"`
 	References []reference  `json:"references,omitempty"`
 	Sources    []sourceLink `json:"sources"`
 	Title      string       `json:"title"`

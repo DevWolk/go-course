@@ -1,0 +1,17 @@
+[
+  {
+    "file": "solution/phone_number.go",
+    "old": "fmt.Errorf(\"Phone number %q has invalid characters\", s)",
+    "new": "fmt.Errorf(\"phone number %q has invalid characters\", s)"
+  },
+  {
+    "file": "solution/phone_number.go",
+    "old": "fmt.Errorf(\"Phone number %q contains too few digits\", s)",
+    "new": "fmt.Errorf(\"phone number %q contains too few digits\", s)"
+  },
+  {
+    "file": "solution/phone_number.go",
+    "old": "fmt.Errorf(\"Phone number %q is invalid\", s)",
+    "new": "fmt.Errorf(\"phone number %q is invalid\", s)"
+  }
+]

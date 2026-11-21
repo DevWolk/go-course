@@ -1,1 +1,1 @@
-This exercise uses the `bool` type from [Basic types](#/basics/basic-types) and the logical operators `&&`, `||` and `!`.
+This exercise uses the `bool` type from [Basic types](#/basics/basic-types) and the logical operators: `a && b` is true when both are true, `a || b` when at least one is, and `!a` when `a` is false. `!` binds tighter than `&&`, and `&&` tighter than `||`, so `!a && b || c` means `((!a) && b) || c`.

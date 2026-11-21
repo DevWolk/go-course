@@ -1,4 +1,4 @@
-// [Timers](timers) are for when you want to do
+// Timers are for when you want to do
 // something once in the future - _tickers_ are for when
 // you want to do something repeatedly at regular
 // intervals. Here's an example of a ticker that ticks
@@ -15,7 +15,7 @@ func exampleTickers() {
 
 	// Tickers use a similar mechanism to timers: a
 	// channel that is sent values. Here we'll use the
-	// `select` builtin on the channel to await the
+	// `select` statement on the channel to await the
 	// values as they arrive every 500ms.
 	ticker := time.NewTicker(500 * time.Millisecond)
 	done := make(chan bool)

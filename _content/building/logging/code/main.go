@@ -21,8 +21,8 @@ func main() {
 	// `log` package uses the _standard_ logger, which
 	// is already pre-configured for reasonable logging
 	// output to `os.Stderr`. Additional methods like
-	// `Fatal*` or `Panic*` will exit the program after
-	// logging.
+	// `Fatal*` exit the program after logging, and
+	// `Panic*` panic after logging.
 	log.Println("standard logger")
 
 	// Loggers can be configured with _flags_ to set

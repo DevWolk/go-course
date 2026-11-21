@@ -1,0 +1,7 @@
+[
+  {
+    "file": "lesson.md",
+    "old": "between properties, nodes, etc will be in the tests.\n",
+    "new": "between properties, nodes, etc will be in the tests.\n\n## Implementation\n\n`Parse` returns the root `Node`, or an error for input that is not valid SGF. The tests compare trees with `reflect.DeepEqual`, which tells an empty map or slice from `nil`: a node without properties has an empty `Properties` map, and a node without children an empty `Children` slice.\n"
+  }
+]

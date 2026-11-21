@@ -1,0 +1,7 @@
+[
+  {
+    "file": "code/main.go",
+    "old": "// Go supports\n// <a href=\"https://en.wikipedia.org/wiki/Recursion_(computer_science)\"><em>recursive functions</em></a>.\n// Here's a classic example.",
+    "new": "// Go supports recursive functions.\n// Here's a classic example."
+  }
+]

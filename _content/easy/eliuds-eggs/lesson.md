@@ -12,7 +12,7 @@ The position information encoding is calculated as follows:
 
 ## Example 1
 
-![Seven individual nest boxes arranged in a row whose first, third, fourth and seventh nests each have a single egg.](https://assets.exercism.org/images/exercises/eliuds-eggs/example-1-coop.svg)
+[Figure: Seven individual nest boxes arranged in a row whose first, third, fourth and seventh nests each have a single egg.](https://assets.exercism.org/images/exercises/eliuds-eggs/example-1-coop.svg)
 
 ```text
  _ _ _ _ _ _ _
@@ -21,7 +21,7 @@ The position information encoding is calculated as follows:
 
 ### Resulting Binary
 
-![1011001](https://assets.exercism.org/images/exercises/eliuds-eggs/example-1-binary.svg)
+[Figure: 1011001](https://assets.exercism.org/images/exercises/eliuds-eggs/example-1-binary.svg)
 
 ```text
  _ _ _ _ _ _ _
@@ -38,7 +38,7 @@ The position information encoding is calculated as follows:
 
 ## Example 2
 
-![Seven individual nest boxes arranged in a row where only the fourth nest has an egg.](https://assets.exercism.org/images/exercises/eliuds-eggs/example-2-coop.svg)
+[Figure: Seven individual nest boxes arranged in a row where only the fourth nest has an egg.](https://assets.exercism.org/images/exercises/eliuds-eggs/example-2-coop.svg)
 
 ```text
  _ _ _ _ _ _ _
@@ -47,7 +47,7 @@ The position information encoding is calculated as follows:
 
 ### Resulting Binary
 
-![0001000](https://assets.exercism.org/images/exercises/eliuds-eggs/example-2-binary.svg)
+[Figure: 0001000](https://assets.exercism.org/images/exercises/eliuds-eggs/example-2-binary.svg)
 
 ```text
  _ _ _ _ _ _ _

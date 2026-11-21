@@ -8,11 +8,15 @@ import (
 // IsIsogram reports whether word has no repeating letter. Letter case does
 // not matter; spaces and hyphens may repeat.
 func IsIsogram(word string) bool {
-	lowerWord := strings.ToLower(word)
-	for i, r := range lowerWord {
-		if r != ' ' && r != '-' && i < strings.LastIndex(lowerWord, string(r)) {
+	seen := map[rune]bool{}
+	for _, r := range strings.ToLower(word) {
+		if r == ' ' || r == '-' {
+			continue
+		}
+		if seen[r] {
 			return false
 		}
+		seen[r] = true
 	}
 	return true
 }

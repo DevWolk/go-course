@@ -26,12 +26,9 @@ The robot then receives a number of instructions, at which point the testing fac
 
 Tests are separated into 3 steps.
 
-Run all tests with `go test` or run specific tests with the -tags option.
-
-Examples:
+Check runs the tests of all three steps, and the step 2 test runs first. Until `StartRobot` and `Room` work, it waits for a report that never comes, and Check stops at its 30-second limit. To run the tests of some steps only, use the `-tags` option of `go test` in the lesson's directory ([Build constraints](#/building/build-constraints) explains tags):
 
 ```bash
-go test                      # run all tests
 go test -tags step1          # run just step 1 tests.
 go test -tags 'step1 step2'  # run step1 and step2 tests
 ```
@@ -41,7 +38,7 @@ It is organized into three sections by step.
 
 ## Step 1
 
-To complete step 1 you will define Right, Left, Advance, N, S, E, W, and Dir.
+To complete step 1 you will define the `Dir` constants N, E, S and W, the `String` method of `Dir`, and Right, Left and Advance. N must be the zero `Dir`: the robot starts facing north. Until N, E, S and W exist, the tests do not build.
 Complete step 1 before moving on to step 2.
 
 ## Step 2

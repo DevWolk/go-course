@@ -1,5 +1,8 @@
 {
   "kind": "exercise",
+  "readOnly": [
+    "common.go"
+  ],
   "sources": [
     {
       "license": "MIT",

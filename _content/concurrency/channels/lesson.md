@@ -8,7 +8,7 @@ v := <-ch  // Receive from ch, and
 
 (The data flows in the direction of the arrow.)
 
-Like maps and slices, channels must be created before use:
+Like maps, channels must be created with `make` before use; sending to or receiving from a nil channel blocks forever:
 
 ```
 ch := make(chan int)

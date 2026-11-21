@@ -13,8 +13,8 @@ import (
 func main() {
 
 	// `net.Listen` starts the server on the given network
-	// (TCP) and address (port 8090 on all interfaces).
-	listener, err := net.Listen("tcp", ":8090")
+	// (TCP) and address (port 8090 on the loopback interface).
+	listener, err := net.Listen("tcp", "localhost:8090")
 	if err != nil {
 		log.Fatal("Error listening:", err)
 	}

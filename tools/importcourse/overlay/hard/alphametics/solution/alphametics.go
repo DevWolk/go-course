@@ -14,6 +14,7 @@ type problem struct {
 	letterValues [26]int
 	lettersUsed  []rune
 	nLetters     int
+	leading      []rune // first letter of each word with more than one letter, 0 == 'A'
 }
 
 func Solve(puzzle string) (map[string]int, error) {
@@ -43,6 +44,9 @@ func parsePuzzle(puzzle string) (p *problem) {
 				}
 				v := r - 'A'
 				p.letterValues[v] = -1
+			}
+			if len(field) > 1 {
+				p.leading = append(p.leading, rune(field[0]-'A'))
 			}
 		}
 	}
@@ -75,16 +79,21 @@ func parsePuzzle(puzzle string) (p *problem) {
 
 func (p *problem) solvePuzzle() (map[string]int, error) {
 	for _, digValues := range permutations(decDigits, p.nLetters) {
-		if p.isPuzzleSolution(digValues) {
-			// Check leading digit of answer for 0 (invalid solution).
-			r := p.vDigits[len(p.vDigits)-1][p.maxDigits-1]
-			if p.letterValues[r-1] == 0 {
-				continue
-			}
+		if p.isPuzzleSolution(digValues) && !p.hasLeadingZero() {
 			return p.puzzleMap(), nil
 		}
 	}
 	return nil, errors.New("no solution")
+}
+
+// hasLeadingZero reports whether a word of more than one letter starts with 0.
+func (p *problem) hasLeadingZero() bool {
+	for _, v := range p.leading {
+		if p.letterValues[v] == 0 {
+			return true
+		}
+	}
+	return false
 }
 
 // isPuzzleSolution returns true if the values work out as a solution.

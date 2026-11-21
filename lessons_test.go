@@ -19,8 +19,9 @@ import (
 var lessons = flag.Bool("lessons", false, "build and run every lesson")
 
 // TestLessons checks the course as a learner meets it: every example behaves
-// as its lesson says, every exercise fails with its starting code (or passes,
-// when the lesson is about refactoring it) and passes with its solution.
+// as its lesson says, every exercise's tests build with its starting code and
+// fail (or pass, when the lesson is about refactoring it), and pass with its
+// solution.
 func TestLessons(t *testing.T) {
 	t.Parallel()
 
@@ -101,6 +102,7 @@ func checkExercise(t *testing.T, r runner.Runner, l *content.Lesson) {
 
 	start := materialize(t, l, false)
 	checkStart(t, r, l, start)
+	checkTestsBuild(t, l, start)
 
 	res, err := r.Test(t.Context(), start)
 	if err != nil {
@@ -125,6 +127,26 @@ func checkExercise(t *testing.T, r runner.Runner, l *content.Lesson) {
 	}
 
 	checkRun(t, r, dir, 0, " with the solution")
+}
+
+// checkTestsBuild checks that an exercise's tests build with its starting
+// code, so that Check reports each test, unless the lesson says that the
+// learner first declares the names they use.
+func checkTestsBuild(t *testing.T, l *content.Lesson, dir string) {
+	t.Helper()
+
+	if l.Expect == content.ExpectBuildError {
+		return
+	}
+
+	out, err := goCmd(t, dir, "test", "-count=1", "-run", "^$", ".")
+
+	switch {
+	case err != nil && l.Expect != content.ExpectTestsBuildError:
+		t.Fatalf("the tests do not build with the starting code:\n%s", out)
+	case err == nil && l.Expect == content.ExpectTestsBuildError:
+		t.Fatal("expected the tests not to build with the starting code, but they do")
+	}
 }
 
 // materialize writes the lesson as a learner's workspace would hold it,
@@ -165,7 +187,7 @@ func goCmd(t *testing.T, dir string, args ...string) (string, error) {
 	cmd := exec.CommandContext(t.Context(), "go", args...) //nolint:gosec // G204: the go command on a lesson copy
 	cmd.Dir = dir
 
-	cmd.Env = append(os.Environ(), "GOTOOLCHAIN=local", "GOPROXY=off", "GOWORK=off", "GOFLAGS=", "CGO_ENABLED=1") // -race needs cgo
+	cmd.Env = append(os.Environ(), "GOTOOLCHAIN=local", "GOPROXY=off", "GOWORK=off", "GOENV=off", "GOFLAGS=", "CGO_ENABLED=1") // -race needs cgo
 	out, err := cmd.CombinedOutput()
 
 	return strings.TrimSpace(string(out)), err

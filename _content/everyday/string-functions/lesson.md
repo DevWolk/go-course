@@ -106,7 +106,7 @@ The owner would like to reuse some of the old marketing messages on the new disp
 However, the data already includes a star border and some unfortunate whitespaces.
 Your task is to clean up the messages so they can be re-used.
 
-Implement a function `CleanUpMessage` that accepts the old marketing message as a string.
+Implement a function `CleanupMessage` that accepts the old marketing message as a string.
 The function should first remove all stars from the text and afterwards remove the leading and trailing whitespaces from the remaining text.
 The function should then return the cleaned up message.
 
@@ -117,7 +117,7 @@ message := `
 **************************
 `
 
-CleanUpMessage(message)
+CleanupMessage(message)
 // => BUY NOW, SAVE 10%
 ```
 

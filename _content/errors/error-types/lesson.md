@@ -13,7 +13,7 @@ func (e *StatusError) Error() string {
 
 The standard library does the same: `*fs.PathError` holds the operation, the path and the cause; `*strconv.NumError` holds the function name and the input.
 
-Give `Error` a pointer receiver and return a pointer, `&StatusError{...}`. Then only `*StatusError` is an error, and callers have exactly one type to look for. With a value receiver both `StatusError` and `*StatusError` satisfy `error`, and a check for one of them misses the other.
+Give `Error` a pointer receiver and return a pointer, `&StatusError{...}`. Then only `*StatusError` is an error, and callers have exactly one type to look for. With a value receiver both `StatusError` and `*StatusError` satisfy `error`, and a check for one of them misses the other. Since Go 1.27 `go vet`, which `go test` runs, reports this mistake where it is easy to see: `fmt.Errorf("sync: %w", p)` with a `p` of type `*StatusError` while `StatusError` itself has the `Error` method.
 
 To find an error of a given type anywhere in the chain, use `errors.AsType`:
 

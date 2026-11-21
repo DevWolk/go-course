@@ -1,4 +1,3 @@
-// Package eliudseggs contains an example solution for eliuds-eggs exercise.
 package main
 
 // EggCount determines the actual egg count from the displayed value.

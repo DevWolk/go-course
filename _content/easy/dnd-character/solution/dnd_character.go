@@ -2,7 +2,7 @@ package main
 
 import (
 	"math"
-	"math/rand"
+	"math/rand/v2"
 	"slices"
 )
 
@@ -52,5 +52,5 @@ func GenerateCharacter() Character {
 }
 
 func RollDice() int {
-	return rand.Intn(6) + 1
+	return rand.IntN(6) + 1
 }

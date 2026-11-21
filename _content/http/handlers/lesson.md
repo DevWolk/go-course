@@ -1,4 +1,4 @@
-This chapter covers `net/http`, the standard library's HTTP server and client.
+The rest of this chapter covers `net/http`, the standard library's HTTP server and client.
 
 A server answers each request by calling a *handler*. A handler is anything with a `ServeHTTP` method:
 
@@ -30,7 +30,7 @@ If you call `Write` without `WriteHeader`, the status is 200 OK. If you set no `
 
 ## Each request runs in its own goroutine
 
-The server serves every connection on its own goroutine, so one handler can run many times at once. State that handlers share, like the count in `counter`, needs a mutex or another form of synchronization from the Concurrency chapter.
+The server serves every connection on its own goroutine, so one handler can run many times at once. State that handlers share, like the count in `counter`, needs a mutex or another form of synchronization ([Mutex, RWMutex, atomics and the race detector](#/concurrency-patterns/locks-and-atomics)).
 
 ## Running a server
 

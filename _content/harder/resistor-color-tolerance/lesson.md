@@ -12,7 +12,7 @@ The color bands are encoded as follows:
 | Green  | 5     |
 | Blue   | 6     |
 | Violet | 7     |
-| Gray   | 8     |
+| Grey   | 8     |
 | White  | 9     |
 
 In [`Resistor Color Trio`][resistor-color-trio-exercise] you decoded the first three color bands.
@@ -80,4 +80,4 @@ So an input `list` of `["orange", "orange", "blue", "red"]` should return:
 
 "33 megaohms ±2%"
 
-[resistor-color-trio-exercise]: https://exercism.org/tracks/python/exercises/resistor-color-trio
+[resistor-color-trio-exercise]: #/medium/resistor-color-trio

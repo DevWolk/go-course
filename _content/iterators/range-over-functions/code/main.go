@@ -33,18 +33,6 @@ func Numbered(lines []string) iter.Seq2[int, string] {
 }
 
 func main() {
-	// Range over an integer: i takes the values 0, 1 and 2.
-	for i := range 3 {
-		fmt.Print(i, " ")
-	}
-
-	fmt.Println()
-
-	// Leave out the variable when only the count matters.
-	for range 2 {
-		fmt.Println("tick")
-	}
-
 	fmt.Println("whole sequence:")
 
 	for v := range Countdown(3) {

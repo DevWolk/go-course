@@ -7,17 +7,17 @@ import "fmt"
 1. There are five houses.
 2. The Englishman lives in the red house.
 3. The Spaniard owns the dog.
-4. Coffee is drunk in the green house.
+4. The person in the green house drinks coffee.
 5. The Ukrainian drinks tea.
 6. The green house is immediately to the right of the ivory house.
-7. The Old Gold smoker owns snails.
-8. Kools are smoked in the yellow house.
-9. Milk is drunk in the middle house.
+7. The snail owner likes to go dancing.
+8. The person in the yellow house is a painter.
+9. The person in the middle house drinks milk.
 10. The Norwegian lives in the first house.
-11. The man who smokes Chesterfields lives in the house next to the man with the fox.
-12. Kools are smoked in the house next to the house where the horse is kept.
-13. The Lucky Strike smoker drinks orange juice.
-14. The Japanese smokes Parliaments.
+11. The person who enjoys reading lives in the house next to the person with the fox.
+12. The painter's house is next to the house with the horse.
+13. The person who plays football drinks orange juice.
+14. The Japanese person plays chess.
 15. The Norwegian lives next to the blue house.
 
 */
@@ -79,14 +79,14 @@ func SolvePuzzle() (solution Solution) {
 					continue
 				}
 
-				for _, smokeBrands := range houseIdentityPermutations {
+				for _, hobbies := range houseIdentityPermutations {
 
-					iOldGold, iKools, iChesterfields, iLuckyStrike, iParliaments := assign(smokeBrands)
+					iDancing, iPainting, iReading, iFootball, iChess := assign(hobbies)
 
-					// 8. Kools are smoked in the yellow house.
-					// 13. The Lucky Strike smoker drinks orange juice.
-					// 14. The Japanese smokes Parliaments.
-					if iKools != iYellow || iLuckyStrike != iOrangeJuice || iJapanese != iParliaments {
+					// 8. The person in the yellow house is a painter.
+					// 13. The person who plays football drinks orange juice.
+					// 14. The Japanese person plays chess.
+					if iPainting != iYellow || iFootball != iOrangeJuice || iJapanese != iChess {
 						continue
 					}
 
@@ -95,11 +95,11 @@ func SolvePuzzle() (solution Solution) {
 						iDog, iSnails, iFox, iHorse, iZebra := assign(pets)
 
 						// 3. The Spaniard owns the dog.
-						// 7. The Old Gold smoker owns snails.
-						// 11. The man who smokes Chesterfields lives in the house next to the man with the fox.
-						// 12. Kools are smoked in the house next to the house where the horse is kept.
-						if iSpaniard != iDog || iOldGold != iSnails ||
-							!nextTo(iChesterfields, iFox) || !nextTo(iKools, iHorse) {
+						// 7. The snail owner likes to go dancing.
+						// 11. The person who enjoys reading lives in the house next to the person with the fox.
+						// 12. The painter's house is next to the house with the horse.
+						if iSpaniard != iDog || iDancing != iSnails ||
+							!nextTo(iReading, iFox) || !nextTo(iPainting, iHorse) {
 							continue
 						}
 
@@ -107,11 +107,11 @@ func SolvePuzzle() (solution Solution) {
 						// and can fill in an array h of house facts (actually we only need the residents).
 
 						var h [numHouses]struct {
-							resident   string
-							color      string
-							pet        string
-							beverage   string
-							smokeBrand string
+							resident string
+							color    string
+							pet      string
+							beverage string
+							hobby    string
 						}
 
 						h[iEnglishman].resident = "Englishman"
@@ -143,11 +143,11 @@ func SolvePuzzle() (solution Solution) {
 						h[iMilk].beverage = "milk"
 						h[iOrangeJuice].beverage = "orange juice"
 						h[iWater].beverage = "water"
-						h[iOldGold].smokeBrand = "OldGold"
-						h[iKools].smokeBrand = "Kools"
-						h[iChesterfields].smokeBrand = "Chesterfields"
-						h[iLuckyStrike].smokeBrand = "LuckyStrike"
-						h[iParliaments].smokeBrand = "Parliaments"
+						h[iDancing].hobby = "dancing"
+						h[iPainting].hobby = "painting"
+						h[iReading].hobby = "reading"
+						h[iFootball].hobby = "football"
+						h[iChess].hobby = "chess"
 						houseNames := [5]string{"first", "second", "middle", "fourth", "fifth"}
 
 						for p := firstHouse; p <= fifthHouse; p++ {
@@ -155,13 +155,13 @@ func SolvePuzzle() (solution Solution) {
 							if h[p].pet[len(h[p].pet)-1] != 's' {
 								separator = "a "
 							}
-							fmt.Printf("The %-10s lives in the %-6s house which is %-7s owns %-8s drinks %-13s and smokes %-13s\n",
+							fmt.Printf("The %-10s lives in the %-6s house which is %-7s owns %-8s drinks %-13s and enjoys %-13s\n",
 								h[p].resident,
 								houseNames[p],
 								h[p].color+",",
 								separator+h[p].pet+",",
 								h[p].beverage+",",
-								h[p].smokeBrand+".")
+								h[p].hobby+".")
 						}
 
 						return solution

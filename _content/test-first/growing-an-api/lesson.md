@@ -56,6 +56,6 @@ func (d Dictionary) has(word string) bool {
 
 With it, each method reads as its rule: `Add` refuses a word it has, `Update` and `Delete` refuse a word it does not. Press Check after the change: the tests stay green.
 
-The test file went through the same kind of refactoring. `assertDefinition`, `assertMissing` and `assertError` appeared when the second and third test repeated the same checks, and each new test then took a few lines.
+The test file went through the same kind of refactoring. `assertDefinition`, `assertMissing` and `assertError` appeared when the second and third test repeated the same checks, and each new test then took a few lines. They are not the generic `assertEqual` helpers that [Helpers, t.Error and t.Fatal](#/testing/helpers) advises against: each checks one thing about a `Dictionary` and says in its message what was wrong.
 
 *Adapted from the "Maps" chapter of Learn Go with Tests (MIT licence).*

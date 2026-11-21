@@ -1,0 +1,7 @@
+[
+  {
+    "file": "lesson.md",
+    "old": "In package grep, Define a single Go func, Search, which accepts a pattern string,",
+    "new": "Define a single Go func, Search, which accepts a pattern string,"
+  }
+]

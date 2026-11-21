@@ -31,7 +31,7 @@ A portrait jigsaw puzzle with 6 pieces, all of which are border pieces and none 
 It has 2 columns and 3 rows.
 The aspect ratio is 0.666666... (2/3).
 
-![A 2 by 3 jigsaw puzzle](https://assets.exercism.org/images/exercises/piecing-it-together/jigsaw-puzzle-2x3.svg)
+[Figure: A 2 by 3 jigsaw puzzle](https://assets.exercism.org/images/exercises/piecing-it-together/jigsaw-puzzle-2x3.svg)
 
 ### Square
 
@@ -39,7 +39,7 @@ A square jigsaw puzzle with 9 pieces, all of which are border pieces except for 
 It has 3 columns and 3 rows.
 The aspect ratio is 1.0 (3/3).
 
-![A 3 by 3 jigsaw puzzle](https://assets.exercism.org/images/exercises/piecing-it-together/jigsaw-puzzle-3x3.svg)
+[Figure: A 3 by 3 jigsaw puzzle](https://assets.exercism.org/images/exercises/piecing-it-together/jigsaw-puzzle-3x3.svg)
 
 ### Landscape
 
@@ -47,4 +47,4 @@ A landscape jigsaw puzzle with 12 pieces, 10 of which are border pieces and 2 ar
 It has 4 columns and 3 rows.
 The aspect ratio is 1.333333... (4/3).
 
-![A 4 by 3 jigsaw puzzle](https://assets.exercism.org/images/exercises/piecing-it-together/jigsaw-puzzle-4x3.svg)
+[Figure: A 4 by 3 jigsaw puzzle](https://assets.exercism.org/images/exercises/piecing-it-together/jigsaw-puzzle-4x3.svg)

@@ -1,0 +1,12 @@
+[
+  {
+    "file": "lesson.md",
+    "old": "Note that some language tracks may include null-like values in the input array, and the way these values are represented varies by track.\nSuch values should be excluded from the flattened array.\n\nAdditionally, the input may be of a different data type and contain different types, depending on the track.\n\nCheck the test suite for details.\n",
+    "new": "In Go, the input is an `any` holding a `[]any`, whose elements are numbers, `nil` or more `[]any` slices.\nLeave the `nil` values out of the flattened slice.\nWhen there is nothing left, return an empty slice, not `nil`.\n"
+  },
+  {
+    "file": "solution/flatten_array.go",
+    "old": "import \"reflect\"\n\n// Flatten recursively flattens slices and ignores nil values\nfunc Flatten(nested any) []any {\n\tflattened := []any{}\n\tnestedSlice, ok := nested.([]any)\n\tif !ok {\n\t\treturn flattened\n\t}\n\tfor _, e := range nestedSlice {\n\t\tt := reflect.TypeOf(e)\n\t\tif t == nil {\n\t\t\tcontinue\n\t\t}\n\t\tswitch kind := t.Kind(); kind {\n\t\tcase reflect.Slice:\n\t\t\tflattened = append(flattened, Flatten(e)...)\n\t\tdefault:\n\t\t\tflattened = append(flattened, e)\n\t\t}\n\t}\n\treturn flattened\n}\n",
+    "new": "// Flatten returns the elements of nested, a []any of values and more []any\n// slices at any depth, in order and without the nil values.\nfunc Flatten(nested any) []any {\n\tflat := []any{}\n\titems, _ := nested.([]any)\n\tfor _, item := range items {\n\t\tswitch v := item.(type) {\n\t\tcase nil:\n\t\tcase []any:\n\t\t\tflat = append(flat, Flatten(v)...)\n\t\tdefault:\n\t\t\tflat = append(flat, v)\n\t\t}\n\t}\n\treturn flat\n}\n"
+  }
+]

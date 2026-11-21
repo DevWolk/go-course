@@ -1,7 +1,7 @@
 package main
 
-// standard library container/ring package and "one slot open" technique
-// as described at WP.
+// The buffer is a container/ring with one spare slot, so that a full buffer
+// and an empty one look different.
 
 import (
 	"container/ring"
@@ -32,7 +32,7 @@ func (b *Buffer) ReadByte() (byte, error) {
 	return c, nil
 }
 
-// WriteByte puts byte c in the buffer there is room.
+// WriteByte puts byte c in the buffer if there is room.
 // WriteByte returns an error if the buffer is full.
 func (b *Buffer) WriteByte(c byte) error {
 	if b.end.Next() == b.start {

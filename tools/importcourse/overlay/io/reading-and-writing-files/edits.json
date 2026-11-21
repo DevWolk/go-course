@@ -1,0 +1,27 @@
+[
+  {
+    "file": "code/writing-files.go",
+    "old": "\tf.Sync()\n",
+    "new": "\tcheck(f.Sync())\n"
+  },
+  {
+    "file": "code/writing-files.go",
+    "old": "\tw.Flush()\n",
+    "new": "\tcheck(w.Flush())\n"
+  },
+  {
+    "file": "lesson.md",
+    "old": "```go\nf.Sync()\n```",
+    "new": "```go\ncheck(f.Sync())\n```"
+  },
+  {
+    "file": "lesson.md",
+    "old": "```go\n\tw.Flush()\n",
+    "new": "```go\n\tcheck(w.Flush())\n"
+  },
+  {
+    "file": "lesson.md",
+    "old": "\n\nNext we'll look at applying some of the file I/O ideas\nwe've just seen to the `stdin` and `stdout` streams.\n",
+    "new": "\n"
+  }
+]

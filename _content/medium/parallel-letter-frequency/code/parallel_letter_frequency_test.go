@@ -8,11 +8,8 @@ import (
 	"testing"
 )
 
-// In the separate file parallel_letter_frequency.go, you are given a function,
-// Frequency(), to sequentially count letter frequencies in a single text.
-//
-// Perform this exercise on parallelism using Go concurrency features.
-// Make concurrent calls to Frequency and combine results to obtain the answer.
+// Frequency and ConcurrentFrequency are in main.go. ConcurrentFrequency calls
+// Frequency for each text in its own goroutine and merges the results.
 
 func fmtMap(m FreqMap) string {
 	var items []string

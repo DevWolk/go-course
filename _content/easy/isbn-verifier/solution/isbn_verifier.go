@@ -1,57 +1,21 @@
 package main
 
-import (
-	"errors"
-	"math"
-	"strconv"
-	"strings"
-	"unicode"
-)
-
+// IsValidISBN reports whether isbn is a valid ISBN-10. Dashes are ignored.
+// The check character X stands for 10 and may only come last.
 func IsValidISBN(isbn string) bool {
-	isbn = dropHyphen(isbn)
-
-	ary, err := strToSlice(isbn)
-	if len(ary) != 10 || err != nil {
-		return false
-	}
-
-	return calcCheckDigit(ary)
-}
-
-func dropHyphen(isbn string) string {
-	var result strings.Builder
-	for _, char := range isbn {
-		if char == '-' {
-			continue
-		}
-		result.WriteString(string(char))
-	}
-	return result.String()
-}
-
-func strToSlice(isbn string) (result []int, err error) {
-	for pos, char := range isbn {
+	sum, n := 0, 0
+	for _, r := range isbn {
 		switch {
-		case unicode.IsLetter(char) && (char != 'X' || pos != 9):
-			err = errors.New("invalid character")
-			return result, err
-		case char == 'X':
-			result = append(result, 10)
+		case r == '-':
+			continue
+		case r >= '0' && r <= '9':
+			sum += (10 - n) * int(r-'0')
+		case r == 'X' && n == 9:
+			sum += 10
 		default:
-			i, _ := strconv.Atoi(string(char))
-			result = append(result, i)
+			return false
 		}
+		n++
 	}
-	return result, err
-}
-
-func calcCheckDigit(isbn []int) bool {
-	var pool int
-	for idx, value := range isbn {
-		pool += int(math.Abs(float64(idx)-10)) * value
-	}
-	result := pool % 11
-
-	return result == 0
+	return n == 10 && sum%11 == 0
 }

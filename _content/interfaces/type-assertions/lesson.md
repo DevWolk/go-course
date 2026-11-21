@@ -9,6 +9,8 @@ and assigns the underlying `T` value to the variable `t`.
 
 If `i` does not hold a `T`, the statement will trigger a panic.
 
+`T` can also be an interface type. Then `i.(T)` checks whether the value in `i` has the methods of `T`, and `t` is an interface value of type `T`: `s, ok := i.(fmt.Stringer)`. The same holds for the cases of a type switch.
+
 To *test* whether an interface value holds a specific type,
 a type assertion can return two values: the underlying value
 and a boolean value that reports whether the assertion succeeded.

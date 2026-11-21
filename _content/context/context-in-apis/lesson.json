@@ -20,7 +20,7 @@
     {
       "title": "garminctl: cmd/garmin-desktop/main.go",
       "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/cmd/garmin-desktop/main.go#L46-L57",
-      "note": "signal.NotifyContext makes the root context in main; the functions defined below take the ctx they are given rather than keeping one."
+      "note": "signal.NotifyContext makes the root context in run, which main calls; the functions defined below take the ctx they are given rather than keeping one."
     }
   ],
   "references": [

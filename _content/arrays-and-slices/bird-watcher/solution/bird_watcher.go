@@ -4,8 +4,8 @@ package main
 // the individual day's counts.
 func TotalBirdCount(birdsPerDay []int) int {
 	count := 0
-	for i := range len(birdsPerDay) {
-		count += birdsPerDay[i]
+	for _, birds := range birdsPerDay {
+		count += birds
 	}
 	return count
 }

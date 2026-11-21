@@ -40,7 +40,7 @@ A checksum detects damaged data: the writer stores a short value computed from t
 sum := crc32.ChecksumIEEE(data)
 ```
 
-Hashes such as `crc32.NewIEEE()` and `sha256.New()` implement `hash.Hash`: an `io.Writer` whose `Write` never fails, plus a `Sum` method. With them you can compute a checksum while the data streams past, for example with `io.Copy(io.MultiWriter(dst, h), src)`, and read the result with `h.Sum32()` (CRC-32) or `h.Sum(nil)` (any hash). A CRC finds accidental damage. It does not protect against deliberate changes, because anyone can compute a new CRC; that takes cryptography, such as a signature.
+A hash such as `crc32.NewIEEE()` is an `io.Writer`, so it can compute a checksum while the data streams past, as in [Composing readers and writers](#/io/composing). Read the result with `h.Sum32()` (CRC-32) or `h.Sum(nil)` (any hash). A CRC finds accidental damage. It does not protect against deliberate changes, because anyone can compute a new CRC; that takes cryptography, such as a signature.
 
 FIT uses its own 16-bit CRC with a 16-entry table; [Check a FIT file's CRC](#/case-study/fit-crc) has you write it as garminctl does.
 

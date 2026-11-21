@@ -1,0 +1,7 @@
+[
+  {
+    "file": "lesson.md",
+    "old": "- Add a new field to keep track of the distance driven",
+    "new": "- Update the `distance` field by the car's speed"
+  }
+]

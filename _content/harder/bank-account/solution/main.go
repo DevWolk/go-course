@@ -66,9 +66,6 @@ func (a *Account) Close() (pay int64, ok bool) {
 		return 0, false
 	}
 	a.open = false
-	if a.balance < 0 {
-		return 0, true
-	}
 	pay = a.balance
 	a.balance = 0
 	return pay, true

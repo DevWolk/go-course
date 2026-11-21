@@ -84,7 +84,9 @@ test('run summary tells a failed build from a program that exits non-zero', () =
 test('run summary accepts the exit status an example declares', () => {
   const panics = { kind: 'example', exitCode: 2 };
   assert.deepEqual(runSummary({ millis: 40, exitCode: 2 }, false, panics), { text: 'Exited with status 2, as this lesson expects.', pass: true });
-  assert.deepEqual(runSummary({ millis: 40, exitCode: 0 }, false, panics), { text: 'Exited with status 0.', pass: false });
+  // Fixed, the example ends cleanly, which is a success too.
+  assert.deepEqual(runSummary({ millis: 40, exitCode: 0 }, false, panics), { text: 'Finished in 40 ms.', pass: true });
+  assert.deepEqual(runSummary({ millis: 40, exitCode: 1 }, false, panics), { text: 'Exited with status 1.', pass: false });
   const brokenOnPurpose = { kind: 'example', expect: 'build-error' };
   assert.deepEqual(runSummary({ millis: 40, exitCode: 1, buildFailed: true }, false, brokenOnPurpose), { text: 'The code does not build, as this lesson expects.', pass: true });
   // An exercise's declared status describes the bug to fix, not a success.

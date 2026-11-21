@@ -1,4 +1,4 @@
-This exercise uses [Switch](#/flowcontrol/switch) and [Switch with no condition](#/flowcontrol/switch-with-no-condition).
+This exercise uses [Switch](#/flowcontrol/switch) and [Switch with no condition](#/flowcontrol/switch-with-no-condition). A case can list several values separated by commas: `case "ten", "jack", "queen", "king":` runs when the value equals any of them.
 
 In this exercise we will simulate the first turn of a [Blackjack](https://en.wikipedia.org/wiki/Blackjack) game.
 
@@ -72,7 +72,7 @@ FirstTurn("five", "queen", "ace") == "H"
 
 ### 2. Implement the decision logic for the first turn
 
-- Use function `ParseCard` to determined the value for each card.
+- Use the function `ParseCard` to determine the value of each card.
 - Compute the player score by adding up the values of the two player cards
 - You can use a big [`switch` statement][switch_statement] on the player score (maybe with nested `if`-statements on the dealer-score in some cases).
 - Alternatively, you could distinguish separate player score categories (say "small hands" with a score less than 12, "medium hands" with a score in the range 12..20 and "large hands" with a score greater than 20) and write separate functions for all (or some) of these categories.

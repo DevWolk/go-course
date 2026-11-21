@@ -1,0 +1,27 @@
+[
+  {
+    "file": "solution/affine_cipher.go",
+    "old": "// Package affinecipher contains tools that implement affine-cipher.\n",
+    "new": ""
+  },
+  {
+    "file": "solution/affine_cipher.go",
+    "old": "errors.New(\"affinecipher.Encode: a and b must be co-prime\")",
+    "new": "errors.New(\"a and 26 must be coprime\")"
+  },
+  {
+    "file": "solution/affine_cipher.go",
+    "old": "errors.New(\"affinecipher.Decode: a and b must be co-prime\")",
+    "new": "errors.New(\"a and 26 must be coprime\")"
+  },
+  {
+    "file": "solution/affine_cipher.go",
+    "old": "!(char >= '1' && char <= '9') { // if not a number",
+    "new": "!(char >= '0' && char <= '9') { // if not a number"
+  },
+  {
+    "file": "solution/affine_cipher.go",
+    "old": "if char >= '1' && char <= '9' { // write numbers as it is.",
+    "new": "if char >= '0' && char <= '9' { // write numbers as it is."
+  }
+]

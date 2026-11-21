@@ -8,11 +8,11 @@ import (
 // first square has 1 and every subsequent square doubles the number.
 func Square(number int) (uint64, error) {
 	if number < 1 || number > 64 {
-		return 0, fmt.Errorf("Input[%d] invalid. Input should be between 1 and 64 (inclusive)", number)
+		return 0, fmt.Errorf("square %d is invalid: it must be between 1 and 64", number)
 	}
 	// a left shift is equivalent to multiplying by 2.  So we need to left
 	// shift by num-1 times to get the number of grains on that square
-	return 1 << (uint16(number) - 1), nil
+	return 1 << (number - 1), nil
 }
 
 // Total returns the total number of grains on the chess board

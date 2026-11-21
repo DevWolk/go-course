@@ -43,3 +43,7 @@ For the other planets, you have to account for their orbital period in Earth Yea
 > See [Year on Wikipedia][year] for more ways to measure a year.
 >
 > [year]: https://en.wikipedia.org/wiki/Year#Summary
+
+## Implementation
+
+`Age` returns the age on the given planet; the tests accept an answer within 0.01 of theirs. For a planet that is not in the table, it returns -1.

@@ -1,0 +1,12 @@
+[
+  {
+    "file": "solution/dnd_character.go",
+    "old": "\t\"math/rand\"\n",
+    "new": "\t\"math/rand/v2\"\n"
+  },
+  {
+    "file": "solution/dnd_character.go",
+    "old": "return rand.Intn(6) + 1",
+    "new": "return rand.IntN(6) + 1"
+  }
+]

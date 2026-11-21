@@ -1,0 +1,12 @@
+[
+  {
+    "file": "lesson.md",
+    "old": "Usage of ./command-line-flags:\n  -fork=false: a bool\n  -numb=42: an int\n  -svar=\"bar\": a string var\n  -word=\"foo\": a string\n",
+    "new": "Usage of ./command-line-flags:\n  -fork\n    \ta bool\n  -numb int\n    \tan int (default 42)\n  -svar string\n    \ta string var (default \"bar\")\n  -word string\n    \ta string (default \"foo\")\n"
+  },
+  {
+    "file": "lesson.md",
+    "old": "\n\nNext we'll look at environment variables, another common\nway to parameterize programs.\n",
+    "new": "\n"
+  }
+]

@@ -53,3 +53,7 @@ One green bottle hanging on the wall,
 And if one green bottle should accidentally fall,
 There'll be no green bottles hanging on the wall.
 ```
+
+## Implementation
+
+The test file declares a helper function named `Title`. It exists only when the tests are built, so your code cannot call it, and a `Title` of your own would stop the tests from building. Capitalize a word another way, for example with `strings.ToUpper` on its first letter.

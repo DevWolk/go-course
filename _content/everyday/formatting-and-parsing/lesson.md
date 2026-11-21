@@ -284,7 +284,7 @@ $ go run number-parsing.go
 strconv.ParseInt: parsing "wat": invalid syntax
 ```
 
-Next we'll look at another common parsing task: URLs.
+URLs have a parser of their own: [URL Parsing](#/http/url-parsing).
 
 ## Exercise: Party Robot
 

@@ -2,7 +2,7 @@ Usually work should stop when its caller gives up. Some work should not. A handl
 
 ## context.WithoutCancel
 
-`context.WithoutCancel(ctx)` (Go 1.21) returns a context that keeps `ctx`'s values but not its cancellation or deadline. Its `Done()` returns `nil`, `Err()` always returns `nil` and `Deadline()` reports none, even after `ctx` is cancelled. The values matter: a request ID or trace ID stored in the context still reaches the logs of the cleanup.
+`context.WithoutCancel(ctx)` (Go 1.21) returns a context that keeps `ctx`'s values but not its cancellation or deadline. Its `Done()` returns `nil`, `Err()` always returns `nil` and `Deadline()` reports none, even after `ctx` is cancelled. The values matter: a request ID or trace ID stored in the context still reaches the logs of the cleanup. The example stores one with `context.WithValue`, which [Request-scoped values](#/context/context-values) explains.
 
 Work without a deadline can hang forever, so give the detached work a limit of its own:
 

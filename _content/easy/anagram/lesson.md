@@ -14,7 +14,7 @@ Given a target word and one or more candidate words, your task is to find the ca
 An anagram is a rearrangement of letters to form a new word: for example `"owns"` is an anagram of `"snow"`.
 A word is _not_ its own anagram: for example, `"stop"` is not an anagram of `"stop"`.
 
-The target word and candidate words are made up of one or more ASCII alphabetic characters (`A`-`Z` and `a`-`z`).
+The target word and candidate words are made up of one or more letters.
 Lowercase and uppercase characters are equivalent: for example, `"PoTS"` is an anagram of `"sTOp"`, but `"StoP"` is not an anagram of `"sTOp"`.
 The words you need to find should be taken from the candidate words, using the same letter case.
 
@@ -22,7 +22,7 @@ Given the target `"stone"` and the candidate words `"stone"`, `"tones"`, `"banan
 
 ## Implementation
 
-You must return the anagrams in the same order as they are listed in the candidate words.
+You may return the anagrams in any order.
 
-Unlike other tracks, the Go version of the exercise includes test cases that use UTF-8 (non-ASCII) characters in the strings.
+Some test cases use non-ASCII characters in the strings.
 However, with Go's first-class support for UTF-8 given by the `rune` type, that should not bother you too much.

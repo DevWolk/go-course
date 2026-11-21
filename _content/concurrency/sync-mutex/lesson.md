@@ -15,3 +15,5 @@ We can define a block of code to be executed in mutual exclusion by surrounding 
 with a call to `Lock` and `Unlock` as shown on the `Inc` method.
 
 We can also use `defer` to ensure the mutex will be unlocked as in the `Value` method.
+
+`main` sleeps to give the goroutines time to finish; it does not wait for them. [Waiting for goroutines: sync.WaitGroup](#/concurrency-patterns/waitgroup) shows how to wait.

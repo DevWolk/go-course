@@ -24,6 +24,6 @@ Inference has limits:
 
 ## Instantiation without a call
 
-`Filter[Names]` with no call gives an ordinary function value of type `func(Names, func(string) bool) Names`; the compiler infers `E` here too. A generic function has to be instantiated before you can store it: `g := Filter` fails with `cannot use generic function Filter without instantiation`. When the variable has a function type, that type supplies the type arguments, so `var keep func(Names, func(string) bool) Names = Filter` compiles.
+`Filter[Names]` with no call gives an ordinary function value of type `func(Names, func(string) bool) Names`; the compiler infers `E` here too. A generic function has to be instantiated before you can store it: `g := Filter` fails with `cannot use generic function Filter without instantiation`. When the variable has a function type, that type supplies the type arguments, so `var keep func(Names, func(string) bool) Names = Filter` compiles. Since Go 1.27 the same works wherever a generic function meets a function type: in a conversion such as `F(Filter)`, as a struct field or map element, as an argument or as a result.
 
 Run the example and compare each `%T` line with the comment above it.

@@ -21,7 +21,7 @@ func Number(s string) (string, error) {
 		case ' ', '+', '(', ')', '-', '.': // do nothing
 		default:
 			if !unicode.IsDigit(c) {
-				return "", fmt.Errorf("Phone number %q has invalid characters", s)
+				return "", fmt.Errorf("phone number %q has invalid characters", s)
 			}
 			n = append(n, c)
 		}
@@ -31,7 +31,7 @@ func Number(s string) (string, error) {
 	switch {
 	// bad number if less than 10 digits
 	case numDigits < 10:
-		return "", fmt.Errorf("Phone number %q contains too few digits", s)
+		return "", fmt.Errorf("phone number %q contains too few digits", s)
 	// good number if exactly 10 digits and area code & exchange are valid
 	case numDigits == 10 && clean[0] >= '2' && clean[3] >= '2':
 		return clean, nil
@@ -40,7 +40,7 @@ func Number(s string) (string, error) {
 		return clean[1:], nil
 	}
 	// all other numbers are bad
-	return "", fmt.Errorf("Phone number %q is invalid", s)
+	return "", fmt.Errorf("phone number %q is invalid", s)
 }
 
 // AreaCode takes in a phone number string and returns the area code (first three digits)

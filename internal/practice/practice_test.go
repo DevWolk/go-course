@@ -10,6 +10,8 @@ import (
 	"github.com/DevWolk/go-course/internal/workspace"
 )
 
+const mainGo = "main.go"
+
 func store(t *testing.T) *workspace.Store {
 	t.Helper()
 
@@ -26,7 +28,7 @@ func TestExampleIsDoneEvenWhenItFails(t *testing.T) {
 
 	s := store(t)
 	l := &content.Lesson{ID: "intro/panic", Kind: content.KindExample, Files: []content.File{
-		{Name: "main.go", Data: []byte("package main\n\nfunc main() { panic(\"on purpose\") }\n"), Editable: true},
+		{Name: mainGo, Data: []byte("package main\n\nfunc main() { panic(\"on purpose\") }\n"), Editable: true},
 	}}
 
 	out, err := practice.Do(t.Context(), s, runner.Runner{}, l, false)
@@ -44,7 +46,7 @@ func TestExerciseIsDoneOnlyByPassingCheck(t *testing.T) {
 
 	s := store(t)
 	l := &content.Lesson{ID: "intro/add", Kind: content.KindExercise, Files: []content.File{
-		{Name: "main.go", Data: []byte("package main\n\nfunc main() {}\n"), Editable: true},
+		{Name: mainGo, Data: []byte("package main\n\nfunc main() {}\n"), Editable: true},
 		{Name: "main_test.go", Data: []byte("package main\n\nimport \"testing\"\n\nfunc TestOK(t *testing.T) {}\n")},
 	}}
 
@@ -65,7 +67,7 @@ func TestRequestsALessonCannotServe(t *testing.T) {
 	s := store(t)
 	text := &content.Lesson{ID: "intro/read", Kind: content.KindText}
 	example := &content.Lesson{ID: "intro/hello", Kind: content.KindExample, Files: []content.File{
-		{Name: "main.go", Data: []byte("package main\n\nfunc main() {}\n"), Editable: true},
+		{Name: mainGo, Data: []byte("package main\n\nfunc main() {}\n"), Editable: true},
 	}}
 
 	if _, err := practice.Do(t.Context(), s, runner.Runner{}, text, false); !errors.Is(err, practice.ErrNoCode) {
@@ -74,5 +76,29 @@ func TestRequestsALessonCannotServe(t *testing.T) {
 
 	if _, err := practice.Do(t.Context(), s, runner.Runner{}, example, true); !errors.Is(err, practice.ErrNotExercise) {
 		t.Errorf("check an example: %v, want ErrNotExercise", err)
+	}
+}
+
+func TestRefactoringIsDoneOnlyAfterAChange(t *testing.T) {
+	t.Parallel()
+
+	s := store(t)
+	l := &content.Lesson{ID: "intro/tidy", Kind: content.KindExercise, Expect: content.ExpectTestsPass, Files: []content.File{
+		{Name: mainGo, Data: []byte("package main\n\nfunc main() {}\n"), Editable: true},
+		{Name: "main_test.go", Data: []byte("package main\n\nimport \"testing\"\n\nfunc TestOK(t *testing.T) {}\n")},
+	}}
+
+	out, err := practice.Do(t.Context(), s, runner.Runner{}, l, true)
+	if err != nil || !out.Passed || out.Done {
+		t.Fatalf("check of the starting code: %+v %v, want passed but not done", out, err)
+	}
+
+	if err := s.Save(l, mainGo, []byte("package main\n\n// main does nothing.\nfunc main() {}\n")); err != nil {
+		t.Fatal(err)
+	}
+
+	out, err = practice.Do(t.Context(), s, runner.Runner{}, l, true)
+	if err != nil || !out.Passed || !out.Done {
+		t.Fatalf("check after a change: %+v %v, want done", out, err)
 	}
 }

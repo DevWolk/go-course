@@ -1,1 +1,1 @@
-This exercise uses [Functions](#/basics/functions), [Multiple results](#/basics/multiple-results), [Slices](#/arrays-and-slices/slices) and [Maps](#/maps-and-functions/maps).
+This exercise uses [Functions](#/basics/functions), [Multiple results](#/basics/multiple-results), [Slices](#/arrays-and-slices/slices), [Slices are like references to arrays](#/arrays-and-slices/slices-are-like-references-to-arrays) and [Creating a slice with make](#/arrays-and-slices/creating-a-slice-with-make).

@@ -57,8 +57,8 @@ $ go run variadic-functions.go
 [1 2 3 4] 10
 ```
 
-Another key aspect of functions in Go is their ability
-to form closures, which we'll look at next.
+Functions can also form closures;
+[Function closures](#/maps-and-functions/function-closures) shows them.
 
 ## Exercise: Card Tricks
 
@@ -86,7 +86,7 @@ Return the card at position `index` from the given stack.
 card := GetItem([]int{1, 2, 4, 1}, 2) // card == 4
 ```
 
-If the index is out of bounds (ie. if it is negative or after the end of the stack), we want to return `-1`:
+If the index is out of bounds (i.e. if it is negative or after the end of the stack), we want to return `-1`:
 
 ```go
 card := GetItem([]int{1, 2, 4, 1}, 10) // card == -1
@@ -96,8 +96,8 @@ card := GetItem([]int{1, 2, 4, 1}, 10) // card == -1
 >
 > By convention in Go, an error is returned instead of returning an "out-of-bounds" value.
 > Here the "out-of-bounds" value is `-1` when a positive integer is expected.
-> When returning an error, it's considered idiomatic to return the [`zero value`](https://www.geeksforgeeks.org/zero-value-in-golang/) with the error.
-> Returning an error with the proper return value will be covered in a future exercise.
+> When returning an error, it's considered idiomatic to return the [zero value](#/basics/zero-values) with the error.
+> [Errors](#/common-interfaces/errors) shows how.
 
 ### 3. Exchange a card in the stack
 
@@ -112,7 +112,7 @@ fmt.Println(cards)
 // Output: [1 2 6 1]
 ```
 
-If the index is out of bounds (ie. if it is negative or after the end of the stack), we want to append the new card to the end of the stack:
+If the index is out of bounds (i.e. if it is negative or after the end of the stack), we want to append the new card to the end of the stack:
 
 ```go
 index := -1
@@ -124,7 +124,7 @@ fmt.Println(cards)
 
 ### 4. Add cards to the top of the stack
 
-Add the card(s) specified in the `value` parameter at the top of the stack.
+Add the card(s) specified in the `values` parameter at the top of the stack.
 
 ```go
 slice := []int{3, 2, 6, 4, 8}
@@ -133,7 +133,7 @@ fmt.Println(cards)
 // Output: [5 1 3 2 6 4 8]
 ```
 
-If no argument is given for the `value` parameter, then the result equals the original slice.
+If no argument is given for the `values` parameter, then the result equals the original slice.
 
 ```go
 slice := []int{3, 2, 6, 4, 8}
@@ -153,7 +153,7 @@ fmt.Println(cards)
 // Output: [3 2 4 8]
 ```
 
-If the index is out of bounds (ie. if it is negative or after the end of the stack), we want to leave the stack unchanged:
+If the index is out of bounds (i.e. if it is negative or after the end of the stack), we want to leave the stack unchanged:
 
 ```go
 cards := RemoveItem([]int{3, 2, 6, 4, 8}, 11)
@@ -190,11 +190,11 @@ fmt.Println(c)
 #### 3. Exchange a card in the stack
 
 - To set the `n`th item in a slice [use an index][go-slices] and assign a new value to it.
-- To add a new item to then end of a slice use the `append` function.
+- To add a new item to the end of a slice use the `append` function.
 
 #### 4. Add cards to the top of the stack
 
-- Adding items to the front of a slice can be done by appending the elements of the original slice to the `value` argument slice.
+- Build a new slice: append `values`, then the elements of `slice`. Appending to `values` itself could write into an array the caller still uses.
 
 #### 5. Remove a card from the stack
 

@@ -1,6 +1,6 @@
 package main
 
-import "math"
+import "slices"
 
 var allergens = []string{"eggs", "peanuts", "shellfish", "strawberries", "tomatoes", "chocolate", "pollen", "cats"}
 
@@ -15,16 +15,6 @@ func Allergies(i uint) []string {
 }
 
 func AllergicTo(i uint, allergen string) bool {
-	index := indexOf(allergens, allergen)
-	x := uint(math.Pow(2.0, float64(index)))
-	return (i & x) > 0
-}
-
-func indexOf(slice []string, s string) int {
-	for p, v := range slice {
-		if v == s {
-			return p
-		}
-	}
-	return -1
+	index := slices.Index(allergens, allergen)
+	return index >= 0 && i&(1<<index) != 0
 }

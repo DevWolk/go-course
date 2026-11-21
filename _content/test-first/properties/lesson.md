@@ -43,7 +43,7 @@ config := &quick.Config{
 }
 ```
 
-`Values` fills in the arguments of the checked function; `args[0]` is its first parameter. `rand` is `math/rand` here, since that is the type `testing/quick` uses.
+`Values` fills in the arguments of the checked function as `reflect.Value`s; `args[0]` is its first parameter, and `reflect.ValueOf` wraps a Go value in one ([Reflection](#/test-first/reflection) covers the package). `rand` is `math/rand` here, since that is the type `testing/quick` uses.
 
 ## Your task
 

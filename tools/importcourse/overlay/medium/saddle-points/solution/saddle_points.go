@@ -7,9 +7,6 @@ import (
 	"strings"
 )
 
-// Maintenance note:  This section should generally match
-// exercises/practice/matrix/.meta/example.go.
-
 type Matrix [][]int
 
 func New(s string) (*Matrix, error) {

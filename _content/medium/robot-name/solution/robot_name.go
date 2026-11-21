@@ -1,5 +1,3 @@
-// Package robotname implements a type Robot with a unique Name field.
-
 package main
 
 import (

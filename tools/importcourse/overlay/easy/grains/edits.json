@@ -1,0 +1,12 @@
+[
+  {
+    "file": "solution/grains.go",
+    "old": "fmt.Errorf(\"Input[%d] invalid. Input should be between 1 and 64 (inclusive)\", number)",
+    "new": "fmt.Errorf(\"square %d is invalid: it must be between 1 and 64\", number)"
+  },
+  {
+    "file": "solution/grains.go",
+    "old": "return 1 << (uint16(number) - 1), nil",
+    "new": "return 1 << (number - 1), nil"
+  }
+]

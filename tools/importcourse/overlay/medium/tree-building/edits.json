@@ -1,0 +1,17 @@
+[
+  {
+    "file": "lesson.md",
+    "old": "Refactor a tree building algorithm.\n",
+    "new": "Write a tree building algorithm.\n"
+  },
+  {
+    "file": "lesson.md",
+    "old": "Your job will be to refactor a working but slow and ugly piece of code that implements the tree building logic for highly abstracted records.",
+    "new": "Your job is to write `Build`, which implements the tree building logic for highly abstracted records."
+  },
+  {
+    "file": "lesson.md",
+    "old": "+-- child3 (ID: 5, parent ID: 0)\n```\n",
+    "new": "+-- child3 (ID: 5, parent ID: 0)\n```\n\n## Implementation\n\n`Build` returns the root node, with the children of every node sorted by ID, or `nil` for an empty list. It returns an error when the records do not follow the rules above: an ID is out of range or occurs twice, the root record's parent is not itself, or another record's parent ID is not lower than its own ID.\n"
+  }
+]

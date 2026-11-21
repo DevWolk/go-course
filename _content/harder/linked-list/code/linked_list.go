@@ -1,9 +1,9 @@
 package main
 
-// Define List and Node types here.
-// Note: The tests expect Node type to include an exported field with name Value to pass.
+// Node is one element of a List. The tests read its Value field.
 type Node[T comparable] struct {
-	// TODO: add the fields
+	Value T
+	// TODO: add the other fields
 }
 
 type List[T comparable] struct {

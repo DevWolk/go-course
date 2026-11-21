@@ -16,5 +16,5 @@ func main() {
 	}
 
 	_, err := FormatLedger("USD", "nl-US", nil)
-	fmt.Printf("FormatLedger(%q, %q, nil) error: %q\n", "USD", "nl-US", err)
+	fmt.Printf("FormatLedger(%q, %q, nil) returns an error: %t\n", "USD", "nl-US", err != nil)
 }

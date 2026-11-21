@@ -39,9 +39,8 @@ func FirstTurn(card1, card2, dealerCard string) string {
 	case handScore == 21:
 		if dealerScore < 10 {
 			return "W"
-		} else {
-			return "S"
 		}
+		return "S"
 	case handScore >= 17 || handScore >= 12 && dealerScore < 7:
 		return "S"
 	default:

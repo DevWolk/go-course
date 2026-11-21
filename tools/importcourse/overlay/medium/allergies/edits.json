@@ -1,0 +1,12 @@
+[
+  {
+    "file": "solution/allergies.go",
+    "old": "import \"math\"\n",
+    "new": "import \"slices\"\n"
+  },
+  {
+    "file": "solution/allergies.go",
+    "old": "\tindex := indexOf(allergens, allergen)\n\tx := uint(math.Pow(2.0, float64(index)))\n\treturn (i & x) > 0\n}\n\nfunc indexOf(slice []string, s string) int {\n\tfor p, v := range slice {\n\t\tif v == s {\n\t\t\treturn p\n\t\t}\n\t}\n\treturn -1\n}\n",
+    "new": "\tindex := slices.Index(allergens, allergen)\n\treturn index >= 0 && i&(1<<index) != 0\n}\n"
+  }
+]

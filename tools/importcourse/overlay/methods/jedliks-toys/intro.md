@@ -1,1 +1,1 @@
-This exercise uses [Methods](#/methods/methods) and [Pointer receivers](#/methods/pointer-receivers).
+This exercise uses [Methods](#/methods/methods) and [Pointer receivers](#/methods/pointer-receivers). It continues [Need For Speed](#/pointers-and-structs/need-for-speed). `fmt.Sprintf("Battery at %d%%", n)` returns a formatted string: `%d` prints an integer and `%%` a percent sign; [String formatting and number parsing](#/everyday/formatting-and-parsing) explains the verbs.

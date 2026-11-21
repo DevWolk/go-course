@@ -1,0 +1,22 @@
+[
+  {
+    "file": "lesson.md",
+    "old": "For this, you can use the `CalculateProductionRatePerHour` function you made from the previous step.",
+    "new": "For this, you can use the `CalculateWorkingCarsPerHour` function from the previous step."
+  },
+  {
+    "file": "lesson.md",
+    "old": "- Remember to cast the result to an `int`.",
+    "new": "- Remember to convert the result to an `int`."
+  },
+  {
+    "file": "lesson.md",
+    "old": "**Note:** the return value should be an `uint`.",
+    "new": "**Note:** the return value should be a `uint`."
+  },
+  {
+    "file": "lesson.md",
+    "old": "[modulo operator]: https://golangbyexamples.com/remainder-modulus-go-golang/",
+    "new": "[modulo operator]: https://go.dev/ref/spec#Arithmetic_operators"
+  }
+]

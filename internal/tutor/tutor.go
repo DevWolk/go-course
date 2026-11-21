@@ -117,6 +117,9 @@ type Lesson struct {
 	ID         string                `json:"id"`
 	Title      string                `json:"title"`
 	Kind       string                `json:"kind"`
+	Expect     string                `json:"expect,omitempty" jsonschema:"set when the starting code does not behave as usual: build-error, tests-pass or tests-build-error"`
+	ExitCode   int                   `json:"exitCode,omitempty" jsonschema:"the exit status the starting code ends with on purpose"`
+	Reason     string                `json:"reason,omitempty" jsonschema:"why expect or exitCode is set"`
 	Text       string                `json:"text" jsonschema:"the lesson text in Markdown"`
 	Files      []workspace.FileState `json:"files,omitempty" jsonschema:"the learner's current files; tests and helper packages are read-only"`
 	Dir        string                `json:"dir,omitempty" jsonschema:"the lesson's directory on the learner's disk"`
@@ -134,6 +137,7 @@ func (t *Tutor) get(_ context.Context, _ *mcp.CallToolRequest, in LessonRef) (*m
 
 	out := Lesson{
 		ID: l.ID, Title: l.Title, Kind: string(l.Kind), Text: l.Body,
+		Expect: string(l.Expect), ExitCode: l.ExitCode, Reason: l.Reason,
 		RealCode: l.RealCode, References: l.References, Sources: l.Sources,
 	}
 

@@ -1,0 +1,17 @@
+[
+  {
+    "file": "lesson.md",
+    "old": "## Random keys\n\nIf no key is provided, generate a key which consists of at least 100 random lowercase letters from the Latin alphabet.\n\n",
+    "new": ""
+  },
+  {
+    "file": "lesson.md",
+    "old": "Values consisting entirely of the letter 'a' are disallowed.\nFor invalid arguments `NewVigenere` returns `nil`.",
+    "new": "Values consisting entirely of the letter 'a' are disallowed, and so is the empty key.\nFor invalid arguments `NewVigenere` returns `nil`."
+  },
+  {
+    "file": "code/simple_cipher.go",
+    "old": "// Define the shift and vigenere types here.\n// Both types should satisfy the Cipher interface.\n",
+    "new": "// shift and vigenere implement Cipher. You may change their underlying types.\n"
+  }
+]

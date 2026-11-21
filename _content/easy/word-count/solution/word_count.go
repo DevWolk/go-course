@@ -21,7 +21,7 @@ func WordCount(phrase string) Frequency {
 }
 
 // allow for apostrophes in words
-var reNormalize = regexp.MustCompile(`[^\w|']`)
+var reNormalize = regexp.MustCompile(`[^\w']`)
 
 func normalize(phrase string) string {
 	phrase = strings.ToLower(phrase)

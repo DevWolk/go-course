@@ -8,6 +8,7 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"io"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -55,14 +56,14 @@ type TestResult struct {
 // build failure from the program's own exit status, which go run reports as
 // 1 either way. The timeout covers both steps.
 func (r Runner) Run(ctx context.Context, dir string) (Result, error) {
-	bin, err := os.MkdirTemp("", "gocourse-run")
+	tmp, err := os.MkdirTemp("", "gocourse-run")
 	if err != nil {
 		return Result{}, err
 	}
 
-	defer func() { _ = os.RemoveAll(bin) }()
+	defer func() { _ = os.RemoveAll(tmp) }()
 
-	exe := filepath.Join(bin, "lesson")
+	exe := filepath.Join(tmp, "lesson")
 	if runtime.GOOS == "windows" {
 		exe += ".exe"
 	}
@@ -72,7 +73,7 @@ func (r Runner) Run(ctx context.Context, dir string) (Result, error) {
 
 	start := time.Now()
 
-	res, _, err := r.exec(ctx, dir, true, r.goBin(), "build", "-o", exe, ".")
+	res, _, err := r.exec(ctx, run{dir: dir, combined: true, gotmp: tmp, name: r.goBin(), args: []string{"build", "-o", exe, "."}})
 	if err != nil {
 		return res, err
 	}
@@ -86,7 +87,7 @@ func (r Runner) Run(ctx context.Context, dir string) (Result, error) {
 
 	built := res.Output
 
-	res, _, err = r.exec(ctx, dir, true, exe)
+	res, _, err = r.exec(ctx, run{dir: dir, combined: true, name: exe})
 	if err != nil {
 		return res, err
 	}
@@ -98,9 +99,23 @@ func (r Runner) Run(ctx context.Context, dir string) (Result, error) {
 	return res, nil
 }
 
-// Test executes go test in dir and reports each test.
+// Test executes go test in dir and reports each test. The test binary gets
+// the same time limit, so it stops itself even where killing the go command
+// does not reach it.
 func (r Runner) Test(ctx context.Context, dir string) (Result, error) {
-	res, stdout, err := r.exec(ctx, dir, false, r.goBin(), "test", "-json", "-count=1", ".")
+	tmp, err := os.MkdirTemp("", "gocourse-test")
+	if err != nil {
+		return Result{}, err
+	}
+
+	defer func() { _ = os.RemoveAll(tmp) }()
+
+	ctx, cancel := context.WithTimeout(ctx, r.timeout())
+	defer cancel()
+
+	args := []string{"test", "-json", "-count=1", "-timeout=" + r.timeout().String(), "."}
+
+	res, stdout, err := r.exec(ctx, run{dir: dir, testJSON: true, gotmp: tmp, name: r.goBin(), args: args})
 	if err != nil {
 		return res, err
 	}
@@ -135,48 +150,65 @@ func (r Runner) goBin() string {
 	return r.Go
 }
 
-// exec runs name in dir: the go command or the program it built.
-// Result.Output holds stderr, or both streams in write order when combined;
-// otherwise stdout is returned separately. A non-zero exit is a result, not
-// an error.
-func (r Runner) exec(ctx context.Context, dir string, combined bool, name string, args ...string) (Result, string, error) {
-	timeout := r.timeout()
+// run describes one command: the go command or the program it built.
+type run struct {
+	dir      string
+	combined bool   // both streams in write order in Result.Output
+	testJSON bool   // stdout is go test -json; keep every result event
+	gotmp    string // GOTMPDIR for the go command, removed by the caller
+	name     string
+	args     []string
+}
 
+// exec runs c in c.dir until ctx is done. Result.Output holds stderr, or both
+// streams in write order when combined; otherwise stdout is returned
+// separately. A non-zero exit is a result, not an error.
+func (r Runner) exec(ctx context.Context, c run) (Result, string, error) {
 	limit := r.MaxOutput
 	if limit <= 0 {
 		limit = DefaultMaxOutput
 	}
 
-	ctx, cancel := context.WithTimeout(ctx, timeout)
-	defer cancel()
-
-	cmd := exec.CommandContext(ctx, name, args...) //nolint:gosec // G204: runs the go command or the program it built from the learner's lesson, which is the point
-	cmd.Dir = dir
+	cmd := exec.CommandContext(ctx, c.name, c.args...) //nolint:gosec // G204: runs the go command or the program it built from the learner's lesson, which is the point
+	cmd.Dir = c.dir
 
 	cmd.Env = append(os.Environ(),
 		"GOTOOLCHAIN=local", // never download a toolchain for a lesson
 		"GOPROXY=off",       // lessons use the standard library only
 		"GOWORK=off",
+		"GOENV=off", // GOFLAGS and the like from go env -w stay out
 		"GOFLAGS=",
 		"CGO_ENABLED=0",
 	)
-	configure(cmd)
+	if c.gotmp != "" {
+		// A killed go command leaves its work directory behind; here it
+		// goes with the caller's temporary directory.
+		cmd.Env = append(cmd.Env, "GOTMPDIR="+c.gotmp)
+	}
 
-	stdout := &capped{limit: limit}
+	stop := configure(cmd)
+
+	var stdout capture = &capped{limit: limit}
+	if c.testJSON {
+		stdout = &testCapped{limit: limit}
+	}
+
 	stderr := &capped{limit: limit}
 	cmd.Stdout, cmd.Stderr = stdout, stderr
 
-	if combined {
+	if c.combined {
 		cmd.Stdout = stderr
 	}
 
 	start := time.Now()
 	err := cmd.Run()
+
+	stop()
+
 	res := Result{
-		Output:    stderr.String(),
 		Millis:    time.Since(start).Milliseconds(),
 		TimedOut:  errors.Is(ctx.Err(), context.DeadlineExceeded),
-		Truncated: stdout.truncated || stderr.truncated,
+		Truncated: stdout.Truncated() || stderr.Truncated(),
 	}
 
 	var exit *exec.ExitError
@@ -185,6 +217,12 @@ func (r Runner) exec(ctx context.Context, dir string, combined bool, name string
 	case err == nil:
 	case errors.As(err, &exit):
 		res.ExitCode = exit.ExitCode()
+	case errors.Is(err, exec.ErrWaitDelay):
+		// The command ended, but a process it started kept its output
+		// open; stop has ended that process.
+		res.ExitCode = cmd.ProcessState.ExitCode()
+
+		stderr.note("\nThe program ended, but a process it started kept running with its output open; it was stopped.\n")
 	case res.TimedOut:
 		res.ExitCode = -1
 	default:
@@ -192,8 +230,10 @@ func (r Runner) exec(ctx context.Context, dir string, combined bool, name string
 	}
 
 	if res.TimedOut {
-		res.Output += "\nStopped after " + timeout.String() + ".\n"
+		stderr.note("\nStopped after " + r.timeout().String() + ".\n")
 	}
+
+	res.Output = stderr.String()
 
 	return res, stdout.String(), nil
 }
@@ -269,11 +309,19 @@ func framing(line string) bool {
 	return false
 }
 
+// capture collects a command's output.
+type capture interface {
+	io.Writer
+	String() string
+	Truncated() bool
+}
+
 // capped keeps the first limit bytes written to it.
 type capped struct {
 	buf       bytes.Buffer
 	limit     int
 	truncated bool
+	notes     string
 }
 
 func (c *capped) Write(p []byte) (int, error) {
@@ -293,4 +341,76 @@ func (c *capped) Write(p []byte) (int, error) {
 	return c.buf.Write(p)
 }
 
-func (c *capped) String() string { return c.buf.String() }
+// note adds the runner's own message after the output, beyond the limit.
+func (c *capped) note(s string) { c.notes += s }
+
+func (c *capped) String() string { return c.buf.String() + c.notes }
+
+func (c *capped) Truncated() bool { return c.truncated }
+
+// testCapped keeps go test -json output: every event that is not output, so
+// that each test keeps its result, and output events up to limit bytes.
+type testCapped struct {
+	buf       bytes.Buffer
+	line      []byte // the line being written
+	skipping  bool   // dropping the rest of an over-long line
+	output    int    // bytes of output events kept
+	limit     int
+	truncated bool
+}
+
+func (c *testCapped) Write(p []byte) (int, error) {
+	n := len(p)
+
+	for len(p) > 0 {
+		i := bytes.IndexByte(p, '\n')
+		if i < 0 {
+			c.add(p)
+			break
+		}
+
+		c.add(p[:i+1])
+		c.end()
+
+		p = p[i+1:]
+	}
+
+	return n, nil
+}
+
+func (c *testCapped) add(p []byte) {
+	if c.skipping {
+		return
+	}
+
+	if len(c.line)+len(p) > c.limit {
+		c.truncated, c.skipping, c.line = true, true, c.line[:0]
+		return
+	}
+
+	c.line = append(c.line, p...)
+}
+
+// end decides about the line just completed.
+func (c *testCapped) end() {
+	line := c.line
+	c.line, c.skipping = c.line[:0], false
+
+	var e struct{ Action string }
+	if json.Unmarshal(line, &e) == nil && e.Action != "" && e.Action != "output" && e.Action != "build-output" {
+		c.buf.Write(line)
+		return
+	}
+
+	if c.output+len(line) > c.limit {
+		c.truncated = true
+		return
+	}
+
+	c.output += len(line)
+	c.buf.Write(line)
+}
+
+func (c *testCapped) String() string { return c.buf.String() + string(c.line) }
+
+func (c *testCapped) Truncated() bool { return c.truncated }

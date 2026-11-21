@@ -1,0 +1,12 @@
+[
+  {
+    "file": "lesson.md",
+    "old": "## Implementation\n\nDefine\n`type Classification`\nfor containing the classification values for natural numbers.\nYou may choose any representation for this type.\n\nDefine three Classification constants named\n\n```text\n\tClassificationDeficient\n\tClassificationPerfect\n\tClassificationAbundant\n```\n\nImplement a function named Classify which accepts\nan int64 input and returns a Classification and an error value.\n\nCreate an error named ErrOnlyPositive\nwhich is returned when the input is not a positive integer.\n",
+    "new": "## Implementation\n\nThe starting code declares `Classification` as a string type with three constants, `ClassificationDeficient`, `ClassificationPerfect` and `ClassificationAbundant`, and the error `ErrOnlyPositive`. You may choose another representation for `Classification`.\n\nImplement `Classify`, which takes an `int64` and returns its `Classification`, or `ErrOnlyPositive` when the input is not a positive integer.\n"
+  },
+  {
+    "file": "lesson.md",
+    "old": "Implement a way to determine whether a given number is perfect.\nDepending on your language track, you may also need to implement a way to determine whether a given number is abundant or deficient.",
+    "new": "Implement a way to determine whether a given number is perfect, abundant or deficient."
+  }
+]

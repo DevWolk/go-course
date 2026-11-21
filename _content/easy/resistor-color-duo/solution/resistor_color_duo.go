@@ -13,7 +13,7 @@ var colorMap = map[string]int{
 	"white":  9,
 }
 
-// Value should return the resistance value of a resistor with a given colors.
+// Value should return the resistance value of a resistor with the given colors.
 func Value(colors []string) int {
 	return 10*colorMap[colors[0]] + colorMap[colors[1]]
 }

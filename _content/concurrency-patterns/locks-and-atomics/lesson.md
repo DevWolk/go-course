@@ -42,6 +42,6 @@ go test -race ./...
 
 The compiler then instruments every memory access, and the program reports when two goroutines touched the same variable without synchronization between them and at least one wrote. A report starts with `WARNING: DATA RACE` and shows both stacks and where each goroutine was started. A program that found a race exits with status 66.
 
-It only finds races that actually happen during the run, so it needs tests that exercise the concurrent paths. The Go blog's introduction to it says it does not report false positives, so treat every report as a real bug. It costs memory and time (the documentation says 5-10x and 2-20x for a typical program) and needs cgo, so run it in tests and CI rather than in production builds.
+It only finds races that actually happen during the run, so it needs tests that exercise the concurrent paths. The Go blog's introduction to it says it does not report false positives, so treat every report as a real bug. It costs memory and time (the documentation says 5-10x and 2-20x for a typical program) and, on Linux and Windows, needs cgo and a C compiler (on macOS it does not, since Go 1.20), so run it in tests and CI rather than in production builds.
 
 This course runs `go test` without flags, so you cannot turn on `-race` here. The solutions to this chapter's exercises pass `go test -race`; run it on your own code.

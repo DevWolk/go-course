@@ -6,12 +6,9 @@ Can you unpack all the supplies and place them into a single box, so they're rea
 
 Take a nested array of any depth and return a fully flattened array.
 
-Note that some language tracks may include null-like values in the input array, and the way these values are represented varies by track.
-Such values should be excluded from the flattened array.
-
-Additionally, the input may be of a different data type and contain different types, depending on the track.
-
-Check the test suite for details.
+In Go, the input is an `any` holding a `[]any`, whose elements are numbers, `nil` or more `[]any` slices.
+Leave the `nil` values out of the flattened slice.
+When there is nothing left, return an empty slice, not `nil`.
 
 ## Example
 

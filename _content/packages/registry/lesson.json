@@ -28,12 +28,8 @@
       "url": "https://go.dev/doc/effective_go#init"
     },
     {
-      "title": "Package slices: Sorted",
-      "url": "https://pkg.go.dev/slices#Sorted"
-    },
-    {
-      "title": "Package maps: Keys",
-      "url": "https://pkg.go.dev/maps#Keys"
+      "title": "Package slices: Sort",
+      "url": "https://pkg.go.dev/slices#Sort"
     }
   ]
 }

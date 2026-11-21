@@ -1,4 +1,3 @@
-// Package forth implements a tiny subset of the Forth language.
 package main
 
 import (

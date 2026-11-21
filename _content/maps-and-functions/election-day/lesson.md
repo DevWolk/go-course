@@ -1,4 +1,4 @@
-This exercise uses [Pointers](#/pointers-and-structs/pointers) and [Pointers to structs](#/pointers-and-structs/pointers-to-structs), with maps and slices.
+This exercise uses [Pointers](#/pointers-and-structs/pointers) and [Pointers to structs](#/pointers-and-structs/pointers-to-structs), with a map. `fmt.Sprintf("%s (%d)", name, votes)` returns a formatted string: `%s` prints a string and `%d` an integer. [String formatting and number parsing](#/everyday/formatting-and-parsing) explains the verbs.
 
 `new` makes a pointer to a new variable that has no name. `new(int)` points to an `int` that holds 0, and since Go 1.26 `new` also takes a value: `new(10)` points to an `int` that holds 10. Code written before Go 1.26 declares a variable and takes its address:
 
@@ -177,14 +177,14 @@ finalResults["Mary"]
 ### 5. Announce the results
 
 - Although you are receiving a pointer to an `ElectionResult`, you can access its fields with the dot `.` notation, like if it wasn't a pointer!
-- Build the message by accessing the `Name` and `Value` fields on the struct.
+- Build the message by accessing the `Name` and `Votes` fields on the struct.
 - Even though you are accessing fields from a pointer to a struct, you don't need to do any dereferencing.
   Go will automatically dereference the pointer for you, like in this example:
 
 ```go
 result := &ElectionResult{
     Name: "John",
-    Votes: 32
+    Votes: 32,
 }
 
 result.Name // "John" - Go will automatically dereference the pointer

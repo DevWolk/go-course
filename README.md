@@ -199,10 +199,18 @@ cleanly on purpose, an expectation with its `reason`:
   with the bug the exercise fixes.
 - `"expect": "tests-pass"`: a refactoring exercise, whose starting code works
   and passes the tests; the learner rewrites it so that they keep passing.
+- `"expect": "tests-build-error"`: an exercise whose program runs but whose
+  tests do not build until the learner declares the names they use, which the
+  lesson asks for first.
 
 Every other program ends on its own with status 0. An exercise needs tests in
-`code/` and a `solution/`; its solution builds, passes the tests and its
-program exits 0. `make lessons` checks all of this.
+`code/` and a `solution/`; its tests build with the starting code, and its
+solution builds, passes the tests and its program exits 0. `make lessons`
+checks all of this.
+
+Top-level `.go` files in `code/` other than tests are the learner's to edit.
+`"readOnly": ["common.go"]` keeps listed files read-only, such as the types an
+exercise's tests rely on.
 
 An imported lesson gets these fields from a `lesson.json` in its overlay
 directory, which is merged into the imported one key by key.
@@ -216,7 +224,10 @@ The imported lessons are committed; CI checks them and does not import.
 
 Change an imported lesson only through
 `tools/importcourse/overlay/<chapter>/<lesson>/`, whose files replace the
-imported ones, and rerun `make import`. To move to a newer upstream version,
+imported ones, and rerun `make import`. For a few changed lines, an
+`edits.json` in the overlay lists replacements, `{"file": "lesson.md", "old":
+"...", "new": "..."}`, applied to the imported files; each old text must occur
+exactly once, so the import stops when an upstream change moves it. To move to a newer upstream version,
 change its commit in `sources.json`.
 
 An Exercism exercise ships without a program; its overlay adds `code/main.go`,

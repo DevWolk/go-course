@@ -1,8 +1,8 @@
 package main
 
 func Transpose(m []string) []string {
-	max := maxLen(m)
-	t := make([]string, max)
+	width := maxLen(m)
+	t := make([]string, width)
 	for i, row := range m {
 		for j, c := range row {
 			t[j] += string(c)

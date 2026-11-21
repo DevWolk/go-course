@@ -1,0 +1,7 @@
+[
+  {
+    "file": "solution/forth.go",
+    "old": "// Package forth implements a tiny subset of the Forth language.\npackage main\n",
+    "new": "package main\n"
+  }
+]

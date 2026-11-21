@@ -18,7 +18,7 @@ T does not implement a.I (unexported method m)
 
 `fmt` checks at run time instead, finds no `String` method, and quietly falls back to printing the struct fields.
 
-**Packages that read fields through reflection.** `fmt` with `%v` prints all fields, unexported ones included, because reflection can read their values. `encoding/json` only encodes and decodes exported fields and skips the rest without an error. A struct whose fields are all unexported encodes as `{}`. The JSON keys are the field names; a struct tag such as `` `json:"title"` `` changes a key, but only on an exported field. `go vet` reports a tag on an unexported field: `struct field title has json tag but is not exported`.
+**Packages that read fields through reflection.** `fmt` with `%v` prints all fields, unexported ones included, because reflection can read their values. `encoding/json` only encodes and decodes exported fields and skips the rest without an error. A struct whose fields are all unexported encodes as `{}`. (`encoding/json/v2` skips them too, but reports an error for a struct with no exported field at all.) The JSON keys are the field names; a struct tag such as `` `json:"title"` `` changes a key, but only on an exported field. `go vet` reports a tag on an unexported field: `struct field title has json tag but is not exported`.
 
 The type itself may stay unexported. `json.Marshal` of a value of an unexported type works as long as the fields it should write are exported. That is a common way to describe a file format inside a package without adding the type to the package's API.
 

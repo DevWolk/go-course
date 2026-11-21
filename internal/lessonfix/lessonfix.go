@@ -16,6 +16,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"slices"
 
 	"github.com/DevWolk/go-course/internal/content"
 	"github.com/DevWolk/go-course/internal/workspace"
@@ -54,34 +55,49 @@ type Change struct {
 }
 
 // Fix returns the files of the lesson that go fix changes: the starting code,
-// and the solution applied over it.
+// and the solution applied over it. When the starting code does not
+// type-check, which go fix needs, the files the solution does not replace,
+// such as the tests, are fixed together with the solution.
 func Fix(ctx context.Context, l *content.Lesson) ([]Change, error) {
-	if !l.HasCode() || l.Expect == content.ExpectBuildError {
-		return nil, nil
+	if !l.HasCode() || l.Expect == content.ExpectBuildError && l.Kind != content.KindExercise {
+		return nil, nil // an example that shows a compile error
 	}
 
-	code, err := fixTree(ctx, l.Files, l.Files)
-	if err != nil {
-		// An exercise's starting code may not build, and go fix needs code
-		// that type-checks. Its solution is still fixed below.
-		if l.Kind != content.KindExercise {
+	var code []Change
+
+	fixed := false
+
+	if l.Expect != content.ExpectBuildError {
+		changes, err := fixTree(ctx, l.Files, l.Files)
+
+		switch {
+		case err == nil:
+			code, fixed = changes, true
+		case l.Kind != content.KindExercise:
 			return nil, fmt.Errorf("%s: %w", l.ID, err)
 		}
-
-		code = nil
 	}
 
 	if len(l.Solution) == 0 {
 		return code, nil
 	}
 
-	solved, err := fixTree(ctx, append(append([]content.File{}, l.Files...), l.Solution...), l.Solution)
+	report := l.Solution
+	if !fixed {
+		for _, f := range l.Files {
+			if !slices.ContainsFunc(l.Solution, func(s content.File) bool { return s.Name == f.Name }) {
+				report = append(slices.Clip(report), f)
+			}
+		}
+	}
+
+	solved, err := fixTree(ctx, append(append([]content.File{}, l.Files...), l.Solution...), report)
 	if err != nil {
 		return nil, fmt.Errorf("%s solution: %w", l.ID, err)
 	}
 
 	for i := range solved {
-		solved[i].Solution = true
+		solved[i].Solution = slices.ContainsFunc(l.Solution, func(s content.File) bool { return s.Name == solved[i].Name })
 	}
 
 	return append(code, solved...), nil
@@ -116,7 +132,7 @@ func fixTree(ctx context.Context, files, report []content.File) ([]Change, error
 	cmd := exec.CommandContext(ctx, "go", "fix", "./...")
 	cmd.Dir = dir
 
-	cmd.Env = append(os.Environ(), "GOTOOLCHAIN=local", "GOPROXY=off", "GOWORK=off", "GOFLAGS=")
+	cmd.Env = append(os.Environ(), "GOTOOLCHAIN=local", "GOPROXY=off", "GOWORK=off", "GOENV=off", "GOFLAGS=")
 
 	if out, err := cmd.CombinedOutput(); err != nil {
 		return nil, errors.New("go fix: " + string(bytes.TrimSpace(out)))

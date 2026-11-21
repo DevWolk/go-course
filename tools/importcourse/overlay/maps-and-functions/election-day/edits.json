@@ -1,0 +1,12 @@
+[
+  {
+    "file": "lesson.md",
+    "old": "- Build the message by accessing the `Name` and `Value` fields on the struct.",
+    "new": "- Build the message by accessing the `Name` and `Votes` fields on the struct."
+  },
+  {
+    "file": "lesson.md",
+    "old": "    Votes: 32\n}",
+    "new": "    Votes: 32,\n}"
+  }
+]

@@ -16,6 +16,8 @@ Delete an element:
 delete(m, key)
 ```
 
+`len(m)` is the number of keys. `clear(m)` (Go 1.21) deletes them all; on a slice, `clear` sets every element to its zero value.
+
 Test that a key is present with a two-value assignment:
 
 ```

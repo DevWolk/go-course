@@ -40,7 +40,6 @@ func runBenchmark(n int, b *testing.B) {
 	if err != nil {
 		b.Error(err)
 	}
-	b.ResetTimer()
 	for b.Loop() {
 		SearchInts(q.slice, q.x)
 	}

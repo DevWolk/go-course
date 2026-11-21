@@ -1,0 +1,37 @@
+[
+  {
+    "file": "lesson.md",
+    "old": "Also, since `slice` is passed into a function as pointers, changes to the two `[]string` arguments passed into `AddSecretIngredient` will be modified directly.",
+    "new": "Also, `myList` shares its underlying array with the caller's slice ([Slices are like references to arrays](#/arrays-and-slices/slices-are-like-references-to-arrays)), so assigning to one of its elements changes the caller's list."
+  },
+  {
+    "file": "lesson.md",
+    "old": "- If you encounter a `'noodles'` or `'sauce'` layer in your loop,",
+    "new": "- If you encounter a `\"noodles\"` or `\"sauce\"` layer in your loop,"
+  },
+  {
+    "file": "lesson.md",
+    "old": "how to retrieve an element from an slice and how",
+    "new": "how to retrieve an element from a slice and how"
+  },
+  {
+    "file": "code/lasagna_master.go",
+    "old": "// The function body only needs to contain `panic(\"\")`.\n//\n// This will make the tests compile, but they will fail.",
+    "new": "// Give each body a zero-value return, such as `return 0` or `return nil`.\n//\n// This will make the tests and Run compile, but the tests will fail."
+  },
+  {
+    "file": "solution/lasagna_master.go",
+    "old": "// PreparationTim estimates",
+    "new": "// PreparationTime estimates"
+  },
+  {
+    "file": "solution/lasagna_master.go",
+    "old": "\tnumLayers := len(layers)\n\tfor i := range numLayers {\n\t\tif layers[i] == \"noodles\" {\n\t\t\tnoodles += 50\n\t\t}\n\n\t\tif layers[i] == \"sauce\" {\n\t\t\tsauce += 0.2\n\t\t}\n\t}",
+    "new": "\tfor _, layer := range layers {\n\t\tswitch layer {\n\t\tcase \"noodles\":\n\t\t\tnoodles += 50\n\t\tcase \"sauce\":\n\t\t\tsauce += 0.2\n\t\t}\n\t}"
+  },
+  {
+    "file": "solution/lasagna_master.go",
+    "old": "\toutput := make([]float64, len(list))\n\tfor i := range len(list) {\n\t\toutput[i] = list[i] * float64(portions) / 2\n\t}",
+    "new": "\toutput := make([]float64, len(list))\n\tfor i, quantity := range list {\n\t\toutput[i] = quantity * float64(portions) / 2\n\t}"
+  }
+]

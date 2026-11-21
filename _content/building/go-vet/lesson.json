@@ -1,8 +1,9 @@
 {
   "title": "go vet",
   "kind": "exercise",
+  "expect": "tests-build-error",
   "exitCode": 2,
-  "reason": "FailedPath passes errors.As a value instead of a pointer, which panics: one of the go vet findings the exercise fixes.",
+  "reason": "FailedPath passes errors.As a value instead of a pointer, which panics. That and the other go vet findings, which the exercise fixes, stop go test before any test runs.",
   "realCode": [
     {
       "title": "garminctl: .make/quality.mk",

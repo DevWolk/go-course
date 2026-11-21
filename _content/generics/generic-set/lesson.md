@@ -26,7 +26,7 @@ Before Go 1.27 a method could not have type parameters of its own, and `Map` had
 
 ## A useful zero value
 
-`var s Set[int]` gives a `Set` whose map is nil. Reading a nil map is fine: a lookup finds nothing and `len` is 0. Writing to it panics. If `Add` creates the map when it is nil, the zero value is an empty set ready to use, the way a zero `strings.Builder` or `sync.Mutex` is ready to use.
+`var s Set[int]` gives a `Set` whose map is nil. Reading a nil map is fine: a lookup finds nothing and `len` is 0. Writing to it panics. If `Add` creates the map when it is nil, the zero value is an empty set ready to use, the way a nil slice is ready for `append`.
 
 `New` takes the first values as variadic arguments, so `New("run", "bike")` infers `T`. With no arguments nothing tells the compiler what `T` is, so the caller writes `New[int]()`.
 

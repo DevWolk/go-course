@@ -28,11 +28,11 @@ fmt.Println(DescribeNumber(-12.345))
 Jen wants number boxes to return strings like `"This is a box containing the number 2.0"` (again, including one digit after the decimal):
 
 ```go
-fmt.Println(DescribeNumberBox(numberBoxContaining{12}))
+fmt.Println(DescribeNumberBox(intBox{12}))
 // Output: This is a box containing the number 12.0
 ```
 
-## 3. Implement a method extracting the number from a fancy number box
+## 3. Implement a function extracting the number from a fancy number box
 
 Jen needs a helper function to extract the number from a `FancyNumberBox`.
 If the `FancyNumberBox` is a `FancyNumber`, extract its value and convert it from a `string` to an `int`.
@@ -41,7 +41,7 @@ Any other type of `FancyNumberBox` should return 0.
 ```go
 fmt.Println(ExtractFancyNumber(FancyNumber{"10"}))
 // Output: 10
-fmt.Println(ExtractFancyNumber(AnotherFancyNumber{"4"}))
+fmt.Println(ExtractFancyNumber(wordNumber{"four"}))
 // Output: 0
 ```
 
@@ -53,7 +53,7 @@ Any other type of `FancyNumberBox` should say `"This is a fancy box containing t
 ```go
 fmt.Println(DescribeFancyNumberBox(FancyNumber{"10"}))
 // Output: This is a fancy box containing the number 10.0
-fmt.Println(DescribeFancyNumberBox(AnotherFancyNumber{"4"}))
+fmt.Println(DescribeFancyNumberBox(wordNumber{"four"}))
 // Output: This is a fancy box containing the number 0.0
 ```
 
@@ -71,8 +71,8 @@ More specifically:
 - anything else should result in `"Return to sender"`
 
 ```go
-fmt.Println(DescribeAnything(numberBoxContaining{12.345}))
-// Output: This is a box containing the number 12.3
+fmt.Println(DescribeAnything(intBox{12}))
+// Output: This is a box containing the number 12.0
 fmt.Println(DescribeAnything("some string"))
 // Output: Return to sender
 ```
@@ -88,7 +88,7 @@ fmt.Println(DescribeAnything("some string"))
 - get the result from the `Number()` method
 - use `fmt.Sprintf` to format
 
-### 3. Implement a method extracting the number from a fancy number box
+### 3. Implement a function extracting the number from a fancy number box
 
 - use a type assertion to check if this is a `FancyNumber`
 - get the `string` from the `Value()` method

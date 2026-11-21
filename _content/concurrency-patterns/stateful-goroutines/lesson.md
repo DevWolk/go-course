@@ -1,7 +1,7 @@
-In the previous example we used explicit locking with
-[mutexes](mutexes) to synchronize access to shared state
+[Locks and atomics](#/concurrency-patterns/locks-and-atomics) used explicit locking with
+mutexes to synchronize access to shared state
 across multiple goroutines. Another option is to use the
-built-in synchronization features of  goroutines and
+built-in synchronization features of goroutines and
 channels to achieve the same result. This channel-based
 approach aligns with Go's ideas of sharing memory by
 communicating and having each piece of data owned
@@ -12,7 +12,7 @@ package main
 
 import (
 	"fmt"
-	"math/rand"
+	"math/rand/v2"
 	"sync/atomic"
 	"time"
 )
@@ -58,7 +58,7 @@ writes := make(chan writeOp)
 ```
 
 Here is the goroutine that owns the `state`, which
-is a map as in the previous example but now private
+is a map as in [Locks and atomics](#/concurrency-patterns/locks-and-atomics), but now private
 to the stateful goroutine. This goroutine repeatedly
 selects on the `reads` and `writes` channels,
 responding to requests as they arrive. A response
@@ -93,7 +93,7 @@ for range 100 {
 	go func() {
 		for {
 			read := readOp{
-				key:  rand.Intn(5),
+				key:  rand.IntN(5),
 				resp: make(chan int)}
 			reads <- read
 			<-read.resp
@@ -112,8 +112,8 @@ for range 10 {
 	go func() {
 		for {
 			write := writeOp{
-				key:  rand.Intn(5),
-				val:  rand.Intn(100),
+				key:  rand.IntN(5),
+				val:  rand.IntN(100),
 				resp: make(chan bool)}
 			writes <- write
 			<-write.resp

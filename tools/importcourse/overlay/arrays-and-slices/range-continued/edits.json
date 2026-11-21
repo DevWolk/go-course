@@ -1,0 +1,7 @@
+[
+  {
+    "file": "code/main.go",
+    "old": "pow[i] = 1 << uint(i) // == 2**i",
+    "new": "pow[i] = 1 << i // == 2**i"
+  }
+]

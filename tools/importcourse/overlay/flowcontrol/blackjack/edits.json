@@ -1,0 +1,12 @@
+[
+  {
+    "file": "lesson.md",
+    "old": "- Use function `ParseCard` to determined the value for each card.",
+    "new": "- Use the function `ParseCard` to determine the value of each card."
+  },
+  {
+    "file": "solution/blackjack.go",
+    "old": "\t\tif dealerScore < 10 {\n\t\t\treturn \"W\"\n\t\t} else {\n\t\t\treturn \"S\"\n\t\t}",
+    "new": "\t\tif dealerScore < 10 {\n\t\t\treturn \"W\"\n\t\t}\n\t\treturn \"S\""
+  }
+]

@@ -1,0 +1,12 @@
+[
+  {
+    "file": "solution/nth_prime.go",
+    "old": "errors.New(\"input must be greater than 1\")",
+    "new": "errors.New(\"n must be at least 1\")"
+  },
+  {
+    "file": "lesson.md",
+    "old": "For inputs lesser than `1`,",
+    "new": "For inputs less than `1`,"
+  }
+]

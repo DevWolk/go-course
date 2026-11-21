@@ -32,3 +32,9 @@ The smallest palindrome product is `121`.
 Its factors are `(11, 11)`.
 The largest palindrome product is `9009`.
 Its factors are `(91, 99)`.
+
+## Implementation
+
+`Products(fmin, fmax)` returns the smallest and the largest palindrome product of two factors in the range `[fmin, fmax]`, and an error starting with "min must be <= max" when `fmin > fmax`. A `Product` holds the palindrome and every pair of factors that gives it, smaller factor first, in ascending order. When the range has no palindrome product, return zero `Product` values.
+
+The test file also holds bonus tests about negative factors. A constant in that read-only file switches them off, so they do not run here.

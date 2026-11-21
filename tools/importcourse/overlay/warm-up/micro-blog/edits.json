@@ -1,0 +1,7 @@
+[
+  {
+    "file": "lesson.md",
+    "old": "Strings holds bytes which represents runes.",
+    "new": "A string holds the bytes that encode its runes."
+  }
+]

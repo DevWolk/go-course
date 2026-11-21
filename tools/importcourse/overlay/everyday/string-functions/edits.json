@@ -1,0 +1,12 @@
+[
+  {
+    "file": "lesson.md",
+    "old": "Implement a function `CleanUpMessage` that accepts",
+    "new": "Implement a function `CleanupMessage` that accepts"
+  },
+  {
+    "file": "lesson.md",
+    "old": "CleanUpMessage(message)",
+    "new": "CleanupMessage(message)"
+  }
+]

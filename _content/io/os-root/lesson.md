@@ -20,7 +20,7 @@ defer root.Close()
 f, err := root.Open(name) // fails if name leads outside dir
 ```
 
-A name that leaves the directory fails with an error, whether through `..`, an absolute path or a symbolic link. Symbolic links that stay inside the root still work, and so does a `..` that ends up inside. On Unix, `os.Root` holds an open handle to the directory and resolves names with the `openat` family of system calls, so a link that is swapped while a call runs cannot lead it outside either. The Go blog post below explains the design and the platforms where it is weaker.
+A name that leaves the directory fails with an error, whether through `..`, an absolute path or a symbolic link. Relative symbolic links that stay inside the root still work, and so does a `..` that ends up inside; an absolute symbolic link fails even when it points inside. On Unix, `os.Root` holds an open handle to the directory and resolves names with the `openat` family of system calls, so a link that is swapped while a call runs cannot lead it outside either. The Go blog post below explains the design and the platforms where it is weaker.
 
 `Root` has the usual file operations as methods: `Open`, `Create`, `OpenFile`, `Mkdir`, `Remove`, `Stat`, `Lstat` and `OpenRoot` for a subdirectory. Go 1.25 added more, including `MkdirAll`, `ReadFile`, `WriteFile`, `RemoveAll` and `Rename`. For a single file, `os.OpenInRoot(dir, name)` does the same as `OpenRoot(dir)` followed by `Open(name)`.
 

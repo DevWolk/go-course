@@ -1,6 +1,6 @@
 package main
 
-// PreparationTim estimates the preparation time based on the number of layers and an average time per layer and returns it.
+// PreparationTime estimates the preparation time based on the number of layers and an average time per layer and returns it.
 func PreparationTime(layers []string, avgPrepTime int) int {
 	if avgPrepTime == 0 {
 		avgPrepTime = 2
@@ -10,13 +10,11 @@ func PreparationTime(layers []string, avgPrepTime int) int {
 
 // Quantities calculates and returns how many noodles and much sauce are needed for the given layers.
 func Quantities(layers []string) (noodles int, sauce float64) {
-	numLayers := len(layers)
-	for i := range numLayers {
-		if layers[i] == "noodles" {
+	for _, layer := range layers {
+		switch layer {
+		case "noodles":
 			noodles += 50
-		}
-
-		if layers[i] == "sauce" {
+		case "sauce":
 			sauce += 0.2
 		}
 	}
@@ -31,8 +29,8 @@ func AddSecretIngredient(friendsList, myList []string) {
 // ScaleRecipe makes a new slice of float64s from an input slice scaled by a number of portions.
 func ScaleRecipe(list []float64, portions int) []float64 {
 	output := make([]float64, len(list))
-	for i := range len(list) {
-		output[i] = list[i] * float64(portions) / 2
+	for i, quantity := range list {
+		output[i] = quantity * float64(portions) / 2
 	}
 	return output
 }

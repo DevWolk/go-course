@@ -1,1 +1,1 @@
-This exercise uses [Switch](#/flowcontrol/switch) and [Switch with no condition](#/flowcontrol/switch-with-no-condition).
+This exercise uses [Switch](#/flowcontrol/switch) and [Switch with no condition](#/flowcontrol/switch-with-no-condition). A case can list several values separated by commas: `case "ten", "jack", "queen", "king":` runs when the value equals any of them.

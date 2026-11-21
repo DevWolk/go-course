@@ -10,7 +10,7 @@ Employ parallelism to calculate the total frequency of each letter in a list of 
 
 ## Concurrency vs Parallelism
 
-Go supports concurrency via "[goroutines](https://golangbot.com/goroutines/)" which are started with the `go` keyword.
+Go supports concurrency via [goroutines](#/concurrency/goroutines), which are started with the `go` keyword.
 It is a simple, lightweight and elegant way to provide concurrency support and is one of the greatest strengths of the language.
 
 You may notice that while this exercise is called _Parallel_ letter frequency you don't see the term "Parallel" used very often in Go.
@@ -22,15 +22,7 @@ In other words they may be executing sequentially faster than we can distinguish
 
 For more take a look at The Go Blog's post: [Concurrency is not parallelism](https://go.dev/blog/waza-talk).
 
-## Concurrency Resources
-
-If you are new to the concurrency features in Go here are some resources to get you started.
-We recommend looking over these before starting this exercise:
-
-- [A Tour of Go's concurrency section](https://go.dev/tour/concurrency/1)
-- [DigitalOcean Golang Tutorial: How To Run Multiple Functions Concurrently in Go](https://www.digitalocean.com/community/tutorials/how-to-run-multiple-functions-concurrently-in-go)
-- [Synchronizing Go Routines with Channels and WaitGroups](https://dev.to/sophiedebenedetto/synchronizing-go-routines-with-channels-and-waitgroups-3ke2)
-- [Buffered Channels and Worker Pools](https://golangbot.com/buffered-channels-worker-pools/)
+Goroutines and channels start at [Goroutines](#/concurrency/goroutines); waiting for a group of goroutines is in [Waiting for goroutines: sync.WaitGroup](#/concurrency-patterns/waitgroup).
 
 ## In this course
 

@@ -281,7 +281,6 @@ func BenchmarkRows(b *testing.B) {
 	if err != nil {
 		b.Fatalf("Failed to create the matrix: %v", err)
 	}
-	b.ResetTimer()
 	var rows [][]int
 	for b.Loop() {
 		rows = matrix.Rows()
@@ -296,7 +295,6 @@ func BenchmarkCols(b *testing.B) {
 	if err != nil {
 		b.Fatalf("Failed to create the matrix: %v", err)
 	}
-	b.ResetTimer()
 	var cols [][]int
 	for b.Loop() {
 		cols = matrix.Cols()

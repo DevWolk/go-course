@@ -1,4 +1,4 @@
-This exercise uses the numeric types from [Basic types](#/basics/basic-types) and [Type conversions](#/basics/type-conversions), with the arithmetic operators `+`, `-`, `*`, `/` and `%`.
+This exercise uses the numeric types from [Basic types](#/basics/basic-types) and [Type conversions](#/basics/type-conversions), with the arithmetic operators `+`, `-`, `*`, `/` and `%`. Dividing two integers drops the remainder (`13 / 3` is `4`), and `%` gives the remainder (`13 % 3` is `1`). Converting a `float64` to an integer type drops the fraction: with `f := 23.9`, `int(f)` is `23`. `x += 5` is short for `x = x + 5`, and `x++` adds one to `x`.
 
 In this exercise you'll be writing code to analyze the production in a car factory.
 
@@ -51,7 +51,7 @@ CalculateCost(21)
 // => 200000
 ```
 
-**Note:** the return value should be an `uint`.
+**Note:** the return value should be a `uint`.
 
 ## Hints
 
@@ -70,9 +70,9 @@ CalculateCost(21)
 ### 2. Calculate the number of working cars produced per minute
 
 - Start by calculating the production of successful cars per hour.
-  For this, you can use the `CalculateProductionRatePerHour` function you made from the previous step.
+  For this, you can use the `CalculateWorkingCarsPerHour` function from the previous step.
 - Knowing the production per hour of cars, you can get the production per minute by dividing the production per hour by 60 (the number of minutes in an hour).
-- Remember to cast the result to an `int`.
+- Remember to convert the result to an `int`.
 
 ### 3. Calculate the cost of production
 
@@ -84,4 +84,4 @@ CalculateCost(21)
 
 [basic types]: https://tour.golang.org/basics/11
 [type conversions]: https://tour.golang.org/basics/13
-[modulo operator]: https://golangbyexamples.com/remainder-modulus-go-golang/
+[modulo operator]: https://go.dev/ref/spec#Arithmetic_operators

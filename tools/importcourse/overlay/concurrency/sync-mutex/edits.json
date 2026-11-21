@@ -1,0 +1,7 @@
+[
+  {
+    "file": "lesson.md",
+    "old": "We can also use `defer` to ensure the mutex will be unlocked as in the `Value` method.",
+    "new": "We can also use `defer` to ensure the mutex will be unlocked as in the `Value` method.\n\n`main` sleeps to give the goroutines time to finish; it does not wait for them. [Waiting for goroutines: sync.WaitGroup](#/concurrency-patterns/waitgroup) shows how to wait."
+  }
+]

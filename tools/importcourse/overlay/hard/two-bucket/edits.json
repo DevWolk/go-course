@@ -1,0 +1,12 @@
+[
+  {
+    "file": "lesson.md",
+    "old": "In package twobucket, implement a Go func, Solve, with the following signature:",
+    "new": "Implement a Go func, Solve, with the following signature:"
+  },
+  {
+    "file": "lesson.md",
+    "old": "the resulting goal bucket(\"one\" or two\"),",
+    "new": "the resulting goal bucket (\"one\" or \"two\"),"
+  }
+]

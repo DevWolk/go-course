@@ -1,4 +1,4 @@
-This exercise uses [Functions](#/basics/functions), [Multiple results](#/basics/multiple-results), [Slices](#/arrays-and-slices/slices) and [Maps](#/maps-and-functions/maps).
+This exercise uses [Functions](#/basics/functions), [Multiple results](#/basics/multiple-results), [Slices](#/arrays-and-slices/slices), [Slices are like references to arrays](#/arrays-and-slices/slices-are-like-references-to-arrays) and [Creating a slice with make](#/arrays-and-slices/creating-a-slice-with-make).
 
 In this exercise you are going to write some more code related to preparing and cooking your brilliant lasagna from your favorite cookbook.
 
@@ -52,7 +52,7 @@ The last element in your ingredient list is always `"?"`.
 The function should replace it with the last item from your friends list.
 **Note:** `AddSecretIngredient` does not return anything - you should modify the list of your ingredients directly.
 The list with your friend's ingredients should **not** be modified.
-Also, since `slice` is passed into a function as pointers, changes to the two `[]string` arguments passed into `AddSecretIngredient` will be modified directly.
+Also, `myList` shares its underlying array with the caller's slice ([Slices are like references to arrays](#/arrays-and-slices/slices-are-like-references-to-arrays)), so assigning to one of its elements changes the caller's list.
 
 ```go
 friendsList := []string{"noodles", "sauce", "mozzarella", "kampot pepper"}
@@ -92,11 +92,11 @@ scaledQuantities := ScaleRecipe(quantities, 4)
 
 - First, set up two variables to track the amount of noodles and sauce.
 - Use a for loop to iterate through the layers.
-- If you encounter a `'noodles'` or `'sauce'` layer in your loop, increase the amount stored in the respective variable accordingly.
+- If you encounter a `"noodles"` or `"sauce"` layer in your loop, increase the amount stored in the respective variable accordingly.
 
 ### 3. Add the secret ingredient
 
-- Revisit [slices][concept-slices] to find out how to retrieve an element from an slice and how to replace an element in a slice.
+- Revisit [slices][concept-slices] to find out how to retrieve an element from a slice and how to replace an element in a slice.
 - The index of the last element in a slice `a` is `len(a) - 1`.
 
 ### 4. Scale the recipe
@@ -105,5 +105,5 @@ scaledQuantities := ScaleRecipe(quantities, 4)
 - Use a [for loop][for-loop] to iterate through the input slice and generate the output slice
 
 [len-builtin]: https://pkg.go.dev/builtin#len
-[concept-slices]: /tracks/go/concepts/slices
+[concept-slices]: #/arrays-and-slices/slices
 [for-loop]: https://tour.golang.org/flowcontrol/1

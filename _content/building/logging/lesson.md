@@ -24,8 +24,8 @@ Simply invoking functions like `Println` from the
 `log` package uses the _standard_ logger, which
 is already pre-configured for reasonable logging
 output to `os.Stderr`. Additional methods like
-`Fatal*` or `Panic*` will exit the program after
-logging.
+`Fatal*` exit the program after logging, and
+`Panic*` panic after logging.
 
 ```go
 log.Println("standard logger")

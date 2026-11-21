@@ -1,0 +1,12 @@
+[
+  {
+    "file": "lesson.md",
+    "old": "range blocks let us loop through slices, arrays, maps or channels. Inside",
+    "new": "range blocks let us loop through slices, arrays, maps, channels and, since\nGo 1.24, integers and iterator functions. Inside"
+  },
+  {
+    "file": "code/main.go",
+    "old": "\t// range blocks let us loop through slices, arrays, maps or channels. Inside",
+    "new": "\t// range blocks let us loop through slices, arrays, maps, channels and, since\n\t// Go 1.24, integers and iterator functions. Inside"
+  }
+]

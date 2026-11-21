@@ -79,6 +79,7 @@ func TestDescription(t *testing.T) {
 		{description: "Description 1", in: "6/6/2005 10:30:00", want: "You have an appointment on Monday, June 6, 2005, at 10:30."},
 		{description: "Description 2", in: "9/19/1994 12:15:00", want: "You have an appointment on Monday, September 19, 1994, at 12:15."},
 		{description: "Description 3", in: "4/4/2012 16:45:00", want: "You have an appointment on Wednesday, April 4, 2012, at 16:45."},
+		{description: "Description 4", in: "6/6/2005 10:05:00", want: "You have an appointment on Monday, June 6, 2005, at 10:05."},
 	}
 	for _, tc := range tests {
 		t.Run(tc.description, func(t *testing.T) {

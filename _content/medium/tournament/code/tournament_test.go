@@ -8,8 +8,7 @@ import (
 
 // Define a function Tally(io.Reader, io.Writer) error.
 //
-// Note that unlike other tracks the Go version of the tally function
-// should not ignore errors. It's not idiomatic Go to ignore errors.
+// Tally must return an error for a line it cannot parse instead of skipping it.
 
 // These test what testers call the happy path, where there's no error.
 var extraTestCases = []TestCase{

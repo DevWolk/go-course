@@ -1,0 +1,22 @@
+[
+  {
+    "file": "lesson.md",
+    "old": "`Output` and other methods of `Command` will return",
+    "new": "`Output` and other methods of `Cmd` will return"
+  },
+  {
+    "file": "code/main.go",
+    "old": "// `Output` and other methods of `Command` will return",
+    "new": "// `Output` and other methods of `Cmd` will return"
+  },
+  {
+    "file": "lesson.md",
+    "old": "[excellent documentation](https://golang.org/pkg/os/exec/#example_Cmd_StdoutPipe)",
+    "new": "[excellent documentation](https://pkg.go.dev/os/exec#example-Cmd.StdoutPipe)"
+  },
+  {
+    "file": "lesson.md",
+    "old": "    - We capture any output from stdout into an `io.ReadCloser` and then we `Start` the command and then wait for all the data to be read by calling `Wait`. In between those two calls we decode the data into our `Payload` struct.",
+    "new": "    - We capture any output from stdout into an `io.ReadCloser`, `Start` the command, decode the data into our `Payload` struct, and then call `Wait` for the command to exit. `Wait` closes the pipe, so all reads must finish before it."
+  }
+]

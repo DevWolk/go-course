@@ -1,4 +1,3 @@
-// Package yacht is a sample solution to the yacht exercise for go
 package main
 
 import (

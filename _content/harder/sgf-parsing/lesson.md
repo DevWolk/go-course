@@ -77,5 +77,9 @@ that. Furthermore you may assume that all newlines are unix style (`\n`,
 no `\r` or `\r\n` will be in the tests) and that no optional whitespace
 between properties, nodes, etc will be in the tests.
 
+## Implementation
+
+`Parse` returns the root `Node`, or an error for input that is not valid SGF. The tests compare trees with `reflect.DeepEqual`, which tells an empty map or slice from `nil`: a node without properties has an empty `Properties` map, and a node without children an empty `Children` slice.
+
 [sgf]: https://en.wikipedia.org/wiki/Smart_Game_Format
 [sgf-text]: https://www.red-bean.com/sgf/sgf4.html#text

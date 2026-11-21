@@ -9,7 +9,7 @@
     },
     {
       "title": "garminctl: internal/ship/device/mtp/device.go",
-      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/device/mtp/device.go#L140-L143",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/device/mtp/device.go#L141-L143",
       "note": "fmt.Errorf puts the requested path into the message, so the reader sees which lookup failed."
     },
     {

@@ -1,5 +1,7 @@
 package main
 
+import "errors"
+
 func Use(opener ResourceOpener, input string) (err error) {
 	var r Resource
 	for {
@@ -7,7 +9,7 @@ func Use(opener ResourceOpener, input string) (err error) {
 		if err == nil {
 			break
 		}
-		if _, ok := err.(TransientError); !ok {
+		if _, ok := errors.AsType[TransientError](err); !ok {
 			return err
 		}
 	}
@@ -21,8 +23,5 @@ func Use(opener ResourceOpener, input string) (err error) {
 		}
 	}()
 	r.Frob(input)
-	if err != nil { // Set in recover handler
-		return err
-	}
 	return nil
 }

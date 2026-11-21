@@ -47,11 +47,11 @@ You can greet someone in Portuguese with `"Olá {name}!"`.
 
 ### General
 
-- Maybe have a look at [Interfaces in the Tour of Go][interfaces-tour-of-go] to see more examples if you struggle with the exercise.
+- [Interfaces](#/interfaces/interfaces) and the lessons after it have more examples if you struggle with the exercise.
 
 ### 1. Create the abstract greeting functionality
 
-- Look back at `Counter` example the introduction to find out how to define an interface.
+- [Interfaces](#/interfaces/interfaces) shows how to define an interface.
 - Revisit the [functions concepts][concept-functions] to recap how to write function signatures in Go.
 - The abstract `Greeter` type can be used in a function signature the same way as a normal concrete type like `string`.
 - To implement `SayHello`, call the methods on the argument of type `Greeter`.
@@ -68,7 +68,6 @@ You can greet someone in Portuguese with `"Olá {name}!"`.
 
 - See hints for task 2.
 
-[interfaces-tour-of-go]: https://go.dev/tour/methods/9
-[concept-functions]: /tracks/go/concepts/functions
-[concept-structs]: /tracks/go/concepts/structs
-[concept-methods]: /tracks/go/concepts/methods
+[concept-functions]: #/basics/functions
+[concept-structs]: #/pointers-and-structs/structs
+[concept-methods]: #/methods/methods

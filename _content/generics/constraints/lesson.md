@@ -26,6 +26,8 @@ An interface that contains a union or a `~` term can be used only as a constrain
 
 An ordinary interface such as `fmt.Stringer` works as a constraint too: `JoinAll[T fmt.Stringer]` accepts any type with a `String` method. You can combine both kinds of requirement in one interface, as `Temperature` does: the type must have underlying type `float64` **and** a `String` method. A type argument must satisfy every line of the interface.
 
+A method constraint often needs the type itself in a method's signature. The constraint can name it through its own type parameter: `type Ordered[T Ordered[T]] interface { Less(T) bool }` is satisfied by any `T` with a method `Less(T) bool`, and `func Min[T Ordered[T]](s []T) T` can call `s[i].Less(m)`. Before Go 1.26 a generic type could not refer to itself in its own type parameter list, so older code writes such a constraint inline: `[T interface{ Less(T) bool }]`.
+
 Why not write `JoinAll(items []fmt.Stringer, ...)`? Because a `[]Celsius` is not a `[]fmt.Stringer`; the caller would have to build a new slice and convert each element. With a type parameter, `[]Celsius` goes in as it is.
 
 ## comparable and any

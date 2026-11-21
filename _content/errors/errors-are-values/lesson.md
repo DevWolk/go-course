@@ -1,4 +1,4 @@
-The Tour showed that `error` is an interface with one method, `Error() string`, and that `fmt` calls it when it prints an error. This chapter covers what Go code does with errors day to day: creating them, adding context, checking for a particular failure, and deciding where to deal with it.
+[Errors](#/common-interfaces/errors) showed that `error` is an interface with one method, `Error() string`, and that `fmt` calls it when it prints an error. This chapter covers what Go code does with errors day to day: creating them, adding context, checking for a particular failure, and deciding where to deal with it.
 
 A function that can fail returns an `error` as its last result. `nil` means it succeeded. When the error is not `nil`, don't use the other results unless the function's documentation says they are still valid (`io.Reader.Read` is one such case).
 

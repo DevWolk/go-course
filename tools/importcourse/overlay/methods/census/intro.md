@@ -1,0 +1,1 @@
+This exercise uses [Zero values](#/basics/zero-values) and [Maps](#/maps-and-functions/maps): what a variable holds before you set it. Its methods have [Pointer receivers](#/methods/pointer-receivers).

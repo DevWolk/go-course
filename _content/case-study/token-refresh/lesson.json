@@ -22,7 +22,7 @@
     {
       "title": "garminctl: internal/ship/gc/client.go",
       "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/gc/client.go#L89-L105",
-      "note": "Client has a state mutex and a separate refreshMu, with a comment on what each one is for."
+      "note": "Client has a state mutex mu, a sign-in mutex authMu and a separate refreshMu; the comment on refreshMu says what it is for and that sign-in never takes it."
     },
     {
       "title": "garminctl: internal/ship/gc/client.go",

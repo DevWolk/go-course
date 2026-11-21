@@ -1,0 +1,7 @@
+[
+  {
+    "file": "lesson.md",
+    "old": "Assume that the programming language you are using does not have an implementation of rational numbers.",
+    "new": "Go's `math/big` package has a rational type, `big.Rat`; don't use it here.\n\n## Implementation\n\nA `Rational` holds a numerator and a denominator; the tests write one as `Rational{a, b}`. Its methods `Reduce`, `Add`, `Sub`, `Mul`, `Div` and `Abs` return a new `Rational`. `Exprational(power int)` raises the rational number to an integer power, and `Expreal(base int)` raises `base` to the rational number and returns a `float64`."
+  }
+]

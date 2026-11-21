@@ -1,0 +1,4 @@
+{
+  "expect": "tests-build-error",
+  "reason": "Defining the OvenTime constant is the first task; until then the tests do not build."
+}

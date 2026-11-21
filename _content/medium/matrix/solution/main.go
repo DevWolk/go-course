@@ -3,6 +3,7 @@ package main
 import (
 	"errors"
 	"fmt"
+	"slices"
 	"strconv"
 	"strings"
 )
@@ -49,7 +50,7 @@ func (m Matrix) Set(row, col, val int) (ok bool) {
 func (m Matrix) Rows() [][]int {
 	r := make([][]int, len(m))
 	for i, mr := range m {
-		r[i] = append([]int{}, mr...)
+		r[i] = slices.Clone(mr)
 	}
 	return r
 }

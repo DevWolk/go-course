@@ -2,8 +2,10 @@ package workspace_test
 
 import (
 	"errors"
+	"fmt"
 	"os"
 	"path/filepath"
+	"sync"
 	"testing"
 	"time"
 
@@ -141,5 +143,49 @@ func TestProgressIsRecordedOnce(t *testing.T) {
 
 	if st := p["intro/first"]; !st.Done || !st.At.Equal(first) {
 		t.Fatalf("progress = %+v, want done at the first completion", st)
+	}
+}
+
+func TestProgressKeepsCompletionsFromTwoProcesses(t *testing.T) {
+	t.Parallel()
+
+	root := t.TempDir()
+
+	// Two stores on one root stand for the web UI and watch: separate
+	// processes, so no shared mutex.
+	a, err := workspace.Open(root)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	b, err := workspace.Open(root)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	var wg sync.WaitGroup
+
+	for i := range 40 {
+		s := a
+		if i%2 == 1 {
+			s = b
+		}
+
+		wg.Go(func() {
+			if err := s.MarkDone(fmt.Sprintf("c/l%d", i), time.Now()); err != nil {
+				t.Error(err)
+			}
+		})
+	}
+
+	wg.Wait()
+
+	p, err := a.Progress()
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	if len(p) != 40 {
+		t.Fatalf("progress has %d lessons, want 40", len(p))
 	}
 }

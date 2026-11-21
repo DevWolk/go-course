@@ -51,22 +51,10 @@ The following input is converted to `"123,456,789"`.
 
 ## Implementation Notes
 
-Define a function recognizeDigit as described in Step 1 of instructions except make it recognize all ten digits 0 to 9.
-Pick what you like for parameters and return values but make it useful as a subroutine for step 2.
+Write `recognizeDigit`: it recognizes the digit 0 to 9 drawn in one cell and returns `?` for any other cell. The starting code gives it one choice of parameters and result; the tests only check that it exists, so change them if you like.
 
-For Step 2 define,
-
-func Recognize(string) []string
-
-and implement it using recognizeDigit.
+Then implement `Recognize(s string) ([]string, error)` with it. Instead of joining rows of cells with commas, `Recognize` returns one string per row. If the number of lines is not a multiple of four, it returns the error "number of input lines is not a multiple of four"; if the number of columns is not a multiple of three, "number of input columns is not a multiple of three".
 
 Input strings tested here have a \n at the beginning of each line and
 no trailing \n on the last line. (This makes for readable raw string
 literals.)
-
-For bonus points, gracefully handle misformatted data.
-What should you do with a partial cell?
-Discard it?
-Pad with spaces?
-Report it with a `"?"` character?
-What should you do if the first character is not `\n`?

@@ -1,4 +1,4 @@
-The Tour introduced `io.Reader`. Most I/O in Go goes through it and its counterpart `io.Writer`:
+[Readers](#/common-interfaces/readers) introduced `io.Reader`. Most I/O in Go goes through it and its counterpart `io.Writer`:
 
 ```go
 type Reader interface {

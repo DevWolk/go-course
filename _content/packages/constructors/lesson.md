@@ -11,11 +11,11 @@ Three shapes come up.
 
 **Unexported type behind an exported interface.** The constructor returns an interface, and the concrete type stays hidden. `errors.New` returns an `error` whose concrete type is the unexported `*errors.errorString`. Use this when callers only need the behaviour and you want to be free to return different types.
 
-**Exported function returning an unexported type.** It compiles, but callers cannot write the type's name, so they cannot declare a variable, a field or a parameter of that type. Prefer one of the first two shapes.
+**Exported function returning an unexported type.** It compiles, and a caller can still write `v := pkg.New()`, but callers cannot write the type's name, so they cannot declare a field, a parameter or a `var` of that type. Prefer one of the first two shapes.
 
 ## Make the zero value useful
 
-Anyone can still write `var t temp.Temperature` or `temp.Temperature{}`: unexported fields only stop other packages from choosing the values. So decide what the zero value means. Here it is absolute zero, which is a valid temperature, so no method has to guard against it. When the zero value cannot work, as with `stock.Inventory` and its `nil` map in the first lesson, say so in the type's comment ("Create one with New") and make the methods fail clearly rather than corrupt state.
+Anyone can still write `var t temp.Temperature` or `temp.Temperature{}`: unexported fields only stop other packages from choosing the values. So decide what the zero value means. Here it is absolute zero, which is a valid temperature, so no method has to guard against it. When the zero value cannot work, as with `stock.Inventory` and its `nil` map in [A package is a directory](#/packages/packages), say so in the type's comment ("Create one with New") and make the methods fail clearly rather than corrupt state.
 
 ## Your task
 

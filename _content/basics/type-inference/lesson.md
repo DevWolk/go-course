@@ -7,12 +7,13 @@ var i int
 j := i // j is an int
 ```
 
-But when the right hand side contains an untyped numeric constant, the new variable may be an `int`, `float64`, or `complex128` depending on the precision of the constant:
+But when the right hand side is an untyped constant, the new variable gets the constant's default type: `int` for an integer constant, `float64` for a floating-point one, `complex128` for a complex one and `rune` for a character:
 
 ```
 i := 42           // int
 f := 3.142        // float64
 g := 0.867 + 0.5i // complex128
+r := 'a'          // rune (int32)
 ```
 
 Try changing the initial value of `v` in the example code and observe how its type is affected.

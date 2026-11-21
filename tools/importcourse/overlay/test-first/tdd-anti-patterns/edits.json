@@ -1,0 +1,62 @@
+[
+  {
+    "file": "lesson.md",
+    "old": "This chapter lists a number of TDD",
+    "new": "This lesson lists a number of TDD"
+  },
+  {
+    "file": "lesson.md",
+    "old": "if !cmp.Equal(complexObject, want) {\n\tt.Error(\"got %+v, want %+v\", complexObject, want)\n}",
+    "new": "if !reflect.DeepEqual(complexObject, want) {\n\tt.Errorf(\"got %+v, want %+v\", complexObject, want)\n}"
+  },
+  {
+    "file": "lesson.md",
+    "old": "if got != want {\n\tt.Error(\"got %q, want %q\", got, want)\n}",
+    "new": "if got != want {\n\tt.Errorf(\"got %q, want %q\", got, want)\n}"
+  },
+  {
+    "file": "lesson.md",
+    "old": "A helpful rule of thumb is to aim to make one assertion per test.",
+    "new": "A helpful rule of thumb is to make each test check one behaviour."
+  },
+  {
+    "file": "lesson.md",
+    "old": "I've emphasised this a lot in the book, and I'll say it again **listen to your tests**.",
+    "new": "Learn Go with Tests comes back to this again and again: **listen to your tests**."
+  },
+  {
+    "file": "lesson.md",
+    "old": "- Parse the request body into a `User` :white_check_mark:",
+    "new": "- Parse the request body into a `User` ✅"
+  },
+  {
+    "file": "lesson.md",
+    "old": "- Use `UserStore` to check if the user exists :question:",
+    "new": "- Use `UserStore` to check if the user exists ❓"
+  },
+  {
+    "file": "lesson.md",
+    "old": "- Use `UserStore` to store the user :question:",
+    "new": "- Use `UserStore` to store the user ❓"
+  },
+  {
+    "file": "lesson.md",
+    "old": "- Compose an email :question:",
+    "new": "- Compose an email ❓"
+  },
+  {
+    "file": "lesson.md",
+    "old": "- Use `Emailer` to send the email :question:",
+    "new": "- Use `Emailer` to send the email ❓"
+  },
+  {
+    "file": "lesson.md",
+    "old": "- Return an appropriate http response, depending on success, errors, etc :white_check_mark:",
+    "new": "- Return an appropriate http response, depending on success, errors, etc ✅"
+  },
+  {
+    "file": "lesson.md",
+    "old": "(https://rakyll.org/interface-pollution/)",
+    "new": "(https://web.archive.org/web/20240112005615/https://rakyll.org/interface-pollution/)"
+  }
+]

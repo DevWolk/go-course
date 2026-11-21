@@ -6,54 +6,47 @@ import (
 	"slices"
 	"strings"
 	"sync"
+	"unicode"
 )
 
 // FreqMap records the frequency of each rune in a given text.
 type FreqMap map[rune]int
 
-var Ignore = []rune{' ', '\t', '\n', '\r', '!', '?', '.', ',', ':', '-', ';', '"', '\'', '(', ')'}
-
-// Frequency counts the frequency of each rune in a given text and returns this
-// data as a FreqMap.
+// Frequency counts the frequency of each letter in a given text, in lower
+// case, and returns this data as a FreqMap. Digits, white space and
+// punctuation are not counted.
 func Frequency(text string) FreqMap {
 	frequencies := FreqMap{}
 	for _, r := range strings.ToLower(text) {
-		if r >= '0' && r <= '9' || slices.Contains(Ignore, r) {
-			continue
+		if unicode.IsLetter(r) {
+			frequencies[r]++
 		}
-		frequencies[r]++
 	}
 	return frequencies
 }
 
-// ConcurrentFrequency counts the frequency of each rune in the given strings,
-// by making use of concurrency.
+// ConcurrentFrequency counts the frequency of each letter in the given
+// strings, counting each string in its own goroutine.
 func ConcurrentFrequency(texts []string) FreqMap {
-	res := make(FreqMap)
-	ch := make(chan FreqMap, 10)
+	// Room for every result, so no goroutine waits for the merge loop.
+	results := make(chan FreqMap, len(texts))
 
 	var wg sync.WaitGroup
-	wg.Add(len(texts))
-
 	for _, text := range texts {
-		go func(t string) {
-			ch <- Frequency(t)
-			wg.Done()
-		}(text)
+		wg.Go(func() { results <- Frequency(text) })
 	}
 
-	go func() {
-		wg.Wait()
-		close(ch)
-	}()
+	wg.Wait()
+	close(results)
 
-	for freqmap := range ch {
-		for letter, freq := range freqmap {
-			res[letter] += freq
+	total := FreqMap{}
+	for freqs := range results {
+		for letter, n := range freqs {
+			total[letter] += n
 		}
 	}
 
-	return res
+	return total
 }
 
 func main() {

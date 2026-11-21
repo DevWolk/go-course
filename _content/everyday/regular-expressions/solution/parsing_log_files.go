@@ -1,30 +1,28 @@
 package main
 
-import (
-	"regexp"
+import "regexp"
+
+// The patterns are fixed, so they are compiled once, in package variables.
+var (
+	validLine      = regexp.MustCompile(`^\[(TRC|DBG|INF|WRN|ERR|FTL)\]`)
+	fieldSeparator = regexp.MustCompile(`<[*~=-]*>`)
+	quotedPassword = regexp.MustCompile(`(?i)".*password.*"`)
+	endOfLine      = regexp.MustCompile(`end-of-line\d+`)
+	userName       = regexp.MustCompile(`\sUser\s+(\S+)`)
 )
 
 func IsValidLine(text string) bool {
-	str := `^\[(TRC|DBG|INF|WRN|ERR|FTL)\]`
-	result, ok := regexp.MatchString(str, text)
-	if ok != nil {
-		panic("invalid regex: " + str)
-	}
-	return result
+	return validLine.MatchString(text)
 }
 
 func SplitLogLine(text string) []string {
-	str := `<[*~=-]*>`
-	re := regexp.MustCompile(str)
-	return re.Split(text, -1)
+	return fieldSeparator.Split(text, -1)
 }
 
 func CountQuotedPasswords(lines []string) int {
 	count := 0
-	str := `(?i)".*password.*"`
-	regex := regexp.MustCompile(str)
 	for _, line := range lines {
-		if regex.MatchString(line) {
+		if quotedPassword.MatchString(line) {
 			count++
 		}
 	}
@@ -32,16 +30,13 @@ func CountQuotedPasswords(lines []string) int {
 }
 
 func RemoveEndOfLineText(text string) string {
-	regex := regexp.MustCompile(`end-of-line\d+`)
-	return regex.ReplaceAllString(text, "")
+	return endOfLine.ReplaceAllString(text, "")
 }
 
 func TagWithUserName(lines []string) []string {
 	var result []string
-	regex := regexp.MustCompile(`\sUser\s+(\S+)`)
 	for _, line := range lines {
-		match := regex.FindStringSubmatch(line)
-		if len(match) > 1 {
+		if match := userName.FindStringSubmatch(line); match != nil {
 			line = "[USR] " + match[1] + " " + line
 		}
 		result = append(result, line)

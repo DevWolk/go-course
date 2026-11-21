@@ -24,7 +24,7 @@ func TestDescribeNumber(t *testing.T) {
 			want:        "This is the number 4.0",
 		},
 		{
-			description: "Truncates to single decimal place",
+			description: "Rounds to one decimal place",
 			input:       7.11,
 			want:        "This is the number 7.1",
 		},

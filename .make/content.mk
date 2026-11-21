@@ -26,3 +26,4 @@ go-version-files: up ## Write the Go version into the files that repeat it
 	$(GO) mod edit -modfile=tools.mod -go=$(GO_VERSION)
 	sed -i -E 's/needs Go [0-9]+\.[0-9]+ or newer/needs Go $(basename $(GO_VERSION)) or newer/' README.md
 	sed -i -E '/^module lesson$$/,/^```$$/ s/^go [0-9]+\.[0-9]+$$/go $(basename $(GO_VERSION))/' _content/packages/modules/lesson.md
+	sed -i -E 's/^go [0-9]+\.[0-9]+$$/go $(basename $(GO_VERSION))/' tools/importcourse/overlay/go.mod

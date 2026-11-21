@@ -1,0 +1,7 @@
+[
+  {
+    "file": "lesson.md",
+    "old": "[protein-translation]: https://en.wikipedia.org/wiki/Translation_(biology)\n",
+    "new": "[protein-translation]: https://en.wikipedia.org/wiki/Translation_(biology)\n\n## Implementation\n\n`FromCodon` returns the amino acid of one codon, `ErrStop` for a stop codon and `ErrInvalidBase` for anything else. `FromRNA` translates a strand up to the first stop codon and returns `ErrInvalidBase` for an unknown or incomplete codon.\n"
+  }
+]

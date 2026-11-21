@@ -1,0 +1,22 @@
+[
+  {
+    "file": "lesson.md",
+    "old": "`select` builtin on the channel to await the",
+    "new": "`select` statement on the channel to await the"
+  },
+  {
+    "file": "code/tickers.go",
+    "old": "// `select` builtin on the channel to await the",
+    "new": "// `select` statement on the channel to await the"
+  },
+  {
+    "file": "code/tickers.go",
+    "old": "// [Timers](timers) are for when you want to do",
+    "new": "// Timers are for when you want to do"
+  },
+  {
+    "file": "code/rate-limiting.go",
+    "old": "// channels, and [tickers](tickers).",
+    "new": "// channels, and tickers."
+  }
+]

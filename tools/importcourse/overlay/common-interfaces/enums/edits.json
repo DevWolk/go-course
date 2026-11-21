@@ -1,0 +1,12 @@
+[
+  {
+    "file": "lesson.md",
+    "old": "constants. The special keyword [iota](https://go.dev/ref/spec#Iota)",
+    "new": "constants. The predeclared identifier [iota](https://go.dev/ref/spec#Iota)"
+  },
+  {
+    "file": "code/main.go",
+    "old": "// constants. The special keyword [iota](https://go.dev/ref/spec#Iota)",
+    "new": "// constants. The predeclared identifier [iota](https://go.dev/ref/spec#Iota)"
+  }
+]

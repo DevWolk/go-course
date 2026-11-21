@@ -1,6 +1,6 @@
 Determine if a number is perfect, abundant, or deficient based on Nicomachus' (60 - 120 CE) classification scheme for positive integers.
 
-The Greek mathematician [Nicomachus][nicomachus] devised a classification scheme for positive integers, identifying each as belonging uniquely to the categories of [perfect](#perfect), [abundant](#abundant), or [deficient](#deficient) based on their [aliquot sum][aliquot-sum].
+The Greek mathematician [Nicomachus][nicomachus] devised a classification scheme for positive integers, identifying each as belonging uniquely to the categories of perfect, abundant, or deficient based on their [aliquot sum][aliquot-sum].
 The _aliquot sum_ is defined as the sum of the factors of a number not including the number itself.
 For example, the aliquot sum of `15` is `1 + 3 + 5 = 9`.
 
@@ -30,29 +30,13 @@ For example:
 
 ## Task
 
-Implement a way to determine whether a given number is [perfect](#perfect).
-Depending on your language track, you may also need to implement a way to determine whether a given number is [abundant](#abundant) or [deficient](#deficient).
+Implement a way to determine whether a given number is perfect, abundant or deficient.
 
 [nicomachus]: https://en.wikipedia.org/wiki/Nicomachus
 [aliquot-sum]: https://en.wikipedia.org/wiki/Aliquot_sum
 
 ## Implementation
 
-Define
-`type Classification`
-for containing the classification values for natural numbers.
-You may choose any representation for this type.
+The starting code declares `Classification` as a string type with three constants, `ClassificationDeficient`, `ClassificationPerfect` and `ClassificationAbundant`, and the error `ErrOnlyPositive`. You may choose another representation for `Classification`.
 
-Define three Classification constants named
-
-```text
-	ClassificationDeficient
-	ClassificationPerfect
-	ClassificationAbundant
-```
-
-Implement a function named Classify which accepts
-an int64 input and returns a Classification and an error value.
-
-Create an error named ErrOnlyPositive
-which is returned when the input is not a positive integer.
+Implement `Classify`, which takes an `int64` and returns its `Classification`, or `ErrOnlyPositive` when the input is not a positive integer.

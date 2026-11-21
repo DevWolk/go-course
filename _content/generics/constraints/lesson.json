@@ -4,7 +4,7 @@
   "realCode": [
     {
       "title": "garminctl: internal/ship/httpx/watch.go",
-      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/httpx/watch.go#L41-L61",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/httpx/watch.go#L41-L69",
       "note": "WithCurrentWatch constrains L with an inline interface that embeds the method interface WatchLease and comparable, so the body can call lease methods and also compare lease == empty."
     },
     {

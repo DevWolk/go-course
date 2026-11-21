@@ -1,0 +1,42 @@
+[
+  {
+    "file": "solution/animal_magic.go",
+    "old": "//nolint:gosec // In the context of this exercise, it is fine to use math.Rand instead of crypto.Rand.\npackage main\n\nimport (\n\t\"math/rand\"\n)",
+    "new": "//nolint:gosec // In the context of this exercise, it is fine to use math/rand/v2 instead of crypto/rand.\npackage main\n\nimport (\n\t\"math/rand/v2\"\n)"
+  },
+  {
+    "file": "solution/animal_magic.go",
+    "old": "return 1 + rand.Intn(20)",
+    "new": "return 1 + rand.IntN(20)"
+  },
+  {
+    "file": "lesson.md",
+    "old": "Some of the generated numbers may be\ndifferent when you run the sample.",
+    "new": "Some of the numbers differ from run to run."
+  },
+  {
+    "file": "lesson.md",
+    "old": "This [article][gobyexample] gives a nice introduction to package `math/rand`.\n\nIf you are working locally and use Go 1.19 or lower, make sure to seed your random number generator with the current time.\n\n",
+    "new": ""
+  },
+  {
+    "file": "lesson.md",
+    "old": "returns a random `float64` number between 0.0 and 1.0.",
+    "new": "returns a random `float64` `f` with `0.0 <= f < 1.0`."
+  },
+  {
+    "file": "lesson.md",
+    "old": "[shuffle]: https://pkg.go.dev/math/rand#Rand.Shuffle\n[float64]: https://pkg.go.dev/math/rand#Float64",
+    "new": "[shuffle]: https://pkg.go.dev/math/rand/v2#Shuffle\n[float64]: https://pkg.go.dev/math/rand/v2#Float64"
+  },
+  {
+    "file": "lesson.md",
+    "old": "#### General\n\n#### 1. Roll a die",
+    "new": "#### 1. Roll a die"
+  },
+  {
+    "file": "lesson.md",
+    "old": "[gobyexample]: https://gobyexample.com/random-numbers\n",
+    "new": ""
+  }
+]

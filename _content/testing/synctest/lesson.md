@@ -1,8 +1,8 @@
 **[You can find all the code for this chapter here](https://github.com/quii/learn-go-with-tests/tree/592e9f747e9e851af40eb0a5cb0ac4fe86ef18a6/synctest)**
 
-In [the chapter on time](https://github.com/quii/learn-go-with-tests/blob/592e9f747e9e851af40eb0a5cb0ac4fe86ef18a6/time.md) we gave our poker CLI the ability to schedule "blind is now going up" alerts, using `time.AfterFunc`. Testing this was tricky: `time.AfterFunc` runs its callback in its own goroutine after a real duration elapses, and you can't compare functions in Go, so we couldn't easily inspect what had been scheduled.
+A poker program schedules "blind is now going up" alerts with `time.AfterFunc`. In [the chapter on time](https://github.com/quii/learn-go-with-tests/blob/592e9f747e9e851af40eb0a5cb0ac4fe86ef18a6/time.md), Learn Go with Tests builds such a program. Testing it is tricky: `time.AfterFunc` runs its callback in its own goroutine after a real duration elapses, and you can't compare functions in Go, so a test can't easily inspect what has been scheduled.
 
-We solved that with a familiar tool: dependency injection. We defined a `BlindAlerter` interface, and in our tests we swapped the real implementation for a spy that just records what it was asked to schedule, something like this:
+The book solves that with a [test double](#/testing/test-doubles): a `BlindAlerter` interface, and in tests a spy that just records what it was asked to schedule, something like this:
 
 ```go
 type BlindAlerter interface {
@@ -37,7 +37,7 @@ In this chapter we'll build that real alerter from scratch, and test it with `sy
 `testing/synctest` runs a function inside an isolated **bubble**. Within that bubble:
 
 * The `time` package uses a fake clock. It starts at midnight UTC on the 1st of January, 2000, and only moves forward.
-* Fake time only advances when every goroutine in the bubble is **durably blocked**: blocked in a way that only another goroutine in the same bubble can unblock it. `time.Sleep`, a blocking receive on a channel created inside the bubble, `sync.Cond.Wait`, and `sync.WaitGroup.Wait` all count. Locking a `sync.Mutex` does not, because mutexes are typically held only briefly.
+* Fake time only advances when every goroutine in the bubble is **durably blocked**: blocked in a way that only another goroutine in the same bubble can unblock it. `time.Sleep`, a blocking receive on a channel created inside the bubble, `sync.Cond.Wait`, and `sync.WaitGroup.Wait` (when `Add` or `Go` was called inside the bubble) all count. Locking a `sync.Mutex` does not, because a goroutine outside the bubble could unlock it.
 * `synctest.Test(t, f)` runs `f` in a new bubble and doesn't return until every goroutine spawned inside it has exited. If the bubble ends up durably blocked with no way to make progress, it fails the test as a deadlock rather than hanging forever.
 * `synctest.Wait()` blocks the calling goroutine until every *other* goroutine in the bubble is durably blocked, then returns. It's how you let background work settle before making an assertion.
 
@@ -259,6 +259,8 @@ ok  	github.com/quii/learn-go-with-tests/synctest/v3	1.143s
 
 Clean, every time. Very nice.
 
+Sleeping and then waiting is common enough that Go 1.27 added `synctest.Sleep(d)`, which is exactly `time.Sleep(d)` followed by `synctest.Wait()`.
+
 ## Write the test first
 
 There's another thing worth testing: that nothing has happened yet. With real time, that means guessing at a sleep that's long enough to be confident, but not so long the test drags. synctest doesn't need the guess:
@@ -329,9 +331,9 @@ FAIL
 
 The race is at line 18: our very first check, the one we were confident about, because there was "nothing to wait for yet". Reliably, every run.
 
-The issue is that `Wait()` alone has nothing bounding how far it's willing to let the fake clock run. There's no other goroutine in the bubble at that point, and no upcoming deadline for *us* to wait on. Only the alert's 5-second timer, sitting there in the runtime's timer heap, is left. So the runtime does the only useful thing it can: it fires the timer to make progress, spawning goroutine 11 to run our callback, *while* `Wait()` is still deciding whether to return. Goroutine 11 is genuinely running concurrently with our check, not before it. Sometimes that write finishes first; sometimes it doesn't. The `bytes.Buffer` we're both touching has no lock, so there's nothing making that safe either way.
+The check itself was right. No other goroutine existed when we called `Wait()`, so it returned at once with the fake clock still at zero, and `out` was empty. Look at the order in the report instead: our read came first, and goroutine 11 wrote to the buffer later, when `time.Sleep(5 * time.Second)` moved the clock to the alert. Our sleep and the timer's goroutine don't synchronize with each other, so nothing orders our earlier read before that write. The `Wait()` after the sleep orders the write before our *second* read, not after the first one. The `bytes.Buffer` we're both touching has no lock, so the race detector reports the pair.
 
-We could fix this the way we'd fix any data race: wrap `out` in a `sync.Mutex`, or use `sync/atomic`'s `atomic.Pointer[T]` for a lighter touch. But look at what `StdOutAlerter` is actually being asked to do: decide the message *and* perform the side effect of printing it. Nothing about scheduling a poker blind alert requires knowing about `io.Writer`; that's the caller's business. That's the shape of tension this book keeps coming back to: [if your tests are causing you pain, listen to that signal and think about the design of your code](https://github.com/quii/learn-go-with-tests/blob/592e9f747e9e851af40eb0a5cb0ac4fe86ef18a6/http-handlers-revisited.md). Let's have the alerter just produce the message when it's due, and let the caller decide what to do with it.
+We could fix this the way we'd fix any data race: wrap `out` in a `sync.Mutex`, or use `sync/atomic`'s `atomic.Pointer[T]` for a lighter touch. But look at what `StdOutAlerter` is actually being asked to do: decide the message *and* perform the side effect of printing it. Nothing about scheduling a poker blind alert requires knowing about `io.Writer`; that's the caller's business. Learn Go with Tests keeps coming back to this kind of tension: [if your tests are causing you pain, listen to that signal and think about the design of your code](https://github.com/quii/learn-go-with-tests/blob/592e9f747e9e851af40eb0a5cb0ac4fe86ef18a6/http-handlers-revisited.md). Let's have the alerter just produce the message when it's due, and let the caller decide what to do with it.
 
 ## Refactor
 
@@ -379,11 +381,11 @@ func TestNewAlerter(t *testing.T) {
 
 Notice what's gone: no `synctest.Wait()` anywhere, no custom type to guard a shared value, no `time.Sleep` at all. We don't need any of them any more.
 
-The `select` with a `default` case, straight out of [the chapter on select](#/test-first/racing-servers), never blocks: it either takes a ready case or falls through to `default` immediately. At this point virtual time is still sitting at zero, five whole (fake) seconds shy of the alert, so there's nothing to synchronize: of course nothing's arrived yet. And `got := <-alerts` doesn't need a nudge either: it's a plain blocking receive, so the bubble does exactly what it's designed to do: since the only thing anyone in the bubble is waiting on is that timer, fake time jumps straight to the moment it fires, wakes the `time.AfterFunc` goroutine, and unblocks our receive.
+The `select` with a `default` case ([Default selection](#/concurrency/default-selection)) never blocks: it either takes a ready case or falls through to `default` immediately. At this point virtual time is still sitting at zero, five whole (fake) seconds shy of the alert, so there's nothing to synchronize: of course nothing's arrived yet. And `got := <-alerts` doesn't need a nudge either: it's a plain blocking receive, so the bubble does exactly what it's designed to do: since the only thing anyone in the bubble is waiting on is that timer, fake time jumps straight to the moment it fires, wakes the `time.AfterFunc` goroutine, and unblocks our receive.
 
 Run this with `-race`, repeatedly. It stays green: there's no shared memory left to race over.
 
-Compare this to the `SpyBlindAlerter` approach from the earlier chapter. That's still a perfectly good tool for a different job: it checks *what* gets scheduled (for a given player count, are the right amounts scheduled at the right offsets?) without caring about real timing at all (useful when you're testing arithmetic, not timing). `synctest` didn't replace that need; it fills the coverage gap that a pure "what was I asked to do" spy always leaves behind: does the scheduling mechanism itself actually work?
+Compare this to the `SpyBlindAlerter` approach from the start of this lesson. That's still a perfectly good tool for a different job: it checks *what* gets scheduled (for a given player count, are the right amounts scheduled at the right offsets?) without caring about real timing at all (useful when you're testing arithmetic, not timing). `synctest` didn't replace that need; it fills the coverage gap that a pure "what was I asked to do" spy always leaves behind: does the scheduling mechanism itself actually work?
 
 ## Wrapping up
 
@@ -392,14 +394,14 @@ Compare this to the `SpyBlindAlerter` approach from the earlier chapter. That's 
 * `synctest.Test` and the idea of a bubble with an isolated fake clock, one that only advances when something durably blocks, not on its own.
 * "Durably blocked": the condition that lets fake time advance, and why `sync.Mutex` deliberately doesn't count (but a channel receive does).
 * Sleeping "long enough" is not the same as synchronizing: even a generous, always-in-practice-correct sleep is still a real data race if nothing enforces the ordering.
-* `synctest.Wait()` fixes that for a single check, but calling it with nothing else in the bubble to bound it can let the fake clock run further than you intended, which is exactly what happened testing the "nothing has happened yet" case.
+* `synctest.Wait()` orders the writes of the goroutines it waited for before your next read. It does not order a read you made earlier before a write that comes later, which is exactly what happened testing the "nothing has happened yet" case.
 * A test surfacing a design problem, not just a bug, and fixing the design instead of reaching for a lock.
 
 ### Gotchas to watch for
 
 * If a goroutine in the bubble is still durably blocked when the bubble's root function returns, `synctest.Test` fails the test as a deadlock rather than hanging; make sure background goroutines actually finish.
 * Channels, timers, and tickers are tied to the bubble they were created in; using one from outside its bubble panics.
-* Real network and file I/O are not durably blocking, so you can't drive them through `synctest`'s fake clock directly; reach for something like `net.Pipe` if you need an in-memory stand-in.
+* Real network and file I/O are not durably blocking, so you can't drive them through `synctest`'s fake clock directly; reach for something like `net.Pipe` if you need an in-memory stand-in. For HTTP, Go 1.27 added `httptest.NewTestServer`, which serves over an in-memory network that works with `synctest`.
 * `time.AfterFunc`'s callback runs in a goroutine of its own, with none of the synchronization guarantees a channel gives you. If it has to touch shared state directly, that state needs its own lock, same as any other concurrent code.
 
 ### Additional material
@@ -408,12 +410,6 @@ Compare this to the `SpyBlindAlerter` approach from the earlier chapter. That's 
 * [`testing/synctest` package documentation](https://pkg.go.dev/testing/synctest)
 * [Go 1.25 release notes](https://go.dev/doc/go1.25)
 
-### A note on how this chapter was written
+## Your task
 
-This is the first chapter in the book written with AI assistance (Claude). I want to be upfront about that, and about what "assistance" actually meant here, because it wasn't "describe a chapter, get a chapter".
-
-The process looked a lot like the TDD loop this book has been teaching the whole way through: research the real `testing/synctest` documentation and source rather than guessing, spike small throwaway programs to check claims before writing a single word of prose, and treat every claim from the docs as something to verify with a real `go test -race` run, not trust outright. Several of the gotchas in this chapter, the `Wait()` and race detector interaction chief among them, only exist here because a test genuinely failed in a way that wasn't expected, over several rounds of actually running it, and the reason had to be dug into before deciding what to write.
-
-The design itself changed shape partway through, too. The first draft had `StdOutAlerter` writing straight into an `io.Writer`, which is exactly the kind of thing this book has always pushed back on when a test starts hurting: [if your tests are causing you pain, listen to that signal and think about the design of your code](https://github.com/quii/learn-go-with-tests/blob/592e9f747e9e851af40eb0a5cb0ac4fe86ef18a6/http-handlers-revisited.md). So we did, and ended up with the channel-based version above, and a shorter, better chapter for it.
-
-Everything here was reviewed and edited, and pushed back on more than once: when the tone didn't sound right, when a section had ballooned past what the actual lesson warranted, when an explanation reached for jargon where a shown, real test failure would do a better job. If something in here still reads oddly, that's on me, not the tool.
+The starting code declares `BlindAlerter` and `BlindAlerterFunc` and leaves two functions empty. Make `ScheduleAlertAt` call the function it is attached to, and make `NewAlerter` return an alerter and a channel: each scheduled alert sends "Blind is now N" on the channel once its duration has passed. `TestNewAlerter` is the final test from this lesson. It runs inside `synctest.Test`, so the five seconds pass instantly. `main.go` schedules a real 10 ms alert and prints it.

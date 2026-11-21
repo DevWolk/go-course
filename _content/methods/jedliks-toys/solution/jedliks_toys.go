@@ -2,8 +2,8 @@ package main
 
 import "fmt"
 
-// Drive drives the car one time. If there is not enough battry to drive on more time,
-// the car will not move but use the leftover battery.
+// Drive drives the car once. When the battery is below the battery drain, the
+// car does not move and the battery stays as it is.
 func (car *Car) Drive() {
 	if car.battery < car.batteryDrain {
 		return

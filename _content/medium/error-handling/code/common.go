@@ -3,12 +3,11 @@ package main
 import "io"
 
 // These are the support types and interface definitions used in the
-// implementation if your Use function. See the test suite file at
-// for information on the expected implementation.
+// implementation of your Use function. See the test file for the
+// expected behaviour.
 //
-// Because this is part of the package "erratum", if your solution file
-// is also declared in the package you will automatically have access to
-// these definitions (you do not have to re-declare them).
+// This file is in the same package as your solution, so you can use these
+// definitions without declaring them again.
 
 // TransientError is an error that may occur while opening a resource via
 // ResourceOpener.

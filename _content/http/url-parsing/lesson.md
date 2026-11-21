@@ -15,7 +15,7 @@ func main() {
 
 We'll parse this example URL, which includes a
 scheme, authentication info, host, port, path,
-query params, and query fragment.
+query params, and fragment.
 
 ```go
 s := "postgres://user:pass@host.com:5432/path?k=v#f"
@@ -48,7 +48,8 @@ fmt.Println(p)
 ```
 
 The `Host` contains both the hostname and the port,
-if present. Use `SplitHostPort` to extract them.
+if present. Use `SplitHostPort` to extract them,
+or call `u.Hostname()` and `u.Port()`.
 
 ```go
 fmt.Println(u.Host)

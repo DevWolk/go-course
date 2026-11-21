@@ -35,7 +35,7 @@ go test -fuzz=FuzzJoinSplit -fuzztime=30s
 
 Without `-fuzztime` it runs until it finds a failure or you stop it. Inputs that reach new code are kept in the build cache for the next run. When the target fails, `go test` writes the failing input to `testdata/fuzz/FuzzJoinSplit/` in the package and prints how to run that case again. Commit that file: from then on, plain `go test` runs it with the seeds, as a regression test.
 
-The engine needs coverage instrumentation to find new paths, which `go test` supports on amd64 and arm64. It runs `GOMAXPROCS` workers at once unless `-parallel` says otherwise, so it keeps the machine busy. Run it on your machine or in a scheduled job, not in every quick test run.
+The engine needs coverage instrumentation to find new paths, which `go test` supports on amd64, arm64 and loong64. It runs `GOMAXPROCS` workers at once unless `-parallel` says otherwise, so it keeps the machine busy. Run it on your machine or in a scheduled job, not in every quick test run.
 
 ## Your task
 

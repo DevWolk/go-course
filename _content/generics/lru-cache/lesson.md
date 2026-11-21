@@ -12,7 +12,7 @@ type Cache[K comparable, V any] struct { ... }
 
 ## Returning "nothing"
 
-When `Get` misses, it still has to return a `V`. As in the `Max` lesson, declare `var zero V` and return it with `false`. For a struct `V` that is the struct with all fields zero, for a pointer `V` it is `nil`; the `bool` tells the caller which case it got.
+When `Get` misses, it still has to return a `V`. As in [Ordered types and the cmp package](#/generics/cmp-ordered), declare `var zero V` and return it with `false`. For a struct `V` that is the struct with all fields zero, for a pointer `V` it is `nil`; the `bool` tells the caller which case it got.
 
 ## Generic helper types
 
@@ -22,7 +22,7 @@ A cache needs two things: a map to find a key quickly, and an order of use to kn
 
 A simpler design is fine too: a map for the values and a `[]K` of keys in order of use, where a use moves the key to the front. Moving a key costs O(n), which does not matter for small capacities.
 
-The cache is not safe for use from several goroutines at once; a cache shared between goroutines needs a `sync.Mutex` around each method.
+The cache is not safe for use from several goroutines at once; a cache shared between goroutines needs a `sync.Mutex` around each method ([sync.Mutex](#/concurrency/sync-mutex), in the next chapter).
 
 ## Your task
 

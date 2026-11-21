@@ -24,13 +24,14 @@ Library functions newer than the `go` line are reported by `go vet` and by `go t
 
 ```
 require (
-	golang.org/x/net v0.62.0
 	github.com/wailsapp/wails/v3 v3.1.0
-	golang.org/x/sync v0.24.0 // indirect
+	golang.org/x/net v0.62.0
 )
+
+require golang.org/x/sync v0.24.0 // indirect
 ```
 
-`// indirect` marks a module that no package of this module imports directly; one of your dependencies needs it. Other directives are rarer: `replace` swaps a module for another version or a local directory, `exclude` skips a version, and `retract` marks versions of your own module that should not be used.
+`// indirect` marks a module that no package of this module imports directly; one of your dependencies needs it. `go mod tidy` keeps the direct requirements in one block and the indirect ones in a second. Other directives are rarer: `replace` swaps a module for another version or a local directory, `exclude` skips a version, and `retract` marks versions of your own module that should not be used.
 
 ## Versions
 
@@ -46,6 +47,7 @@ A new major version is incompatible by definition, so from `v2` on it gets a new
 
 ## Commands for dependencies
 
+- `go mod init example.com/project` creates `go.mod` in the current directory, with the `module` line and a `go` line.
 - `go get example.com/pkg@v1.4.0` adds a requirement or changes its version; `@latest` picks the newest release, and `@none` removes the module. `go get -u ./...` upgrades the dependencies of all your packages.
 - `go mod tidy` makes `go.mod` and `go.sum` match the code: it adds modules that your imports need and removes the ones nothing uses. Run it after adding or deleting imports.
 - `go list -m all` prints the build list: your module and the selected version of every dependency. `go list -m -u all` also shows available upgrades.

@@ -1,0 +1,4 @@
+{
+  "expect": "tests-build-error",
+  "reason": "Declaring the ErrNegativeSqrt type is the exercise; until then the tests do not build."
+}

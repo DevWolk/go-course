@@ -1,0 +1,7 @@
+[
+  {
+    "file": "lesson.md",
+    "old": "There'll be no green bottles hanging on the wall.\n```\n",
+    "new": "There'll be no green bottles hanging on the wall.\n```\n\n## Implementation\n\nThe test file declares a helper function named `Title`. It exists only when the tests are built, so your code cannot call it, and a `Title` of your own would stop the tests from building. Capitalize a word another way, for example with `strings.ToUpper` on its first letter.\n"
+  }
+]

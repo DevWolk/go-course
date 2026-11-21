@@ -20,4 +20,4 @@ The program converts between units through a registry in `registry.go`. Each con
 1. In `registry.go`, implement `Register`, `Lookup` and `Names`. `Register` panics on an empty name, a `nil` converter or a name that is already registered, and in those cases it stores nothing. `Names` returns a new, sorted slice each time.
 2. In `length.go` and `temperature.go`, add an `init` function that registers that file's converters under the names given in the TODO comments.
 
-`slices.Sorted(maps.Keys(m))` returns the keys of a map in sorted order.
+Collect the keys into a slice and sort it with `slices.Sort`, as the method `names` does in [A package is a directory](#/packages/packages).

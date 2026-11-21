@@ -1,0 +1,12 @@
+[
+  {
+    "file": "solution/chessboard.go",
+    "old": "// CountInFile returns how many squares are occupied in the chessboard,\n// within the given rank.\nfunc CountInRank(",
+    "new": "// CountInRank returns how many squares are occupied in the chessboard,\n// within the given rank.\nfunc CountInRank("
+  },
+  {
+    "file": "solution/chessboard.go",
+    "old": "\tcount := 0\n\tfor _, rank := range cb {\n\t\tfor range rank {\n\t\t\tcount++\n\t\t}\n\t}\n\treturn count",
+    "new": "\tcount := 0\n\tfor _, file := range cb {\n\t\tcount += len(file)\n\t}\n\treturn count"
+  }
+]

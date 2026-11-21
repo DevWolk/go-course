@@ -1,131 +1,92 @@
 package main
 
 import (
-	"encoding/csv"
+	"bufio"
+	"cmp"
 	"fmt"
 	"io"
 	"os"
-	"sort"
+	"slices"
 	"strings"
 )
 
-type outcome int
-
-const (
-	loss outcome = iota
-	draw
-	win
-)
-
-type inputEntry struct {
-	teams    [2]string
-	outcomes [2]outcome
+// result is one team's line in the table.
+type result struct {
+	team                        string
+	played, wins, draws, losses int
+	points                      int
 }
 
-type teamResult struct {
-	team   string
-	played int
-	wins   int
-	draws  int
-	losses int
-	points int
-}
-
-func readInput(reader io.Reader) ([]inputEntry, error) {
-	var entries []inputEntry
-	csvReader := csv.NewReader(reader)
-	csvReader.Comma = ';'
-	csvReader.Comment = '#'
-	csvReader.FieldsPerRecord = -1 // Allow variable number of fields
-	for {
-		record, err := csvReader.Read()
-		if err == io.EOF {
-			break
-		}
-		if err != nil {
-			return nil, err
-		}
-		if len(record) == 3 {
-			t1, t2 := record[0], record[1]
-			teams := [2]string{t1, t2}
-			var outcomes [2]outcome
-			switch record[2] {
-			case "win":
-				outcomes = [2]outcome{win, loss}
-			case "loss":
-				outcomes = [2]outcome{loss, win}
-			case "draw":
-				outcomes = [2]outcome{draw, draw}
-			default:
-				return nil, fmt.Errorf("Invalid outcome %q", record[2])
-			}
-			entries = append(entries, inputEntry{teams: teams, outcomes: outcomes})
-		} else {
-			return nil, fmt.Errorf("Invalid record: %v", record)
-		}
-	}
-	return entries, nil
-}
-
-func tallyEntries(entries []inputEntry) map[string]teamResult {
-	results := make(map[string]teamResult)
-	for _, entry := range entries {
-		for i := range 2 {
-			team := entry.teams[i]
-			outcome := entry.outcomes[i]
-			result, present := results[team]
-			if !present {
-				result.team = team
-				// The rest is 0, which is correct
-			}
-			switch outcome {
-			case win:
-				result.wins++
-				result.points += 3
-			case draw:
-				result.draws++
-				result.points++
-			case loss:
-				result.losses++
-			}
-			result.played++
-			results[team] = result
-		}
-	}
-	return results
-}
-
-func report(writer io.Writer, resultMap map[string]teamResult) {
-	entries := make([]teamResult, 0, len(resultMap))
-	for _, entry := range resultMap {
-		entries = append(entries, entry)
-	}
-
-	sort.Slice(entries, func(i, j int) bool {
-		a, b := entries[i], entries[j]
-		switch {
-		case a.points != b.points:
-			return a.points > b.points
-		default:
-			return a.team < b.team
-		}
-	})
-
-	fmt.Fprintf(writer, "Team                           | MP |  W |  D |  L |  P\n")
-	for _, entry := range entries {
-		fmt.Fprintf(writer, "%-30s | %2d | %2d | %2d | %2d | %2d\n",
-			entry.team, entry.played, entry.wins, entry.draws, entry.losses, entry.points)
-	}
-}
-
-// Tally reads match results from reader, one per line, and writes the
-// league table to writer. It returns an error for a line it cannot parse.
+// Tally reads match results from r, one per line, and writes the league
+// table to w. It returns an error for a line it cannot parse.
 func Tally(r io.Reader, w io.Writer) error {
-	entries, err := readInput(r)
-	if err != nil {
+	teams := map[string]*result{}
+	team := func(name string) *result {
+		if teams[name] == nil {
+			teams[name] = &result{team: name}
+		}
+
+		return teams[name]
+	}
+
+	sc := bufio.NewScanner(r)
+	for sc.Scan() {
+		line := sc.Text()
+		if line == "" || strings.HasPrefix(line, "#") {
+			continue
+		}
+
+		f := strings.Split(line, ";")
+		if len(f) != 3 {
+			return fmt.Errorf("line %q: want two teams and a result separated by ;", line)
+		}
+
+		home, away := team(f[0]), team(f[1])
+
+		switch f[2] {
+		case "win":
+			home.wins++
+			away.losses++
+		case "loss":
+			home.losses++
+			away.wins++
+		case "draw":
+			home.draws++
+			away.draws++
+		default:
+			return fmt.Errorf("line %q: unknown result %q", line, f[2])
+		}
+
+		home.played++
+		away.played++
+	}
+
+	if err := sc.Err(); err != nil {
 		return err
 	}
-	report(w, tallyEntries(entries))
+
+	table := make([]*result, 0, len(teams))
+	for _, t := range teams {
+		t.points = 3*t.wins + t.draws
+		table = append(table, t)
+	}
+
+	slices.SortFunc(table, func(a, b *result) int {
+		return cmp.Or(cmp.Compare(b.points, a.points), strings.Compare(a.team, b.team))
+	})
+
+	if _, err := fmt.Fprint(w, "Team                           | MP |  W |  D |  L |  P\n"); err != nil {
+		return err
+	}
+
+	for _, t := range table {
+		_, err := fmt.Fprintf(w, "%-30s | %2d | %2d | %2d | %2d | %2d\n",
+			t.team, t.played, t.wins, t.draws, t.losses, t.points)
+		if err != nil {
+			return err
+		}
+	}
+
 	return nil
 }
 

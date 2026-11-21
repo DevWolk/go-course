@@ -213,7 +213,7 @@ fmt.Printf("wrote %d bytes\n", n3)
 Issue a `Sync` to flush writes to stable storage.
 
 ```go
-f.Sync()
+check(f.Sync())
 ```
 
 `bufio` provides buffered writers in addition
@@ -230,7 +230,7 @@ Use `Flush` to ensure all buffered operations have
 been applied to the underlying writer.
 
 ```go
-	w.Flush()
+	check(w.Flush())
 
 }
 ```
@@ -255,6 +255,3 @@ some
 writes
 buffered
 ```
-
-Next we'll look at applying some of the file I/O ideas
-we've just seen to the `stdin` and `stdout` streams.

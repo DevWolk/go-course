@@ -1,0 +1,7 @@
+[
+  {
+    "file": "lesson.md",
+    "old": "- You can make expression matching case sensitive by prefixing the regular expression with `(?i)`.",
+    "new": "- You can make expression matching case-insensitive by prefixing the regular expression with `(?i)`."
+  }
+]

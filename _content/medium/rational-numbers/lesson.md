@@ -37,4 +37,8 @@ The reduced form of a rational number should be in "standard form" (the denomina
 If a denominator with a negative integer is present, multiply both numerator and denominator by `-1` to ensure standard form is reached.
 For example, `3/-4` should be reduced to `-3/4`
 
-Assume that the programming language you are using does not have an implementation of rational numbers.
+Go's `math/big` package has a rational type, `big.Rat`; don't use it here.
+
+## Implementation
+
+A `Rational` holds a numerator and a denominator; the tests write one as `Rational{a, b}`. Its methods `Reduce`, `Add`, `Sub`, `Mul`, `Div` and `Abs` return a new `Rational`. `Exprational(power int)` raises the rational number to an integer power, and `Expreal(base int)` raises `base` to the rational number and returns a `float64`.

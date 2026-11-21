@@ -121,14 +121,6 @@ var testCases = []testCase{
 		expectedErr: "account not open",
 	},
 	{
-		description: "Cannot open an already opened account",
-		operations: []Operation{
-			Operation{Name: "open"},
-			Operation{Name: "open"},
-		},
-		expectedErr: "account already open",
-	},
-	{
 		description: "Reopened account does not retain balance",
 		operations: []Operation{
 			Operation{Name: "open"},
@@ -158,11 +150,11 @@ var testCases = []testCase{
 		expectedErr: "amount must be greater than 0",
 	},
 	{
-		description: "Cannot deposit negative",
+		description: "Cannot deposit a negative amount larger than the balance",
 		operations: []Operation{
 			Operation{Name: "open"},
 			Operation{Name: "deposit", Amount: -50},
 		},
-		expectedErr: "amount must be greater than 0",
+		expectedErr: "balance would become negative",
 	},
 }

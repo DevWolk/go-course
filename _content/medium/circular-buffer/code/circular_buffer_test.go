@@ -80,19 +80,17 @@ func BenchmarkRun(b *testing.B) {
 
 func BenchmarkOverwrite(b *testing.B) {
 	c := NewBuffer(100)
-	b.ResetTimer()
+	b.SetBytes(1)
 	for b.Loop() {
 		c.Overwrite(0)
 	}
-	b.SetBytes(int64(b.N))
 }
 
 func BenchmarkWriteRead(b *testing.B) {
 	c := NewBuffer(100)
-	b.ResetTimer()
+	b.SetBytes(1)
 	for b.Loop() {
 		c.WriteByte(0)
 		c.ReadByte()
 	}
-	b.SetBytes(int64(b.N))
 }

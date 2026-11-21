@@ -57,4 +57,4 @@ The server decides how big the body is. Wrap it in `io.LimitReader(resp.Body, n)
 3. Return a `*StatusError` for any status other than 200, before decoding.
 4. Read at most `maxResponse` bytes.
 
-The tests run a fake service with `httptest.NewTestServer`; its `Client` reaches it over an in-memory network, and `srv.URL` is `http://example.com`. Two of them use a fake `Transport` instead, a `RoundTripper` that answers without any network, to check that the body is closed.
+The tests run a fake service with `httptest.NewTestServer`; its `Client` reaches it over an in-memory network, and `srv.URL` is `http://example.com`. Two of them use a fake `Transport` instead, a `RoundTripper` that answers without any network: one checks that the body is closed, the other that at most `maxResponse` bytes are read.

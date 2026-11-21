@@ -4,7 +4,6 @@ import "errors"
 
 var ErrEmptyList = errors.New("list is empty")
 
-
 // Node is a node in a linked list.
 type Node[T comparable] struct {
 	Value T

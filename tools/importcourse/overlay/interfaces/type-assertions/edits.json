@@ -1,0 +1,7 @@
+[
+  {
+    "file": "lesson.md",
+    "old": "If `i` does not hold a `T`, the statement will trigger a panic.",
+    "new": "If `i` does not hold a `T`, the statement will trigger a panic.\n\n`T` can also be an interface type. Then `i.(T)` checks whether the value in `i` has the methods of `T`, and `t` is an interface value of type `T`: `s, ok := i.(fmt.Stringer)`. The same holds for the cases of a type switch."
+  }
+]

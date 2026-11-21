@@ -1,7 +1,6 @@
 package main
 
-// Define the shift and vigenere types here.
-// Both types should satisfy the Cipher interface.
+// shift and vigenere implement Cipher. You may change their underlying types.
 type shift int
 
 type vigenere string

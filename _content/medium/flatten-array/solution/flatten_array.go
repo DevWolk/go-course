@@ -1,25 +1,18 @@
 package main
 
-import "reflect"
-
-// Flatten recursively flattens slices and ignores nil values
+// Flatten returns the elements of nested, a []any of values and more []any
+// slices at any depth, in order and without the nil values.
 func Flatten(nested any) []any {
-	flattened := []any{}
-	nestedSlice, ok := nested.([]any)
-	if !ok {
-		return flattened
-	}
-	for _, e := range nestedSlice {
-		t := reflect.TypeOf(e)
-		if t == nil {
-			continue
-		}
-		switch kind := t.Kind(); kind {
-		case reflect.Slice:
-			flattened = append(flattened, Flatten(e)...)
+	flat := []any{}
+	items, _ := nested.([]any)
+	for _, item := range items {
+		switch v := item.(type) {
+		case nil:
+		case []any:
+			flat = append(flat, Flatten(v)...)
 		default:
-			flattened = append(flattened, e)
+			flat = append(flat, v)
 		}
 	}
-	return flattened
+	return flat
 }

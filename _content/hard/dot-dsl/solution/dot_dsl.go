@@ -74,7 +74,7 @@ func extractNodes(line string) ([]string, error) {
 			return nil, fmt.Errorf("badly formatted node, line %q", line)
 		}
 		for _, r := range node {
-			if !((r >= 'a' && r <= 'z') || (r >= 'A' && r <= 'Z') || (r >= '0' && r <= '1')) {
+			if !((r >= 'a' && r <= 'z') || (r >= 'A' && r <= 'Z') || (r >= '0' && r <= '9')) {
 				return nil, fmt.Errorf("node name should be alnum, got %s", node)
 			}
 		}

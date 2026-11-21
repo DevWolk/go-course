@@ -1,5 +1,8 @@
 {
   "kind": "exercise",
+  "readOnly": [
+    "relations.go"
+  ],
   "sources": [
     {
       "license": "MIT",

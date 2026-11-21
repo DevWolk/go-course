@@ -1,6 +1,6 @@
 ## Tickers
 
-[Timers](timers) are for when you want to do
+[Timers](#/concurrency-patterns/timeouts-and-leaks) are for when you want to do
 something once in the future - _tickers_ are for when
 you want to do something repeatedly at regular
 intervals. Here's an example of a ticker that ticks
@@ -19,7 +19,7 @@ func main() {
 
 Tickers use a similar mechanism to timers: a
 channel that is sent values. Here we'll use the
-`select` builtin on the channel to await the
+`select` statement on the channel to await the
 values as they arrive every 500ms.
 
 ```go
@@ -67,7 +67,7 @@ Ticker stopped
 is an important mechanism for controlling resource
 utilization and maintaining quality of service. Go
 elegantly supports rate limiting with goroutines,
-channels, and [tickers](tickers).
+channels, and tickers.
 
 ```go
 package main

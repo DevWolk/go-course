@@ -54,7 +54,7 @@ FixBirdCountLog(birdsPerDay)
 
 ### 1. Determine the total number of birds that you counted so far
 
-- Refer to the exercise introduction for an example how to use a for loop to iterate over a slice.
+- [For](#/flowcontrol/for) and [Range](#/arrays-and-slices/range) show loops over a slice.
 - Use a helper variable to store the total count and increase that variable as you go through the slice.
 - Think about the correct initial value for that helper variable.
 

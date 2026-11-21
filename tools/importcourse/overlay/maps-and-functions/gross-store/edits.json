@@ -1,0 +1,17 @@
+[
+  {
+    "file": "lesson.md",
+    "old": "- To create a new bill, all you need to do is reinitialize the customer, see [go blog about map][goblog-map]",
+    "new": "- Return a new, empty `map[string]int`, see [go blog about map][goblog-map]"
+  },
+  {
+    "file": "lesson.md",
+    "old": "### 4. Remove item from the customer bill\n\n- To check whether the given item is in customer bill, you can test your measurement map for a key without retrieving a value",
+    "new": "### 4. Remove item from the customer bill\n\n- To check whether the given item is in customer bill, you can test the `bill` map for the item without retrieving a value"
+  },
+  {
+    "file": "lesson.md",
+    "old": "### 5. Return the number of specific item that is in the customer bill\n\n- To check whether the given item is in customer bill, you can test your measurement map for a key without retrieving a value",
+    "new": "### 5. Return the number of specific item that is in the customer bill\n\n- To check whether the given item is in customer bill, you can test the `bill` map for the item without retrieving a value"
+  }
+]

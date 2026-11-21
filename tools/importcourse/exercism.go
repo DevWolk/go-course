@@ -130,6 +130,22 @@ func toMain(src []byte) []byte {
 	})
 }
 
+// readOnly lists the Go files Exercism gives the learner to read but not to
+// edit, such as the types the tests rely on.
+func (e *exercise) readOnly() []string {
+	var names []string
+
+	for _, name := range e.files.Editor {
+		if strings.HasSuffix(name, ".go") && !strings.HasSuffix(name, "_test.go") && !strings.Contains(name, "/") {
+			names = append(names, name)
+		}
+	}
+
+	slices.Sort(names)
+
+	return names
+}
+
 // code returns the lesson's code files and the solution files that replace
 // the stubs.
 func (e *exercise) code() (code, solution map[string][]byte, err error) {
@@ -198,7 +214,40 @@ func (e *exercise) code() (code, solution map[string][]byte, err error) {
 		return nil, nil, fmt.Errorf("%s: %w", e.slug, err)
 	}
 
+	tidyFiles(code, solution)
+
 	return code, solution, nil
+}
+
+// tidyFiles leaves the tests as Exercism wrote them; the files the learner
+// edits and the solutions lose the track's stock comments and are gofmt-ed.
+func tidyFiles(code, solution map[string][]byte) {
+	for name, data := range code {
+		if !strings.HasSuffix(name, "_test.go") {
+			code[name] = tidy(data)
+		}
+	}
+
+	for name, data := range solution {
+		solution[name] = tidy(data)
+	}
+}
+
+// stockComment matches the comments Exercism's older stubs carry for its
+// mentoring: a note that the file is a stub, requests for doc comments and
+// a reminder to delete them all.
+var stockComment = regexp.MustCompile(`(?m)^[ \t]*// (This is a "stub" file\.|It's not a complete solution though;|Package \w+ should have a package comment|https://golang\.org/doc/effective_go\.html|\w+ should have a comment documenting it\.|Write some code here to pass the test suite\.|Then remove all the stock comments\.|They're here to help you get started|If you leave them in, reviewers may protest!).*\n`)
+
+// tidy drops the stock comments from a Go file and formats it. A file that
+// does not parse is returned without its stock comments.
+func tidy(src []byte) []byte {
+	src = stockComment.ReplaceAll(src, nil)
+
+	if out, err := format.Source(src); err == nil {
+		return out
+	}
+
+	return src
 }
 
 // text returns the exercise's instructions and hints. After Go by Example
