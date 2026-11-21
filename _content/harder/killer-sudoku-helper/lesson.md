@@ -18,7 +18,7 @@ In a 3-digit cage with a sum of 7, there is only one valid combination: 124.
 - 1 + 2 + 4 = 7
 - Any other combination that adds up to 7, e.g. 232, would violate the rule of not repeating digits within a cage.
 
-![Sudoku grid, with three killer cages that are marked as grouped together.
+[Figure: Sudoku grid, with three killer cages that are marked as grouped together.
 The first killer cage is in the 3×3 box in the top left corner of the grid.
 The middle column of that box forms the cage, with the followings cells from top to bottom: first cell contains a 1 and a pencil mark of 7, indicating a cage sum of 7, second cell contains a 2, third cell contains a 5.
 The numbers are highlighted in red to indicate a mistake.
@@ -39,7 +39,7 @@ In a 2-digit cage with a sum 10, there are 4 possible combinations:
 - 37
 - 46
 
-![Sudoku grid, all squares empty except for the middle column, column 5, which has 8 rows filled.
+[Figure: Sudoku grid, all squares empty except for the middle column, column 5, which has 8 rows filled.
 Each continguous two rows form a killer cage and are marked as grouped together.
 From top to bottom: first group is a cell with value 1 and a pencil mark indicating a cage sum of 10, cell with value 9.
 Second group is a cell with value 2 and a pencil mark of 10, cell with value 8.
@@ -56,7 +56,7 @@ In a 2-digit cage with a sum 10, where the column already contains a 1 and a 4, 
 
 19 and 46 are not possible due to the 1 and 4 in the column according to standard Sudoku rules.
 
-![Sudoku grid, all squares empty except for the middle column, column 5, which has 8 rows filled.
+[Figure: Sudoku grid, all squares empty except for the middle column, column 5, which has 8 rows filled.
 The first row contains a 4, the second is empty, and the third contains a 1.
 The 1 is highlighted in red to indicate a mistake.
 The last 6 rows in the column form killer cages of two cells each.

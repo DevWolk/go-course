@@ -283,7 +283,7 @@ func TestConcTransactions(t *testing.T) {
 		t.Fatal("Open(0) = nil, want non-nil *Account.")
 	}
 	var start, wg sync.WaitGroup
-	var err bool
+	var failed atomic.Bool
 	start.Add(1)
 	for range 10000 {
 		wg.Go(func() {
@@ -291,13 +291,13 @@ func TestConcTransactions(t *testing.T) {
 			_, okD := a.Deposit(1)
 			_, okW := a.Withdraw(1)
 			if !okD || !okW {
-				err = true
+				failed.Store(true)
 			}
 		})
 	}
 	start.Done()
 	wg.Wait()
-	if err {
+	if failed.Load() {
 		t.Fatal("An operation returned not ok!")
 	}
 	if got, ok := a.Balance(); !ok {

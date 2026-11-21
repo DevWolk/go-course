@@ -282,7 +282,7 @@ You can assume that:
 
 #### 3. Count the number of lines containing `password` in quoted text
 
-- You can make expression matching case sensitive by prefixing the regular expression with `(?i)`.
+- You can make expression matching case-insensitive by prefixing the regular expression with `(?i)`.
   This will set the `i` flag.
   See [this tutorial][yourbasic-i-flag].
 

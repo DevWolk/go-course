@@ -50,7 +50,7 @@ func main() {
 	act3 := make(chan Action3, len(script)+1)
 	rep := make(chan []Step3Robot, 1)
 	logs := make(chan string, 10)
-	go Room3(room, []Step3Robot{{Name: "Robbie", Step2Robot: Step2Robot{Pos: Pos{1, 1}}}}, act3, rep, logs)
+	go Room3(room, []Step3Robot{{Name: "Robbie", Pos: Pos{1, 1}}}, act3, rep, logs)
 	go StartRobot3("Robbie", script, act3, logs)
 	select {
 	case robots := <-rep:

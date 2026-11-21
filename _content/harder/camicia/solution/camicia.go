@@ -1,120 +1,96 @@
 package main
 
-import "slices"
+import (
+	"strconv"
+	"strings"
+)
 
+// Outcome is how a game ends: whether it finishes, and how many cards were
+// played and tricks taken until it finished or started to loop.
 type Outcome struct {
 	finishes bool
 	cards    int
 	tricks   int
 }
 
-var Penalty = map[string]int{"A": 4, "K": 3, "Q": 2, "J": 1}
+// penalty is what each payment card makes the opponent pay.
+var penalty = map[string]int{"A": 4, "K": 3, "Q": 2, "J": 1}
 
-type Game struct {
-	hands     [2][]string
-	middle    []string
-	seen      [][]string
-	curPlayer int
-	cards     int
-	tricks    int
-	loop      bool
-}
-
-// Return if the game should stop.
-// The game stops if one player has all the cards of if we are in a loop.
-func (g *Game) gameOver() bool {
-	if len(g.middle) == 0 && len(g.hands[0])*len(g.hands[1]) == 0 {
-		return true
-	}
-	state := append(g.hands[0], "SEP")
-	state = append(state, g.hands[1]...)
-
-	g.loop = false
-	for _, prior := range g.seen {
-		if slices.Equal(state, prior) {
-			g.loop = true
-		}
-	}
-	g.seen = append(g.seen, state)
-	return g.loop
-}
-
-func (g *Game) endTurn() {
-	g.curPlayer = 1 - g.curPlayer
-}
-
-// Add the middle pile to the player's hand.
-func (g *Game) collectMiddle() {
-	g.hands[g.curPlayer] = append(g.hands[g.curPlayer], g.middle...)
-	g.tricks++
-	g.middle = g.middle[:0]
-}
-
-// Move one card from the current player's hand to the middle.
-func (g *Game) playOneCard() string {
-	card := g.hands[g.curPlayer][0]
-	g.hands[g.curPlayer] = g.hands[g.curPlayer][1:]
-	g.middle = append(g.middle, card)
-	g.cards++
-	return card
-}
-
-// Play out a penalty.
-func (g *Game) resolvePenalty(penalty int) {
-	for penalty > 0 && len(g.hands[g.curPlayer]) > 0 {
-		card := g.playOneCard()
-		penalty--
-		if card != "-" {
-			g.endTurn()
-			penalty = Penalty[card]
-		}
-	}
-
-	// Collect the pile.
-	g.endTurn()
-	g.collectMiddle()
-}
-
-// Return the outcome of the game.
-func (g *Game) play() Outcome {
-	for !g.gameOver() {
-		if len(g.hands[g.curPlayer]) == 0 {
-			g.endTurn()
-			g.collectMiddle()
-			break
-		}
-
-		card := g.playOneCard()
-		g.endTurn()
-		if card != "-" {
-			g.resolvePenalty(Penalty[card])
-		}
-	}
-	return Outcome{
-		finishes: !g.loop,
-		cards:    g.cards,
-		tricks:   g.tricks,
-	}
-}
-
+// SimulateGame plays the game from the two decks, top card first.
 func SimulateGame(playerA, playerB []string) Outcome {
-	hands := [2][]string{}
-	for i, cards := range [][]string{playerA, playerB} {
-		hand := []string{}
-		for _, card := range cards {
-			if _, ok := Penalty[card]; ok {
-				hand = append(hand, card)
-			} else {
-				hand = append(hand, "-")
+	hands := [2][]string{normalize(playerA), normalize(playerB)}
+	seen := map[string]bool{}
+	player := 0
+
+	var out Outcome
+
+	for {
+		// A round starts with an empty pile. The game is deterministic, so
+		// meeting the same decks and player again means it never ends.
+		key := strings.Join(hands[0], "") + "|" + strings.Join(hands[1], "") + "|" + strconv.Itoa(player)
+		if seen[key] {
+			return out
+		}
+
+		seen[key] = true
+		player = playRound(&hands, player, &out)
+
+		if len(hands[0]) == 0 || len(hands[1]) == 0 {
+			out.finishes = true
+			return out
+		}
+	}
+}
+
+// playRound plays from player's turn until someone collects the pile, and
+// returns that player, who starts the next round.
+func playRound(hands *[2][]string, player int, out *Outcome) int {
+	var pile []string
+
+	due, owner := 0, -1 // the penalty player pays, and who placed the payment card
+
+	collect := func(winner int) int {
+		hands[winner] = append(hands[winner], pile...)
+		out.tricks++
+
+		return winner
+	}
+
+	for {
+		if len(hands[player]) == 0 {
+			return collect(1 - player)
+		}
+
+		card := hands[player][0]
+		hands[player] = hands[player][1:]
+		pile = append(pile, card)
+		out.cards++
+
+		switch p, ok := penalty[card]; {
+		case ok:
+			owner, due = player, p
+			player = 1 - player
+		case due == 0:
+			player = 1 - player
+		default:
+			if due--; due == 0 {
+				return collect(owner)
 			}
 		}
-		hands[i] = hand
 	}
-	g := &Game{
-		hands:  hands,
-		middle: []string{},
-		seen:   [][]string{},
+}
+
+// normalize keeps the payment cards and turns number cards into "-": their
+// values do not matter.
+func normalize(cards []string) []string {
+	hand := make([]string, len(cards))
+	for i, card := range cards {
+		if _, ok := penalty[card]; ok {
+			hand[i] = card
+		} else {
+			hand[i] = "-"
+		}
 	}
-	got := g.play()
-	return got
+
+	return hand
 }

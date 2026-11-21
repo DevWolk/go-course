@@ -20,7 +20,7 @@
     {
       "title": "garminctl: internal/ship/device/wpd/client.go",
       "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/device/wpd/client.go#L31-L32",
-      "note": "A PowerShell script embedded as a string, ready to pass to powershell.exe."
+      "note": "A PowerShell script embedded as a string; the bridge writes it to wpd.ps1 in the cache directory and runs that file with powershell.exe -File."
     },
     {
       "title": "garminctl: internal/ship/desktop/app.go",

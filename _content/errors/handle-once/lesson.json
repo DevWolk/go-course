@@ -14,7 +14,7 @@
     },
     {
       "title": "garminctl: cmd/garmin-desktop/main.go",
-      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/cmd/garmin-desktop/main.go#L59-L71",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/cmd/garmin-desktop/main.go#L59-L74",
       "note": "This callback has no result to return an error through, so it logs a failed startup report with slog.Error and stops there."
     }
   ],

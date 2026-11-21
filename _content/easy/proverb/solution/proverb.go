@@ -1,4 +1,3 @@
-// Package proverb deals with outputting the lines of a rhyme.
 package main
 
 import "fmt"

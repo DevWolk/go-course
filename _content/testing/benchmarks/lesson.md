@@ -37,10 +37,10 @@ Run the example. `+=` copies the whole string on every step, so its time and all
 
 ## Other flags worth knowing
 
-- `-race` builds the tests with the race detector. It reports two goroutines that access the same memory without synchronization while at least one of them writes. It finds only races that happen during the run, so it needs tests that exercise the concurrent code. It needs cgo, makes code slower and uses more memory, and is still worth running on every change of concurrent code: `go test -race ./...`.
+- `-race` builds the tests with the race detector. It reports two goroutines that access the same memory without synchronization while at least one of them writes. It finds only races that happen during the run, so it needs tests that exercise the concurrent code. On Linux and Windows it needs cgo and a C compiler (on macOS it does not); it makes code slower and uses more memory, and is still worth running on every change of concurrent code: `go test -race ./...`.
 - `-cover` prints the percentage of statements the tests run. `-coverprofile=c.out` writes the details, and `go tool cover -html=c.out` shows them per line.
 - `-short` makes `testing.Short()` return true. Slow tests check it and call `t.Skip`, so `go test -short` gives a quick run.
 - `-timeout` stops a test binary that runs too long; the default is 10 minutes. `-failfast` stops starting new tests after the first failure. `-shuffle=on` runs tests in random order, which finds tests that depend on each other.
-- `-v`, `-run` and `-count` were in the first lesson.
+- `-v`, `-run` and `-count` were in [Writing a test](#/testing/first-test).
 
 `go help testflag` lists them all.

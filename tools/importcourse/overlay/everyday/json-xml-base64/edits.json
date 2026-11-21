@@ -1,0 +1,27 @@
+[
+  {
+    "file": "lesson.md",
+    "old": "mapD := map[string]int{\"apple\": 5, \"lettuce\": 7}\nmapB, _ := json.Marshal(mapD)\nfmt.Println(string(mapB))\n```",
+    "new": "mapD := map[string]int{\"apple\": 5, \"lettuce\": 7}\nmapB, _ := json.Marshal(mapD, json.Deterministic(true))\nfmt.Println(string(mapB))\n```\n\nUnlike `encoding/json`, this package writes the entries\nof a map in no particular order; the option\n`json.Deterministic(true)` sorts them by key."
+  },
+  {
+    "file": "code/json.go",
+    "old": "\tmapD := map[string]int{\"apple\": 5, \"lettuce\": 7}\n\tmapB, _ := json.Marshal(mapD)",
+    "new": "\tmapD := map[string]int{\"apple\": 5, \"lettuce\": 7}\n\t// Without json.Deterministic, the order of the keys varies.\n\tmapB, _ := json.Marshal(mapD, json.Deterministic(true))"
+  },
+  {
+    "file": "lesson.md",
+    "old": "_ = json.MarshalWrite(&buf, d)\nfmt.Println(buf.String())\n```",
+    "new": "_ = json.MarshalWrite(&buf, d, json.Deterministic(true))\nfmt.Println(buf.String())\n```"
+  },
+  {
+    "file": "code/json.go",
+    "old": "\t_ = json.MarshalWrite(&buf, d)",
+    "new": "\t_ = json.MarshalWrite(&buf, d, json.Deterministic(true))"
+  },
+  {
+    "file": "lesson.md",
+    "old": "We've covered the basic of JSON in Go here, but check\nout the [JSON and Go](https://go.dev/blog/json)\nblog post and the [JSON package docs](https://pkg.go.dev/encoding/json/v2)\nfor more.",
+    "new": "Go 1.27 added `encoding/json/v2` as a new major version\nof `encoding/json`. Most code, and the later lessons of\nthis course, still import `encoding/json`, which keeps its\nbehaviour and since Go 1.27 runs on the v2 implementation.\nIts streaming form is `json.NewEncoder(w).Encode(v)` and\n`json.NewDecoder(r).Decode(&v)`. The defaults differ: v2\nmatches JSON names to fields case-sensitively (v1 ignores\ncase), writes a nil slice as `[]` and a nil map as `{}`\n(v1 writes `null`), does not sort map keys, rejects\nduplicate names and invalid UTF-8, and reports an error\nfor a struct with no exported fields (v1 writes `{}`).\n\nThe [encoding/json/v2](https://pkg.go.dev/encoding/json/v2)\ndocumentation lists every option and the differences from\n[encoding/json](https://pkg.go.dev/encoding/json)."
+  }
+]

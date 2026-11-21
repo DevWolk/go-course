@@ -1,4 +1,4 @@
-So far every program in this course has been one package, `main`. Real programs split their code into several packages. This chapter covers how packages are laid out, what one package can see of another, how packages are initialized, and how modules tie packages to versions.
+So far you have written every program as one package, `main`; a few exercises imported a ready-made helper package such as `lesson/pic`. Real programs split their code into several packages. This chapter covers how packages are laid out, what one package can see of another, how packages are initialized, and how modules tie packages to versions.
 
 ## A package is a directory
 
@@ -16,7 +16,7 @@ The files of a package share one namespace. In the example, `report.go` calls `i
 
 The example is a module named `lesson` ([Modules and the go command](#/packages/modules) explains modules). A package's *import path* is the module path followed by the package's directory, so the directory `stock` has the import path `lesson/stock`. Standard library packages have short paths such as `fmt` or `net/http`.
 
-The import path says where the package is. The *package name*, from the package clause, is the identifier you write in front of the dot: `stock.New`. By convention the name is the last element of the path: `net/http` is package `http`. When two imports have the same name, as `math/rand` and `crypto/rand` (both are package `rand`), give one of them another name in the import:
+The import path says where the package is. The *package name*, from the package clause, is the identifier you write in front of the dot: `stock.New`. By convention the name is the last element of the path, as [Packages](#/basics/packages) showed: `net/http` is package `http`. When two imports have the same name, as `math/rand` and `crypto/rand` (both are package `rand`), give one of them another name in the import:
 
 ```go
 import (
@@ -27,7 +27,7 @@ import (
 
 ## Exported and unexported names
 
-A name declared at package level is *exported* when it starts with an upper-case letter: `Inventory`, `New`, `Add`. Other packages can use exported names and nothing else. Any other name, such as one that starts with a lower-case letter or `_`, is *unexported*: every file of the package can use it, and no other package can. Go has no `public`, `private` or `protected` keywords; the first letter of the name decides.
+[Exported names](#/basics/exported-names) gave the rule: a package-level name that starts with an upper-case letter, such as `Inventory`, `New` or `Add`, is *exported*, and other packages can use only those. Any other name, including one that starts with `_`, is *unexported*: every file of the package can use it, and no other package can. Go has no `public`, `private` or `protected` keywords; the first letter of the name decides.
 
 The rule applies to struct fields and methods too. `Inventory` is exported but its field `counts` is not, and neither is the method `names`. Uncommenting the lines at the end of `main` gives:
 

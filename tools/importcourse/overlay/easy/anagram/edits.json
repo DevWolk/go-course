@@ -1,0 +1,22 @@
+[
+  {
+    "file": "lesson.md",
+    "old": "The target word and candidate words are made up of one or more ASCII alphabetic characters (`A`-`Z` and `a`-`z`).",
+    "new": "The target word and candidate words are made up of one or more letters."
+  },
+  {
+    "file": "lesson.md",
+    "old": "You must return the anagrams in the same order as they are listed in the candidate words.\n\nUnlike other tracks, the Go version of the exercise includes test cases that use UTF-8 (non-ASCII) characters in the strings.\n",
+    "new": "You may return the anagrams in any order.\n\nSome test cases use non-ASCII characters in the strings.\n"
+  },
+  {
+    "file": "solution/anagram.go",
+    "old": "\t\"sort\"\n\t\"strings\"\n",
+    "new": "\t\"slices\"\n\t\"strings\"\n"
+  },
+  {
+    "file": "solution/anagram.go",
+    "old": "\tsort.Strings(chars)\n",
+    "new": "\tslices.Sort(chars)\n"
+  }
+]

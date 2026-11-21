@@ -34,18 +34,8 @@ But wait, maybe you ask a reasonable question: Why is the function called **Unsa
 
 ## Bonus exercise
 
-Once you get `go test` passing, try `go test -tags asktoomuch`.
-This uses a _build tag_ to enable a test that wasn't enabled before.
-Build tags allow for the selection of files to be used by the package.
-In our case it will control which test files are used.
-You can read more about those at [the Go documentation](https://golang.org/pkg/go/build/#hdr-Build_Constraints).
+`UnsafeFirst` has no way to say that `s` is shorter than `n`: it only returns a string. Add a second result: define `First(n int, s string) (first string, ok bool)`, where `ok` is false when there is no such substring.
 
-You may notice that you can't make this _asktoomuch_ test happy.
-We need a way to signal that in some cases you can't take the first N characters of the string.
-UnsafeFirst can't do that since it only returns a string.
+`first_test.go` tests `First`, but only when the `first` build tag is set ([Build constraints](#/building/build-constraints)), so Check does not run it. Run `go test -tags first` in the lesson's directory.
 
-To fix that, let's add another return value to the function.
-Define `First(int, string) (first string, ok bool)` and test with `go test -tags first`.
-
-The `ok bool` second return argument is a common and idiomatic pattern in Go.
-For example you see it in [Map lookups](https://blog.golang.org/go-maps-in-action) and [type assertions](https://tour.golang.org/methods/15).
+The `ok bool` second result is a common and idiomatic pattern in Go. You have seen it in [map lookups](#/maps-and-functions/mutating-maps) and [type assertions](#/interfaces/type-assertions).

@@ -1,6 +1,7 @@
 package content_test
 
 import (
+	"fmt"
 	"regexp"
 	"strings"
 	"testing"
@@ -135,6 +136,33 @@ func TestLoadBuildsIDsAndEditableFiles(t *testing.T) {
 	}
 }
 
+func TestLoadMarksListedFilesReadOnly(t *testing.T) {
+	t.Parallel()
+
+	c, err := content.Load(lessonFS(map[string]string{
+		fMeta:             `{"title":"First","kind":"exercise","readOnly":["common.go"]}`,
+		fBody:             "Text.",
+		"code/common.go":  pkgMain,
+		"code/use.go":     pkgMain,
+		fTest:             pkgMain,
+		"solution/use.go": pkgMain,
+	}))
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	l, _ := c.Lesson("intro/first")
+
+	var names []string
+	for _, f := range l.Files {
+		names = append(names, fmt.Sprintf("%s:%t", f.Name, f.Editable))
+	}
+
+	if got := strings.Join(names, ","); got != "use.go:true,common.go:false,main_test.go:false" {
+		t.Fatalf("files = %s, want use.go editable and first, common.go read-only", got)
+	}
+}
+
 func TestLoadRejectsBrokenLessons(t *testing.T) {
 	t.Parallel()
 
@@ -188,7 +216,15 @@ func TestLoadRejectsBrokenLessons(t *testing.T) {
 		},
 		"passing tests in an example": {
 			files: map[string]string{fMeta: `{"title":"T","kind":"example","expect":"tests-pass","reason":"r"}`, fBody: "x", fMain: pkgMain},
-			want:  "only an exercise has tests to pass",
+			want:  `only an exercise has tests, which expect "tests-pass" is about`,
+		},
+		"tests that do not build in an example": {
+			files: map[string]string{fMeta: `{"title":"T","kind":"example","expect":"tests-build-error","reason":"r"}`, fBody: "x", fMain: pkgMain},
+			want:  "only an exercise has tests",
+		},
+		"read-only test file": {
+			files: map[string]string{fMeta: `{"title":"T","kind":"exercise","readOnly":["main_test.go"]}`, fBody: "x", fMain: pkgMain, fTest: pkgMain, "solution/main.go": pkgMain},
+			want:  "readOnly: main_test.go is not an editable file",
 		},
 		"file name with a space": {
 			files: map[string]string{fMeta: `{"title":"T","kind":"example"}`, fBody: "x", "code/my file.go": pkgMain},

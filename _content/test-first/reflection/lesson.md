@@ -8,11 +8,11 @@ To do this we will need to use _reflection_.
 
 > Reflection in computing is the ability of a program to examine its own structure, particularly through types; it's a form of metaprogramming. It's also a great source of confusion.
 
-From [The Go Blog: Reflection](https://blog.golang.org/laws-of-reflection)
+From [The Go Blog: Reflection](https://go.dev/blog/laws-of-reflection)
 
 ## What is `interface{}`?
 
-We have enjoyed the type-safety that Go has offered us in terms of functions that work with known types, such as `string`, `int` and our own types like `BankAccount`.
+We have enjoyed the type-safety that Go has offered us in terms of functions that work with known types, such as `string`, `int` and our own struct types.
 
 This means that we get some documentation for free and the compiler will complain if you try and pass the wrong type to a function.
 
@@ -57,7 +57,7 @@ func TestWalk(t *testing.T) {
 }
 ```
 
-- We want to store a slice of strings (`got`) which stores which strings were passed into `fn` by `walk`. Often in previous chapters, we have made dedicated types for this to spy on function/method invocations but in this case, we can just pass in an anonymous function for `fn` that closes over `got`.
+- We want to store a slice of strings (`got`) which stores which strings were passed into `fn` by `walk`. In [Spies](#/test-first/spies), we made a dedicated type to spy on function/method invocations but in this case, we can just pass in an anonymous function for `fn` that closes over `got`.
 - We use an anonymous `struct` with a `Name` field of type string to go for the simplest "happy" path.
 - Finally, call `walk` with `x` and the spy and for now just check the length of `got`, we'll be more specific with our assertions once we've got something very basic working.
 
@@ -328,7 +328,7 @@ Now we can add this to our cases which reads a lot clearer than before
 ## Try to run the test
 
 ```
-=== RUN   TestWalk/Nested_fields
+=== RUN   TestWalk/nested_fields
     --- FAIL: TestWalk/nested_fields (0.00s)
         reflection_test.go:54: got [Chris], want [Chris London]
 ```
@@ -955,7 +955,8 @@ func walk(x interface{}, fn func(input string)) {
 - Introduced some concepts from the `reflect` package.
 - Used recursion to traverse arbitrary data structures.
 - Did an in retrospect bad refactor but didn't get too upset about it. By working iteratively with tests it's not such a big deal.
-- This only covered a small aspect of reflection. [The Go blog has an excellent post covering more details](https://blog.golang.org/laws-of-reflection).
+- This only covered a small aspect of reflection. [The Go blog has an excellent post covering more details](https://go.dev/blog/laws-of-reflection).
+- `reflect` can also replace the index loops with iterators: `val.Fields()` (Go 1.26) yields each field of a struct with its value, `val.Seq2()` (Go 1.23) each index or key of a slice, array or map with its element, and `val.Seq()` each value received from a channel.
 - Now that you know about reflection, do your best to avoid using it.
 
 ### Known limitation: circular references

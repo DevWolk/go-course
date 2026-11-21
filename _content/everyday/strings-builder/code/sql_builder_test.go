@@ -62,6 +62,19 @@ func TestBuildBatchInserts(t *testing.T) {
 			want:  []string{},
 		},
 		{
+			name:  "Empty row is skipped",
+			table: "users",
+			rows: [][]ColumnValue{
+				{{Column: "name", Value: "Alice"}},
+				{},
+				{{Column: "name", Value: "Bob"}},
+			},
+			want: []string{
+				"INSERT INTO users (name) VALUES ('Alice');",
+				"INSERT INTO users (name) VALUES ('Bob');",
+			},
+		},
+		{
 			name:  "Single row with single column",
 			table: "tags",
 			rows: [][]ColumnValue{

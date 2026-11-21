@@ -1,0 +1,12 @@
+[
+  {
+    "file": "lesson.md",
+    "old": "The precise number and names of the operations to be implemented will be track dependent to avoid conflicts with existing names, but the general operations you will implement include:",
+    "new": "In Go they are methods on `IntList`: `Append`, `Concat`, `Filter`, `Length`, `Map`, `Foldl`, `Foldr` and `Reverse`. The general operations are:"
+  },
+  {
+    "file": "lesson.md",
+    "old": "Note, the ordering in which arguments are passed to the fold functions (`foldl`, `foldr`) is significant.",
+    "new": "Note, the ordering in which arguments are passed to the fold functions is significant: `Foldl` calls `fn(accumulator, item)` for the items from left to right, and `Foldr` calls `fn(item, accumulator)` for the items from right to left."
+  }
+]

@@ -1,4 +1,4 @@
-Your code is saved as you type, in ordinary files on your disk. The path is shown under the output of every lesson. Each lesson directory is a small Go module, so you can open it in your own editor and work with the usual tools:
+Your code is saved as you type, in ordinary files on your disk. The path is shown under the output of every lesson with code. Each lesson directory is a small Go module, so you can open it in your own editor and work with the usual tools:
 
 ```
 cd "$(gocourse path basics/packages)"

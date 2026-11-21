@@ -1,0 +1,7 @@
+[
+  {
+    "file": "lesson.md",
+    "old": "Write code to keep track of the score of a game of bowling.\nIt should support two operations:\n\n- `roll(pins : int)` is called each time the player rolls a ball.\n  The argument is the number of pins knocked down.\n- `score() : int` is called only at the very end of the game.\n  It returns the total score for that game.",
+    "new": "Write code to keep track of the score of a game of bowling.\n`NewGame` starts a game, which supports two operations:\n\n- `Roll(pins int) error` is called each time the player rolls a ball.\n  The argument is the number of pins knocked down.\n  It returns an error for a roll that cannot happen: a negative number of pins, more pins than are standing, or a roll after the game is over.\n- `Score() (int, error)` is called at the end of the game.\n  It returns the total score for that game, or an error if the game is not over yet."
+  }
+]

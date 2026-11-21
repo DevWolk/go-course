@@ -32,4 +32,4 @@ cancel(errDisconnected)
 
 `ctx.Err()` still returns `context.Canceled`, so code that checks for it keeps working, and `context.Cause(ctx)` returns `errDisconnected`. `context.WithTimeoutCause` and `context.WithDeadlineCause` take the cause up front and use it when the deadline passes. When no cause was given, `context.Cause` returns the same as `ctx.Err()`, so you can always call it.
 
-Run the example. `work` waits on a timer and on `ctx.Done()`, as in the last lesson, and wraps `ctx.Err()` in its error. `describe` finds the reason with `errors.Is`.
+Run the example. `work` waits on a timer and on `ctx.Done()`, as in [Honour cancellation](#/context/honour-cancellation), and wraps `ctx.Err()` in its error. `describe` finds the reason with `errors.Is`.

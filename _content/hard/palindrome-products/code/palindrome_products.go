@@ -1,8 +1,9 @@
 package main
 
-// Define Product type here.
+// Product is a palindrome and every pair of factors that gives it.
 type Product struct {
-	// TODO: add the fields
+	Product        int      // the palindrome
+	Factorizations [][2]int // factor pairs, smaller factor first, in ascending order
 }
 
 func Products(fmin, fmax int) (Product, Product, error) {

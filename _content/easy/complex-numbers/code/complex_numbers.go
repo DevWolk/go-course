@@ -1,8 +1,8 @@
 package main
 
-// Define the Number type here.
+// Number is a + b*i. The tests build numbers as Number{a, b}.
 type Number struct {
-	// TODO: add the fields
+	a, b float64
 }
 
 func (n Number) Real() float64 {

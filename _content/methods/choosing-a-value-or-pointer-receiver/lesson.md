@@ -10,4 +10,4 @@ even though the `Abs` method needn't modify its receiver.
 
 In general, all methods on a given type should have either value or pointer
 receivers, but not a mixture of both.
-(We'll see why over the next few pages.)
+([Interfaces](#/interfaces/interfaces) shows one reason: a `Vertex` value does not have the methods declared on `*Vertex`.)

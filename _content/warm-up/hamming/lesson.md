@@ -1,4 +1,4 @@
-A warm-up: compare two strings position by position and report an error when the inputs cannot be compared. The exercises in this chapter come from the Exercism Go track; each one keeps Exercism's tests unchanged.
+A warm-up: compare two strings position by position and report an error when the inputs cannot be compared.
 
 Your body is made up of cells that contain DNA.
 Those cells regularly wear out and need replacing, which they achieve by dividing into daughter cells.
@@ -28,8 +28,6 @@ They have 7 differences, and therefore the Hamming distance is 7.
 
 The Hamming distance is only defined for sequences of equal length, so an attempt to calculate it between sequences of different lengths should not work.
 
-## The test files
-
-Most exercises in this chapter have two test files. `cases_test.go` holds the test data: Exercism generates it from a set of test cases shared by all its language tracks. The other file, here `hamming_test.go`, loops over that data and calls your code. Both are read-only; you edit `main.go`.
+As in [Raindrops](#/warm-up/raindrops), `cases_test.go` holds the test data and `hamming_test.go` runs it; you edit `main.go`.
 
 Adapted from the [Exercism Go track](https://github.com/exercism/go/tree/dafded5b8d89b1d289053efb9a7b2783a22a07b0/exercises/practice/hamming), MIT licence.

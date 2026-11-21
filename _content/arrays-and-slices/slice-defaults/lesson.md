@@ -1,6 +1,6 @@
 When slicing, you may omit the high or low bounds to use their defaults instead.
 
-The default is zero for the low bound and the length of the underlying slice or array for the high bound.
+The default is zero for the low bound and the length of the slice or array being sliced for the high bound (its length, not its capacity).
 
 For the array
 

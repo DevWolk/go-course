@@ -186,10 +186,14 @@ generated help text for the command-line program.
 ```
 $ ./command-line-flags -h
 Usage of ./command-line-flags:
-  -fork=false: a bool
-  -numb=42: an int
-  -svar="bar": a string var
-  -word="foo": a string
+  -fork
+    	a bool
+  -numb int
+    	an int (default 42)
+  -svar string
+    	a string var (default "bar")
+  -word string
+    	a string (default "foo")
 ```
 
 If you provide a flag that wasn't specified to the
@@ -312,6 +316,3 @@ Usage of bar:
   -level int
     	level
 ```
-
-Next we'll look at environment variables, another common
-way to parameterize programs.

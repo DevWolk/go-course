@@ -1,0 +1,7 @@
+[
+  {
+    "file": "lesson.md",
+    "old": "Given a puzzle and a list of words return the location of the first and last letter of each word.\n",
+    "new": "Given a puzzle and a list of words return the location of the first and last letter of each word.\n\n## Implementation\n\n`Solve` returns, for each word, the positions of its first and last letter as `[2][2]int{{x1, y1}, {x2, y2}}`: the column, then the row, both counted from 0. If a word is not in the puzzle, it returns an error.\n"
+  }
+]

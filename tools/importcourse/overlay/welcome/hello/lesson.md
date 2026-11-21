@@ -4,13 +4,14 @@ The course starts with [A Tour of Go](https://go.dev/tour/), adapted to run on y
 
 **Contents** at the top left opens the list of chapters and lessons. A tick marks the lessons you have done. Move between lessons with the links at the end of each page, or with `PageUp` and `PageDown`.
 
-The program on the right is yours to change:
+The program in the editor is yours to change:
 
 - **Run** (`Ctrl` + `Enter`) builds and runs it with your local Go toolchain. The output appears below the editor.
 - **Check** (`Ctrl` + `Shift` + `Enter`) appears on exercises. It runs the lesson's tests and lists each one as passed or failed. An exercise is done when all tests pass.
 - **Format** rewrites the code with `gofmt`.
 - **Reset** restores the lesson's starting code.
 - **Solution** opens a reference solution next to your code, without changing your files.
+- **Playground** copies the lesson to the clipboard and opens the Go Playground at go.dev; paste it there to run or share it on go.dev.
 
 Files marked *read-only*, such as the tests, belong to the lesson.
 

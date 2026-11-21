@@ -4,7 +4,7 @@
   "realCode": [
     {
       "title": "garminctl: internal/containers/apps/knowledge.go",
-      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/containers/apps/knowledge.go#L11-L32",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/containers/apps/knowledge.go#L11-L48",
       "note": "A JSON table of watch apps embedded into a []byte; AppHintsFor parses it once, with sync.Once, the first time it is called."
     },
     {

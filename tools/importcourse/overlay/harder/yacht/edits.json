@@ -1,0 +1,7 @@
+[
+  {
+    "file": "solution/yacht.go",
+    "old": "// Package yacht is a sample solution to the yacht exercise for go\npackage main\n",
+    "new": "package main\n"
+  }
+]

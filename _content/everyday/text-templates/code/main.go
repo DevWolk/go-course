@@ -69,7 +69,8 @@ func main() {
 	t3.Execute(os.Stdout, "not empty")
 	t3.Execute(os.Stdout, "")
 
-	// range blocks let us loop through slices, arrays, maps or channels. Inside
+	// range blocks let us loop through slices, arrays, maps, channels and, since
+	// Go 1.24, integers and iterator functions. Inside
 	// the range block `{{.}}` is set to the current item of the iteration.
 	t4 := Create("t4",
 		"Range: {{range .}}{{.}} {{end}}\n")

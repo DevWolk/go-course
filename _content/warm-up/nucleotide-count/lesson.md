@@ -22,20 +22,4 @@ For example:
 
 ## Implementation
 
-You should define a custom type 'DNA' with a function 'Counts' that outputs two values:
-
-- a frequency count for the given DNA strand
-- an error (if there are invalid nucleotides)
-
-Which is a good type for a DNA strand?
-
-Which is the best Go types to represent the output values?
-
-Take a look at the test cases to get a hint about what could be the possible inputs.
-
-## Note about the tests
-
-You may be wondering about the `cases_test.go` file.
-We explain it in the [leap exercise][leap-exercise].
-
-[leap-exercise]: https://exercism.org/tracks/go/exercises/leap
+The starting code declares `DNA` as a string type and `Histogram` as a map from nucleotide to count. Implement the `Counts` method: it returns the histogram of the strand, or an error if the strand contains an invalid nucleotide.

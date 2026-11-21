@@ -1,10 +1,9 @@
-//go:build !slice
-
 package main
 
-import "strings"
-
-import "fmt"
+import (
+	"fmt"
+	"strings"
+)
 
 // Set represents some properties of a mathematical set.
 // Sets are finite and all elements are unique string values.

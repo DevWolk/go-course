@@ -1,0 +1,22 @@
+[
+  {
+    "file": "lesson.md",
+    "old": "This empties the internal buffer, allowing you to start fresh and build the next string while preserving the already allocated memory capacity under the hood.",
+    "new": "It empties the builder so you can build the next string. It does not keep the memory: the strings that `String()` returned share the old buffer, so the next write allocates a new one. To avoid repeated growth while building a long string, call `Grow(n)` first with an estimate of its length."
+  },
+  {
+    "file": "lesson.md",
+    "old": "// Clear the buffer for resource reuse\nsb.Reset()",
+    "new": "// Start again with an empty builder\nsb.Reset()"
+  },
+  {
+    "file": "lesson.md",
+    "old": "- Allocating a brand new `strings.Builder` inside a `for` loop defeats the performance benefits.\n  Instead, declare a single builder *before* the loop starts.\n- At the beginning of each loop iteration, call the `Reset()` method on your builder instance.\n  This empties the buffer so you can start a fresh query while preserving the already allocated memory capacity under the hood.",
+    "new": "- Use one builder per statement: declare it in the loop, or call `Reset()` at the start of each iteration; both start from an empty buffer."
+  },
+  {
+    "file": "code/sql_builder_test.go",
+    "old": "\t\t{\n\t\t\tname:  \"Single row with single column\",\n\t\t\ttable: \"tags\",",
+    "new": "\t\t{\n\t\t\tname:  \"Empty row is skipped\",\n\t\t\ttable: \"users\",\n\t\t\trows: [][]ColumnValue{\n\t\t\t\t{{Column: \"name\", Value: \"Alice\"}},\n\t\t\t\t{},\n\t\t\t\t{{Column: \"name\", Value: \"Bob\"}},\n\t\t\t},\n\t\t\twant: []string{\n\t\t\t\t\"INSERT INTO users (name) VALUES ('Alice');\",\n\t\t\t\t\"INSERT INTO users (name) VALUES ('Bob');\",\n\t\t\t},\n\t\t},\n\t\t{\n\t\t\tname:  \"Single row with single column\",\n\t\t\ttable: \"tags\","
+  }
+]

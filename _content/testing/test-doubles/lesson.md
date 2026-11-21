@@ -21,7 +21,7 @@ clock := &fakeClock{now: start}
 clock.Advance(time.Hour) // an hour passes, instantly
 ```
 
-For code that sleeps or uses timers, Go 1.25 added `testing/synctest`: inside `synctest.Test`, the `time` package uses a fake clock that moves forward only when every goroutine started inside the test function is blocked.
+For code that sleeps or uses timers, Go 1.25 added `testing/synctest`: inside `synctest.Test`, the `time` package uses a fake clock that moves forward only when every goroutine started inside the test function is blocked. [Revisiting time, with testing/synctest](#/testing/synctest) tests a timer with it.
 
 ## Faking HTTP
 
@@ -39,7 +39,7 @@ A test can plug in its own transport and answer requests without a network. The 
 client := &http.Client{Transport: &fakeTransport{Status: 200, Body: "v1.2.0"}}
 ```
 
-The other way is `httptest.NewServer`, which starts a real HTTP server on a loopback port. The client then goes through the real network stack. A fake transport is simpler and faster; a test server checks more of the real path.
+The other way is `httptest.NewServer`, which starts a real HTTP server on a loopback port. The client then goes through the real network stack. Go 1.27 added `httptest.NewTestServer`, which serves over an in-memory network instead. A fake transport is simpler and faster; a test server checks more of the real path.
 
 ## Your task
 

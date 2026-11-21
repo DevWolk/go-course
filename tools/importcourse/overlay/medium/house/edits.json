@@ -1,0 +1,7 @@
+[
+  {
+    "file": "lesson.md",
+    "old": "[papyr]: https://papyr.com/hypertextbooks/grammar/ph_noun.htm\n",
+    "new": "[papyr]: https://papyr.com/hypertextbooks/grammar/ph_noun.htm\n\n## Implementation\n\nThe comment at the top of the test file suggests generating the verses with recursion, which reflects the recursion in the song. [Recursion](#/maps-and-functions/recursion) introduces it.\n"
+  }
+]

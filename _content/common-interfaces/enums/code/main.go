@@ -13,7 +13,7 @@ import "fmt"
 type ServerState int
 
 // The possible values for `ServerState` are defined as
-// constants. The special keyword [iota](https://go.dev/ref/spec#Iota)
+// constants. The predeclared identifier [iota](https://go.dev/ref/spec#Iota)
 // generates successive constant values automatically; in this
 // case 0, 1, 2 and so on.
 const (

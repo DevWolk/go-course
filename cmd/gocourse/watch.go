@@ -16,8 +16,9 @@ import (
 const watchInterval = 500 * time.Millisecond
 
 // watch checks an exercise, or runs an example, now and again after every
-// change to the learner's files, until ctx ends.
-func watch(ctx context.Context, l *content.Lesson, store *workspace.Store, dir string, out, errOut *console) int {
+// change to the learner's files, until ctx ends. next is the lesson after l,
+// if any.
+func watch(ctx context.Context, l, next *content.Lesson, store *workspace.Store, dir string, out, errOut *console) int {
 	check := l.Kind == content.KindExercise
 
 	errOut.printf("Watching %s. Edit the files and save; press Ctrl+C to stop.\n", dir)
@@ -34,7 +35,11 @@ func watch(ctx context.Context, l *content.Lesson, store *workspace.Store, dir s
 			out.printf("\n--- %s %s at %s\n", map[bool]string{false: "run", true: "check"}[check], l.ID, time.Now().Format(time.TimeOnly))
 
 			if code := runLesson(ctx, check, l, store, out, errOut); code == 0 && check {
-				out.printf("All tests pass. Continue with the next lesson.\n")
+				out.printf("All tests pass.\n")
+
+				if next != nil {
+					out.printf("Next lesson: %s (%s)\n", next.ID, next.Title)
+				}
 			}
 		}
 

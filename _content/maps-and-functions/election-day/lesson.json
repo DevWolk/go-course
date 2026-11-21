@@ -1,5 +1,8 @@
 {
   "kind": "exercise",
+  "readOnly": [
+    "election_result.go"
+  ],
   "sources": [
     {
       "license": "MIT",

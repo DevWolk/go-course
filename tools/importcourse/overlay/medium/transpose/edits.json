@@ -1,0 +1,7 @@
+[
+  {
+    "file": "solution/transpose.go",
+    "old": "\tmax := maxLen(m)\n\tt := make([]string, max)\n",
+    "new": "\twidth := maxLen(m)\n\tt := make([]string, width)\n"
+  }
+]

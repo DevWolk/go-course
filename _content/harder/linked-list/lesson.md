@@ -39,12 +39,12 @@ Using a `comparable` generic allows the list to hold any comparable data type.
 Your `Node` should have the following fields and methods:
 
 - `Value`: the node's value.
-- `Next() *Node`: pointer to the next node.
-- `Prev() *Node`: pointer to the previous node.
+- `Next() *Node[T]`: pointer to the next node.
+- `Prev() *Node[T]`: pointer to the previous node.
 
 You should have a function `NewList()` that creates and returns a `List`:
 
-- `NewList[T comparable](args ...any) *List[T]`: creates a new linked list preserving the order of the values.
+- `NewList[T comparable](elements ...T) *List[T]`: creates a new linked list preserving the order of the values.
 
 Your `List[T]` should have the following methods:
 
@@ -55,3 +55,5 @@ Your `List[T]` should have the following methods:
 - `Unshift(v T)`: insert value at the front of the list.
 - `Shift() (T, error)`: remove value from the front of the list.
 - `Reverse()`: reverse the linked list.
+- `Count() int`: return the number of nodes.
+- `Delete(v T) bool`: remove the first node that holds `v` and report whether there was one.

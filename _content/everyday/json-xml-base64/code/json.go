@@ -49,7 +49,8 @@ func exampleJson() {
 	fmt.Println(string(slcB))
 
 	mapD := map[string]int{"apple": 5, "lettuce": 7}
-	mapB, _ := json.Marshal(mapD)
+	// Without json.Deterministic, the order of the keys varies.
+	mapB, _ := json.Marshal(mapD, json.Deterministic(true))
 	fmt.Println(string(mapB))
 
 	// The JSON package can automatically encode your
@@ -124,7 +125,7 @@ func exampleJson() {
 	// `os.Stdout` or even HTTP response bodies.
 	d := map[string]int{"apple": 5, "lettuce": 7}
 	var buf bytes.Buffer
-	_ = json.MarshalWrite(&buf, d)
+	_ = json.MarshalWrite(&buf, d, json.Deterministic(true))
 	fmt.Println(buf.String())
 
 	// Streaming reads from `io.Reader`s like `os.Stdin`

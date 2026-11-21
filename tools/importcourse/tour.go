@@ -321,18 +321,20 @@ func slugify(title string) string {
 }
 
 // toMarkdown converts present body text: paragraphs, "- " lists, and
-// tab-indented preformatted blocks.
+// preformatted blocks, whose lines are indented with tabs or spaces.
 func toMarkdown(lines []string) string {
 	var b strings.Builder
 
 	inCode := false
+	prefix := "" // the indentation of the block's first line
 
 	for i, line := range lines {
-		indented := strings.HasPrefix(line, "\t")
+		indented := isIndented(line)
 		if indented && !inCode {
 			b.WriteString("```\n")
 
 			inCode = true
+			prefix = line[:len(line)-len(strings.TrimLeft(line, " \t"))]
 		}
 
 		if inCode && !indented && strings.TrimSpace(line) == "" && nextIndented(lines, i) {
@@ -347,7 +349,7 @@ func toMarkdown(lines []string) string {
 		}
 
 		if inCode {
-			b.WriteString(strings.TrimPrefix(line, "\t"))
+			b.WriteString(strings.TrimPrefix(line, prefix))
 			b.WriteString("\n")
 
 			continue
@@ -371,11 +373,16 @@ func toMarkdown(lines []string) string {
 func nextIndented(lines []string, i int) bool {
 	for _, l := range lines[i+1:] {
 		if strings.TrimSpace(l) != "" {
-			return strings.HasPrefix(l, "\t")
+			return isIndented(l)
 		}
 	}
 
 	return false
+}
+
+// isIndented reports whether a line of present text is preformatted.
+func isIndented(line string) bool {
+	return strings.TrimSpace(line) != "" && (line[0] == '\t' || line[0] == ' ')
 }
 
 var (

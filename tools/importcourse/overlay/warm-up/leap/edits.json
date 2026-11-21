@@ -1,0 +1,7 @@
+[
+  {
+    "file": "lesson.md",
+    "old": "\n## Implementation\n\nYou will see a `cases_test.go` file in this exercise.\nThis holds the test cases used in the `leap_test.go`.\nYou can mostly ignore this file.\n\nHowever, if you are interested... we sometimes generate the test data from a [cross language repository][problem-specifications-leap].\nIn that repo exercises may have a [.json file][problem-specifications-leap-json] that contains common test data.\nSome of our local exercises have an [intermediary program][local-leap-gen] that takes the problem specification JSON and turns in into Go structs that are fed into the `<exercise>_test.go` file.\nThe Go specific transformation of that data lives in the `cases_test.go` file.\n\n[problem-specifications-leap]: https://github.com/exercism/problem-specifications/tree/master/exercises/leap\n[problem-specifications-leap-json]: https://github.com/exercism/problem-specifications/blob/master/exercises/leap/canonical-data.json\n[local-leap-gen]: https://github.com/exercism/go/blob/main/exercises/practice/leap/.meta/gen.go\n",
+    "new": ""
+  }
+]

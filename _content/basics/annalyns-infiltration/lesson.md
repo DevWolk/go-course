@@ -1,4 +1,4 @@
-This exercise uses the `bool` type from [Basic types](#/basics/basic-types) and the logical operators `&&`, `||` and `!`.
+This exercise uses the `bool` type from [Basic types](#/basics/basic-types) and the logical operators: `a && b` is true when both are true, `a || b` when at least one is, and `!a` when `a` is false. `!` binds tighter than `&&`, and `&&` tighter than `||`, so `!a && b || c` means `((!a) && b) || c`.
 
 In this exercise, you'll be implementing the quest logic for a new RPG game a friend is developing.
 The game's main character is Annalyn, a brave girl with a fierce and loyal pet dog.

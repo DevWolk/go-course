@@ -24,6 +24,8 @@ func TestGoVersionIsWrittenOnce(t *testing.T) {
 		"tools.mod":         "\ngo " + version + "\n",
 		"README.md":         "needs Go " + language + " or newer",
 		"docker/Dockerfile": "FROM golang:${GO_VERSION}-",
+		// The overlay's go.mod matches the lessons' workspace module.
+		"tools/importcourse/overlay/go.mod": "\ngo " + language + "\n",
 		// The lesson on modules quotes the lessons' own go.mod.
 		"_content/packages/modules/lesson.md": "module lesson\n\ngo " + language + "\n```",
 	} {

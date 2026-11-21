@@ -1,6 +1,6 @@
 A wrapper is the most common Writer you will write yourself: a type that holds another `io.Writer`, passes each `Write` on and does something on the side, such as counting, limiting, logging or remembering the first error. Because the wrapper is an `io.Writer` too, it fits anywhere: `fmt.Fprintf`, `io.Copy`, `json.NewEncoder`, a logger.
 
-The contract from the first lesson decides what such a wrapper returns:
+The contract from [Readers and writers](#/io/readers-and-writers) decides what such a wrapper returns:
 
 - Return the `n` that the inner writer returned, not `len(p)`. The inner writer may have written less, and then it also returned an error.
 - Return the inner error as it is. The caller may check it with `errors.Is`, as you saw in the Errors chapter.

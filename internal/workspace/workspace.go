@@ -5,10 +5,12 @@ package workspace
 
 import (
 	"crypto/rand"
+	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
 	"errors"
 	"fmt"
+	"io/fs"
 	"os"
 	"path"
 	"path/filepath"
@@ -62,7 +64,25 @@ type FileState struct {
 	Name     string `json:"name"`
 	Content  string `json:"content"`
 	Editable bool   `json:"editable"`
+	// Version identifies the content, for a save that must not overwrite
+	// a change made elsewhere since it was read.
+	Version string `json:"version"`
 }
+
+// Version identifies a file's content.
+func Version(data []byte) string {
+	sum := sha256.Sum256(data)
+	return hex.EncodeToString(sum[:16])
+}
+
+// ConflictError is returned by SaveIf when the file changed since the
+// version the caller read. It holds the file as it is now.
+type ConflictError struct {
+	Content string
+	Version string
+}
+
+func (e *ConflictError) Error() string { return "the file changed since it was read" }
 
 // Prepare makes the lesson directory buildable: go.mod, current read-only
 // files, and editable files that do not exist yet. Existing edits are kept.
@@ -123,7 +143,7 @@ func (s *Store) Files(l *content.Lesson) ([]FileState, error) {
 			return nil, err
 		}
 
-		files = append(files, FileState{Name: f.Name, Content: string(data), Editable: f.Editable})
+		files = append(files, FileState{Name: f.Name, Content: string(data), Editable: f.Editable, Version: Version(data)})
 	}
 
 	return files, nil
@@ -131,19 +151,51 @@ func (s *Store) Files(l *content.Lesson) ([]FileState, error) {
 
 // Save replaces an editable file.
 func (s *Store) Save(l *content.Lesson, name string, data []byte) error {
+	_, err := s.SaveIf(l, name, data, "")
+
+	return err
+}
+
+// SaveIf replaces an editable file if its content is still the version the
+// caller read, or in any case when base is empty, and returns the new
+// version. Another process, such as the learner's editor, may have changed
+// the file since; then it returns a *ConflictError and leaves the file.
+func (s *Store) SaveIf(l *content.Lesson, name string, data []byte, base string) (string, error) {
 	if !slices.ContainsFunc(l.Files, func(f content.File) bool { return f.Name == name && f.Editable }) {
-		return fmt.Errorf("%s: %w", name, ErrReadOnly)
+		return "", fmt.Errorf("%s: %w", name, ErrReadOnly)
 	}
 
 	dir, err := s.Prepare(l)
 	if err != nil {
-		return err
+		return "", err
 	}
 
 	s.mu.Lock()
 	defer s.mu.Unlock()
 
-	return writeIn(dir, name, data)
+	if base != "" {
+		root, err := os.OpenRoot(dir)
+		if err != nil {
+			return "", err
+		}
+
+		current, err := root.ReadFile(name)
+		_ = root.Close()
+
+		if err != nil && !errors.Is(err, fs.ErrNotExist) {
+			return "", err
+		}
+
+		if v := Version(current); v != base {
+			return "", &ConflictError{Content: string(current), Version: v}
+		}
+	}
+
+	if err := writeIn(dir, name, data); err != nil {
+		return "", err
+	}
+
+	return Version(data), nil
 }
 
 // Reset restores the editable files to the lesson's starting code.
@@ -186,6 +238,12 @@ func (s *Store) MarkDone(id string, at time.Time) error {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 
+	unlock, err := s.lockProgress()
+	if err != nil {
+		return err
+	}
+	defer unlock()
+
 	p, err := s.readProgress()
 	if err != nil {
 		return err
@@ -204,6 +262,52 @@ func (s *Store) MarkDone(id string, at time.Time) error {
 
 	return writeIn(s.root, "progress.json", append(data, '\n'))
 }
+
+// lockProgress takes progress.lock, so that another gocourse process, such
+// as watch next to the web UI, does not write progress.json between this
+// read and write. A lock left by a process that died is taken over after
+// staleLock.
+func (s *Store) lockProgress() (unlock func(), err error) {
+	const name = "progress.lock"
+
+	root, err := os.OpenRoot(s.root)
+	if err != nil {
+		return nil, err
+	}
+
+	for start := time.Now(); ; {
+		f, err := root.OpenFile(name, os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0o600)
+		if err == nil {
+			_ = f.Close()
+
+			return func() {
+				_ = root.Remove(name)
+				_ = root.Close()
+			}, nil
+		}
+
+		if !errors.Is(err, fs.ErrExist) {
+			_ = root.Close()
+			return nil, err
+		}
+
+		if info, err := root.Stat(name); err == nil && time.Since(info.ModTime()) > staleLock {
+			_ = root.Remove(name)
+			continue
+		}
+
+		if time.Since(start) > staleLock {
+			_ = root.Close()
+			return nil, errors.New("progress.json: another gocourse process keeps progress.lock")
+		}
+
+		time.Sleep(10 * time.Millisecond)
+	}
+}
+
+// staleLock is how long a progress.lock may live; writing progress.json takes
+// milliseconds.
+const staleLock = 5 * time.Second
 
 func (s *Store) readProgress() (map[string]Status, error) {
 	p := map[string]Status{}

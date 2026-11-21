@@ -1,0 +1,12 @@
+[
+  {
+    "file": "lesson.md",
+    "old": "- If you see a `panic:` error when running the tests, this is because you have not implemented one of the functions (it should say which one) or you have left the boilerplate in place. You need to remove the `panic(...)` line from the supplied code and replace it with a real implementation.",
+    "new": "- The starting functions return `0`; replace each `return 0 // TODO: implement` with the calculation."
+  },
+  {
+    "file": "lesson.md",
+    "old": "`syntax error: unexpected :=, expecting =`",
+    "new": "`syntax error: unexpected :=, expected =`"
+  }
+]

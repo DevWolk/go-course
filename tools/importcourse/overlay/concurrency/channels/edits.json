@@ -1,0 +1,7 @@
+[
+  {
+    "file": "lesson.md",
+    "old": "Like maps and slices, channels must be created before use:",
+    "new": "Like maps, channels must be created with `make` before use; sending to or receiving from a nil channel blocks forever:"
+  }
+]

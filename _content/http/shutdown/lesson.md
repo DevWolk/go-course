@@ -35,7 +35,7 @@ Two details trip people up:
 
 ## Stopping on a signal
 
-A service usually stops when it gets SIGINT (Ctrl+C) or SIGTERM (sent by systemd, Docker or Kubernetes). `signal.NotifyContext` returns a context that ends when one arrives:
+A service usually stops when it gets SIGINT (Ctrl+C) or SIGTERM (sent by systemd, Docker or Kubernetes). `signal.NotifyContext` ([Context in APIs](#/context/context-in-apis)) returns a context that ends when one arrives:
 
 ```go
 func run() error {
@@ -51,7 +51,7 @@ func run() error {
 }
 ```
 
-`serve` in the example is that loop: it runs `Serve` in a goroutine, waits for the context, and shuts down with a fresh deadline. The context that triggered the shutdown is already done, so the grace period needs a new one; `context.WithoutCancel(ctx)` keeps the values of `ctx` without its cancellation.
+`serve` in the example is that loop: it runs `Serve` in a goroutine, waits for the context, and shuts down with a fresh deadline. The context that triggered the shutdown is already done, so the grace period needs a new one; `context.WithoutCancel(ctx)` keeps the values of `ctx` without its cancellation ([Work that must finish](#/context/work-that-must-finish)).
 
 The example cannot wait for Ctrl+C, so it cancels the context itself once a slow request is running. Listening on `127.0.0.1:0` lets the operating system pick a free port, which the program reads back from `ln.Addr()`.
 

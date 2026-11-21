@@ -80,6 +80,8 @@ func TestRetryable(t *testing.T) {
 }
 
 // status returns a *StatusError for https://example.com/ with the given code.
-func status(code int) *StatusError {
+// Its result type is error so that the starting code, whose StatusError has a
+// value receiver, passes go vet's %w check.
+func status(code int) error {
 	return &StatusError{URL: "https://example.com/", Status: code}
 }

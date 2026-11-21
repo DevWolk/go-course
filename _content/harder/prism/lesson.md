@@ -37,4 +37,4 @@ The beam was traveling at 90°, so after refraction it's now at 0° (90° + (-90
 This crystal refracts the beam by 45°, changing its direction to 45°.
 The beam continues into empty space beyond the array.
 
-!["A graph showing the path of a laser beam refracted through three prisms."](https://assets.exercism.org/images/exercises/prism/laser_path-light.svg)
+[Figure: "A graph showing the path of a laser beam refracted through three prisms."](https://assets.exercism.org/images/exercises/prism/laser_path-light.svg)

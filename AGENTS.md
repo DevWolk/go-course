@@ -12,8 +12,9 @@ in `_content/`. See README.md for the layout and the lesson format.
 - `_content/course.json` orders the course. A lesson with `from` there is
   imported: never edit its directory by hand. Put changes in
   `tools/importcourse/overlay/<chapter>/<lesson>/` and run `make import`.
-  An imported exercise gets its `main.go` there; Run must end with status 0
-  with the starting code and with the solution.
+  A few changed lines go in its `edits.json`. An imported exercise gets its
+  `main.go` there; Run ends with status 0 with the solution, and with the
+  starting code unless `lesson.json` declares an expectation (README.md).
 - Refer to another lesson with a link, `[Title](#/chapter/lesson)`, never by
   its number or as "the next lesson" across chapters: the layout changes.
 - Explain a topic once; a later lesson that needs it links to that lesson.

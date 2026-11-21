@@ -5,7 +5,7 @@ import (
 	"strings"
 )
 
-var digit = map[string]byte{
+var digits = map[string]byte{
 	" _ | ||_|   ": '0',
 	"     |  |   ": '1',
 	" _  _||_    ": '2',
@@ -18,49 +18,40 @@ var digit = map[string]byte{
 	" _ |_| _|   ": '9',
 }
 
+// recognizeDigit returns the digit drawn in the cell that starts at column
+// start of the four lines, or '?'.
 func recognizeDigit(lines []string, start int) byte {
-	if len(lines) < 4 {
-		return '?'
-	}
-	need := start + 3
-	for _, l := range lines {
-		if len(l) < need {
+	var cell strings.Builder
+	for _, line := range lines[:4] {
+		if len(line) < start+3 {
 			return '?'
 		}
+		cell.WriteString(line[start : start+3])
 	}
-	if d, ok := digit[lines[0][start:need]+
-		lines[1][start:need]+
-		lines[2][start:need]+
-		lines[3][start:need]]; ok {
+	if d, ok := digits[cell.String()]; ok {
 		return d
 	}
 	return '?'
 }
 
+// Recognize returns the digits of each row of cells, one string per row.
 func Recognize(s string) ([]string, error) {
-	lines := strings.Split(s, "\n")
-	if lines[0] == "" {
-		lines = lines[1:]
-	}
-	if len(lines) % 4 != 0 {
+	lines := strings.Split(strings.TrimPrefix(s, "\n"), "\n")
+	if len(lines)%4 != 0 {
 		return nil, errors.New("number of input lines is not a multiple of four")
-	} else if len(lines[0]) % 3 != 0 {
-		return nil, errors.New("number of input columns is not a multiple of three")
 	}
-	r := make([]string, (len(lines)+3)/4)
-	for i := range r {
-		max := 0
-		for l := 0; l < 4 && l < len(lines); l++ {
-			if n := len(lines[l]); n > max {
-				max = n
-			}
+	for _, line := range lines {
+		if len(line)%3 != 0 {
+			return nil, errors.New("number of input columns is not a multiple of three")
 		}
-		b := make([]byte, (max+2)/3)
-		for j := range b {
-			b[j] = recognizeDigit(lines, j*3)
-		}
-		r[i] = string(b)
-		lines = lines[4:]
 	}
-	return r, nil
+	var rows []string
+	for ; len(lines) > 0; lines = lines[4:] {
+		row := make([]byte, len(lines[0])/3)
+		for i := range row {
+			row[i] = recognizeDigit(lines, i*3)
+		}
+		rows = append(rows, string(row))
+	}
+	return rows, nil
 }

@@ -1,7 +1,7 @@
 package main
 
 import (
-	"sort"
+	"slices"
 	"strings"
 )
 
@@ -22,6 +22,6 @@ func isAnagram(subject, candidate string) bool {
 
 func alphagram(s string) string {
 	chars := strings.Split(s, "")
-	sort.Strings(chars)
+	slices.Sort(chars)
 	return strings.Join(chars, "")
 }

@@ -1,4 +1,3 @@
-// Package bowling implements scoring for the game of bowling.
 package main
 
 import "errors"

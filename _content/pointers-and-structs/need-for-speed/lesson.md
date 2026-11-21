@@ -94,7 +94,7 @@ CanFinish(car, track)
 
 ### 3. Drive the car
 
-- Add a new field to keep track of the distance driven
+- Update the `distance` field by the car's speed
 - You need to check if there is enough battery to drive the car
 
 ### 4. Check if a remote controlled car can finish a race

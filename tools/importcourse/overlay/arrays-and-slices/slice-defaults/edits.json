@@ -1,0 +1,7 @@
+[
+  {
+    "file": "lesson.md",
+    "old": "The default is zero for the low bound and the length of the underlying slice or array for the high bound.",
+    "new": "The default is zero for the low bound and the length of the slice or array being sliced for the high bound (its length, not its capacity)."
+  }
+]

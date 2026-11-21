@@ -55,6 +55,13 @@ type Server struct {
 	html   map[string]template.HTML
 	runs   chan struct{}
 	busy   sync.Map // lesson ID -> struct{} while it runs
+
+	// Lesson code does not stop with its request, so that a run finishes
+	// and reports even if the tab reloads; closing stops it.
+	closing chan struct{}
+	mu      sync.Mutex
+	closed  bool
+	running sync.WaitGroup
 }
 
 // New prepares a server. Lesson bodies are rendered once here.
@@ -74,7 +81,14 @@ func New(c *content.Course, store *workspace.Store, r runner.Runner, log *slog.L
 		return nil, err
 	}
 
-	md := goldmark.New(goldmark.WithExtensions(extension.GFM))
+	// GitHub Flavored Markdown, with table cell alignment as an align
+	// attribute: the page's Content-Security-Policy drops style attributes.
+	md := goldmark.New(goldmark.WithExtensions(
+		extension.Linkify,
+		extension.NewTable(extension.WithTableCellAlignMethod(extension.TableCellAlignAttribute)),
+		extension.Strikethrough,
+		extension.TaskList,
+	))
 	html := map[string]template.HTML{}
 
 	for _, l := range c.Lessons() {
@@ -87,16 +101,44 @@ func New(c *content.Course, store *workspace.Store, r runner.Runner, log *slog.L
 	}
 
 	return &Server{
-		course: c,
-		store:  store,
-		runner: r,
-		log:    log,
-		token:  hex.EncodeToString(token),
-		index:  index,
-		static: http.FileServerFS(ui),
-		html:   html,
-		runs:   make(chan struct{}, maxRuns),
+		course:  c,
+		store:   store,
+		runner:  r,
+		log:     log,
+		token:   hex.EncodeToString(token),
+		index:   index,
+		static:  http.FileServerFS(ui),
+		html:    html,
+		runs:    make(chan struct{}, maxRuns),
+		closing: make(chan struct{}),
 	}, nil
+}
+
+// Close stops the lesson code that is running, waits for it to end and
+// refuses further runs. It is safe to call more than once.
+func (s *Server) Close() {
+	s.mu.Lock()
+	if !s.closed {
+		s.closed = true
+		close(s.closing)
+	}
+	s.mu.Unlock()
+
+	s.running.Wait()
+}
+
+// begin registers a run, or reports that the server is closing.
+func (s *Server) begin() bool {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+
+	if s.closed {
+		return false
+	}
+
+	s.running.Add(1)
+
+	return true
 }
 
 // Handler returns the HTTP handler for a server reachable at listenAddr.
@@ -117,14 +159,23 @@ func (s *Server) Handler(listenAddr string) http.Handler {
 	return guardHost(listenAddr, securityHeaders(mux))
 }
 
-// guardHost rejects requests whose Host is not the loopback address the
-// server listens on, which defeats DNS rebinding.
+// guardHost rejects requests whose Host is not a loopback name of the port
+// the server listens on, which defeats DNS rebinding.
 func guardHost(listenAddr string, next http.Handler) http.Handler {
-	_, port, _ := net.SplitHostPort(listenAddr)
-	allowed := map[string]bool{
-		"127.0.0.1:" + port: true,
-		"localhost:" + port: true,
-		"[::1]:" + port:     true,
+	host, port, _ := net.SplitHostPort(listenAddr)
+
+	names := []string{"127.0.0.1", "localhost", "[::1]"}
+	if ip := net.ParseIP(host); ip != nil && ip.IsLoopback() {
+		names = append(names, strings.TrimSuffix(net.JoinHostPort(ip.String(), port), ":"+port))
+	}
+
+	allowed := map[string]bool{}
+
+	for _, name := range names {
+		allowed[name+":"+port] = true
+		if port == "80" {
+			allowed[name] = true // browsers leave out the default port
+		}
 	}
 
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -163,6 +214,7 @@ type apiFunc func(w http.ResponseWriter, r *http.Request) (any, error)
 type httpError struct {
 	status int
 	msg    string
+	body   any // the JSON body, when it says more than msg
 }
 
 func (e *httpError) Error() string { return e.msg }
@@ -192,6 +244,8 @@ func (s *Server) api(f apiFunc) http.HandlerFunc {
 		switch {
 		case err == nil:
 			writeJSON(w, http.StatusOK, v)
+		case errors.As(err, &he) && he.body != nil:
+			writeJSON(w, he.status, he.body)
 		case errors.As(err, &he):
 			writeJSON(w, he.status, errorBody(he.msg))
 		default:
@@ -297,13 +351,24 @@ func (s *Server) putFile(_ http.ResponseWriter, r *http.Request) (any, error) {
 		return nil, errStatus(http.StatusRequestEntityTooLarge, "file is too large")
 	}
 
-	if err := s.store.Save(l, r.PathValue("name"), data); errors.Is(err, workspace.ErrReadOnly) {
+	// If-Match names the version the page loaded; a file changed on disk
+	// since then, in the learner's own editor, is not overwritten.
+	version, err := s.store.SaveIf(l, r.PathValue("name"), data, strings.Trim(r.Header.Get("If-Match"), `"`))
+
+	var conflict *workspace.ConflictError
+
+	switch {
+	case errors.Is(err, workspace.ErrReadOnly):
 		return nil, errStatus(http.StatusForbidden, err.Error())
-	} else if err != nil {
+	case errors.As(err, &conflict):
+		return nil, &httpError{status: http.StatusPreconditionFailed, msg: "the file changed on disk; the editor now shows that version", body: map[string]string{
+			"error": "the file changed on disk; the editor now shows that version", "content": conflict.Content, "version": conflict.Version,
+		}}
+	case err != nil:
 		return nil, err
 	}
 
-	return map[string]bool{"saved": true}, nil
+	return map[string]string{"version": version}, nil
 }
 
 func (s *Server) run(_ http.ResponseWriter, r *http.Request) (any, error) {
@@ -332,8 +397,23 @@ func (s *Server) execute(r *http.Request, test bool) (any, error) {
 		return nil, r.Context().Err()
 	}
 
-	// Finish and report even if the tab reloads.
-	out, err := practice.Do(context.WithoutCancel(r.Context()), s.store, s.runner, l, test)
+	if !s.begin() {
+		return nil, errStatus(http.StatusServiceUnavailable, "the course server is stopping")
+	}
+	defer s.running.Done()
+
+	ctx, cancel := context.WithCancel(context.WithoutCancel(r.Context()))
+	defer cancel()
+
+	go func() {
+		select {
+		case <-s.closing:
+			cancel()
+		case <-ctx.Done():
+		}
+	}()
+
+	out, err := practice.Do(ctx, s.store, s.runner, l, test)
 	if errors.Is(err, practice.ErrNoCode) || errors.Is(err, practice.ErrNotExercise) {
 		return nil, errStatus(http.StatusBadRequest, err.Error())
 	}

@@ -1,0 +1,7 @@
+[
+  {
+    "file": "lesson.md",
+    "old": "But when the right hand side contains an untyped numeric constant, the new variable may be an `int`, `float64`, or `complex128` depending on the precision of the constant:\n\n```\ni := 42           // int\nf := 3.142        // float64\ng := 0.867 + 0.5i // complex128\n```",
+    "new": "But when the right hand side is an untyped constant, the new variable gets the constant's default type: `int` for an integer constant, `float64` for a floating-point one, `complex128` for a complex one and `rune` for a character:\n\n```\ni := 42           // int\nf := 3.142        // float64\ng := 0.867 + 0.5i // complex128\nr := 'a'          // rune (int32)\n```"
+  }
+]

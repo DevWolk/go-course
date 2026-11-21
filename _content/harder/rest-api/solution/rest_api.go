@@ -2,6 +2,7 @@ package main
 
 import (
 	"cmp"
+	"maps"
 	"slices"
 )
 
@@ -44,69 +45,74 @@ type RestApi interface {
 	AddIou(AddIouRequest) AddIouResponse
 }
 
+// Api keeps the users by name.
 type Api struct {
-	userByName map[string]*User
-	users      []User
+	users map[string]*User
 }
 
 func NewApi(database []User) RestApi {
-	api := &Api{userByName: make(map[string]*User), users: database}
-	for _, user := range api.users {
-		api.userByName[user.Name] = &user
+	api := &Api{users: make(map[string]*User, len(database))}
+	for _, u := range database {
+		user := newUser(u.Name)
+		maps.Copy(user.Owes, u.Owes)
+		maps.Copy(user.OwedBy, u.OwedBy)
+		user.Balance = u.Balance
+		api.users[u.Name] = user
 	}
-	slices.SortFunc(api.users, func(a, b User) int { return cmp.Compare(a.Name, b.Name) })
 	return api
 }
 
+func newUser(name string) *User {
+	return &User{Name: name, Owes: map[string]float64{}, OwedBy: map[string]float64{}}
+}
+
 func (a *Api) GetUsers(req GetUsersRequest) GetUsersResponse {
-	if req.Users == nil {
-		return GetUsersResponse{a.users}
-	}
-	var resp []User
-	for _, name := range req.Users {
-		resp = append(resp, *a.userByName[name])
-	}
-	return GetUsersResponse{resp}
+	return GetUsersResponse{a.list(req.Users)}
 }
 
 func (a *Api) AddUser(req AddUserRequest) AddUserResponse {
-	user := User{
-		Name:    req.User,
-		Owes:    make(map[string]float64),
-		OwedBy:  make(map[string]float64),
-		Balance: 0,
-	}
-	a.userByName[user.Name] = &user
-	a.users = append(a.users, user)
-	slices.SortFunc(a.users, func(a, b User) int { return cmp.Compare(a.Name, b.Name) })
-	return AddUserResponse{user}
+	a.users[req.User] = newUser(req.User)
+	return AddUserResponse{a.list([]string{req.User})[0]}
 }
 
 func (a *Api) AddIou(req AddIouRequest) AddIouResponse {
-	lender, borrower, amount := *a.userByName[req.Lender], *a.userByName[req.Borrower], req.Amount
-	if amount < 0 {
-		amount = -amount
-		lender, borrower = borrower, lender
+	lender, ok := a.users[req.Lender]
+	borrower, ok2 := a.users[req.Borrower]
+	if !ok || !ok2 {
+		return AddIouResponse{}
 	}
+	// debt is what the borrower owes the lender after this loan; it is
+	// negative when the lender still owes the borrower.
+	debt := borrower.Owes[req.Lender] - borrower.OwedBy[req.Lender] + req.Amount
+	delete(borrower.Owes, req.Lender)
+	delete(borrower.OwedBy, req.Lender)
+	delete(lender.Owes, req.Borrower)
+	delete(lender.OwedBy, req.Borrower)
+	switch {
+	case debt > 0:
+		borrower.Owes[req.Lender] = debt
+		lender.OwedBy[req.Borrower] = debt
+	case debt < 0:
+		borrower.OwedBy[req.Lender] = -debt
+		lender.Owes[req.Borrower] = -debt
+	}
+	lender.Balance += req.Amount
+	borrower.Balance -= req.Amount
+	return AddIouResponse{a.list([]string{req.Lender, req.Borrower})}
+}
 
-	lender.Owes[req.Borrower] -= amount
-	lender.Balance += amount
-	if lender.Owes[req.Borrower] < 0 {
-		lender.OwedBy[req.Borrower] = -lender.Owes[req.Borrower]
+// list returns copies of the named users, or of all users when names is
+// nil, sorted by name.
+func (a *Api) list(names []string) []User {
+	if names == nil {
+		names = slices.Collect(maps.Keys(a.users))
 	}
-	if lender.Owes[req.Borrower] <= 0 {
-		delete(lender.Owes, req.Borrower)
+	users := make([]User, 0, len(names))
+	for _, name := range names {
+		if u, ok := a.users[name]; ok {
+			users = append(users, User{Name: u.Name, Owes: maps.Clone(u.Owes), OwedBy: maps.Clone(u.OwedBy), Balance: u.Balance})
+		}
 	}
-
-	borrower.OwedBy[req.Lender] -= amount
-	borrower.Balance -= amount
-	if borrower.OwedBy[req.Lender] < 0 {
-		borrower.Owes[req.Lender] = -borrower.OwedBy[req.Lender]
-	}
-	if borrower.OwedBy[req.Lender] <= 0 {
-		delete(borrower.OwedBy, req.Lender)
-	}
-	users := []User{lender, borrower}
-	slices.SortFunc(users, func(a, b User) int { return cmp.Compare(a.Name, b.Name) })
-	return AddIouResponse{users}
+	slices.SortFunc(users, func(x, y User) int { return cmp.Compare(x.Name, y.Name) })
+	return users
 }

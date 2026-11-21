@@ -44,14 +44,7 @@ err := fs.WalkDir(fsys, ".", func(name string, d fs.DirEntry, err error) error {
 
 ## Embedding files
 
-A `//go:embed` comment above a package-level variable puts files into the binary at build time:
-
-```go
-//go:embed templates
-var templates embed.FS
-```
-
-The variable can be a `string` or `[]byte` for a single file, or an `embed.FS` for many. Paths are relative to the package directory, and names in the `embed.FS` keep the directory: `templates/index.html`. When a pattern names a directory, files whose names start with `.` or `_` are left out unless the pattern starts with `all:`.
+The example puts its `sample` directory into the binary with a `//go:embed sample` comment, so the program has a small tree to walk; names in it keep the directory, such as `sample/README.md`. [Embedding files with //go:embed](#/building/embedding-files) explains the directive.
 
 ## Testing with fstest
 

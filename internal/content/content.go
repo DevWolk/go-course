@@ -49,6 +49,10 @@ const (
 	// and passes the tests, and the learner rewrites it so that they still
 	// pass.
 	ExpectTestsPass Expect = "tests-pass"
+	// ExpectTestsBuildError marks an exercise whose program runs but whose
+	// tests do not build until the learner declares the names they use,
+	// which the lesson asks for first.
+	ExpectTestsBuildError Expect = "tests-build-error"
 )
 
 // Link is a titled URL: a source the lesson adapts, a place in real code or
@@ -65,7 +69,8 @@ type File struct {
 	Name string `json:"name"`
 	Data []byte `json:"-"`
 	// Editable files are the learner's to change: top-level .go files that are
-	// not tests. Tests and helper packages are read-only.
+	// not tests and that lesson.json does not list as read-only. Tests and
+	// helper packages are read-only.
 	Editable bool `json:"editable"`
 }
 
@@ -300,6 +305,9 @@ type lessonMeta struct {
 	Sources    []Link `json:"sources"`
 	RealCode   []Link `json:"realCode"`
 	References []Link `json:"references"`
+	// ReadOnly lists top-level .go files of code/ that the learner reads
+	// but does not edit, such as the types an exercise's tests rely on.
+	ReadOnly []string `json:"readOnly"`
 }
 
 // Load reads and validates the course in fsys.
@@ -439,6 +447,10 @@ func loadLesson(fsys fs.FS, chapter, dir string) (*Lesson, error) {
 		return nil, fmt.Errorf("%s: %w", dir, err)
 	}
 
+	if err := markReadOnly(l.Files, meta.ReadOnly); err != nil {
+		return nil, fmt.Errorf("%s: %w", dir, err)
+	}
+
 	if l.Solution, err = readTree(fsys, path.Join(dir, "solution"), false); err != nil {
 		return nil, fmt.Errorf("%s: %w", dir, err)
 	}
@@ -502,9 +514,9 @@ func validateExpect(l *Lesson) []error {
 
 	switch l.Expect {
 	case ExpectRuns, ExpectBuildError:
-	case ExpectTestsPass:
+	case ExpectTestsPass, ExpectTestsBuildError:
 		if l.Kind != KindExercise {
-			errs = append(errs, errors.New("only an exercise has tests to pass"))
+			errs = append(errs, fmt.Errorf("only an exercise has tests, which expect %q is about", l.Expect))
 		}
 	default:
 		errs = append(errs, fmt.Errorf("unknown expect %q", l.Expect))
@@ -548,6 +560,23 @@ func validateFiles(l *Lesson) []error {
 	return errs
 }
 
+// markReadOnly makes the named files, which must be editable, read-only
+// and sorts them after the editable files.
+func markReadOnly(files []File, names []string) error {
+	for _, name := range names {
+		i := slices.IndexFunc(files, func(f File) bool { return f.Name == name })
+		if i < 0 || !files[i].Editable {
+			return fmt.Errorf("readOnly: %s is not an editable file in code/", name)
+		}
+
+		files[i].Editable = false
+	}
+
+	sortFiles(files)
+
+	return nil
+}
+
 // readTree reads every file below dir. A missing dir is an empty tree.
 func readTree(fsys fs.FS, dir string, markEditable bool) ([]File, error) {
 	var files []File
@@ -583,6 +612,13 @@ func readTree(fsys fs.FS, dir string, markEditable bool) ([]File, error) {
 		return nil, nil
 	}
 
+	sortFiles(files)
+
+	return files, err
+}
+
+// sortFiles puts the editable files first, each group by name.
+func sortFiles(files []File) {
 	slices.SortFunc(files, func(a, b File) int {
 		if a.Editable != b.Editable {
 			if a.Editable {
@@ -594,8 +630,6 @@ func readTree(fsys fs.FS, dir string, markEditable bool) ([]File, error) {
 
 		return strings.Compare(a.Name, b.Name)
 	})
-
-	return files, err
 }
 
 func readJSON(fsys fs.FS, name string, v any) error {

@@ -1,0 +1,47 @@
+[
+  {
+    "file": "lesson.md",
+    "old": "Because error handling is rather programming language specific you'll have to refer to the tests for your track to see what's exactly required.",
+    "new": "The tests show exactly what is required."
+  },
+  {
+    "file": "lesson.md",
+    "old": "If you are new to Go errors or panics we recommend reading [the documentation on these topics](https://blog.golang.org/defer-panic-and-recover) first for context.",
+    "new": "If you are new to Go errors or panics, [Defer](#/flowcontrol/defer) and [Panic or return an error?](#/errors/panic) cover them."
+  },
+  {
+    "file": "lesson.md",
+    "old": "It returns a `Resource` and error value in the [idiomatic Go fashion](https://blog.golang.org/error-handling-and-go):",
+    "new": "It returns a `Resource` and an error value, [the usual Go way](#/errors/errors-are-values)."
+  },
+  {
+    "file": "lesson.md",
+    "old": "See the common.go file for the definitions of `Resource`, `ResourceOpener`, `FrobError` and `TransientError`.\nYou will define your solution to be in the same package as common.go and error_handling_test.go: \"erratum\".\nThis will make those types available for use in your solution.",
+    "new": "See `common.go` for the definitions of `Resource`, `ResourceOpener`, `FrobError` and `TransientError`.\nYour solution is in the same package as `common.go` and `error_handling_test.go`, so those types are available to it."
+  },
+  {
+    "file": "lesson.md",
+    "old": "Testing for specific error types may be performed by [type assertions](https://golang.org/ref/spec#Type_assertions).\nYou may also need to look at [named return values](https://blog.golang.org/defer-panic-and-recover) as a helpful way to return error information from panic recovery.",
+    "new": "Test for specific error types with `errors.AsType` ([Error types and errors.AsType](#/errors/error-types)) or a [type assertion](#/interfaces/type-assertions).\nA [named result](#/basics/named-return-values) lets a deferred function that recovers from a panic set the error `Use` returns."
+  },
+  {
+    "file": "code/common.go",
+    "old": "// These are the support types and interface definitions used in the\n// implementation if your Use function. See the test suite file at\n// for information on the expected implementation.\n//\n// Because this is part of the package \"erratum\", if your solution file\n// is also declared in the package you will automatically have access to\n// these definitions (you do not have to re-declare them).\n",
+    "new": "// These are the support types and interface definitions used in the\n// implementation of your Use function. See the test file for the\n// expected behaviour.\n//\n// This file is in the same package as your solution, so you can use these\n// definitions without declaring them again.\n"
+  },
+  {
+    "file": "solution/error_handling.go",
+    "old": "package main\n\nfunc Use(",
+    "new": "package main\n\nimport \"errors\"\n\nfunc Use("
+  },
+  {
+    "file": "solution/error_handling.go",
+    "old": "\t\tif _, ok := err.(TransientError); !ok {\n",
+    "new": "\t\tif _, ok := errors.AsType[TransientError](err); !ok {\n"
+  },
+  {
+    "file": "solution/error_handling.go",
+    "old": "\tr.Frob(input)\n\tif err != nil { // Set in recover handler\n\t\treturn err\n\t}\n\treturn nil\n",
+    "new": "\tr.Frob(input)\n\treturn nil\n"
+  }
+]

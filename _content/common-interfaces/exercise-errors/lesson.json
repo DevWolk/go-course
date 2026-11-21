@@ -1,5 +1,7 @@
 {
+  "expect": "tests-build-error",
   "kind": "exercise",
+  "reason": "Declaring the ErrNegativeSqrt type is the exercise; until then the tests do not build.",
   "references": [
     {
       "title": "Go by Example: Errors",

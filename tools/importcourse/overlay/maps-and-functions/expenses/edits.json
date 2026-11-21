@@ -1,0 +1,27 @@
+[
+  {
+    "file": "lesson.md",
+    "old": "Implement the generic `Filter` function to filter records according to a criteria given by a function.",
+    "new": "Implement the `Filter` function to filter records with a predicate function."
+  },
+  {
+    "file": "lesson.md",
+    "old": "  {Day: 40, Amount: 30, Category: \"entertainment\"}\n}",
+    "new": "  {Day: 40, Amount: 30, Category: \"entertainment\"},\n}"
+  },
+  {
+    "file": "lesson.md",
+    "old": "records for thatcategory.",
+    "new": "records for that category."
+  },
+  {
+    "file": "solution/expenses.go",
+    "old": "func (p DaysPeriod) Includes(d int) bool {\n\treturn p.From <= d && d <= p.To\n}\n\n",
+    "new": ""
+  },
+  {
+    "file": "solution/expenses.go",
+    "old": "\t\treturn p.Includes(r.Day)",
+    "new": "\t\treturn p.From <= r.Day && r.Day <= p.To"
+  }
+]

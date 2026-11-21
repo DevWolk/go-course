@@ -1,0 +1,12 @@
+[
+  {
+    "file": "lesson.md",
+    "old": "- Refer to the exercise introduction for an example how to use a for loop to iterate over a slice.",
+    "new": "- [For](#/flowcontrol/for) and [Range](#/arrays-and-slices/range) show loops over a slice."
+  },
+  {
+    "file": "solution/bird_watcher.go",
+    "old": "\tcount := 0\n\tfor i := range len(birdsPerDay) {\n\t\tcount += birdsPerDay[i]\n\t}\n\treturn count\n}",
+    "new": "\tcount := 0\n\tfor _, birds := range birdsPerDay {\n\t\tcount += birds\n\t}\n\treturn count\n}"
+  }
+]

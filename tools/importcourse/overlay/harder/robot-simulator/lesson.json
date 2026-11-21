@@ -1,0 +1,4 @@
+{
+  "expect": "tests-build-error",
+  "reason": "Step 1 asks for the Dir constants N, E, S and W; until they exist the tests do not build."
+}

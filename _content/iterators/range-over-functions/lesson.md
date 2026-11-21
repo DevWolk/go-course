@@ -1,16 +1,4 @@
-A `for` loop with `range` works over slices, arrays, strings, maps and channels. Two later additions let it range over integers (Go 1.22) and over functions (Go 1.23).
-
-## Range over an integer
-
-`for i := range n` runs the body `n` times with `i` set to 0, 1, ..., n-1:
-
-```go
-for i := range 3 {
-	fmt.Println(i) // 0, 1, 2
-}
-```
-
-`n` is evaluated once, before the first iteration, so changing it in the body does not change the number of iterations. When `n` is zero or negative the body does not run. `i` has the type of `n`; for an untyped constant such as `3` it is `int`. Leave out the variable when you only need the count: `for range 4 { ... }`.
+A `for` loop with `range` works over slices, arrays, strings, maps and channels, and since Go 1.22 over integers ([Range over an integer](#/flowcontrol/range-over-integers)). Go 1.23 added functions.
 
 ## Range over a function
 

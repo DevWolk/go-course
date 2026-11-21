@@ -46,11 +46,17 @@ func crawl(url string, depth int, fetcher Fetcher, seen *visited) {
 		return
 	}
 	fmt.Printf("found: %s %q\n", url, body)
-	var wg sync.WaitGroup
+	// Each child reports on done when it has finished.
+	done := make(chan struct{})
 	for _, u := range urls {
-		wg.Go(func() { crawl(u, depth-1, fetcher, seen) })
+		go func() {
+			crawl(u, depth-1, fetcher, seen)
+			done <- struct{}{}
+		}()
 	}
-	wg.Wait()
+	for range urls {
+		<-done
+	}
 }
 
 func main() {

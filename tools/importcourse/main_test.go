@@ -159,3 +159,48 @@ func TestImportMergesTheOverlaysLessonJSON(t *testing.T) {
 		t.Fatalf("lesson.json = %v, want exitCode and reason added, sources kept and references removed", meta)
 	}
 }
+
+func TestImportAppliesTheOverlaysEdits(t *testing.T) {
+	t.Parallel()
+
+	cfg := fixture(t)
+	write(t, filepath.Join(cfg.overlay, "basics", "hello", "edits.json"),
+		`[{"file":"lesson.md","old":"Say hello.","new":"Say hello to Go."},{"file":"code/main.go","old":"\"hello\"","new":"\"hello, Go\""}]`)
+
+	if err := run(cfg); err != nil {
+		t.Fatal(err)
+	}
+
+	if md := read(t, filepath.Join(cfg.out, "basics", "hello", "lesson.md")); !strings.Contains(md, "Say hello to Go.") {
+		t.Fatalf("lesson.md = %q, want the edit applied", md)
+	}
+
+	if code := read(t, filepath.Join(cfg.out, "basics", "hello", "code", "main.go")); !strings.Contains(code, `"hello, Go"`) {
+		t.Fatalf("code/main.go = %q, want the edit applied", code)
+	}
+
+	if _, err := os.Stat(filepath.Join(cfg.out, "basics", "hello", "edits.json")); !os.IsNotExist(err) {
+		t.Fatalf("edits.json: %v, want it kept out of the lesson", err)
+	}
+}
+
+func TestImportRejectsAnEditThatDoesNotMatchOnce(t *testing.T) {
+	t.Parallel()
+
+	for name, edits := range map[string]string{
+		"missing":   `[{"file":"lesson.md","old":"Say goodbye.","new":"x"}]`,
+		"ambiguous": `[{"file":"code/main.go","old":"\"","new":"x"}]`,
+		"outside":   `[{"file":"../notes/lesson.md","old":"Hand","new":"x"}]`,
+	} {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+
+			cfg := fixture(t)
+			write(t, filepath.Join(cfg.overlay, "basics", "hello", "edits.json"), edits)
+
+			if err := run(cfg); err == nil || !strings.Contains(err.Error(), "edit 0") {
+				t.Fatalf("run error = %v, want edit 0 refused", err)
+			}
+		})
+	}
+}

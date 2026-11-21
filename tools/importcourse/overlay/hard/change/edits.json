@@ -1,0 +1,7 @@
+[
+  {
+    "file": "solution/change.go",
+    "old": "// Package change demonstrates making change with fewest number of coins.\npackage main\n",
+    "new": "package main\n"
+  }
+]

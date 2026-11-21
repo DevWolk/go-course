@@ -16,6 +16,7 @@ import (
 	"os/signal"
 	"runtime"
 	"strings"
+	"syscall"
 	"time"
 
 	"github.com/modelcontextprotocol/go-sdk/mcp"
@@ -91,7 +92,9 @@ func run(args []string, stdout, stderr io.Writer) int {
 		return 1
 	}
 
-	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt)
+	// A closed terminal or a stop request ends lesson code like Ctrl+C does;
+	// the default handling would exit before the runner stops it.
+	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM, syscall.SIGHUP)
 	defer stop()
 
 	switch cmd {
@@ -167,11 +170,17 @@ func serve(ctx context.Context, c *content.Course, store *workspace.Store, args 
 		return err
 	}
 
-	_, port, _ := net.SplitHostPort(ln.Addr().String())
-	url := "http://127.0.0.1:" + port + "/"
-	hs := &http.Server{Handler: srv.Handler("127.0.0.1:" + port), ReadHeaderTimeout: 10 * time.Second}
+	url := courseURL(ln.Addr())
+	hs := &http.Server{Handler: srv.Handler(ln.Addr().String()), ReadHeaderTimeout: 10 * time.Second}
+	hs.RegisterOnShutdown(srv.Close) // stop running lessons so their requests end
+
+	defer srv.Close()
+
+	stopped := make(chan struct{})
 
 	go func() {
+		defer close(stopped)
+
 		<-ctx.Done()
 
 		shutdown, cancel := context.WithTimeout(context.WithoutCancel(ctx), 5*time.Second)
@@ -192,7 +201,24 @@ func serve(ctx context.Context, c *content.Course, store *workspace.Store, args 
 		return err
 	}
 
+	<-stopped
+
 	return nil
+}
+
+// courseURL is the address a browser opens for a server listening on addr.
+// A server on every interface, inside a container, is reached on 127.0.0.1.
+func courseURL(addr net.Addr) string {
+	host, port, _ := net.SplitHostPort(addr.String())
+	if ip := net.ParseIP(host); ip == nil || ip.IsUnspecified() {
+		host = "127.0.0.1"
+	}
+
+	if port == "80" {
+		return "http://" + strings.TrimSuffix(net.JoinHostPort(host, port), ":80") + "/"
+	}
+
+	return "http://" + net.JoinHostPort(host, port) + "/"
 }
 
 func browse(ctx context.Context, url string) error {
@@ -258,7 +284,8 @@ func lessonCommand(ctx context.Context, cmd string, c *content.Course, store *wo
 		case "reset":
 			err = store.Reset(l)
 		case "watch":
-			return watch(ctx, l, store, dir, out, errOut)
+			_, next := c.Neighbours(l.ID)
+			return watch(ctx, l, next, store, dir, out, errOut)
 		default:
 			return runLesson(ctx, cmd == "check", l, store, out, errOut)
 		}

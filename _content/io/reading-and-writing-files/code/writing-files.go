@@ -42,7 +42,7 @@ func exampleWritingFiles() {
 	fmt.Printf("wrote %d bytes\n", n3)
 
 	// Issue a `Sync` to flush writes to stable storage.
-	f.Sync()
+	check(f.Sync())
 
 	// `bufio` provides buffered writers in addition
 	// to the buffered readers we saw earlier.
@@ -53,6 +53,6 @@ func exampleWritingFiles() {
 
 	// Use `Flush` to ensure all buffered operations have
 	// been applied to the underlying writer.
-	w.Flush()
+	check(w.Flush())
 
 }

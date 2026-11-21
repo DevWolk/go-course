@@ -33,3 +33,9 @@ Here is a grid that has exactly one candidate tree.
 - Column 1 has values 9, 5, and 6. The smallest value is 5.
 
 So the point at `[2, 1]` (row: 2, column: 1) is a great spot for a tree house.
+
+## Implementation
+
+`New` parses a matrix written as lines of space-separated numbers, one line per row. `Saddle` returns the positions of all saddle points as `Pair` values, in any order, with rows and columns counted from 1.
+
+The comment at the top of the test file suggests reusing your code from [Matrix](#/medium/matrix): here, copy the parsing code into `saddle_points.go`; the notes about submitting and the package name do not apply.

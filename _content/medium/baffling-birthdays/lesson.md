@@ -43,3 +43,7 @@ To do this, you need to:
 > - Each birthday is equally likely (uniform distribution).
 >
 > Your implementation must follow these assumptions.
+
+## Implementation
+
+`SharedBirthday` reports whether at least two of the dates share a birthday. `RandomBirthdates(size)` returns `size` random birthdates in non-leap years. `EstimatedProbability(size)` returns the estimated probability of a shared birthday in a group of `size` people as a percentage, from 0 to 100; the tests accept an estimate within 2 percentage points.

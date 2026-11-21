@@ -2,9 +2,9 @@ package main
 
 import (
 	"bytes"
+	"cmp"
 	"fmt"
 	"slices"
-	"sort"
 	"strings"
 	"time"
 )
@@ -18,20 +18,22 @@ type Entry struct {
 func FormatLedger(currency, locale string, entries []Entry) (string, error) {
 	symbol, found := currencySymbols[currency]
 	if !found {
-		return "", fmt.Errorf("Invalid or unknown currency %q", currency)
+		return "", fmt.Errorf("invalid or unknown currency %q", currency)
 	}
 	locInfo, found := locales[locale]
 	if !found {
-		return "", fmt.Errorf("Invalid or unknown locale %q", locale)
+		return "", fmt.Errorf("invalid or unknown locale %q", locale)
 	}
-	entriesCopy := make([]Entry, len(entries))
-	copy(entriesCopy, entries)
-	sort.Sort(entrySlice(entriesCopy))
+	entriesCopy := slices.Clone(entries)
+	slices.SortFunc(entriesCopy, func(a, b Entry) int {
+		// ISO dates sort nicely
+		return cmp.Or(strings.Compare(a.Date, b.Date), strings.Compare(a.Description, b.Description), cmp.Compare(a.Change, b.Change))
+	})
 	var buf bytes.Buffer
-	buf.WriteString(fmt.Sprintf("%-10s | %-25s | %-13s\n",
+	fmt.Fprintf(&buf, "%-10s | %-25s | %-13s\n",
 		locInfo.translations["date"],
 		locInfo.translations["descr"],
-		locInfo.translations["change"]))
+		locInfo.translations["change"])
 	for _, entry := range entriesCopy {
 		date, err := time.Parse("2006-01-02", entry.Date)
 		if err != nil {
@@ -41,10 +43,10 @@ func FormatLedger(currency, locale string, entries []Entry) (string, error) {
 		if len(description) > 25 {
 			description = description[:22] + "..."
 		}
-		buf.WriteString(fmt.Sprintf("%-10s | %-25s | %13s\n",
+		fmt.Fprintf(&buf, "%-10s | %-25s | %13s\n",
 			locInfo.dateString(date),
 			description,
-			locInfo.currencyString(symbol, entry.Change)))
+			locInfo.currencyString(symbol, entry.Change))
 	}
 	return buf.String(), nil
 }
@@ -144,25 +146,4 @@ func moneyToString(cents int, thousandsSep, decimalSep string) string {
 	buf.WriteString(decimalSep)
 	buf.WriteString(centsPart)
 	return buf.String()
-}
-
-type entrySlice []Entry
-
-func (e entrySlice) Len() int {
-	return len(e)
-}
-
-func (e entrySlice) Swap(i, j int) {
-	e[i], e[j] = e[j], e[i]
-}
-
-func (e entrySlice) Less(i, j int) bool {
-	if e[i].Date != e[j].Date {
-		// ISO dates sort nicely
-		return e[i].Date < e[j].Date
-	}
-	if e[i].Description != e[j].Description {
-		return e[i].Description < e[j].Description
-	}
-	return e[i].Change < e[j].Change
 }

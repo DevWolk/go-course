@@ -23,7 +23,7 @@ A constructor is usually `New` when the package has one main type (`list.New` re
 
 ## Package documentation
 
-A *package comment* is a comment right before the package clause that starts with `Package` and the name:
+A *package comment*, which [Weather Forecast](#/basics/weather-forecast) introduced, is a comment right before the package clause that starts with `Package` and the name:
 
 ```go
 // Package stock counts the items in a warehouse.
@@ -32,4 +32,4 @@ package stock
 
 Write it in one file of the package. A package with a long comment often keeps it in a file of its own, `doc.go`, that holds nothing else. For a command, the comment describes the program and starts with its name, for example `// Gofmt formats Go programs.`
 
-`go doc` and pkg.go.dev build the documentation from these comments and from the comments on exported names. They leave unexported names out: `go doc -all` on the first lesson's `stock` package shows `Inventory`, `New`, `Add`, `Count` and `Report`, prints `// Has unexported fields.` inside `Inventory`, and does not mention `counts` or `names`. Reading the output of `go doc` on your own package is a quick check of its API: is everything there something a caller needs, and does each name make sense after the package name?
+`go doc` and pkg.go.dev build the documentation from these comments and from the comments on exported names. They leave unexported names out: `go doc -all` on the `stock` package of [A package is a directory](#/packages/packages) shows `Inventory`, `New`, `Add`, `Count` and `Report`, prints `// Has unexported fields.` inside `Inventory`, and does not mention `counts` or `names`. Reading the output of `go doc` on your own package is a quick check of its API: is everything there something a caller needs, and does each name make sense after the package name?

@@ -1,0 +1,32 @@
+[
+  {
+    "file": "solution/reflection.go",
+    "old": "if val.Kind() == reflect.Ptr {",
+    "new": "if val.Kind() == reflect.Pointer {"
+  },
+  {
+    "file": "lesson.md",
+    "old": "such as `string`, `int` and our own types like `BankAccount`.",
+    "new": "such as `string`, `int` and our own struct types."
+  },
+  {
+    "file": "lesson.md",
+    "old": "Often in previous chapters, we have made dedicated types for this to spy on function/method invocations but in this case,",
+    "new": "In [Spies](#/test-first/spies), we made a dedicated type to spy on function/method invocations but in this case,"
+  },
+  {
+    "file": "lesson.md",
+    "old": "=== RUN   TestWalk/Nested_fields\n",
+    "new": "=== RUN   TestWalk/nested_fields\n"
+  },
+  {
+    "file": "lesson.md",
+    "old": "From [The Go Blog: Reflection](https://blog.golang.org/laws-of-reflection)",
+    "new": "From [The Go Blog: Reflection](https://go.dev/blog/laws-of-reflection)"
+  },
+  {
+    "file": "lesson.md",
+    "old": "- This only covered a small aspect of reflection. [The Go blog has an excellent post covering more details](https://blog.golang.org/laws-of-reflection).",
+    "new": "- This only covered a small aspect of reflection. [The Go blog has an excellent post covering more details](https://go.dev/blog/laws-of-reflection).\n- `reflect` can also replace the index loops with iterators: `val.Fields()` (Go 1.26) yields each field of a struct with its value, `val.Seq2()` (Go 1.23) each index or key of a slice, array or map with its element, and `val.Seq()` each value received from a channel."
+  }
+]

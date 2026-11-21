@@ -37,7 +37,7 @@ fmt.Println("> date")
 fmt.Println(string(dateOut))
 ```
 
-`Output` and other methods of `Command` will return
+`Output` and other methods of `Cmd` will return
 `*exec.Error` if there was a problem executing the
 command (e.g. wrong path), and `*exec.ExitError`
 if the command ran but exited with a non-zero return
@@ -176,8 +176,8 @@ func GetData() string {
 
 - It uses `exec.Command` which allows you to execute an external command to the process
 - We capture the output in `cmd.StdoutPipe` which returns us a `io.ReadCloser` (this will become important)
-- The rest of the code is more or less copy and pasted from the [excellent documentation](https://golang.org/pkg/os/exec/#example_Cmd_StdoutPipe).
-    - We capture any output from stdout into an `io.ReadCloser` and then we `Start` the command and then wait for all the data to be read by calling `Wait`. In between those two calls we decode the data into our `Payload` struct.
+- The rest of the code is more or less copy and pasted from the [excellent documentation](https://pkg.go.dev/os/exec#example-Cmd.StdoutPipe).
+    - We capture any output from stdout into an `io.ReadCloser`, `Start` the command, decode the data into our `Payload` struct, and then call `Wait` for the command to exit. `Wait` closes the pipe, so all reads must finish before it.
 
 Here is what is contained inside `msg.xml`
 

@@ -1,4 +1,4 @@
-The
+The course continues with [Errors are values](#/errors/errors-are-values), and concurrency continues in [Waiting for goroutines: sync.WaitGroup](#/concurrency-patterns/waitgroup). For more on the language and its tools, the
 [Go Documentation](https://go.dev/doc/) is a great place to
 start.
 It contains references, tutorials, videos, and more.

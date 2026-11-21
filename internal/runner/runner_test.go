@@ -2,6 +2,7 @@ package runner_test
 
 import (
 	"os"
+	"os/exec"
 	"path/filepath"
 	"strings"
 	"testing"
@@ -11,7 +12,10 @@ import (
 	"github.com/DevWolk/go-course/internal/workspace"
 )
 
-const mainGo = "main.go"
+const (
+	mainGo    = "main.go"
+	emptyMain = "package main\n\nfunc main() {}\n"
+)
 
 func module(t *testing.T, files map[string]string) string {
 	t.Helper()
@@ -203,7 +207,7 @@ func TestSum(t *testing.T) {
 func TestTestWithoutTestsDoesNotPass(t *testing.T) {
 	t.Parallel()
 
-	dir := module(t, map[string]string{mainGo: "package main\n\nfunc main() {}\n"})
+	dir := module(t, map[string]string{mainGo: emptyMain})
 
 	res, err := runner.Runner{}.Test(t.Context(), dir)
 	if err != nil {
@@ -219,7 +223,7 @@ func TestTestReportsBuildErrors(t *testing.T) {
 	t.Parallel()
 
 	dir := module(t, map[string]string{
-		mainGo:         "package main\n\nfunc main() {}\n",
+		mainGo:         emptyMain,
 		"main_test.go": "package main\n\nimport \"testing\"\n\nfunc TestX(t *testing.T) { Missing() }\n",
 	})
 
@@ -230,5 +234,96 @@ func TestTestReportsBuildErrors(t *testing.T) {
 
 	if res.Passed || !strings.Contains(res.Output, "Missing") {
 		t.Fatalf("result = %+v, want the build error in the output", res)
+	}
+}
+
+func TestTestKeepsResultsWhenOutputIsCapped(t *testing.T) {
+	t.Parallel()
+
+	dir := module(t, map[string]string{
+		mainGo: emptyMain,
+		"main_test.go": `package main
+
+import (
+	"fmt"
+	"testing"
+)
+
+func TestNoisy(t *testing.T) {
+	for i := range 2000 {
+		fmt.Println("line", i)
+	}
+}
+
+func TestQuiet(t *testing.T) {}
+`,
+	})
+
+	res, err := runner.Runner{MaxOutput: 4096}.Test(t.Context(), dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	if !res.Truncated || !res.Passed || len(res.Tests) != 2 {
+		t.Fatalf("result: truncated %v, passed %v, %d tests; want truncated output and both tests passed", res.Truncated, res.Passed, len(res.Tests))
+	}
+}
+
+func TestRunStopsWhatTheProgramLeftRunning(t *testing.T) {
+	t.Parallel()
+
+	if _, err := exec.LookPath("sleep"); err != nil {
+		t.Skip("no sleep command")
+	}
+
+	dir := module(t, map[string]string{mainGo: `package main
+
+import (
+	"os"
+	"os/exec"
+)
+
+func main() {
+	c := exec.Command("sleep", "60")
+	c.Stdout = os.Stdout
+	if err := c.Start(); err != nil {
+		panic(err)
+	}
+}
+`})
+
+	start := time.Now()
+
+	res, err := runner.Runner{Timeout: 20 * time.Second}.Run(t.Context(), dir)
+	if err != nil {
+		t.Fatalf("Run error = %v, want a finished run", err)
+	}
+
+	if res.ExitCode != 0 || res.TimedOut || !strings.Contains(res.Output, "kept running") {
+		t.Fatalf("result = %+v, want exit 0 and a note about the stopped process", res)
+	}
+
+	if elapsed := time.Since(start); elapsed > 15*time.Second {
+		t.Fatalf("Run took %s, want it to end soon after the program", elapsed)
+	}
+}
+
+func TestRunIgnoresTheUsersGoEnv(t *testing.T) {
+	dir := module(t, map[string]string{mainGo: emptyMain})
+
+	env := filepath.Join(t.TempDir(), "goenv")
+	if err := os.WriteFile(env, []byte("GOFLAGS=-race\n"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+
+	t.Setenv("GOENV", env)
+
+	res, err := runner.Runner{}.Run(t.Context(), dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	if !res.Passed {
+		t.Fatalf("result = %+v, want the build to ignore GOFLAGS from the go env file", res)
 	}
 }

@@ -21,7 +21,6 @@
             {"slug": "exported-names", "from": ["tour:basics/exported-names"]},
             {"slug": "functions", "from": ["tour:basics/functions"]},
             {"slug": "functions-continued", "from": ["tour:basics/functions-continued"]},
-            {"slug": "recursion", "from": ["gobyexample:recursion"]},
             {"slug": "multiple-results", "from": ["tour:basics/multiple-results"]},
             {"slug": "named-return-values", "from": ["tour:basics/named-return-values"]},
             {"slug": "variables", "from": ["tour:basics/variables"]},
@@ -88,9 +87,9 @@
             {"slug": "creating-a-slice-with-make", "from": ["tour:moretypes/creating-a-slice-with-make"]},
             {"slug": "slices-of-slices", "from": ["tour:moretypes/slices-of-slices"]},
             {"slug": "appending-to-a-slice", "from": ["tour:moretypes/appending-to-a-slice"]},
-            {"slug": "variadic-functions", "from": ["gobyexample:variadic-functions", "exercism:card-tricks"]},
             {"slug": "range", "from": ["tour:moretypes/range"]},
             {"slug": "range-continued", "from": ["tour:moretypes/range-continued"]},
+            {"slug": "variadic-functions", "from": ["gobyexample:variadic-functions", "exercism:card-tricks"]},
             {"slug": "bird-watcher", "from": ["exercism:bird-watcher"]},
             {"slug": "exercise-slices", "from": ["tour:moretypes/exercise-slices"]}
           ]
@@ -109,10 +108,10 @@
             {"slug": "function-values", "from": ["tour:moretypes/function-values"]},
             {"slug": "lasagna-master", "from": ["exercism:lasagna-master"]},
             {"slug": "function-closures", "from": ["tour:moretypes/function-closures"]},
+            {"slug": "recursion", "from": ["gobyexample:recursion"]},
             {"slug": "expenses", "from": ["exercism:expenses"]},
             {"slug": "exercise-fibonacci-closure", "from": ["tour:moretypes/exercise-fibonacci-closure"]},
             {"slug": "election-day", "from": ["exercism:election-day"]},
-            {"slug": "census", "from": ["exercism:census"]},
             {"slug": "random-numbers", "from": ["gobyexample:random-numbers", "exercism:animal-magic"]}
           ]
         },
@@ -128,7 +127,7 @@
             {"slug": "methods-and-pointer-indirection", "from": ["tour:methods/methods-and-pointer-indirection"]},
             {"slug": "methods-and-pointer-indirection-2", "from": ["tour:methods/methods-and-pointer-indirection-2"]},
             {"slug": "choosing-a-value-or-pointer-receiver", "from": ["tour:methods/choosing-a-value-or-pointer-receiver"]},
-            {"slug": "struct-embedding", "from": ["gobyexample:struct-embedding"]},
+            {"slug": "census", "from": ["exercism:census"]},
             {"slug": "jedliks-toys", "from": ["exercism:jedliks-toys"]}
           ]
         },
@@ -138,6 +137,7 @@
           "lessons": [
             {"slug": "interfaces", "from": ["tour:methods/interfaces"]},
             {"slug": "interfaces-are-implemented-implicitly", "from": ["tour:methods/interfaces-are-implemented-implicitly"]},
+            {"slug": "struct-embedding", "from": ["gobyexample:struct-embedding"]},
             {"slug": "airport-robot", "from": ["exercism:airport-robot"]},
             {"slug": "interface-values", "from": ["tour:methods/interface-values"]},
             {"slug": "interface-values-with-nil-underlying-values", "from": ["tour:methods/interface-values-with-nil-underlying-values"]},
@@ -250,7 +250,7 @@
         {
           "slug": "iterators",
           "title": "Iterators",
-          "summary": "Range over integers and functions, write iterators for your own types, use the iterator functions in slices and maps, and pull values one at a time with iter.Pull.",
+          "summary": "Range over functions, write iterators for your own types, use the iterator functions in slices and maps, and pull values one at a time with iter.Pull.",
           "lessons": [
             "range-over-functions",
             "stop-when-yield-returns-false",
@@ -295,8 +295,7 @@
             {"slug": "working-without-mocks", "from": ["lgwt:working-without-mocks"]},
             "examples",
             "fuzzing",
-            "benchmarks",
-            {"slug": "tdd-anti-patterns", "from": ["lgwt:anti-patterns"]}
+            "benchmarks"
           ]
         },
         {
@@ -310,7 +309,8 @@
             "growing-an-api",
             "racing-servers",
             "properties",
-            {"slug": "reflection", "from": ["lgwt:reflection:reflection/v10"]}
+            {"slug": "reflection", "from": ["lgwt:reflection:reflection/v10"]},
+            {"slug": "tdd-anti-patterns", "from": ["lgwt:anti-patterns"]}
           ]
         }
       ]
@@ -354,7 +354,7 @@
         {
           "slug": "http",
           "title": "Networking and HTTP",
-          "summary": "Write HTTP servers and clients with net/http: handlers, routing, JSON, middleware, tests with httptest, client timeouts and graceful shutdown.",
+          "summary": "A TCP server, then HTTP servers and clients with net/http: handlers, routing, JSON, middleware, tests with httptest, URL parsing, client timeouts and graceful shutdown.",
           "lessons": [
             {"slug": "tcp-server", "from": ["gobyexample:tcp-server"]},
             "handlers",
@@ -370,7 +370,7 @@
         {
           "slug": "building",
           "title": "Building programs",
-          "summary": "What the go command does with your code beyond go run: build constraints, embedded files, version stamps, vet, gofmt and go generate.",
+          "summary": "Programs as the operating system sees them, and what the go command does beyond go run: arguments and flags, environment and exit codes, logging, running other programs, build constraints, embedded files, version stamps, vet, gofmt and go generate.",
           "lessons": [
             {"slug": "command-line", "from": ["gobyexample:command-line-arguments", "gobyexample:command-line-flags", "gobyexample:command-line-subcommands"]},
             {"slug": "environment-and-exit", "from": ["gobyexample:environment-variables", "gobyexample:exit"]},

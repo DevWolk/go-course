@@ -26,7 +26,9 @@ func SetItem(slice []int, index, value int) []int {
 
 // PrependItems adds an arbitrary number of values at the front of a slice.
 func PrependItems(slice []int, values ...int) []int {
-	return append(values, slice...)
+	result := make([]int, 0, len(values)+len(slice))
+	result = append(result, values...)
+	return append(result, slice...)
 }
 
 // RemoveItem removes an item from a slice by modifying the existing slice.

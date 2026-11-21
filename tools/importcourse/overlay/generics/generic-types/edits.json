@@ -1,0 +1,17 @@
+[
+  {
+    "file": "code/main.go",
+    "old": "package main\n\n// List represents",
+    "new": "package main\n\nimport \"fmt\"\n\n// List represents"
+  },
+  {
+    "file": "code/main.go",
+    "old": "func main() {\n}",
+    "new": "// Push returns a list with v in front of l. T is inferred from v.\nfunc Push[T any](l *List[T], v T) *List[T] {\n\treturn &List[T]{next: l, val: v}\n}\n\nfunc main() {\n\t// A generic type always needs its type argument: *List[string].\n\tvar words *List[string]\n\tfor _, w := range []string{\"c\", \"b\", \"a\"} {\n\t\twords = Push(words, w)\n\t}\n\n\tfor n := words; n != nil; n = n.next {\n\t\tfmt.Println(n.val)\n\t}\n}"
+  },
+  {
+    "file": "lesson.md",
+    "old": "As an exercise, add some functionality to this list implementation.",
+    "new": "`Push` adds a value in front of a list, and `main` builds a list of three strings and prints it. [Generic types and their methods](#/generics/generic-set) gives a generic type methods of its own."
+  }
+]

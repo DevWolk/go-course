@@ -34,3 +34,7 @@ We therefore only consider the part before it (i.e. “AUGUUUUCU”), not any fu
 Learn more about [protein translation on Wikipedia][protein-translation].
 
 [protein-translation]: https://en.wikipedia.org/wiki/Translation_(biology)
+
+## Implementation
+
+`FromCodon` returns the amino acid of one codon, `ErrStop` for a stop codon and `ErrInvalidBase` for anything else. `FromRNA` translates a strand up to the first stop codon and returns `ErrInvalidBase` for an unknown or incomplete codon.

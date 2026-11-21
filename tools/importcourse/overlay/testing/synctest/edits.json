@@ -1,0 +1,57 @@
+[
+  {
+    "file": "lesson.md",
+    "old": "In [the chapter on time](https://github.com/quii/learn-go-with-tests/blob/592e9f747e9e851af40eb0a5cb0ac4fe86ef18a6/time.md) we gave our poker CLI the ability to schedule \"blind is now going up\" alerts, using `time.AfterFunc`. Testing this was tricky:",
+    "new": "A poker program schedules \"blind is now going up\" alerts with `time.AfterFunc`. In [the chapter on time](https://github.com/quii/learn-go-with-tests/blob/592e9f747e9e851af40eb0a5cb0ac4fe86ef18a6/time.md), Learn Go with Tests builds such a program. Testing it is tricky:"
+  },
+  {
+    "file": "lesson.md",
+    "old": "and you can't compare functions in Go, so we couldn't easily inspect what had been scheduled.\n\nWe solved that with a familiar tool: dependency injection. We defined a `BlindAlerter` interface, and in our tests we swapped the real implementation for a spy that just records what it was asked to schedule, something like this:",
+    "new": "and you can't compare functions in Go, so a test can't easily inspect what has been scheduled.\n\nThe book solves that with a [test double](#/testing/test-doubles): a `BlindAlerter` interface, and in tests a spy that just records what it was asked to schedule, something like this:"
+  },
+  {
+    "file": "lesson.md",
+    "old": "`time.Sleep`, a blocking receive on a channel created inside the bubble, `sync.Cond.Wait`, and `sync.WaitGroup.Wait` all count. Locking a `sync.Mutex` does not, because mutexes are typically held only briefly.",
+    "new": "`time.Sleep`, a blocking receive on a channel created inside the bubble, `sync.Cond.Wait`, and `sync.WaitGroup.Wait` (when `Add` or `Go` was called inside the bubble) all count. Locking a `sync.Mutex` does not, because a goroutine outside the bubble could unlock it."
+  },
+  {
+    "file": "lesson.md",
+    "old": "Clean, every time. Very nice.\n",
+    "new": "Clean, every time. Very nice.\n\nSleeping and then waiting is common enough that Go 1.27 added `synctest.Sleep(d)`, which is exactly `time.Sleep(d)` followed by `synctest.Wait()`.\n"
+  },
+  {
+    "file": "lesson.md",
+    "old": "The issue is that `Wait()` alone has nothing bounding how far it's willing to let the fake clock run. There's no other goroutine in the bubble at that point, and no upcoming deadline for *us* to wait on. Only the alert's 5-second timer, sitting there in the runtime's timer heap, is left. So the runtime does the only useful thing it can: it fires the timer to make progress, spawning goroutine 11 to run our callback, *while* `Wait()` is still deciding whether to return. Goroutine 11 is genuinely running concurrently with our check, not before it. Sometimes that write finishes first; sometimes it doesn't. The `bytes.Buffer` we're both touching has no lock, so there's nothing making that safe either way.",
+    "new": "The check itself was right. No other goroutine existed when we called `Wait()`, so it returned at once with the fake clock still at zero, and `out` was empty. Look at the order in the report instead: our read came first, and goroutine 11 wrote to the buffer later, when `time.Sleep(5 * time.Second)` moved the clock to the alert. Our sleep and the timer's goroutine don't synchronize with each other, so nothing orders our earlier read before that write. The `Wait()` after the sleep orders the write before our *second* read, not after the first one. The `bytes.Buffer` we're both touching has no lock, so the race detector reports the pair."
+  },
+  {
+    "file": "lesson.md",
+    "old": "Nothing about scheduling a poker blind alert requires knowing about `io.Writer`; that's the caller's business. That's the shape of tension this book keeps coming back to:",
+    "new": "Nothing about scheduling a poker blind alert requires knowing about `io.Writer`; that's the caller's business. Learn Go with Tests keeps coming back to this kind of tension:"
+  },
+  {
+    "file": "lesson.md",
+    "old": "The `select` with a `default` case, straight out of [the chapter on select](#/test-first/racing-servers), never blocks:",
+    "new": "The `select` with a `default` case ([Default selection](#/concurrency/default-selection)) never blocks:"
+  },
+  {
+    "file": "lesson.md",
+    "old": "Compare this to the `SpyBlindAlerter` approach from the earlier chapter.",
+    "new": "Compare this to the `SpyBlindAlerter` approach from the start of this lesson."
+  },
+  {
+    "file": "lesson.md",
+    "old": "* `synctest.Wait()` fixes that for a single check, but calling it with nothing else in the bubble to bound it can let the fake clock run further than you intended, which is exactly what happened testing the \"nothing has happened yet\" case.",
+    "new": "* `synctest.Wait()` orders the writes of the goroutines it waited for before your next read. It does not order a read you made earlier before a write that comes later, which is exactly what happened testing the \"nothing has happened yet\" case."
+  },
+  {
+    "file": "lesson.md",
+    "old": "reach for something like `net.Pipe` if you need an in-memory stand-in.",
+    "new": "reach for something like `net.Pipe` if you need an in-memory stand-in. For HTTP, Go 1.27 added `httptest.NewTestServer`, which serves over an in-memory network that works with `synctest`."
+  },
+  {
+    "file": "lesson.md",
+    "old": "### A note on how this chapter was written\n\nThis is the first chapter in the book written with AI assistance (Claude). I want to be upfront about that, and about what \"assistance\" actually meant here, because it wasn't \"describe a chapter, get a chapter\".\n\nThe process looked a lot like the TDD loop this book has been teaching the whole way through: research the real `testing/synctest` documentation and source rather than guessing, spike small throwaway programs to check claims before writing a single word of prose, and treat every claim from the docs as something to verify with a real `go test -race` run, not trust outright. Several of the gotchas in this chapter, the `Wait()` and race detector interaction chief among them, only exist here because a test genuinely failed in a way that wasn't expected, over several rounds of actually running it, and the reason had to be dug into before deciding what to write.\n\nThe design itself changed shape partway through, too. The first draft had `StdOutAlerter` writing straight into an `io.Writer`, which is exactly the kind of thing this book has always pushed back on when a test starts hurting: [if your tests are causing you pain, listen to that signal and think about the design of your code](https://github.com/quii/learn-go-with-tests/blob/592e9f747e9e851af40eb0a5cb0ac4fe86ef18a6/http-handlers-revisited.md). So we did, and ended up with the channel-based version above, and a shorter, better chapter for it.\n\nEverything here was reviewed and edited, and pushed back on more than once: when the tone didn't sound right, when a section had ballooned past what the actual lesson warranted, when an explanation reached for jargon where a shown, real test failure would do a better job. If something in here still reads oddly, that's on me, not the tool.\n",
+    "new": "## Your task\n\nThe starting code declares `BlindAlerter` and `BlindAlerterFunc` and leaves two functions empty. Make `ScheduleAlertAt` call the function it is attached to, and make `NewAlerter` return an alerter and a channel: each scheduled alert sends \"Blind is now N\" on the channel once its duration has passed. `TestNewAlerter` is the final test from this lesson. It runs inside `synctest.Test`, so the five seconds pass instantly. `main.go` schedules a real 10 ms alert and prints it.\n"
+  }
+]

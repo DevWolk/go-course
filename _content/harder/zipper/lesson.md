@@ -26,7 +26,8 @@ For example given a rose tree (where each node contains a value and a list of ch
 
 ## Zipper Behavior
 
-The Zipper provides a functional way to nagivate a `Node` tree.
+The Zipper provides a functional way to navigate a `Node` tree, a binary tree.
+In Go its operations are `NewZipper` (focus on the root), `ToTree`, `Value`, `Left` and `Right` (move the focus to a child), `Up` (move it to the parent), `SetValue`, and `SetLeft` and `SetRight` (replace a subtree of the focus node).
 
 All Zipper calls should return a _new_ Zipper object.
 If the Zipper does not change values (i.e. no `Set*` method was called), the Zipper should use the same underlying tree.

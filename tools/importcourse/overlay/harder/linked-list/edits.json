@@ -1,0 +1,17 @@
+[
+  {
+    "file": "lesson.md",
+    "old": "- `Next() *Node`: pointer to the next node.\n- `Prev() *Node`: pointer to the previous node.",
+    "new": "- `Next() *Node[T]`: pointer to the next node.\n- `Prev() *Node[T]`: pointer to the previous node."
+  },
+  {
+    "file": "lesson.md",
+    "old": "- `NewList[T comparable](args ...any) *List[T]`: creates",
+    "new": "- `NewList[T comparable](elements ...T) *List[T]`: creates"
+  },
+  {
+    "file": "lesson.md",
+    "old": "- `Reverse()`: reverse the linked list.\n",
+    "new": "- `Reverse()`: reverse the linked list.\n- `Count() int`: return the number of nodes.\n- `Delete(v T) bool`: remove the first node that holds `v` and report whether there was one.\n"
+  }
+]

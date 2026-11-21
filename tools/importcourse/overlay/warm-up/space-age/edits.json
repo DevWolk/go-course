@@ -1,0 +1,7 @@
+[
+  {
+    "file": "lesson.md",
+    "old": "> [year]: https://en.wikipedia.org/wiki/Year#Summary\n",
+    "new": "> [year]: https://en.wikipedia.org/wiki/Year#Summary\n\n## Implementation\n\n`Age` returns the age on the given planet; the tests accept an answer within 0.01 of theirs. For a planet that is not in the table, it returns -1.\n"
+  }
+]

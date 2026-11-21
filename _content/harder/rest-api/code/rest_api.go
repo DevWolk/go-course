@@ -43,7 +43,7 @@ type RestApi interface {
 
 // Your code goes below here. Implement the RestApi interface.
 
-type Api struct {}
+type Api struct{}
 
 func NewApi(database []User) RestApi {
 	return nil // TODO: implement

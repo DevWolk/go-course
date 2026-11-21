@@ -10,6 +10,7 @@ import (
 	"strings"
 	"testing"
 	"testing/fstest"
+	"time"
 
 	"github.com/DevWolk/go-course/internal/content"
 	"github.com/DevWolk/go-course/internal/runner"
@@ -264,5 +265,171 @@ func TestFormat(t *testing.T) {
 	if rec.Code != http.StatusUnprocessableEntity {
 		body, _ := io.ReadAll(rec.Body)
 		t.Fatalf("broken code: %d %s", rec.Code, body)
+	}
+}
+
+func TestOtherLoopbackNamesOfTheListenerAreAllowed(t *testing.T) {
+	t.Parallel()
+
+	for _, tc := range []struct{ listen, host string }{
+		{"127.0.0.2:3999", "127.0.0.2:3999"},
+		{"[::1]:3999", "[::1]:3999"},
+		{"127.0.0.1:80", "localhost"},
+	} {
+		srv := newLoopServer(t)
+		req := httptest.NewRequestWithContext(t.Context(), http.MethodGet, "http://"+tc.host+"/", nil)
+		rec := httptest.NewRecorder()
+		srv.Handler(tc.listen).ServeHTTP(rec, req)
+
+		if rec.Code != http.StatusOK {
+			t.Errorf("listening on %s, Host %s: status %d, want 200", tc.listen, tc.host, rec.Code)
+		}
+	}
+}
+
+func TestCloseStopsARunningLesson(t *testing.T) {
+	t.Parallel()
+
+	srv := newLoopServer(t)
+	h := harness{handler: srv.Handler(listen)}
+
+	page := h.do(t, http.MethodGet, "/", "", nil)
+	h.token = regexp.MustCompile(`name="course-token" content="([0-9a-f]+)"`).FindStringSubmatch(page.Body.String())[1]
+
+	done := make(chan int)
+
+	go func() {
+		done <- h.api(t, http.MethodPost, "/api/lessons/intro/loop/run", "", nil)
+	}()
+
+	time.Sleep(3 * time.Second) // let the build finish and the loop start
+
+	start := time.Now()
+
+	srv.Close()
+
+	select {
+	case code := <-done:
+		if code != http.StatusOK {
+			t.Fatalf("run status = %d, want the stopped run reported", code)
+		}
+	case <-time.After(15 * time.Second):
+		t.Fatal("the run did not end after Close")
+	}
+
+	if elapsed := time.Since(start); elapsed > 10*time.Second {
+		t.Fatalf("Close took %s", elapsed)
+	}
+
+	if code := h.api(t, http.MethodPost, "/api/lessons/intro/loop/run", "", nil); code != http.StatusServiceUnavailable {
+		t.Fatalf("run after Close: status %d, want 503", code)
+	}
+}
+
+// newLoopServer serves a course with one lesson whose program never ends.
+func newLoopServer(t *testing.T) *server.Server {
+	t.Helper()
+
+	c, err := content.Load(fstest.MapFS{
+		"course.json": {Data: []byte(`{"title":"Test course","parts":[{"title":"Part","chapters":[` +
+			`{"slug":"intro","title":"Intro","lessons":["loop"]}]}]}`)},
+		"intro/loop/lesson.json":  {Data: []byte(`{"title":"Loop","kind":"example"}`)},
+		"intro/loop/lesson.md":    {Data: []byte("Loop.\n")},
+		"intro/loop/code/main.go": {Data: []byte("package main\n\nfunc main() { for {} }\n")},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	store, err := workspace.Open(t.TempDir())
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	srv, err := server.New(c, store, runner.Runner{Timeout: time.Minute}, slog.New(slog.DiscardHandler))
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	t.Cleanup(srv.Close)
+
+	return srv
+}
+
+func TestSaveRefusesToOverwriteAChangeMadeElsewhere(t *testing.T) {
+	t.Parallel()
+
+	h := newHarness(t)
+
+	var lesson struct {
+		Files []struct {
+			Name    string `json:"name"`
+			Version string `json:"version"`
+		} `json:"files"`
+	}
+
+	if code := h.api(t, http.MethodGet, "/api/lessons/intro/hello", "", &lesson); code != http.StatusOK || len(lesson.Files) == 0 || lesson.Files[0].Version == "" {
+		t.Fatalf("lesson: %d %+v, want files with versions", code, lesson)
+	}
+
+	put := func(body, version string) *httptest.ResponseRecorder {
+		return h.do(t, http.MethodPut, "/api/lessons/intro/hello/files/main.go", body, map[string]string{
+			tokenHeader: h.token, "Sec-Fetch-Site": "same-origin", "If-Match": `"` + version + `"`,
+		})
+	}
+
+	// A save from the version the page read goes through and names the new one.
+	rec := put("package main\n\nfunc main() {}\n", lesson.Files[0].Version)
+
+	var saved struct{ Version string }
+	if err := json.Unmarshal(rec.Body.Bytes(), &saved); rec.Code != http.StatusOK || err != nil || saved.Version == "" {
+		t.Fatalf("save: %d %s", rec.Code, rec.Body.String())
+	}
+
+	// A second tab, or the editor, still holding the old version, is refused
+	// and gets the file as it is now.
+	rec = put("package main // stale\n", lesson.Files[0].Version)
+
+	var conflict struct{ Content, Version string }
+	if err := json.Unmarshal(rec.Body.Bytes(), &conflict); rec.Code != http.StatusPreconditionFailed || err != nil ||
+		conflict.Content != "package main\n\nfunc main() {}\n" || conflict.Version != saved.Version {
+		t.Fatalf("stale save: %d %s, want 412 with the current file", rec.Code, rec.Body.String())
+	}
+}
+
+func TestTableAlignmentSurvivesTheContentSecurityPolicy(t *testing.T) {
+	t.Parallel()
+
+	c, err := content.Load(fstest.MapFS{
+		"course.json": {Data: []byte(`{"title":"Test course","parts":[{"title":"Part","chapters":[` +
+			`{"slug":"intro","title":"Intro","lessons":["table"]}]}]}`)},
+		"intro/table/lesson.json": {Data: []byte(`{"title":"Table","kind":"text"}`)},
+		"intro/table/lesson.md":   {Data: []byte("| Name | Value |\n| ---- | ----: |\n| a | 1 |\n")},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	store, err := workspace.Open(t.TempDir())
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	srv, err := server.New(c, store, runner.Runner{}, slog.New(slog.DiscardHandler))
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	h := harness{handler: srv.Handler(listen)}
+	page := h.do(t, http.MethodGet, "/", "", nil)
+	h.token = regexp.MustCompile(`name="course-token" content="([0-9a-f]+)"`).FindStringSubmatch(page.Body.String())[1]
+
+	var lesson struct{ HTML string }
+	if code := h.api(t, http.MethodGet, "/api/lessons/intro/table", "", &lesson); code != http.StatusOK {
+		t.Fatalf("lesson: %d", code)
+	}
+
+	if !strings.Contains(lesson.HTML, `<td align="right">1</td>`) || strings.Contains(lesson.HTML, "style=") {
+		t.Fatalf("html = %s, want the alignment as an align attribute and no style attribute", lesson.HTML)
 	}
 }

@@ -15,7 +15,7 @@
     {
       "title": "garminctl: internal/ship/web/server.go",
       "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/web/server.go#L216-L227",
-      "note": "GET /{tab} and GET /{tab}/{rest...} send the UI's page paths to index.html; any other path falls through to the file server registered at /."
+      "note": "GET /{tab} and GET /{tab}/{rest...} send the UI's page paths to index.html; for any other path, page calls ui, the file-server handler that is also registered at /."
     }
   ],
   "references": [

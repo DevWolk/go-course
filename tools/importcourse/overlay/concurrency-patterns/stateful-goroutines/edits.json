@@ -1,0 +1,57 @@
+[
+  {
+    "file": "lesson.md",
+    "old": "built-in synchronization features of  goroutines and",
+    "new": "built-in synchronization features of goroutines and"
+  },
+  {
+    "file": "lesson.md",
+    "old": "\t\"math/rand\"\n",
+    "new": "\t\"math/rand/v2\"\n"
+  },
+  {
+    "file": "lesson.md",
+    "old": "key:  rand.Intn(5),\n\t\t\t\tresp:",
+    "new": "key:  rand.IntN(5),\n\t\t\t\tresp:"
+  },
+  {
+    "file": "lesson.md",
+    "old": "key:  rand.Intn(5),\n\t\t\t\tval:  rand.Intn(100),",
+    "new": "key:  rand.IntN(5),\n\t\t\t\tval:  rand.IntN(100),"
+  },
+  {
+    "file": "code/main.go",
+    "old": "\t\"math/rand\"\n",
+    "new": "\t\"math/rand/v2\"\n"
+  },
+  {
+    "file": "code/main.go",
+    "old": "key:  rand.Intn(5),\n\t\t\t\t\tresp:",
+    "new": "key:  rand.IntN(5),\n\t\t\t\t\tresp:"
+  },
+  {
+    "file": "code/main.go",
+    "old": "key:  rand.Intn(5),\n\t\t\t\t\tval:  rand.Intn(100),",
+    "new": "key:  rand.IntN(5),\n\t\t\t\t\tval:  rand.IntN(100),"
+  },
+  {
+    "file": "lesson.md",
+    "old": "In the previous example we used explicit locking with\n[mutexes](#/concurrency-patterns/locks-and-atomics) to synchronize access to shared state\nacross multiple goroutines.",
+    "new": "[Locks and atomics](#/concurrency-patterns/locks-and-atomics) used explicit locking with\nmutexes to synchronize access to shared state\nacross multiple goroutines."
+  },
+  {
+    "file": "code/main.go",
+    "old": "// In the previous example we used explicit locking with\n// [mutexes](mutexes) to synchronize access to shared state\n",
+    "new": "// The Locks and atomics lesson used explicit locking with\n// mutexes to synchronize access to shared state\n"
+  },
+  {
+    "file": "code/main.go",
+    "old": "is a map as in the previous example but now private",
+    "new": "is a map as in the Locks and atomics lesson, but now private"
+  },
+  {
+    "file": "lesson.md",
+    "old": "is a map as in the previous example but now private",
+    "new": "is a map as in [Locks and atomics](#/concurrency-patterns/locks-and-atomics), but now private"
+  }
+]

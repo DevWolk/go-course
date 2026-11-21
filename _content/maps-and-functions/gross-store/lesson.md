@@ -107,7 +107,7 @@ fmt.Println(ok)
 
 ### 2. Create a new bill
 
-- To create a new bill, all you need to do is reinitialize the customer, see [go blog about map][goblog-map]
+- Return a new, empty `map[string]int`, see [go blog about map][goblog-map]
 
 ### 3. Add item to the customer bill
 
@@ -115,13 +115,13 @@ fmt.Println(ok)
 
 ### 4. Remove item from the customer bill
 
-- To check whether the given item is in customer bill, you can test your measurement map for a key without retrieving a value, see [go blog about map][goblog-map]
+- To check whether the given item is in customer bill, you can test the `bill` map for the item without retrieving a value, see [go blog about map][goblog-map]
 
 - To check whether the given unit of measurement is correct, you can test your measurement map for a key without retrieving a value, see [go blog about map][goblog-map]
 
 ### 5. Return the number of specific item that is in the customer bill
 
-- To check whether the given item is in customer bill, you can test your measurement map for a key without retrieving a value, see [go blog about map][goblog-map]
+- To check whether the given item is in customer bill, you can test the `bill` map for the item without retrieving a value, see [go blog about map][goblog-map]
 
 [gobyexample-map]: https://gobyexample.com/maps
 [goblog-map]: https://blog.golang.org/maps

@@ -14,7 +14,7 @@
     },
     {
       "title": "garminctl: internal/containers/apps/knowledge.go",
-      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/containers/apps/knowledge.go#L26-L44",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/containers/apps/knowledge.go#L26-L48",
       "note": "AppHintsFor panics when ciqAppsKnowledge, a JSON file embedded into the binary at line 11, does not parse: the file ships with the program, so a parse failure is a programmer's mistake."
     },
     {

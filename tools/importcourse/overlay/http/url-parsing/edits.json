@@ -1,0 +1,22 @@
+[
+  {
+    "file": "lesson.md",
+    "old": "query params, and query fragment.",
+    "new": "query params, and fragment."
+  },
+  {
+    "file": "lesson.md",
+    "old": "if present. Use `SplitHostPort` to extract them.",
+    "new": "if present. Use `SplitHostPort` to extract them,\nor call `u.Hostname()` and `u.Port()`."
+  },
+  {
+    "file": "code/main.go",
+    "old": "// query params, and query fragment.",
+    "new": "// query params, and fragment."
+  },
+  {
+    "file": "code/main.go",
+    "old": "\t// if present. Use `SplitHostPort` to extract them.\n",
+    "new": "\t// if present. Use `SplitHostPort` to extract them,\n\t// or call `u.Hostname()` and `u.Port()`.\n"
+  }
+]

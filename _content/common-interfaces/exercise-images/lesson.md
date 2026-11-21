@@ -2,7 +2,7 @@ Remember the [picture generator](#/arrays-and-slices/exercise-slices) you wrote 
 
 Define your own `Image` type, implement [the necessary methods](https://go.dev/pkg/image/#Image), and call `pic.ShowImage`.
 
-`Bounds` should return a `image.Rectangle`, like `image.Rect(0, 0, w, h)`.
+`Bounds` should return an `image.Rectangle`, like `image.Rect(0, 0, w, h)`.
 
 `ColorModel` should return `color.RGBAModel`.
 

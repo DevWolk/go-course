@@ -1,0 +1,7 @@
+[
+  {
+    "file": "lesson.md",
+    "old": "(We'll see why over the next few pages.)",
+    "new": "([Interfaces](#/interfaces/interfaces) shows one reason: a `Vertex` value does not have the methods declared on `*Vertex`.)"
+  }
+]

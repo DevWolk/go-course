@@ -1,16 +1,10 @@
 package main
 
-// Histogram is a mapping from nucleotide to its count in given DNA.
-// Choose a suitable data type.
-// Start by uncommenting the following line:
-// type Histogram ...
+// DNA is a strand of nucleotides.
 type DNA string
 
+// Histogram maps each nucleotide to its count in a strand.
 type Histogram map[byte]int
-
-// DNA is a list of nucleotides. Choose a suitable data type.
-// Start by uncommenting the following line:
-// type DNA ...
 
 // Counts generates a histogram of valid nucleotides in the given DNA.
 // Returns an error if d contains an invalid nucleotide.
@@ -19,6 +13,5 @@ type Histogram map[byte]int
 // The receiver appears in its own argument list between the func keyword and the method name.
 // Here, the Counts method has a receiver of type DNA named d.
 func (d DNA) Counts() (Histogram, error) {
-	var h Histogram
-	return h, nil
+	return nil, nil // TODO: implement
 }

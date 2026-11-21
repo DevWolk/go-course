@@ -2,7 +2,7 @@
 // the lesson's files and the output of Run and Check.
 import { outputNodes, lessonFromHash, progressText, playgroundText, chapterProgress, courseProgress, runSummary } from './render.js';
 
-const token = document.querySelector('meta[name="course-token"]').content;
+let token = document.querySelector('meta[name="course-token"]').content;
 const $ = (id) => document.getElementById(id);
 
 const state = {
@@ -13,16 +13,37 @@ const state = {
   pending: new Map(), // file name -> timeout id
   busy: false,
   openChapters: new Set(), // chapter slugs the learner expanded in the contents
+  shown: 0, // counts showLesson calls; a slower, older one does not win
 };
 
-async function api(path, options = {}) {
+// refreshToken reads the token of a restarted server from the course page,
+// so that a tab left open across the restart keeps saving.
+async function refreshToken() {
+  const page = await fetch('/', { cache: 'no-store' });
+  const html = new DOMParser().parseFromString(await page.text(), 'text/html');
+  const fresh = html.querySelector('meta[name="course-token"]')?.content;
+  if (!fresh || fresh === token) return false;
+  token = fresh;
+  return true;
+}
+
+// api calls the course server. An error carries the response status and body.
+async function api(path, options = {}, retried = false) {
   const response = await fetch(path, {
     ...options,
     headers: { 'X-Course-Token': token, ...(options.headers || {}) },
   });
   const body = await response.json().catch(() => ({}));
+  // The server refuses a request with a stale token before acting on it,
+  // so it is safe to send again.
+  if (response.status === 403 && !retried && /token/.test(body.error || '') && await refreshToken().catch(() => false)) {
+    return api(path, options, true);
+  }
   if (!response.ok) {
-    throw new Error(body.error || `${response.status} ${response.statusText}`);
+    const err = new Error(body.error || `${response.status} ${response.statusText}`);
+    err.status = response.status;
+    err.body = body;
+    throw err;
   }
   return body;
 }
@@ -50,6 +71,7 @@ function renderContents() {
     details.className = 'Toc-chapter';
     details.dataset.slug = chapter.slug;
     details.open = chapter.slug === state.lesson?.chapter || state.openChapters.has(chapter.slug);
+    details.dataset.rendered = String(details.open);
     const summary = document.createElement('summary');
     const title = document.createElement('span');
     title.textContent = chapter.title;
@@ -99,11 +121,15 @@ function setupContents() {
   $('toc-list').addEventListener('click', (event) => {
     if (event.target.closest('a')) toc.close();
   });
-  // toggle does not bubble, hence capture.
+  // toggle does not bubble, hence capture. It also fires for the open state
+  // renderContents sets, which data-rendered records; only a change from
+  // that state is the learner's.
   $('toc-list').addEventListener('toggle', (event) => {
-    const slug = event.target.dataset?.slug;
-    if (!slug) return;
-    if (event.target.open) state.openChapters.add(slug);
+    const details = event.target;
+    const slug = details.dataset?.slug;
+    if (!slug || String(details.open) === details.dataset.rendered) return;
+    details.dataset.rendered = String(details.open);
+    if (details.open) state.openChapters.add(slug);
     else state.openChapters.delete(slug);
   }, { capture: true });
 }
@@ -175,16 +201,46 @@ function addTab(name, label, editable) {
   $('tabs').append(tab);
 }
 
+// Each file keeps the version it was read at, so that a save does not
+// overwrite a change made on disk since, in the learner's own editor.
 function loadFiles(files) {
   state.docs.clear();
   $('tabs').replaceChildren();
   for (const file of files) {
-    const doc = window.CodeMirror.Doc(file.content, 'text/x-go');
-    if (file.editable) doc.on('change', () => scheduleSave(file.name));
-    state.docs.set(file.name, { doc, editable: file.editable });
+    const entry = { doc: window.CodeMirror.Doc(file.content, 'text/x-go'), editable: file.editable, version: file.version, syncing: false };
+    if (file.editable) entry.doc.on('change', () => { if (!entry.syncing) scheduleSave(file.name); });
+    state.docs.set(file.name, entry);
     addTab(file.name, file.name, file.editable);
   }
   showFile(files[0]?.name);
+}
+
+// replaceContent shows the file as it is on disk without saving it back.
+function replaceContent(entry, content, version) {
+  entry.syncing = true;
+  const cursor = entry.doc.getCursor();
+  entry.doc.setValue(content);
+  entry.doc.setCursor(cursor);
+  entry.syncing = false;
+  entry.version = version;
+}
+
+// syncFiles shows changes made on disk while the tab was in the background,
+// unless the tab has edits of its own to save.
+async function syncFiles() {
+  const lesson = state.lesson;
+  if (!lesson?.files?.length || state.pending.size > 0) return;
+  let fresh;
+  try {
+    fresh = await api(lessonPath(lesson.id));
+  } catch {
+    return;
+  }
+  if (state.lesson !== lesson || state.pending.size > 0) return;
+  for (const file of fresh.files || []) {
+    const entry = state.docs.get(file.name);
+    if (entry && entry.version !== file.version) replaceContent(entry, file.content, file.version);
+  }
 }
 
 function scheduleSave(name) {
@@ -198,13 +254,23 @@ async function save(name) {
   state.pending.delete(name);
   const entry = state.docs.get(name);
   const lesson = state.lesson;
+  if (!entry || !lesson) return;
   try {
-    await api(`${lessonPath(lesson.id)}/files/${encodeURIComponent(name)}`, {
+    const { version } = await api(`${lessonPath(lesson.id)}/files/${encodeURIComponent(name)}`, {
       method: 'PUT',
+      headers: entry.version ? { 'If-Match': `"${entry.version}"` } : {},
       body: entry.doc.getValue(),
     });
+    entry.version = version;
     if (state.pending.size === 0) $('save-state').textContent = 'Saved';
   } catch (err) {
+    // The file changed on disk since the tab read it: show that version
+    // rather than overwrite it.
+    if (err.status === 412 && state.docs.get(name) === entry) {
+      replaceContent(entry, err.body.content, err.body.version);
+      $('save-state').textContent = `${name} changed on disk; the editor now shows that version.`;
+      return;
+    }
     $('save-state').textContent = `Not saved: ${err.message}`;
     throw err;
   }
@@ -320,16 +386,36 @@ function updateButtons() {
   $('read-row').hidden = lesson.kind !== 'text' || lesson.done;
 }
 
+// showNotFound replaces the lesson with an error, leaving nothing of the
+// previous lesson to run or save.
+function showNotFound(message) {
+  state.lesson = null;
+  state.docs.clear();
+  $('tabs').replaceChildren();
+  $('work').hidden = true;
+  $('lesson').classList.add('Lesson-text');
+  $('lesson-chapter').textContent = '';
+  $('lesson-title').textContent = 'Lesson not found';
+  $('lesson-body').textContent = message;
+  $('lesson-links').replaceChildren();
+  $('read-row').hidden = true;
+  pagerLink($('prev'), null, '');
+  pagerLink($('next'), null, '');
+  $('lesson').hidden = false;
+  $('loading').hidden = true;
+}
+
 async function showLesson(id) {
+  const shown = ++state.shown;
   await flushSaves().catch(() => {});
   let lesson;
   try {
     lesson = await api(lessonPath(id));
   } catch (err) {
-    $('lesson-title').textContent = 'Lesson not found';
-    $('lesson-body').textContent = err.message;
+    if (shown === state.shown) showNotFound(err.message);
     return;
   }
+  if (shown !== state.shown) return;
   state.lesson = lesson;
   try { localStorage.setItem('gocourse:last', id); } catch { /* storage unavailable */ }
 
@@ -341,6 +427,18 @@ async function showLesson(id) {
   for (const a of $('lesson-body').querySelectorAll('a[href^="http"]')) {
     a.target = '_blank';
     a.rel = 'noopener noreferrer';
+  }
+  // A wide table scrolls on its own instead of widening the prose. The
+  // region can take focus so that the keyboard can scroll it too.
+  for (const table of $('lesson-body').querySelectorAll('table')) {
+    const region = document.createElement('div');
+    region.className = 'Prose-table';
+    region.tabIndex = 0;
+    region.setAttribute('role', 'region');
+    const columns = [...table.querySelectorAll('thead th')].map((th) => th.textContent.trim());
+    region.setAttribute('aria-label', columns.length ? `Table: ${columns.join(', ')}` : 'Table');
+    table.before(region);
+    region.append(table);
   }
   const links = [
     linkList('In real code', lesson.realCode),
@@ -358,17 +456,23 @@ async function showLesson(id) {
   $('output').replaceChildren();
   $('tests').replaceChildren();
   $('save-state').textContent = '';
+  $('read-state').textContent = '';
   $('workdir').textContent = hasCode ? `Your files: ${lesson.dir}` : '';
   if (hasCode) loadFiles(lesson.files);
   updateButtons();
   renderContents();
   $('lesson').hidden = false;
   $('loading').hidden = true;
-  $('lesson-title').focus({ preventScroll: true });
+  // On wide screens the prose and the code scroll on their own; start both
+  // at the top, then focus the title there.
+  for (const pane of $('lesson').children) pane.scrollTop = 0;
   window.scrollTo(0, 0);
+  $('lesson-title').focus();
 }
 
 function route() {
+  // A confirmation belongs to the lesson it was asked on.
+  if ($('confirm').open) $('confirm').close();
   const id = lessonFromHash(location.hash);
   if (id) {
     showLesson(id);
@@ -399,19 +503,36 @@ function setupActions() {
     }
   });
 
+  // After each await the learner may be on another lesson: act only on the
+  // lesson the button was pressed on, and only while it is shown.
   $('reset').addEventListener('click', async () => {
     const lesson = state.lesson;
     if (!await confirmAction('Reset this lesson?', 'Your changes to the editable files are replaced with the starting code.', 'Reset')) return;
+    if (state.lesson !== lesson) return;
     for (const name of state.pending.keys()) clearTimeout(state.pending.get(name));
     state.pending.clear();
-    loadFiles(await api(`${lessonPath(lesson.id)}/reset`, { method: 'POST' }));
-    $('save-state').textContent = 'Reset';
+    try {
+      const files = await api(`${lessonPath(lesson.id)}/reset`, { method: 'POST' });
+      if (state.lesson !== lesson) return;
+      loadFiles(files);
+      $('save-state').textContent = 'Reset';
+    } catch (err) {
+      $('summary').textContent = `Reset: ${err.message}`;
+    }
   });
 
   $('solution').addEventListener('click', async () => {
     const lesson = state.lesson;
     if (!await confirmAction('Show the solution?', 'It opens in read-only tabs next to your code. Your files stay as they are.', 'Show')) return;
-    const files = await api(`${lessonPath(lesson.id)}/solution`);
+    if (state.lesson !== lesson) return;
+    let files;
+    try {
+      files = await api(`${lessonPath(lesson.id)}/solution`);
+    } catch (err) {
+      $('summary').textContent = `Solution: ${err.message}`;
+      return;
+    }
+    if (state.lesson !== lesson || !files.length) return;
     for (const file of files) {
       const name = `solution/${file.name}`;
       if (!state.docs.has(name)) {
@@ -423,12 +544,13 @@ function setupActions() {
   });
 
   $('playground').addEventListener('click', async () => {
+    const lesson = state.lesson;
     const ok = await confirmAction(
       'Open in the Go Playground?',
       'Your code is copied to the clipboard and the Go Playground opens in a new tab. Paste it there and press Run. The Playground runs code on go.dev, not on this computer.',
       'Copy and open',
     );
-    if (!ok) return;
+    if (!ok || state.lesson !== lesson) return;
     const files = [...state.docs.entries()].map(([name, entry]) => ({ name, content: entry.doc.getValue() }));
     try {
       await navigator.clipboard.writeText(playgroundText(files, state.course.goMod));
@@ -441,8 +563,12 @@ function setupActions() {
 
   $('mark-read').addEventListener('click', async () => {
     const lesson = state.lesson;
-    await api(`${lessonPath(lesson.id)}/done`, { method: 'POST' });
-    markDone(lesson.id);
+    try {
+      await api(`${lessonPath(lesson.id)}/done`, { method: 'POST' });
+      markDone(lesson.id);
+    } catch (err) {
+      $('read-state').textContent = `Not marked as read: ${err.message}`;
+    }
   });
 
   $('tabs').addEventListener('keydown', (event) => {
@@ -459,11 +585,16 @@ function setupActions() {
 
   document.addEventListener('keydown', (event) => {
     if (event.target.closest?.('.CodeMirror, input, textarea, dialog')) return;
-    if (event.key === 'PageDown' && state.lesson?.next) location.hash = `#/${state.lesson.next.id}`;
-    if (event.key === 'PageUp' && state.lesson?.prev) location.hash = `#/${state.lesson.prev.id}`;
+    const to = { PageDown: state.lesson?.next, PageUp: state.lesson?.prev }[event.key];
+    if (!to) return;
+    event.preventDefault(); // the key moves to another lesson, not down this one
+    location.hash = `#/${to.id}`;
   });
 
   window.addEventListener('pagehide', () => { flushSaves().catch(() => {}); });
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') syncFiles();
+  });
 }
 
 async function start() {

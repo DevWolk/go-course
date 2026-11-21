@@ -1,11 +1,8 @@
 package main
 
-import (
-	"fmt"
-	"strconv"
-)
+import "fmt"
 
-var colorMap = map[string]int{
+var colorMap = map[string]uint64{
 	"black":  0,
 	"brown":  1,
 	"red":    2,
@@ -18,45 +15,20 @@ var colorMap = map[string]int{
 	"white":  9,
 }
 
-func Exp(base, exp int) uint64 {
-	if exp == 0 {
-		return 1
-	}
+var units = []string{"ohms", "kiloohms", "megaohms", "gigaohms"}
 
-	res := uint64(1)
-	for range exp {
-		res *= uint64(base)
-	}
-
-	return res
-}
-
-// Label describes the resistance value given the colors of a resistor.
-// The label is a string with a resistance value with an unit appended
-// (e.g. "33 ohms", "470 kiloohms").
+// Label describes the resistance value given the colors of a resistor:
+// the value with a unit, such as "33 ohms" or "470 kiloohms". It uses the
+// largest unit that keeps the value a whole number.
 func Label(colors []string) string {
-	value := uint64(10*colorMap[colors[0]]) + uint64(colorMap[colors[1]])
-	value *= Exp(10, colorMap[colors[2]])
-	label := strconv.FormatUint(value, 10)
-
-	var unit string
-	switch {
-	case len(label) < 4:
-		unit = "ohms"
-	case len(label) < 7:
-		label = strconv.FormatUint(value/1000, 10)
-		unit = "kiloohms"
-	case len(label) <= 8:
-		label = strconv.FormatUint(value/1000_000, 10)
-		unit = "megaohms"
-	case len(label) >= 9:
-		label = strconv.FormatUint(value/1000_000_000, 10)
-		unit = "gigaohms"
+	value := 10*colorMap[colors[0]] + colorMap[colors[1]]
+	for range colorMap[colors[2]] {
+		value *= 10
 	}
-
-	if value < 1000 {
-		label = strconv.FormatUint(value, 10)
+	unit := 0
+	for value != 0 && value%1000 == 0 && unit < len(units)-1 {
+		value /= 1000
+		unit++
 	}
-
-	return fmt.Sprintf("%s %s", label, unit)
+	return fmt.Sprintf("%d %s", value, units[unit])
 }

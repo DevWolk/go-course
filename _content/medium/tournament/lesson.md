@@ -69,6 +69,11 @@ means that the Devastating Donkeys and Courageous Californians tied.
 
 ## In this course
 
-The tests add three rules of the Go track. Skip empty lines and lines that start with `#`. Return an error for any other line that is not two team names and `win`, `loss` or `draw` separated by `;`. With no matches, write only the header line. Every line of the table, the header included, ends with a newline.
+The tests also check what the instructions leave open:
+
+- Skip empty lines and lines that start with `#`.
+- Return an error for any other line that is not two team names and `win`, `loss` or `draw` separated by `;`.
+- With no matches, write only the header line.
+- Every line of the table, the header included, ends with a newline.
 
 Adapted from the [Exercism Go track](https://github.com/exercism/go/tree/dafded5b8d89b1d289053efb9a7b2783a22a07b0/exercises/practice/tournament), MIT licence.

@@ -1,0 +1,12 @@
+[
+  {
+    "file": "lesson.md",
+    "old": "output to `os.Stderr`. Additional methods like\n`Fatal*` or `Panic*` will exit the program after\nlogging.",
+    "new": "output to `os.Stderr`. Additional methods like\n`Fatal*` exit the program after logging, and\n`Panic*` panic after logging."
+  },
+  {
+    "file": "code/main.go",
+    "old": "\t// `Fatal*` or `Panic*` will exit the program after\n\t// logging.",
+    "new": "\t// `Fatal*` exit the program after logging, and\n\t// `Panic*` panic after logging."
+  }
+]

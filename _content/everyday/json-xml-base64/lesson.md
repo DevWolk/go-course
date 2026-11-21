@@ -64,9 +64,13 @@ slcB, _ := json.Marshal(slcD)
 fmt.Println(string(slcB))
 
 mapD := map[string]int{"apple": 5, "lettuce": 7}
-mapB, _ := json.Marshal(mapD)
+mapB, _ := json.Marshal(mapD, json.Deterministic(true))
 fmt.Println(string(mapB))
 ```
+
+Unlike `encoding/json`, this package writes the entries
+of a map in no particular order; the option
+`json.Deterministic(true)` sorts them by key.
 
 The JSON package can automatically encode your
 custom data types. It will only include exported
@@ -166,7 +170,7 @@ stream JSON encodings directly to `io.Writer`s like
 ```go
 d := map[string]int{"apple": 5, "lettuce": 7}
 var buf bytes.Buffer
-_ = json.MarshalWrite(&buf, d)
+_ = json.MarshalWrite(&buf, d, json.Deterministic(true))
 fmt.Println(buf.String())
 ```
 
@@ -199,10 +203,21 @@ apple
 {1 [apple peach]}
 ```
 
-We've covered the basic of JSON in Go here, but check
-out the [JSON and Go](https://go.dev/blog/json)
-blog post and the [JSON package docs](https://pkg.go.dev/encoding/json/v2)
-for more.
+Go 1.27 added `encoding/json/v2` as a new major version
+of `encoding/json`. Most code, and the later lessons of
+this course, still import `encoding/json`, which keeps its
+behaviour and since Go 1.27 runs on the v2 implementation.
+Its streaming form is `json.NewEncoder(w).Encode(v)` and
+`json.NewDecoder(r).Decode(&v)`. The defaults differ: v2
+matches JSON names to fields case-sensitively (v1 ignores
+case), writes a nil slice as `[]` and a nil map as `{}`
+(v1 writes `null`), does not sort map keys, rejects
+duplicate names and invalid UTF-8, and reports an error
+for a struct with no exported fields (v1 writes `{}`).
+
+The [encoding/json/v2](https://pkg.go.dev/encoding/json/v2)
+documentation lists every option and the differences from
+[encoding/json](https://pkg.go.dev/encoding/json).
 
 ## XML
 

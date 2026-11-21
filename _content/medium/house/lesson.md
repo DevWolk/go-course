@@ -101,3 +101,7 @@ that lay in the house that Jack built.
 ```
 
 [papyr]: https://papyr.com/hypertextbooks/grammar/ph_noun.htm
+
+## Implementation
+
+The comment at the top of the test file suggests generating the verses with recursion, which reflects the recursion in the song. [Recursion](#/maps-and-functions/recursion) introduces it.

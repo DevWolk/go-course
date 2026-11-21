@@ -1,0 +1,12 @@
+[
+  {
+    "file": "code/resistor_color_duo.go",
+    "old": "resistor with a given colors.",
+    "new": "resistor with the given colors."
+  },
+  {
+    "file": "solution/resistor_color_duo.go",
+    "old": "resistor with a given colors.",
+    "new": "resistor with the given colors."
+  }
+]

@@ -1,0 +1,12 @@
+[
+  {
+    "file": "lesson.md",
+    "old": "| Gray   | 8     |",
+    "new": "| Grey   | 8     |"
+  },
+  {
+    "file": "lesson.md",
+    "old": "[resistor-color-trio-exercise]: https://exercism.org/tracks/python/exercises/resistor-color-trio",
+    "new": "[resistor-color-trio-exercise]: #/medium/resistor-color-trio"
+  }
+]

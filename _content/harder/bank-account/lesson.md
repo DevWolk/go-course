@@ -23,7 +23,7 @@ This will set your launch date back at _least_ one more day, but well...
 
 Your task is to implement bank accounts supporting opening/closing, withdrawals, and deposits of money.
 
-As bank accounts can be accessed in many different ways (internet, mobile phones, automatic charges), your bank software must allow accounts to be safely accessed from multiple threads/processes (terminology depends on your programming language) in parallel.
+As bank accounts can be accessed in many different ways (internet, mobile phones, automatic charges), your bank software must allow accounts to be safely accessed from many goroutines at once.
 For example, there may be many deposits and withdrawals occurring in parallel; you need to ensure there are no [race conditions][wikipedia] between when you read the account balance and set the new balance.
 
 It should be possible to close an account; operations against a closed account must fail.
@@ -38,17 +38,13 @@ For example: multiple goroutines may be depositing and withdrawing money simulta
 
 ## Resources
 
-If you are new to concurrent operations in Go it will be worth looking at the sync package, specifically Mutexes:
-
-- [Official documentation for package sync](https://pkg.go.dev/sync)
-- [Tour Of Go: sync.Mutex](https://go.dev/tour/concurrency/9)
-- [Go By Example: sync.Mutex](https://gobyexample.com/mutexes)
+[sync.Mutex](#/concurrency/sync-mutex) and [Mutex, RWMutex, atomics and the race detector](#/concurrency-patterns/locks-and-atomics) cover what this exercise needs.
 
 ## In this course
 
 Read the doc comments in `main.go` for what each method returns; `Deposit` with a negative amount is a withdrawal. Once an account is closed, `Balance` returns 0 and false.
 
-The concurrent tests start many goroutines at once and skip themselves on a machine with a single CPU. Whether a missing lock shows up as a wrong result depends on timing, so a passing run proves little. The course runs tests without `-race`; in a copy of the lesson on your machine, `go test -race` reports the unsynchronised accesses that happen during the run, even when the result came out right.
+The concurrent tests start many goroutines at once and skip themselves on a machine with a single CPU. Whether a missing lock shows up as a wrong result depends on timing, so a passing run proves little. The course runs tests without `-race`; in a copy of the lesson on your machine, `go test -race` ([Mutex, RWMutex, atomics and the race detector](#/concurrency-patterns/locks-and-atomics)) reports the unsynchronised accesses that happen during the run, even when the result came out right.
 
 `TestConcDeposit` retries a withdrawal until it succeeds. If `Deposit` never accepts it, the test waits forever and the course stops the run after its time limit.
 

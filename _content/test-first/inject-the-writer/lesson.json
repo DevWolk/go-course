@@ -12,7 +12,7 @@
     {
       "title": "garminctl: cmd/garminctl/main.go",
       "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/cmd/garminctl/main.go#L14-L15",
-      "note": "main is the one place that names os.Stdin, os.Stdout and os.Stderr; the code below it gets an io.Reader and two io.Writers."
+      "note": "main passes os.Stdin, os.Stdout and os.Stderr to runCLI, which takes them as an io.Reader and two io.Writers."
     },
     {
       "title": "garminctl: internal/app/cli/cli.go",

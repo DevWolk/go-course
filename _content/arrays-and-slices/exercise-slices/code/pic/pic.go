@@ -31,8 +31,8 @@ func Show(f func(dx, dy int) [][]uint8) {
 	)
 	data := f(dx, dy)
 	m := image.NewNRGBA(image.Rect(0, 0, dx, dy))
-	for y := 0; y < dy; y++ {
-		for x := 0; x < dx; x++ {
+	for y := range dy {
+		for x := range dx {
 			v := data[y][x]
 			i := y*m.Stride + x*4
 			m.Pix[i] = v

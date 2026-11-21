@@ -1,0 +1,37 @@
+[
+  {
+    "file": "lesson.md",
+    "old": "fmt.Println(DescribeNumberBox(numberBoxContaining{12}))",
+    "new": "fmt.Println(DescribeNumberBox(intBox{12}))"
+  },
+  {
+    "file": "lesson.md",
+    "old": "fmt.Println(ExtractFancyNumber(AnotherFancyNumber{\"4\"}))",
+    "new": "fmt.Println(ExtractFancyNumber(wordNumber{\"four\"}))"
+  },
+  {
+    "file": "lesson.md",
+    "old": "fmt.Println(DescribeFancyNumberBox(AnotherFancyNumber{\"4\"}))",
+    "new": "fmt.Println(DescribeFancyNumberBox(wordNumber{\"four\"}))"
+  },
+  {
+    "file": "lesson.md",
+    "old": "fmt.Println(DescribeAnything(numberBoxContaining{12.345}))\n// Output: This is a box containing the number 12.3",
+    "new": "fmt.Println(DescribeAnything(intBox{12}))\n// Output: This is a box containing the number 12.0"
+  },
+  {
+    "file": "lesson.md",
+    "old": "\n## 3. Implement a method extracting the number from a fancy number box",
+    "new": "\n## 3. Implement a function extracting the number from a fancy number box"
+  },
+  {
+    "file": "lesson.md",
+    "old": "### 3. Implement a method extracting the number from a fancy number box",
+    "new": "### 3. Implement a function extracting the number from a fancy number box"
+  },
+  {
+    "file": "code/sorting_room_test.go",
+    "old": "description: \"Truncates to single decimal place\",",
+    "new": "description: \"Rounds to one decimal place\","
+  }
+]

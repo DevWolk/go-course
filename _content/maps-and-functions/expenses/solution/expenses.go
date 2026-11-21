@@ -17,10 +17,6 @@ type DaysPeriod struct {
 	To   int
 }
 
-func (p DaysPeriod) Includes(d int) bool {
-	return p.From <= d && d <= p.To
-}
-
 // Filter returns the records for which the predicate function returns true.
 func Filter(in []Record, predicate func(Record) bool) []Record {
 	var out []Record
@@ -36,7 +32,7 @@ func Filter(in []Record, predicate func(Record) bool) []Record {
 // the day of the record is inside the period of day and false otherwise.
 func ByDaysPeriod(p DaysPeriod) func(Record) bool {
 	return func(r Record) bool {
-		return p.Includes(r.Day)
+		return p.From <= r.Day && r.Day <= p.To
 	}
 }
 

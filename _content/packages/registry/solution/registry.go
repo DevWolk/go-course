@@ -1,9 +1,6 @@
 package main
 
-import (
-	"maps"
-	"slices"
-)
+import "slices"
 
 // Converter turns a value in one unit into another unit.
 type Converter func(float64) float64
@@ -41,5 +38,12 @@ func Lookup(name string) (Converter, bool) {
 // Names returns the registered names in sorted order, so the result does not
 // depend on map iteration or on the order in which files were initialized.
 func Names() []string {
-	return slices.Sorted(maps.Keys(converters))
+	names := make([]string, 0, len(converters))
+	for name := range converters {
+		names = append(names, name)
+	}
+
+	slices.Sort(names)
+
+	return names
 }

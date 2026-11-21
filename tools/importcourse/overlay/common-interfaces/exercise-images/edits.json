@@ -1,0 +1,7 @@
+[
+  {
+    "file": "lesson.md",
+    "old": "`Bounds` should return a `image.Rectangle`,",
+    "new": "`Bounds` should return an `image.Rectangle`,"
+  }
+]

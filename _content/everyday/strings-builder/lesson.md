@@ -30,7 +30,7 @@ Once you have finished assembling your text, you can extract the accumulated con
 Calling `String()` is a very cheap operation because it returns the underlying byte slice as a string directly without copying the accumulated data.
 
 If you need to reuse the same builder instance to assemble a new string (for example, inside a loop), you can call the `Reset()` method.
-This empties the internal buffer, allowing you to start fresh and build the next string while preserving the already allocated memory capacity under the hood.
+It empties the builder so you can build the next string. It does not keep the memory: the strings that `String()` returned share the old buffer, so the next write allocates a new one. To avoid repeated growth while building a long string, call `Grow(n)` first with an estimate of its length.
 
 ```go
 var sb strings.Builder
@@ -38,7 +38,7 @@ var sb strings.Builder
 sb.WriteString("Task One")
 fmt.Println(sb.String()) // Output: Task One
 
-// Clear the buffer for resource reuse
+// Start again with an empty builder
 sb.Reset()
 
 sb.WriteString("Task Two")
@@ -108,10 +108,7 @@ BuildBatchInserts("products", rows)
 
 ### 2. Generate Batch INSERT Statements
 
-- Allocating a brand new `strings.Builder` inside a `for` loop defeats the performance benefits.
-  Instead, declare a single builder *before* the loop starts.
-- At the beginning of each loop iteration, call the `Reset()` method on your builder instance.
-  This empties the buffer so you can start a fresh query while preserving the already allocated memory capacity under the hood.
+- Use one builder per statement: declare it in the loop, or call `Reset()` at the start of each iteration; both start from an empty buffer.
 - Don't forget that string values in the SQL `VALUES` clause need to be explicitly enclosed in single quotes `'`.
   You can use `WriteByte('\'')` to cleanly add them.
 - Just like with the SELECT queries, do not worry about escaping special characters or preventing SQL injections within the column values. Treat the input strings as safe to use directly.

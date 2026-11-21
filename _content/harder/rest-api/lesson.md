@@ -32,6 +32,8 @@ Your task is to implement a simple [RESTful API][restful-wikipedia] that receive
 | Create user              | POST        | /add   | `{"user":<name of new user (unique)>}`                                    | N/A                                    | `<User object for new user>`                                                    |
 | Create IOU               | POST        | /iou   | `{"lender":<name of lender>,"borrower":<name of borrower>,"amount":5.25}` | N/A                                    | `{"users":<updated User objects for <lender> and <borrower> (sorted by name)>}` |
 
+In Go, there is no HTTP or JSON: the starting code declares the `RestApi` interface, whose methods take a request struct and return a response struct, and `NewApi` creates an API that starts with the given users. The API keeps its state between calls.
+
 ## Other Resources
 
 - [REST API Tutorial][restfulapi]

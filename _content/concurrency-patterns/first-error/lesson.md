@@ -6,7 +6,7 @@ Three things are needed:
 2. The first error, kept safely while several goroutines may fail at the same moment.
 3. A `Wait` that waits for all tasks and returns that first error.
 
-The first error is the one to report. After cancellation the other tasks usually fail too, but only with `context.Canceled` or a wrapper around it: consequences, not causes. If you need every error instead, collect them and combine them with `errors.Join` (see the Errors chapter).
+The first error is the one to report. After cancellation the other tasks usually fail too, but only with `context.Canceled` or a wrapper around it: consequences, not causes. If you need every error instead, collect them and combine them with `errors.Join` ([Several errors at once: errors.Join](#/errors/joining-errors)).
 
 ## context.WithCancelCause
 

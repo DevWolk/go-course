@@ -1,0 +1,7 @@
+[
+  {
+    "file": "solution/proverb.go",
+    "old": "// Package proverb deals with outputting the lines of a rhyme.\n",
+    "new": ""
+  }
+]

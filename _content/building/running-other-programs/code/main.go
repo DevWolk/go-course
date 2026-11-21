@@ -29,7 +29,7 @@ func main() {
 	fmt.Println("> date")
 	fmt.Println(string(dateOut))
 
-	// `Output` and other methods of `Command` will return
+	// `Output` and other methods of `Cmd` will return
 	// `*exec.Error` if there was a problem executing the
 	// command (e.g. wrong path), and `*exec.ExitError`
 	// if the command ran but exited with a non-zero return

@@ -1,17 +1,7 @@
 {
-  "title": "Range over integers and functions",
+  "title": "Range over functions",
   "kind": "example",
   "realCode": [
-    {
-      "title": "garminctl: internal/ship/fit/decode.go",
-      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/fit/decode.go#L128-L138",
-      "note": "for range n reads n field definitions of 3 bytes each; the loop needs the count, not an index."
-    },
-    {
-      "title": "garminctl: internal/containers/connect/cloud.go",
-      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/containers/connect/cloud.go#L422-L441",
-      "note": "for range 4 bounds a retry loop: up to four pulls, with a pause between them."
-    },
     {
       "title": "garminctl: internal/ship/mcpx/http.go",
       "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/mcpx/http.go#L226-L230",
@@ -30,11 +20,6 @@
     {
       "title": "Package iter",
       "url": "https://pkg.go.dev/iter"
-    },
-    {
-      "title": "Go 1.22 Release Notes: Changes to the language",
-      "url": "https://go.dev/doc/go1.22#language",
-      "note": "range over integers"
     },
     {
       "title": "Go 1.23 Release Notes: Changes to the language",

@@ -1,0 +1,22 @@
+[
+  {
+    "file": "lesson.md",
+    "old": "This is not to be confused with [`//go:embed`](embed-directive) which is",
+    "new": "This is not to be confused with [`//go:embed`](#/building/embedding-files) which is"
+  },
+  {
+    "file": "lesson.md",
+    "old": "When creating structs with literals, we have to\ninitialize the embedding explicitly; here the\nembedded type serves as the field name.\n\n```go\nco := container{\n\tbase: base{\n\t\tnum: 1,\n\t},\n\tstr: \"some name\",\n}\n```",
+    "new": "Since Go 1.27 a struct literal can set a promoted\nfield such as `num` directly. This does not reach\nthrough an embedded pointer such as `*base`, and\none literal cannot set both `base` and `num`.\n\n```go\nco := container{\n\tnum: 1,\n\tstr: \"some name\",\n}\n```\n\nCode written before Go 1.27 initializes the embedding\nexplicitly, with the embedded type as the field name:\n`container{base: base{num: 1}, str: \"some name\"}`."
+  },
+  {
+    "file": "code/main.go",
+    "old": "// This is not to be confused with [`//go:embed`](embed-directive) which is",
+    "new": "// This is not to be confused with `//go:embed`, which is"
+  },
+  {
+    "file": "code/main.go",
+    "old": "\t// When creating structs with literals, we have to\n\t// initialize the embedding explicitly; here the\n\t// embedded type serves as the field name.\n\tco := container{\n\t\tbase: base{\n\t\t\tnum: 1,\n\t\t},\n\t\tstr: \"some name\",\n\t}",
+    "new": "\t// Since Go 1.27 a struct literal can set a promoted\n\t// field such as num directly. Older code initializes\n\t// the embedding explicitly, with the embedded type\n\t// as the field name:\n\t// container{base: base{num: 1}, str: \"some name\"}.\n\tco := container{\n\t\tnum: 1,\n\t\tstr: \"some name\",\n\t}"
+  }
+]

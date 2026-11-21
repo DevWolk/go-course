@@ -1,0 +1,7 @@
+[
+  {
+    "file": "lesson.md",
+    "old": "although you won't need them much in Go as there are other primitives. (See the next slide.)",
+    "new": "although you won't need them much in Go as there are other primitives, such as [Channels](#/concurrency/channels)."
+  }
+]

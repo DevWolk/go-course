@@ -1,4 +1,4 @@
-This exercise uses comparison operators and [If and else](#/flowcontrol/if-and-else).
+This exercise uses [If and else](#/flowcontrol/if-and-else) and the comparison operators `==`, `!=`, `<`, `<=`, `>` and `>=`, which give a `bool`. On strings they compare byte by byte, so `"Bugatti" < "Ford"`, and every upper-case ASCII letter sorts before every lower-case one. Chain conditions with `else if`: `if a { ... } else if b { ... } else { ... }`.
 
 In this exercise, you are going to write some code to help you prepare to buy a vehicle.
 
@@ -65,14 +65,14 @@ CalculateResellPrice(1000, 15)
 ### 1. Determine if you will need a driver's license
 
 - Use the [equals comparison operator][comparison-operators] to check whether your input equals a certain string.
-- Use one of the two [logical operators][logical-operators] you learned about in the boolean concept to combine the two requirements.
+- Use one of the [logical operators][logical-operators] from [Annalyn's Infiltration](#/basics/annalyns-infiltration) to combine the two requirements.
 - You do **not** need an if-statement to solve this task.
   You can return the boolean expression you build directly.
 
 ### 2. Choose between two potential vehicles to buy
 
 - Use a [comparison operator][comparison-operators] to determine which option comes first in lexicographical order.
-- Then set the value of a helper variable depending of the outcome of that comparison with the help of an an [if-else statement][if-statement].
+- Then set the value of a helper variable depending on the outcome of that comparison with the help of an [if-else statement][if-statement].
 - Finally construct the recommendation sentence.
   For that you can use the `+` operator to concatenate the two strings.
 
@@ -83,7 +83,7 @@ CalculateResellPrice(1000, 15)
   Use an [if-else if-else statement][if-statement] as mentioned in the instructions.
 - In the two if conditions use [comparison operators][comparison-operators] to compare the age of the car to the threshold values.
 - To calculate the result, apply the percentage to the original price.
-  For example `30% of x` can be calculated by dividing `30` by `100` and multiplying with `x`.
+  For example, 30% of `x` is `x * 30 / 100` or `0.3 * x`. Do not write `30 / 100 * x`: `30 / 100` divides two integer constants and is `0`.
 
 [comparison-operators]: https://golang.org/ref/spec#Comparison_operators
 [logical-operators]: https://golang.org/ref/spec#Logical_operators

@@ -1,0 +1,7 @@
+[
+  {
+    "file": "lesson.md",
+    "old": "So the point at `[2, 1]` (row: 2, column: 1) is a great spot for a tree house.\n",
+    "new": "So the point at `[2, 1]` (row: 2, column: 1) is a great spot for a tree house.\n\n## Implementation\n\n`New` parses a matrix written as lines of space-separated numbers, one line per row. `Saddle` returns the positions of all saddle points as `Pair` values, in any order, with rows and columns counted from 1.\n\nThe comment at the top of the test file suggests reusing your code from [Matrix](#/medium/matrix): here, copy the parsing code into `saddle_points.go`; the notes about submitting and the package name do not apply.\n"
+  }
+]

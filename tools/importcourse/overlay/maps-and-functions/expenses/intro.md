@@ -1,1 +1,1 @@
-This exercise uses [Function values](#/maps-and-functions/function-values) and [Function closures](#/maps-and-functions/function-closures): functions passed as arguments.
+This exercise uses [Function values](#/maps-and-functions/function-values) and [Function closures](#/maps-and-functions/function-closures): functions passed as arguments. Task 5 returns an `error`: `fmt.Errorf("unknown category %s", c)` makes one, and `nil` means no error. [Errors](#/common-interfaces/errors) explains them later.

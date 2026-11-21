@@ -31,10 +31,6 @@ If the key is `"abcd"` then letters of the plaintext would be shifted by a dista
 If the plaintext is `"hello"`, we need 5 shifts so the key would wrap around, giving shift distances of 0, 1, 2, 3, and 0.
 Applying those shifts to the letters of `"hello"` we get `"hfnoo"`.
 
-## Random keys
-
-If no key is provided, generate a key which consists of at least 100 random lowercase letters from the Latin alphabet.
-
 [wiki]: https://en.wikipedia.org/wiki/Vigen%C3%A8re_cipher
 
 ## Implementation Notes
@@ -68,5 +64,5 @@ Zero is disallowed.
 For invalid arguments `NewShift` returns nil.
 
 Argument for `NewVigenere` must consist of lower case letters a-z only.
-Values consisting entirely of the letter 'a' are disallowed.
+Values consisting entirely of the letter 'a' are disallowed, and so is the empty key.
 For invalid arguments `NewVigenere` returns `nil`.

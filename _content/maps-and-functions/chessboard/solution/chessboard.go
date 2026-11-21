@@ -18,7 +18,7 @@ func CountInFile(cb Chessboard, file string) int {
 	return count
 }
 
-// CountInFile returns how many squares are occupied in the chessboard,
+// CountInRank returns how many squares are occupied in the chessboard,
 // within the given rank.
 func CountInRank(cb Chessboard, rank int) int {
 	if rank < 1 || rank > 8 {
@@ -37,10 +37,8 @@ func CountInRank(cb Chessboard, rank int) int {
 // CountAll should count how many squares are present in the chessboard.
 func CountAll(cb Chessboard) int {
 	count := 0
-	for _, rank := range cb {
-		for range rank {
-			count++
-		}
+	for _, file := range cb {
+		count += len(file)
 	}
 	return count
 }

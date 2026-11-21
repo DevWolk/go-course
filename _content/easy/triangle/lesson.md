@@ -34,8 +34,4 @@ See [Triangle Inequality][triangle-inequality]
 
 ## Constant Declarations
 
-In this exercise you are asked to declare a series of constants used to identify different types of triangles.
-Pick the data type you think works best for this and get the tests passing.
-
-Afterwards, it may be worth reading about Go's predeclared identifier [iota](https://golang.org/ref/spec#Iota).
-There's [an excellent write up about it](https://splice.com/blog/iota-elegant-constants-golang/).
+The starting code declares the constants that identify the kinds of triangles, `NaT`, `Equ`, `Iso` and `Sca`, as strings. You may pick another data type for `Kind`, as long as the tests can still use those four names. [Enums](#/common-interfaces/enums) shows how `iota` numbers such constants.

@@ -1,0 +1,52 @@
+[
+  {
+    "file": "lesson.md",
+    "old": "Another key aspect of functions in Go is their ability\nto form closures, which we'll look at next.",
+    "new": "Functions can also form closures;\n[Function closures](#/maps-and-functions/function-closures) shows them."
+  },
+  {
+    "file": "lesson.md",
+    "old": "> When returning an error, it's considered idiomatic to return the [`zero value`](https://www.geeksforgeeks.org/zero-value-in-golang/) with the error.\n> Returning an error with the proper return value will be covered in a future exercise.",
+    "new": "> When returning an error, it's considered idiomatic to return the [zero value](#/basics/zero-values) with the error.\n> [Errors](#/common-interfaces/errors) shows how."
+  },
+  {
+    "file": "lesson.md",
+    "old": "Add the card(s) specified in the `value` parameter at the top of the stack.",
+    "new": "Add the card(s) specified in the `values` parameter at the top of the stack."
+  },
+  {
+    "file": "lesson.md",
+    "old": "If no argument is given for the `value` parameter, then the result equals the original slice.",
+    "new": "If no argument is given for the `values` parameter, then the result equals the original slice."
+  },
+  {
+    "file": "lesson.md",
+    "old": "- To add a new item to then end of a slice use the `append` function.",
+    "new": "- To add a new item to the end of a slice use the `append` function."
+  },
+  {
+    "file": "lesson.md",
+    "old": "- Adding items to the front of a slice can be done by appending the elements of the original slice to the `value` argument slice.",
+    "new": "- Build a new slice: append `values`, then the elements of `slice`. Appending to `values` itself could write into an array the caller still uses."
+  },
+  {
+    "file": "lesson.md",
+    "old": "(ie. if it is negative or after the end of the stack), we want to return `-1`:",
+    "new": "(i.e. if it is negative or after the end of the stack), we want to return `-1`:"
+  },
+  {
+    "file": "lesson.md",
+    "old": "(ie. if it is negative or after the end of the stack), we want to append the new card to the end of the stack:",
+    "new": "(i.e. if it is negative or after the end of the stack), we want to append the new card to the end of the stack:"
+  },
+  {
+    "file": "lesson.md",
+    "old": "(ie. if it is negative or after the end of the stack), we want to leave the stack unchanged:",
+    "new": "(i.e. if it is negative or after the end of the stack), we want to leave the stack unchanged:"
+  },
+  {
+    "file": "solution/card_tricks.go",
+    "old": "func PrependItems(slice []int, values ...int) []int {\n\treturn append(values, slice...)\n}",
+    "new": "func PrependItems(slice []int, values ...int) []int {\n\tresult := make([]int, 0, len(values)+len(slice))\n\tresult = append(result, values...)\n\treturn append(result, slice...)\n}"
+  }
+]

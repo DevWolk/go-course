@@ -1,4 +1,3 @@
-// Package change demonstrates making change with fewest number of coins.
 package main
 
 import (

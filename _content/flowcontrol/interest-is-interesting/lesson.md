@@ -64,8 +64,7 @@ Note that the value returned is an `int`.
 
 ### 1. Calculate the interest rate
 
-- By default, any floating-point number defined in Go code is treated as a `float64`.
-  As the return type of the `InterestRate` function is `float32`, you don't need to do any type conversions.
+- A literal such as `3.213` is an untyped constant, so it takes the type its context needs ([Numeric Constants](#/basics/numeric-constants)): returned from a function whose result is `float32`, it is a `float32` without a conversion.
 
 ### 2. Calculate the interest
 

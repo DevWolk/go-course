@@ -1,0 +1,7 @@
+[
+  {
+    "file": "lesson.md",
+    "old": "\n## Other Resources\n",
+    "new": "\nIn Go, there is no HTTP or JSON: the starting code declares the `RestApi` interface, whose methods take a request struct and return a response struct, and `NewApi` creates an API that starts with the given users. The API keeps its state between calls.\n\n## Other Resources\n"
+  }
+]

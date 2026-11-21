@@ -1,0 +1,12 @@
+[
+  {
+    "file": "solution/booking_up_for_beauty.go",
+    "old": "return fmt.Sprintf(\"You have an appointment on %s, %s %d, %d, at %d:%d.\", t.Weekday(), t.Month(), t.Day(), t.Year(), t.Hour(), t.Minute())",
+    "new": "return fmt.Sprintf(\"You have an appointment on %s, at %s.\", t.Format(\"Monday, January 2, 2006\"), t.Format(\"15:04\"))"
+  },
+  {
+    "file": "code/booking_up_for_beauty_test.go",
+    "old": "\t\t{description: \"Description 3\", in: \"4/4/2012 16:45:00\", want: \"You have an appointment on Wednesday, April 4, 2012, at 16:45.\"},",
+    "new": "\t\t{description: \"Description 3\", in: \"4/4/2012 16:45:00\", want: \"You have an appointment on Wednesday, April 4, 2012, at 16:45.\"},\n\t\t{description: \"Description 4\", in: \"6/6/2005 10:05:00\", want: \"You have an appointment on Monday, June 6, 2005, at 10:05.\"},"
+  }
+]

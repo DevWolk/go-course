@@ -1,6 +1,6 @@
 An `embed.FS` behaves like a small read-only disk. Code that works on an `fs.FS` does not care whether the files come from the binary, from `os.DirFS("testdata")` in a test, or from a zip archive, so write helpers against `fs.FS` and pass the embedded value in.
 
-The `io/fs` functions you need most:
+The `io/fs` functions from [Walking a file system](#/io/walking-a-file-system) work on it:
 
 ```go
 data, err := fs.ReadFile(fsys, "greetings/en.txt") // whole file
@@ -8,7 +8,7 @@ entries, err := fs.ReadDir(fsys, "greetings")      // sorted by name
 matches, err := fs.Glob(fsys, "greetings/*.txt")
 ```
 
-Names in an `fs.FS` always use forward slashes and never start with `/`, on every system; `fs.ValidPath` defines the rules. An `embed.FS` rejects a name that breaks them, such as `greetings/../main.go`, with an error that matches `fs.ErrNotExist`, so a name built from user input cannot reach anything outside the embedded files.
+Names follow the `fs.FS` rules from that lesson. An `embed.FS` rejects a name that breaks them, such as `greetings/../main.go`, with an error that matches `fs.ErrNotExist`, so a name built from user input cannot reach anything outside the embedded files.
 
 A `var` with a `//go:embed` directive gets its files when the program is built. Without the directive an `embed.FS` is an empty file system: the program compiles, and every read fails.
 

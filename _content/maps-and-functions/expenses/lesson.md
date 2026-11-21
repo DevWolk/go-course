@@ -1,4 +1,4 @@
-This exercise uses [Function values](#/maps-and-functions/function-values) and [Function closures](#/maps-and-functions/function-closures): functions passed as arguments.
+This exercise uses [Function values](#/maps-and-functions/function-values) and [Function closures](#/maps-and-functions/function-closures): functions passed as arguments. Task 5 returns an `error`: `fmt.Errorf("unknown category %s", c)` makes one, and `nil` means no error. [Errors](#/common-interfaces/errors) explains them later.
 
 Bob is a financial adviser and helps people to manage their expenses.
 Bob's clients send expense records for him to analyze.
@@ -44,7 +44,7 @@ p := DaysPeriod{From: 1, To: 31}
 Bob deals with a lot of records every day, but not all of them are interesting depending on the analysis Bob is making.
 Let's help Bob perform some basic filtering of records.
 
-Implement the generic `Filter` function to filter records according to a criteria given by a function.
+Implement the `Filter` function to filter records with a predicate function.
 This filter function accepts a collection of records and a predicate function and returns only the records in the collection that satisfy the predicate.
 
 ```go
@@ -126,7 +126,7 @@ Implement the `TotalByPeriod` function to return a sum of expenses in the days p
 records := []Record{
   {Day: 15, Amount: 16, Category: "entertainment"},
   {Day: 32, Amount: 20, Category: "groceries"},
-  {Day: 40, Amount: 30, Category: "entertainment"}
+  {Day: 40, Amount: 30, Category: "entertainment"},
 }
 
 p1 := DaysPeriod{From: 1, To: 30}
@@ -203,6 +203,6 @@ CategoryExpenses(records, p2, "rent")
 
 - Use the `ByCategory` function you made in step 3 to make a category filter function.
 - Pass that filter function as the second argument of the `Filter` function you made in step 1. This allows you to filter the results by a particular category.
-- After filtering the records by category, check if you have any records for thatcategory.
+- After filtering the records by category, check if you have any records for that category.
   If you don't, you must return an error.
 - If you have records belonging to that category, compute the total expenses for the given period of time using the `TotalByPeriod` function you made in step 4.

@@ -85,6 +85,10 @@
 
 * { box-sizing: border-box; }
 
+/* The hidden attribute wins over the display that layout rules set, such as
+   flex on .Work and grid on .Lesson. */
+[hidden] { display: none !important; }
+
 body {
   margin: 0;
   background: var(--paper);
@@ -157,6 +161,11 @@ a { color: var(--accent); }
 .Prose code { font: 0.9em var(--mono); background: var(--panel); padding: 0.1em 0.3em; border-radius: 4px; }
 .Prose pre { background: var(--panel); padding: 0.75rem 1rem; border-radius: 6px; overflow-x: auto; tab-size: 4; }
 .Prose pre code { background: none; padding: 0; }
+.Prose-table { overflow-x: auto; max-inline-size: 100%; margin-block: 1rem; }
+.Prose table { border-collapse: collapse; }
+/* No text-align here: it would override the align attribute that carries a
+   column's alignment. */
+.Prose th, .Prose td { padding: 0.3rem 0.75rem; border-block-end: 1px solid var(--line); vertical-align: top; }
 .Prose blockquote { margin-inline: 0; padding-inline-start: 1rem; border-inline-start: 3px solid var(--line); color: var(--muted); }
 
 .Links h2 { font-size: 1rem; margin: 1.5rem 0 0.25rem; }
@@ -201,6 +210,7 @@ a { color: var(--accent); }
 
 .Toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; padding: 0.6rem 0.75rem; }
 .Toolbar-state { margin-inline-start: auto; color: var(--muted); font-size: 0.8125rem; }
+.Prose-read-state { margin-inline-start: 0.75rem; color: var(--fail); font-size: 0.875rem; }
 
 .Output { padding: 0 0.75rem 1rem; }
 .Output-title { font-size: 0.875rem; margin: 0.25rem 0; color: var(--muted); font-weight: 600; }

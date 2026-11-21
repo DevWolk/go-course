@@ -1,4 +1,4 @@
-So far the course has run every program with `go run .`, which compiles the package in the current directory into a temporary binary and runs it. The go command does more than that, and this chapter covers the parts you meet in a real project:
+So far the course has run every program with `go run .`, which compiles the package in the current directory into a temporary binary and runs it. The go command does more than that, and the rest of this chapter covers the parts you meet in a real project:
 
 - `go build` compiles the program and writes the binary to the current directory, named after the last element of the import path: `lesson`, or `lesson.exe` on Windows.
 - `go install` writes it to `$GOBIN`, or to `bin` under `$GOPATH` (by default `~/go/bin`) when GOBIN is not set.

@@ -1,6 +1,4 @@
-This exercise uses [Methods](#/methods/methods) and [Pointer receivers](#/methods/pointer-receivers).
-
-Note: This exercise is a continuation of the `need-for-speed` exercise.
+This exercise uses [Methods](#/methods/methods) and [Pointer receivers](#/methods/pointer-receivers). It continues [Need For Speed](#/pointers-and-structs/need-for-speed). `fmt.Sprintf("Battery at %d%%", n)` returns a formatted string: `%d` prints an integer and `%%` a percent sign; [String formatting and number parsing](#/everyday/formatting-and-parsing) explains the verbs.
 
 In this exercise you'll be organizing races between various types of remote controlled cars.
 Each car has its own speed and battery drain characteristics.
@@ -79,8 +77,7 @@ car.CanFinish(trackDistance)
 
 ### 1. Drive a car
 
-- Add a field to the `Car` struct that keeps track of the driven distance
-- Create a [method][method] that has a receiver of type `Car` and updates the driven distance
+- Create a [method][method] that has a receiver of type `*Car` and updates the `distance` and `battery` fields
 
 ### 2. Display the distance driven
 

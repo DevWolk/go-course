@@ -1,0 +1,7 @@
+[
+  {
+    "file": "lesson.md",
+    "old": "Next we'll look at another common parsing task: URLs.",
+    "new": "URLs have a parser of their own: [URL Parsing](#/http/url-parsing)."
+  }
+]

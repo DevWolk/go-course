@@ -42,7 +42,11 @@ func main() {
 	var saved bytes.Buffer
 
 	hash := sha256.New() // a hash.Hash is an io.Writer
-	_, err = io.Copy(io.MultiWriter(&saved, hash), strings.NewReader("watch data"))
+	if _, err := io.Copy(io.MultiWriter(&saved, hash), strings.NewReader("watch data")); err != nil {
+		fmt.Println("MultiWriter:", err)
+		return
+	}
+
 	fmt.Printf("MultiWriter: saved %q, sha256 %x...\n", saved.String(), hash.Sum(nil)[:4])
 
 	// io.TeeReader: whatever is read through it is also written to hash2.

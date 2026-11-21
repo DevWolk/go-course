@@ -35,6 +35,8 @@ board := Chessboard{
 definitions, `board` would be a `map[string][]bool`, which says less about what
 it represents.
 
+## Instructions
+
 As a chess enthusiast, you would like to write your own version of the game.
 Yes, there may be plenty of implementations of chess available online already, but yours will be unique!
 
@@ -134,4 +136,4 @@ CountOccupied(board)
 
 [return]: https://golang.org/ref/spec#Return_statements
 [integers]: https://golang.org/ref/spec#Integer_literals
-[maps]: /tracks/go/concepts/maps
+[maps]: #/maps-and-functions/maps

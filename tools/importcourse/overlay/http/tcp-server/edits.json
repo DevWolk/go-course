@@ -1,0 +1,22 @@
+[
+  {
+    "file": "lesson.md",
+    "old": "(TCP) and address (port 8090 on all interfaces).",
+    "new": "(TCP) and address (port 8090 on the loopback interface)."
+  },
+  {
+    "file": "lesson.md",
+    "old": "net.Listen(\"tcp\", \":8090\")",
+    "new": "net.Listen(\"tcp\", \"localhost:8090\")"
+  },
+  {
+    "file": "code/main.go",
+    "old": "\t// (TCP) and address (port 8090 on all interfaces).",
+    "new": "\t// (TCP) and address (port 8090 on the loopback interface)."
+  },
+  {
+    "file": "code/main.go",
+    "old": "net.Listen(\"tcp\", \":8090\")",
+    "new": "net.Listen(\"tcp\", \"localhost:8090\")"
+  }
+]

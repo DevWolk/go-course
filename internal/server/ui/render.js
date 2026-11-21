@@ -36,9 +36,10 @@ export function lessonFromHash(hash) {
   return match ? match[1] : '';
 }
 
-// runSummary describes the result of Run or Check. An example that fails to
-// build or ends with the exit status its lesson declares, such as a panic it
-// shows on purpose, did what it should.
+// runSummary describes the result of Run or Check. A program that ends with
+// status 0 did what it should, and so did an example that fails to build or
+// ends with the exit status its lesson declares, such as a panic it shows on
+// purpose: the learner may run it as it is or after fixing it.
 export function runSummary(result, test, lesson) {
   const seconds = result.millis < 1000 ? `${result.millis} ms` : `${(result.millis / 1000).toFixed(1)} s`;
   if (result.timedOut) return { text: 'Stopped: the program ran too long.', pass: false };
@@ -52,10 +53,11 @@ export function runSummary(result, test, lesson) {
       ? { text: 'The code does not build, as this lesson expects.', pass: true }
       : { text: 'The code does not build.', pass: false };
   }
-  const expected = lesson?.kind === 'example' ? lesson.exitCode || 0 : 0;
-  if (result.exitCode !== expected) return { text: `Exited with status ${result.exitCode}.`, pass: false };
-  if (expected === 0) return { text: `Finished in ${seconds}.`, pass: true };
-  return { text: `Exited with status ${expected}, as this lesson expects.`, pass: true };
+  if (result.exitCode === 0) return { text: `Finished in ${seconds}.`, pass: true };
+  if (lesson?.kind === 'example' && lesson.exitCode && result.exitCode === lesson.exitCode) {
+    return { text: `Exited with status ${result.exitCode}, as this lesson expects.`, pass: true };
+  }
+  return { text: `Exited with status ${result.exitCode}.`, pass: false };
 }
 
 // chapterProgress counts the lessons of one chapter and those done.

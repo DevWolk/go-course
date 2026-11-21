@@ -1,4 +1,3 @@
-// Package affinecipher contains tools that implement affine-cipher.
 package main
 
 import (
@@ -18,7 +17,7 @@ const _totalAlphabets = 26 // total number of letters in alphabet.
 // Encode encodes the provided message with the provided keys, using affine-cipher.
 func Encode(text string, a, b int) (string, error) {
 	if gcd(a, _totalAlphabets) != 1 {
-		return "", errors.New("affinecipher.Encode: a and b must be co-prime")
+		return "", errors.New("a and 26 must be coprime")
 	}
 	return cipher(encode, text, a, b)
 }
@@ -26,7 +25,7 @@ func Encode(text string, a, b int) (string, error) {
 // Decode decodes the provided encoded message with the provided keys, using affine-cipher.
 func Decode(text string, a, b int) (string, error) {
 	if gcd(a, _totalAlphabets) != 1 {
-		return "", errors.New("affinecipher.Decode: a and b must be co-prime")
+		return "", errors.New("a and 26 must be coprime")
 	}
 	mmi := multiInv(a, _totalAlphabets)
 	return cipher(decode, text, mmi, b)
@@ -41,7 +40,7 @@ func cipher(op operation, text string, a, b int) (string, error) {
 	opFunc := operationFunc(op)
 	for _, char := range []byte(text) {
 		if !(char >= 'a' && char <= 'z') && // if not a letter and
-			!(char >= '1' && char <= '9') { // if not a number
+			!(char >= '0' && char <= '9') { // if not a number
 			continue
 		}
 
@@ -51,7 +50,7 @@ func cipher(op operation, text string, a, b int) (string, error) {
 		}
 		accum++
 
-		if char >= '1' && char <= '9' { // write numbers as it is.
+		if char >= '0' && char <= '9' { // write numbers as it is.
 			output.WriteByte(char)
 			continue
 		}

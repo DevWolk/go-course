@@ -1,0 +1,17 @@
+[
+  {
+    "file": "lesson.md",
+    "old": "- Maybe have a look at [Interfaces in the Tour of Go][interfaces-tour-of-go] to see more examples if you struggle with the exercise.",
+    "new": "- [Interfaces](#/interfaces/interfaces) and the lessons after it have more examples if you struggle with the exercise."
+  },
+  {
+    "file": "lesson.md",
+    "old": "- Look back at `Counter` example the introduction to find out how to define an interface.",
+    "new": "- [Interfaces](#/interfaces/interfaces) shows how to define an interface."
+  },
+  {
+    "file": "lesson.md",
+    "old": "[interfaces-tour-of-go]: https://go.dev/tour/methods/9\n",
+    "new": ""
+  }
+]

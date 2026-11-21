@@ -1,0 +1,7 @@
+[
+  {
+    "file": "lesson.md",
+    "old": "The Zipper provides a functional way to nagivate a `Node` tree.\n",
+    "new": "The Zipper provides a functional way to navigate a `Node` tree, a binary tree.\nIn Go its operations are `NewZipper` (focus on the root), `ToTree`, `Value`, `Left` and `Right` (move the focus to a child), `Up` (move it to the parent), `SetValue`, and `SetLeft` and `SetRight` (replace a subtree of the focus node).\n"
+  }
+]

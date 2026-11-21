@@ -34,3 +34,5 @@ board := Chessboard{
 `Chessboard` maps file identifiers to `File` values. Without these type
 definitions, `board` would be a `map[string][]bool`, which says less about what
 it represents.
+
+## Instructions

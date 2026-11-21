@@ -1,1 +1,1 @@
-This exercise uses comparison operators and [If and else](#/flowcontrol/if-and-else).
+This exercise uses [If and else](#/flowcontrol/if-and-else) and the comparison operators `==`, `!=`, `<`, `<=`, `>` and `>=`, which give a `bool`. On strings they compare byte by byte, so `"Bugatti" < "Ford"`, and every upper-case ASCII letter sorts before every lower-case one. Chain conditions with `else if`: `if a { ... } else if b { ... } else { ... }`.

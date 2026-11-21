@@ -1,0 +1,7 @@
+[
+  {
+    "file": "lesson.md",
+    "old": "Delete an element:\n\n```\ndelete(m, key)\n```\n",
+    "new": "Delete an element:\n\n```\ndelete(m, key)\n```\n\n`len(m)` is the number of keys. `clear(m)` (Go 1.21) deletes them all; on a slice, `clear` sets every element to its zero value.\n"
+  }
+]

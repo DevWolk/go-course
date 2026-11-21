@@ -1,0 +1,22 @@
+[
+  {
+    "file": "lesson.md",
+    "old": "- Use one of the two [logical operators][logical-operators] you learned about in the boolean concept to combine the two requirements.",
+    "new": "- Use one of the [logical operators][logical-operators] from [Annalyn's Infiltration](#/basics/annalyns-infiltration) to combine the two requirements."
+  },
+  {
+    "file": "lesson.md",
+    "old": "depending of the outcome of that comparison with the help of an an [if-else statement][if-statement].",
+    "new": "depending on the outcome of that comparison with the help of an [if-else statement][if-statement]."
+  },
+  {
+    "file": "lesson.md",
+    "old": "For example `30% of x` can be calculated by dividing `30` by `100` and multiplying with `x`.",
+    "new": "For example, 30% of `x` is `x * 30 / 100` or `0.3 * x`. Do not write `30 / 100 * x`: `30 / 100` divides two integer constants and is `0`."
+  },
+  {
+    "file": "solution/vehicle_purchase.go",
+    "old": "\t// Disables ifElseChain rule of gocritic, which suggests convert the following code to a switch,\n\t// however the point of this exercise is to teach if-else-if-else, not switch.\n\t//nolint:gocritic\n",
+    "new": ""
+  }
+]
