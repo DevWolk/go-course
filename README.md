@@ -16,29 +16,35 @@ work in your own editor and terminal.
 
 ## Run the course
 
-The course needs Go 1.27 or newer on `PATH`; it builds and runs lessons with
-your local toolchain.
+The course runs in Docker, like its build. You need Docker with Compose v2 and
+`make`:
 
 ```sh
-go run ./cmd/gocourse serve -open
+make serve    # build and start the course in the background
+make logs     # the server's log
+make stop     # stop it
 ```
 
-Then open <http://127.0.0.1:3999/> if the browser does not open by itself.
+Then open <http://127.0.0.1:3999/>. The first `make serve` builds the toolchain
+image, which takes a few minutes. Run `make serve` again after pulling changes:
+it rebuilds the course and restarts the server. Your code and progress are kept
+in `.cache/workspace` in the checkout; `make down` and `make clean` leave them.
+To use another port, put `COURSE_PORT := 4000` in `.make/options.local.mk`.
 
-The same binary works from a terminal:
+The same commands work from a terminal:
 
 ```sh
-gocourse list                         # lessons and progress
-gocourse path basics/packages         # the lesson's directory
-gocourse run basics/packages          # run the code
-gocourse check flowcontrol/exercise-loops-and-functions  # run the tests
-gocourse reset basics/packages        # restore the starting code
-gocourse watch flowcontrol/exercise-loops-and-functions  # check again on every save
+make gocourse ARGS="list"                          # lessons and progress
+make gocourse ARGS="path basics/packages"          # the lesson's directory
+make gocourse ARGS="run basics/packages"           # run the code
+make gocourse ARGS="check flowcontrol/exercise-loops-and-functions"  # run the tests
+make gocourse ARGS="reset basics/packages"         # restore the starting code
+make gocourse ARGS="watch flowcontrol/exercise-loops-and-functions"  # check again on every save
 ```
 
 `watch` suits learners who prefer their own editor: open the directory that
-`gocourse path` prints, and every save reruns the check (or the program, for
-examples).
+`path` prints, and every save reruns the check (or the program, for
+examples). `make help` lists every target.
 
 **Playground** in the web UI copies the lesson to the clipboard in the Go
 Playground's multi-file format and opens <https://go.dev/play/>; paste it there
@@ -46,10 +52,11 @@ to share or run it on go.dev. Nothing is sent until you paste it.
 
 ### With an AI assistant
 
-`gocourse mcp` serves tutor tools over stdio to an MCP client, for example:
+`make mcp` serves tutor tools over stdio to an MCP client. Run it with `-s` so
+that make prints nothing of its own, for example:
 
 ```sh
-claude mcp add gocourse -- gocourse mcp
+claude mcp add gocourse -- make -s -C /path/to/go-course mcp
 ```
 
 The assistant can list lessons (`course_list`), read a lesson and your current
@@ -57,13 +64,25 @@ code (`lesson_get`), run it (`lesson_run`) and run an exercise's tests
 (`lesson_check`). It cannot change your files or read solutions, and its
 instructions ask it to give hints rather than answers.
 
-Your code and progress are kept under the user configuration directory
+### Without Docker
+
+The course also runs with Go on the host. It needs Go 1.27 or newer on `PATH`
+and builds and runs lessons with that toolchain:
+
+```sh
+go run ./cmd/gocourse serve -open    # opens the course in the browser
+go install ./cmd/gocourse            # gocourse list, gocourse check ..., gocourse mcp
+```
+
+Your code and progress are then kept under the user configuration directory
 (`~/.config/gocourse` on Linux, `%AppData%\gocourse` on Windows). Use
-`-workspace DIR` to keep them elsewhere.
+`-workspace DIR` to keep them elsewhere, for example
+`-workspace .cache/workspace` to share them with the Docker setup.
 
 The server listens on loopback only and runs code on your machine: it refuses
 other host names, and every API request must carry a token that only the
-served page can read.
+served page can read. In Docker it listens on all interfaces of its container,
+and Compose publishes the port on host loopback only.
 
 ## Content
 
@@ -83,11 +102,12 @@ primary documentation they rely on and often to the matching
 
 ## Develop
 
-Build and test in Docker:
+Build and test in Docker. The targets live in [.make](.make/); `make help`
+lists them.
 
 ```sh
 make check    # vet, lint, race tests, every lesson, UI tests, govulncheck
-make serve    # the course on http://127.0.0.1:3999 from the container
+make bash     # a shell in the build container
 ```
 
 `make lessons` checks the course as a learner meets it: every example behaves

@@ -7,7 +7,8 @@ in `_content/`. See README.md for the layout and the lesson format.
   commit messages, issues and pull requests.
 - Build and test only in Docker: `make check` must pass before a commit.
   Fix lint findings rather than silence them; a `//nolint` names its linter
-  and gives the reason.
+  and gives the reason. Make targets live in `.make/`; each one carries a
+  `##` description for `make help`.
 - `_content/course.json` orders the course. A lesson with `from` there is
   imported: never edit its directory by hand. Put changes in
   `tools/importcourse/overlay/<chapter>/<lesson>/` and run `make import`.

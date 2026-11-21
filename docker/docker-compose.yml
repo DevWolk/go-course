@@ -1,7 +1,23 @@
 name: go-course
 
+# Both services run the toolchain image with the checkout at /src.
+x-toolchain: &toolchain
+  image: go-course-build:local
+  init: true
+  user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
+  working_dir: /src
+  environment:
+    GOCACHE: /src/.cache/go-build
+    GOMODCACHE: /src/.cache/go-mod
+    GOTOOLCHAIN: local
+    HOME: /src/.cache/home
+  volumes:
+    - ../:/src
+
 services:
+  # Builds, tests and gocourse commands, through make.
   go:
+    <<: *toolchain
     build:
       context: ..
       dockerfile: docker/Dockerfile
@@ -9,17 +25,21 @@ services:
         GO_VERSION: "${GO_VERSION:?set by the Makefile from .go-version}"
         UID: "${HOST_UID:-1000}"
         GID: "${HOST_GID:-1000}"
-    image: go-course-build:local
-    init: true
-    user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
-    working_dir: /src
     command: ["sleep", "infinity"]
-    environment:
-      GOCACHE: /src/.cache/go-build
-      GOMODCACHE: /src/.cache/go-mod
-      GOTOOLCHAIN: local
-      HOME: /src/.cache/home
+
+  # make serve: the course, published on host loopback only. The server
+  # checks the Host header against its own port, so both sides use the same.
+  course:
+    <<: *toolchain
+    pull_policy: never
+    command:
+      - ./bin/gocourse
+      - -workspace
+      - .cache/workspace
+      - serve
+      - -container
+      - -addr
+      - 0.0.0.0:${COURSE_PORT:-3999}
+    stop_signal: SIGINT
     ports:
-      - "127.0.0.1:3999:3999"
-    volumes:
-      - ../:/src
+      - "127.0.0.1:${COURSE_PORT:-3999}:${COURSE_PORT:-3999}"
