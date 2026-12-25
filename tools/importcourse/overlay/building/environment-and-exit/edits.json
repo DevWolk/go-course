@@ -13,5 +13,10 @@
     "file": "lesson.md",
     "old": "for `FOO` that we set in the program, but that\n`BAR` is empty.\n\nThe program prints:\n\n```\nFOO: 1\nBAR: \n```\n",
     "new": "for `FOO` that we set in the program, but that\n`BAR` is not set.\n\nThe program prints:\n\n```\nFOO: 1\nBAR: \nBAR is not set\n```\n"
+  },
+  {
+    "file": "lesson.md",
+    "old": "If we set `BAR` in the environment first, the running\nprogram picks that value up.\n",
+    "new": "If we set `BAR` in the environment first, the running\nprogram picks that value up. The commands in this lesson\nare for each example as a program of its own; in the\neditor they share one program.\n"
   }
 ]

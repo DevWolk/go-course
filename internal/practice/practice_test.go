@@ -102,3 +102,38 @@ func TestRefactoringIsDoneOnlyAfterAChange(t *testing.T) {
 		t.Fatalf("check after a change: %+v %v, want done", out, err)
 	}
 }
+
+func TestAnExerciseWithRaceNeedsCodeWithoutADataRace(t *testing.T) {
+	t.Parallel()
+
+	const racy = `package main
+
+import "sync"
+
+func count() (n int) {
+	var wg sync.WaitGroup
+	for range 2 {
+		wg.Go(func() { n = 1 })
+	}
+	wg.Wait()
+
+	return n
+}
+
+func main() {}
+`
+
+	files := []content.File{
+		{Name: mainGo, Data: []byte(racy), Editable: true},
+		{Name: "main_test.go", Data: []byte("package main\n\nimport \"testing\"\n\nfunc TestCount(t *testing.T) {\n\tif n := count(); n != 1 {\n\t\tt.Fatal(n)\n\t}\n}\n")},
+	}
+
+	for _, race := range []bool{false, true} {
+		l := &content.Lesson{ID: "intro/count", Kind: content.KindExercise, Race: race, Files: files}
+
+		out, err := practice.Do(t.Context(), store(t), runner.Runner{}, l, true)
+		if err != nil || out.Done == race {
+			t.Errorf("check with race %v: %+v %v, want done %v", race, out, err, !race)
+		}
+	}
+}

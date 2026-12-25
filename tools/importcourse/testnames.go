@@ -12,9 +12,9 @@ import (
 	"strings"
 )
 
-// testOnly matches names that say they belong to tests, which a learner
-// would not pick for the code under test.
-var testOnly = regexp.MustCompile(`(?i)test|bench|case|^_$`)
+// testOnly matches names with the word test, bench or case in them, which a
+// learner would not pick for the code under test.
+var testOnly = regexp.MustCompile(`^(test|bench|case)|(Test|Bench(mark)?|Case)s?([A-Z0-9.]|$)|tests$|^_$`)
 
 // noteTestNames ends a practice problem's text with the names its test files
 // declare. They share the package with the learner's code, and a solution that

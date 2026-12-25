@@ -99,7 +99,7 @@ The program prints:
 ```
 2023/08/22 10:45:16 standard logger
 2023/08/22 10:45:16.904141 with micro
-2023/08/22 10:45:16 logging.go:40: with file/line
+2023/08/22 10:45:16 main.go:38: with file/line
 my:2023/08/22 10:45:16 from mylog
 ohmy:2023/08/22 10:45:16 from mylog
 from buflog:buf:2023/08/22 10:45:16 hello

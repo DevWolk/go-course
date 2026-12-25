@@ -11,7 +11,7 @@ With `a := 0b1100` and `b := 0b1010`:
 | `a << 1` | `11000` | the bits move left, and a 0 comes in on the right |
 | `a >> 2` | `11` | the bits move right, and the last two drop out |
 
-`x << n` multiplies by 2 `n` times, and `x >> n` divides by 2 `n` times and drops the remainder. So `1 << n` is the number in which only bit `n` is 1, counted from 0 on the right. With one operand, `^a` flips every bit of `a`.
+`x << n` multiplies by 2 `n` times, and `x >> n` divides by 2 `n` times and rounds down, so `-7 >> 1` is `-4`, while `-7 / 2` is `-3`. So `1 << n` is the number in which only bit `n` is 1, counted from 0 on the right. With one operand, `^a` flips every bit of `a`.
 
 ## Flags
 

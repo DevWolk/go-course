@@ -49,8 +49,6 @@ func TestShippedCourseLoads(t *testing.T) {
 
 var lessonLink = regexp.MustCompile(`\]\(#/([^)]*)\)`)
 
-// TestShippedLinksBetweenLessonsResolve checks every "#/chapter/lesson" link
-// in lesson text, so moving a lesson cannot leave a link behind.
 // TestShippedMemdbCopiesAreTheSame keeps the copies of the database driver
 // that each lesson of the Databases chapter carries from drifting apart.
 func TestShippedMemdbCopiesAreTheSame(t *testing.T) {
@@ -88,6 +86,8 @@ func TestShippedMemdbCopiesAreTheSame(t *testing.T) {
 	}
 }
 
+// TestShippedLinksBetweenLessonsResolve checks every "#/chapter/lesson" link
+// in lesson text, so moving a lesson cannot leave a link behind.
 func TestShippedLinksBetweenLessonsResolve(t *testing.T) {
 	t.Parallel()
 

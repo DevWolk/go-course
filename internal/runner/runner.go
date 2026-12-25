@@ -26,7 +26,7 @@ const (
 // Runner runs the go command.
 type Runner struct {
 	Go        string        // go binary; "go" when empty
-	Timeout   time.Duration // per run, including the build
+	Timeout   time.Duration // per run, including the build; see raceBuild for the race detector
 	MaxOutput int           // bytes of output kept
 }
 
@@ -118,8 +118,8 @@ const noRace = "The race detector is not available here (it needs a C compiler s
 
 // Test executes go test in dir and reports each test, with the race detector
 // when race is set and this machine can build with it. The test binary gets
-// the same time limit, so it stops itself even where killing the go command
-// does not reach it.
+// r.Timeout as its own limit, so it stops itself even where killing the go
+// command does not reach it.
 func (r Runner) Test(ctx context.Context, dir string, race bool) (Result, error) {
 	if !race {
 		return r.test(ctx, dir, false)
@@ -144,7 +144,7 @@ func raceUnavailable(res Result) bool {
 
 	return strings.Contains(res.Output, "-race requires cgo") ||
 		strings.Contains(res.Output, "-race is not supported on") ||
-		strings.Contains(res.Output, "cgo: C compiler ")
+		strings.Contains(res.Output, "# runtime/cgo\n") // no C compiler, or no C library headers
 }
 
 func (r Runner) test(ctx context.Context, dir string, race bool) (Result, error) {

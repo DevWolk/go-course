@@ -38,5 +38,10 @@
     "file": "lesson.md",
     "old": "from buflog:buf:2023/08/22 10:45:16 hello\n```\n\nThese are wrapped for clarity of presentation\non the website; in reality they are emitted\non a single line.\n\n```\n{\"time\":\"2023-08-22T10:45:16.904166391-07:00\",\n \"level\":\"INFO\",\"msg\":\"hi there\"}\n{\"time\":\"2023-08-22T10:45:16.904178985-07:00\",\n\t\"level\":\"INFO\",\"msg\":\"hello again\",\n\t\"key\":\"val\",\"age\":25}\n```\n",
     "new": "from buflog:buf:2023/08/22 10:45:16 hello\n```\n"
+  },
+  {
+    "file": "lesson.md",
+    "old": "logging.go:40: with file/line",
+    "new": "main.go:38: with file/line"
   }
 ]

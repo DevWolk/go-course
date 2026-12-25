@@ -170,7 +170,7 @@ var runLine = regexp.MustCompile(`^\$ go run [a-z0-9-]+\.go *\n`)
 // command.
 func session(code string) string {
 	out := runLine.ReplaceAllString(code, "")
-	if out == code || strings.HasPrefix(out, "exit status") || strings.Contains("\n"+out, "\n$ ") {
+	if out == code || strings.Contains("\n"+out, "\nexit status ") || strings.Contains("\n"+out, "\n$ ") {
 		return "```\n" + code + "\n```\n\n"
 	}
 

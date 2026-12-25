@@ -77,7 +77,9 @@ FOO
 ```
 
 If we set `BAR` in the environment first, the running
-program picks that value up.
+program picks that value up. The commands in this lesson
+are for each example as a program of its own; in the
+editor they share one program.
 
 ```
 $ BAR=2 go run environment-variables.go

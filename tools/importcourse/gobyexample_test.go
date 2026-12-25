@@ -11,6 +11,7 @@ func TestSession(t *testing.T) {
 	for name, tc := range map[string]struct{ code, want string }{
 		"runs the example":     {"$ go run enums.go \nconnected\nidle", "The program prints:\n\n```\nconnected\nidle\n```\n\n"},
 		"shows the exit code":  {"$ go run exit.go\nexit status 3", "```\n$ go run exit.go\nexit status 3\n```\n\n"},
+		"ends with a panic":    {"$ go run panic.go\npanic: a problem\nexit status 2", "```\n$ go run panic.go\npanic: a problem\nexit status 2\n```\n\n"},
 		"has further commands": {"$ go run a.go\nok\n$ echo $?\n0", "```\n$ go run a.go\nok\n$ echo $?\n0\n```\n\n"},
 	} {
 		t.Run(name, func(t *testing.T) {

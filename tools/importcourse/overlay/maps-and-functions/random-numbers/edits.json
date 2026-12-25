@@ -58,5 +58,10 @@
     "file": "code/animal_magic_test.go",
     "old": "\tif !foundDifferent {\n\t\tt.Errorf(\"RollADie() always generates the same number: %d\", got)\n\t}\n}\n",
     "new": "\tif !foundDifferent {\n\t\tt.Fatalf(\"RollADie() always generates the same number: %d\", got)\n\t}\n\n\t// A fair die misses a given number in 2000 rolls about once in 10^44 runs.\n\tconst rolls = 2000\n\tvar seen [21]bool\n\tfor range rolls {\n\t\tgot = RollADie()\n\t\tif got < 1 || got > 20 {\n\t\t\tt.Fatalf(\"RollADie() out of range: %d\", got)\n\t\t}\n\t\tseen[got] = true\n\t}\n\tfor n := 1; n <= 20; n++ {\n\t\tif !seen[n] {\n\t\t\tt.Errorf(\"RollADie() never returned %d in %d rolls; every number from 1 to 20 must be possible\", n, rolls)\n\t\t}\n\t}\n}\n"
+  },
+  {
+    "file": "lesson.md",
+    "old": "some names differ: its `Intn` is `IntN` in `math/rand/v2`.\n",
+    "new": "some names differ: its `Intn` is `IntN` in `math/rand/v2`.\n\nThe lesson's files hold the exercise at the end, not the program below; to run it, join its pieces in the [Go Playground](https://go.dev/play/).\n"
   }
 ]

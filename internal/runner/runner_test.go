@@ -5,6 +5,7 @@ import (
 	"os/exec"
 	"path/filepath"
 	"strings"
+	"syscall"
 	"testing"
 	"time"
 
@@ -288,15 +289,25 @@ func TestTestRunsWithoutTheRaceDetectorWhereItIsMissing(t *testing.T) {
 	for name, message := range map[string]string{
 		"no cgo":                "go: -race requires cgo; enable cgo by setting CGO_ENABLED=1",
 		"unsupported platform":  "-race is not supported on linux/386",
-		"no C compiler for cgo": `cgo: C compiler "gcc" not found: exec: "gcc": executable file not found in $PATH`,
+		"no C compiler for cgo": "# runtime/cgo\ncgo: C compiler \"gcc\" not found: exec: \"gcc\": executable file not found in $PATH",
+		"no C library headers":  "# runtime/cgo\n_cgo_export.c:3:10: fatal error: stdlib.h: No such file or directory",
 	} {
 		t.Run(name, func(t *testing.T) {
 			t.Parallel()
 
 			script := "#!/bin/sh\nfor a; do if [ \"$a\" = -race ]; then echo '" + message + "' >&2; exit 2; fi; done\nexec go \"$@\"\n"
 
+			// A process that a parallel test starts while the script is open for
+			// writing inherits it, and Linux does not run a file open for writing.
 			goCmd := filepath.Join(t.TempDir(), "go")
-			if err := os.WriteFile(goCmd, []byte(script), 0o700); err != nil { //nolint:gosec // G306: the test runs this script
+
+			syscall.ForkLock.RLock()
+
+			err := os.WriteFile(goCmd, []byte(script), 0o700) //nolint:gosec // G306: the test runs this script
+
+			syscall.ForkLock.RUnlock()
+
+			if err != nil {
 				t.Fatal(err)
 			}
 

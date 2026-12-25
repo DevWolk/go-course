@@ -17,7 +17,8 @@ const (
 	High
 )
 
-// priorityNames holds the JSON form of each Priority.
+// priorityNames holds the JSON form of each Priority. The constant in front of
+// each name is its index in the slice.
 var priorityNames = []string{Normal: "normal", Low: "low", High: "high"}
 
 // MarshalText returns the name of p.

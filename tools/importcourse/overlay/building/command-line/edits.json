@@ -8,5 +8,10 @@
     "file": "lesson.md",
     "old": "\n\nNext we'll look at environment variables, another common\nway to parameterize programs.\n",
     "new": "\n"
+  },
+  {
+    "file": "lesson.md",
+    "old": "To experiment with command-line arguments it's best to\nbuild a binary with `go build` first.\n",
+    "new": "To experiment with command-line arguments it's best to\nbuild a binary with `go build` first. The commands in\nthis lesson are for each example as a program of its own.\nIn the editor the three share one program, and Run gives\neach of them the arguments shown here.\n"
   }
 ]

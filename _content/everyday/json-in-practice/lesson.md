@@ -14,7 +14,7 @@ The `json` tag holds a name and options, separated by commas without spaces:
 | `json:"id,string"` | write a number inside a JSON string: `"id":"42"` |
 | `json:"-"` | never write or read the field |
 
-With a space after the comma the option is unknown: `encoding/json` ignores it, and `go vet` reports `suspicious space in struct tag value`.
+With a space after the comma the option is unknown: `encoding/json` ignores it, v2 returns an error, and `go vet` reports `suspicious space in struct tag value`.
 
 Use `string` for large integers. JavaScript reads every JSON number as a `float64`, which cannot hold every integer above 2^53: the ID 9007199254740993 would arrive as 9007199254740992. Decoding is then strict as well: `{"id": 42}` without quotes is an error.
 
@@ -83,6 +83,6 @@ A pointer is only needed when the difference matters. For a default value, set t
 ## Your task
 
 1. Add tags to `Task`, so that its JSON has the names and rules in the comments.
-2. Give `Priority` the methods `MarshalText` and `UnmarshalText`. The names are in `priorityNames`; an unknown name is an error.
+2. Give `Priority` the methods `MarshalText` and `UnmarshalText`. The names are in `priorityNames`; an unknown name is an error that contains the name.
 3. In `Encode`, write nil `Tags` as `[]`.
 4. `NewTask` must refuse a request without `estimate` and accept `"estimate": 0`. Return an error that names the field.

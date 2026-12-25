@@ -3,6 +3,8 @@ can be called with any number of trailing arguments.
 For example, `fmt.Println` is a common variadic
 function.
 
+The lesson's files hold the exercise at the end, not the program below; to run it, join its pieces in the [Go Playground](https://go.dev/play/).
+
 ```go
 package main
 

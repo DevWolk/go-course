@@ -130,6 +130,9 @@ be scheduled immediately after `Open`ing with
 }
 ```
 
+As a program of its own, the example runs like this. In
+the editor it shares one program with the next example.
+
 ```
 $ echo "hello" > /tmp/dat
 $ echo "go" >>   /tmp/dat

@@ -42,4 +42,4 @@ You can copy the parsing code from your solution of [Matrix](#/medium/matrix) in
 
 ## Names the tests use
 
-The test files are part of the same package and already declare `eq`. Give your own declarations other names, or the tests do not build.
+The test files are part of the same package and already declare `eq`, `generateString`. Give your own declarations other names, or the tests do not build.

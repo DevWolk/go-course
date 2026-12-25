@@ -38,7 +38,10 @@ You can get individual args with normal indexing.
 ```
 
 To experiment with command-line arguments it's best to
-build a binary with `go build` first.
+build a binary with `go build` first. The commands in
+this lesson are for each example as a program of its own.
+In the editor the three share one program, and Run gives
+each of them the arguments shown here.
 
 ```
 $ go build command-line-arguments.go

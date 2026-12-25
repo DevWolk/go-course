@@ -53,5 +53,10 @@
     "file": "lesson.md",
     "old": "writes\nbuffered\n```\n",
     "new": "writes\nbuffered\nappended\n```\n"
+  },
+  {
+    "file": "lesson.md",
+    "old": "```\n$ echo \"hello\" > /tmp/dat\n",
+    "new": "As a program of its own, the example runs like this. In\nthe editor it shares one program with the next example.\n\n```\n$ echo \"hello\" > /tmp/dat\n"
   }
 ]

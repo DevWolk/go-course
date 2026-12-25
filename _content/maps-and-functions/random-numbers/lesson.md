@@ -7,6 +7,8 @@ version, not the package name ([Modules](#/packages/modules) explains it). The o
 `math/rand`, which [Packages](#/basics/packages) imports, is also called `rand`, but
 some names differ: its `Intn` is `IntN` in `math/rand/v2`.
 
+The lesson's files hold the exercise at the end, not the program below; to run it, join its pieces in the [Go Playground](https://go.dev/play/).
+
 ```go
 package main
 

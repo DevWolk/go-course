@@ -21,5 +21,5 @@ Without a copy, a *full slice expression* limits what `append` can reach. `s[low
 The three functions in the editor write into an array that something else still uses. Run the program to see the wrong results, then fix them:
 
 1. `Fork` returns two slices, `path` followed by `a` and `path` followed by `b`. Neither may change the other, or the array of `path`.
-2. `Without` returns a new slice with the elements of `s` except `s[i]`, and leaves `s` as it was. `append(s[:i], s[i+1:]...)` moves the later elements down inside the array of `s`. That is fine only when nobody needs the old `s`.
+2. `Without` returns a new slice with the elements of `s` except `s[i]`, and leaves `s` as it was. In `append(a, b...)` the dots pass all elements of `b` ([Variadic functions](#/arrays-and-slices/variadic-functions)). `append(s[:i], s[i+1:]...)` moves the later elements down inside the array of `s`. That is fine only when nobody needs the old `s`.
 3. `SplitAt` returns the first `i` elements of `s` and the rest. When the caller appends to `left`, `right` must stay as it is. It need not copy anything.
