@@ -22,7 +22,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/DevWolk/go-course/internal/content"
+	"github.com/DevWolk/go-course/internal/containers/content"
 )
 
 type config struct {

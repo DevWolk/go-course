@@ -7,7 +7,7 @@ import (
 	"testing"
 
 	course "github.com/DevWolk/go-course"
-	"github.com/DevWolk/go-course/internal/content"
+	"github.com/DevWolk/go-course/internal/containers/content"
 )
 
 // TestReadmeCountsTheLessons keeps the lesson count in README.md current.

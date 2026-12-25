@@ -9,7 +9,7 @@ lessons: up ## Check every lesson as a learner meets it
 import: up ## Rebuild the imported lessons from the upstream commits in tools/importcourse/sources.json
 	$(GO) run ./tools/importcourse -fetch
 
-# Lessons in internal/lessonfix/keep.json keep their older form on purpose.
+# Lessons in tools/lessonfix/fix/keep.json keep their older form on purpose.
 lessonfix: up ## Rewrite lesson code to the forms of the Go release in .go-version
 	$(GO) run ./tools/lessonfix -content _content -overlay tools/importcourse/overlay
 

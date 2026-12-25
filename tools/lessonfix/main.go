@@ -1,7 +1,7 @@
 // Command lessonfix runs go fix over the lessons in a content directory and
-// writes the changed files back. Lessons listed in
-// internal/lessonfix/keep.json are left alone. A change to an imported
-// lesson also goes to the import overlay, so the next import keeps it.
+// writes the changed files back. Lessons listed in fix/keep.json are left
+// alone. A change to an imported lesson also goes to the import overlay, so
+// the next import keeps it.
 //
 //	go run ./tools/lessonfix -content _content -overlay tools/importcourse/overlay
 package main
@@ -13,8 +13,8 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/DevWolk/go-course/internal/content"
-	"github.com/DevWolk/go-course/internal/lessonfix"
+	"github.com/DevWolk/go-course/internal/containers/content"
+	"github.com/DevWolk/go-course/tools/lessonfix/fix"
 )
 
 func main() {
@@ -50,17 +50,17 @@ func run(ctx context.Context, dir, overlay string) error {
 		}
 	}
 
-	keep, err := lessonfix.Keep()
+	keep, err := fix.Keep()
 	if err != nil {
 		return err
 	}
 
 	for _, l := range c.Lessons() {
-		if lessonfix.Kept(keep, l) {
+		if fix.Kept(keep, l) {
 			continue
 		}
 
-		changes, err := lessonfix.Fix(ctx, l)
+		changes, err := fix.Lesson(ctx, l)
 		if err != nil {
 			return err
 		}
@@ -89,7 +89,7 @@ func run(ctx context.Context, dir, overlay string) error {
 }
 
 // target is the file of a change on disk.
-func target(dir string, l *content.Lesson, ch lessonfix.Change) string {
+func target(dir string, l *content.Lesson, ch fix.Change) string {
 	sub := "code"
 	if ch.Solution {
 		sub = "solution"

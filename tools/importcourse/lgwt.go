@@ -16,7 +16,7 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/DevWolk/go-course/internal/content"
+	"github.com/DevWolk/go-course/internal/containers/content"
 )
 
 // Learn Go with Tests: github.com/quii/learn-go-with-tests. A lesson takes a

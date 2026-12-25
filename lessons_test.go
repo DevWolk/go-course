@@ -10,10 +10,10 @@ import (
 	"time"
 
 	course "github.com/DevWolk/go-course"
-	"github.com/DevWolk/go-course/internal/content"
-	"github.com/DevWolk/go-course/internal/lessonfix"
-	"github.com/DevWolk/go-course/internal/runner"
-	"github.com/DevWolk/go-course/internal/workspace"
+	"github.com/DevWolk/go-course/internal/containers/content"
+	"github.com/DevWolk/go-course/internal/containers/workspace"
+	"github.com/DevWolk/go-course/internal/ship/runner"
+	"github.com/DevWolk/go-course/tools/lessonfix/fix"
 )
 
 var lessons = flag.Bool("lessons", false, "build and run every lesson")
@@ -207,7 +207,7 @@ func TestLessonsModern(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	keep, err := lessonfix.Keep()
+	keep, err := fix.Keep()
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -218,7 +218,7 @@ func TestLessonsModern(t *testing.T) {
 	}
 
 	for key, reason := range keep {
-		if _, ok := c.Lesson(key); !ok && !chapters[key] {
+		if _, err := c.Lesson(key); err != nil && !chapters[key] {
 			t.Errorf("keep.json: %s is not a lesson or a chapter", key)
 		}
 
@@ -228,20 +228,20 @@ func TestLessonsModern(t *testing.T) {
 	}
 
 	for _, l := range c.Lessons() {
-		if lessonfix.Kept(keep, l) {
+		if fix.Kept(keep, l) {
 			continue
 		}
 
 		t.Run(l.ID, func(t *testing.T) {
 			t.Parallel()
 
-			changes, err := lessonfix.Fix(t.Context(), l)
+			changes, err := fix.Lesson(t.Context(), l)
 			if err != nil {
 				t.Fatal(err)
 			}
 
 			for _, ch := range changes {
-				t.Errorf("go fix changes %s (solution: %v); run make lessonfix or list the lesson in internal/lessonfix/keep.json with the reason", ch.Name, ch.Solution)
+				t.Errorf("go fix changes %s (solution: %v); run make lessonfix or list the lesson in tools/lessonfix/fix/keep.json with the reason", ch.Name, ch.Solution)
 			}
 		})
 	}
