@@ -101,6 +101,10 @@ func TestRegisterPanics(t *testing.T) {
 	if _, ok := Lookup("negate"); ok {
 		t.Error(`Register("negate", nil) stored the name; check the arguments before storing`)
 	}
+
+	if _, ok := Lookup(""); ok {
+		t.Error(`Register("", conv) stored the converter and then panicked; check the arguments before storing`)
+	}
 }
 
 // panics reports whether f panics.
