@@ -16,7 +16,7 @@ logs: ## Follow the course server's log
 	$(COMPOSE) logs --follow $(COURSE_SERVICE)
 
 # Without ARGS gocourse would start a server that only the container can reach.
-gocourse: ## Run a gocourse command, e.g. make gocourse ARGS="check basics/packages"
+gocourse: ## Run a gocourse command, e.g. make gocourse ARGS="run basics/packages"
 	test -n "$(ARGS)" || { echo 'usage: make gocourse ARGS="list" (or path, run, check, reset, watch LESSON)'; exit 2; }
 	$(MAKE) build
 	$(DOCKER_EXEC_TERM) $(GOCOURSE) $(ARGS)

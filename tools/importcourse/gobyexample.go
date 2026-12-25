@@ -161,6 +161,22 @@ func markdownDocs(docs string) (string, error) {
 	return docs, nil
 }
 
+// runLine is the command that runs an example under the name of its file on
+// the site, which the lesson does not have.
+var runLine = regexp.MustCompile(`^\$ go run [a-z0-9-]+\.go *\n`)
+
+// session renders a shell session. One that only runs the example becomes what
+// the program prints; "exit status" is printed by go run, so it keeps the
+// command.
+func session(code string) string {
+	out := runLine.ReplaceAllString(code, "")
+	if out == code || strings.HasPrefix(out, "exit status") || strings.Contains("\n"+out, "\n$ ") {
+		return "```\n" + code + "\n```\n\n"
+	}
+
+	return "The program prints:\n\n```\n" + out + "\n```\n\n"
+}
+
 // text renders the example as lesson text: prose and code as on the site,
 // then the shell session that runs it. The site shows code beside the prose;
 // in one column, code that follows code without prose between joins one
@@ -168,10 +184,12 @@ func markdownDocs(docs string) (string, error) {
 func (e *gbeExample) text() (string, error) {
 	var b strings.Builder
 
+	goBlock := func(code string) string { return "```go\n" + code + "\n```\n\n" }
+
 	for _, part := range []struct {
-		segs []seg
-		lang string
-	}{{e.goSegs, "go"}, {e.shSegs, ""}} {
+		segs  []seg
+		block func(code string) string
+	}{{e.goSegs, goBlock}, {e.shSegs, session}} {
 		for _, s := range joinCode(part.segs) {
 			if s.docs != "" {
 				docs, err := markdownDocs(s.docs)
@@ -183,7 +201,7 @@ func (e *gbeExample) text() (string, error) {
 			}
 
 			if code := dedent(strings.Trim(s.code, "\n")); code != "" {
-				b.WriteString("```" + part.lang + "\n" + code + "\n```\n\n")
+				b.WriteString(part.block(code))
 			}
 		}
 	}

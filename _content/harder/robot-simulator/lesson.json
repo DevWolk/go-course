@@ -1,6 +1,7 @@
 {
   "expect": "tests-build-error",
   "kind": "exercise",
+  "race": true,
   "readOnly": [
     "defs.go"
   ],

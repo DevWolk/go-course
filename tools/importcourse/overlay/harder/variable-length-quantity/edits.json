@@ -2,7 +2,7 @@
   {
     "file": "lesson.md",
     "old": "0FFFFFFF          FF FF FF 7F\n```\n",
-    "new": "0FFFFFFF          FF FF FF 7F\n```\n\n## Implementation\n\nBoth functions work on a sequence of numbers: `EncodeVarint` writes their encodings one after another, and `DecodeVarint` reads them all back. `DecodeVarint` returns an error when the input ends in the middle of a number: its last byte has bit #7 set.\n"
+    "new": "0FFFFFFF          FF FF FF 7F\n```\n\n## Implementation\n\nBoth functions work on a sequence of numbers: `EncodeVarint` writes their encodings one after another, and `DecodeVarint` reads them all back. `DecodeVarint` returns an error when the input ends in the middle of a number: its last byte has bit #7 set. [Bitwise operators](#/basics/bitwise-operators) shows how to test and set a bit and how to take seven bits out of a number.\n"
   },
   {
     "file": "solution/variable_length_quantity.go",

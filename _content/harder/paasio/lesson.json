@@ -1,5 +1,6 @@
 {
   "kind": "exercise",
+  "race": true,
   "readOnly": [
     "interface.go"
   ],

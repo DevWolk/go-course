@@ -16,21 +16,6 @@
   },
   {
     "file": "lesson.md",
-    "old": "```\n$ go run time.go\n",
-    "new": "The program prints:\n\n```\n"
-  },
-  {
-    "file": "lesson.md",
-    "old": "```\n$ go run epoch.go \n",
-    "new": "The program prints:\n\n```\n"
-  },
-  {
-    "file": "lesson.md",
-    "old": "```\n$ go run time-formatting-parsing.go \n",
-    "new": "The program prints:\n\n```\n"
-  },
-  {
-    "file": "lesson.md",
     "old": "**Note:** the return value is a `time.Time` and the time of day doesn't matter.",
     "new": "**Note:** the return value is a `time.Time` at midnight UTC, 00:00:00, as in the example."
   },

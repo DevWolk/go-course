@@ -57,8 +57,9 @@ Running the program shows that we pick up the value
 for `FOO` that we set in the program, but that
 `BAR` is not set.
 
+The program prints:
+
 ```
-$ go run environment-variables.go
 FOO: 1
 BAR: 
 BAR is not set

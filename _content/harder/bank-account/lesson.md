@@ -44,7 +44,7 @@ For example: multiple goroutines may be depositing and withdrawing money simulta
 
 Read the doc comments in `main.go` for what each method returns; `Deposit` with a negative amount is a withdrawal. Once an account is closed, `Balance` returns 0 and false. An account that was never opened, such as `&Account{}`, behaves like a closed one.
 
-The concurrent tests start many goroutines at once and skip themselves on a machine with a single CPU. Whether a missing lock shows up as a wrong result depends on timing, so a passing run proves little. The course runs tests without `-race`; in a copy of the lesson on your machine, `go test -race` ([Mutex, RWMutex, atomics and the race detector](#/concurrency-patterns/locks-and-atomics)) reports the unsynchronised accesses that happen during the run, even when the result came out right.
+The concurrent tests start many goroutines at once and skip themselves on a machine with a single CPU. Whether a missing lock shows up as a wrong result depends on timing, so a right result proves little. Check therefore runs the tests with the [race detector](#/concurrency-patterns/locks-and-atomics), which reports the unsynchronised accesses that happen during the run, even when the result came out right.
 
 `TestConcDeposit` retries a withdrawal until it succeeds. If `Deposit` never accepts it, the test waits forever and the course stops the run after its time limit.
 

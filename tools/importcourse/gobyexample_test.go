@@ -5,6 +5,24 @@ import (
 	"testing"
 )
 
+func TestSession(t *testing.T) {
+	t.Parallel()
+
+	for name, tc := range map[string]struct{ code, want string }{
+		"runs the example":     {"$ go run enums.go \nconnected\nidle", "The program prints:\n\n```\nconnected\nidle\n```\n\n"},
+		"shows the exit code":  {"$ go run exit.go\nexit status 3", "```\n$ go run exit.go\nexit status 3\n```\n\n"},
+		"has further commands": {"$ go run a.go\nok\n$ echo $?\n0", "```\n$ go run a.go\nok\n$ echo $?\n0\n```\n\n"},
+	} {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+
+			if got := session(tc.code); got != tc.want {
+				t.Fatalf("session = %q, want %q", got, tc.want)
+			}
+		})
+	}
+}
+
 func TestParseSegsPairsProseWithCode(t *testing.T) {
 	t.Parallel()
 

@@ -16,7 +16,7 @@ slices.SortFunc(readings, func(a, b Reading) int {
 })
 ```
 
-You don't always need your own function. The built-ins `min` and `max` (Go 1.21) take a fixed list of ordered arguments, and `slices.Max` and `slices.Min` take a slice but panic on an empty one with `slices.Max: empty list`.
+You don't always need your own function. The built-ins [`min` and `max`](#/basics/integer-arithmetic) take a fixed list of ordered arguments, and `slices.Max` and `slices.Min` take a slice but panic on an empty one with `slices.Max: empty list`.
 
 ## The zero value of T
 

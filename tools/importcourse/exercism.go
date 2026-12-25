@@ -219,13 +219,21 @@ func (e *exercise) code() (code, solution map[string][]byte, err error) {
 	return code, solution, nil
 }
 
-// tidyFiles leaves the tests as Exercism wrote them; the files the learner
-// edits and the solutions lose the track's stock comments and are gofmt-ed.
+// generatorNote matches the lines that tell Exercism's maintainers how to
+// regenerate a file of test cases.
+var generatorNote = regexp.MustCompile(`(?m)^// (This is an auto-generated file\.|See https://github\.com/exercism/go#synchronizing-tests-and-instructions).*\n`)
+
+// tidyFiles leaves the tests as Exercism wrote them, without the note on how to
+// regenerate them; the files the learner edits and the solutions lose the
+// track's stock comments and are gofmt-ed.
 func tidyFiles(code, solution map[string][]byte) {
 	for name, data := range code {
-		if !strings.HasSuffix(name, "_test.go") {
-			code[name] = tidy(data)
+		if strings.HasSuffix(name, "_test.go") {
+			code[name] = generatorNote.ReplaceAll(data, nil)
+			continue
 		}
+
+		code[name] = tidy(data)
 	}
 
 	for name, data := range solution {

@@ -94,8 +94,9 @@ This will actually show it on standard output.
 Sample output; the date and time
 emitted will depend on when the example ran.
 
+The program prints:
+
 ```
-$ go run logging.go
 2023/08/22 10:45:16 standard logger
 2023/08/22 10:45:16.904141 with micro
 2023/08/22 10:45:16 logging.go:40: with file/line

@@ -75,4 +75,4 @@ The entire transmission sequence for this message is `11000000 00000000 01110001
 
 ## Implementation
 
-`Decode` returns the original message, without the parity bits and the 0 bits added at the end. If a transmission has an odd number of 1 bits, it returns the error `wrong parity`.
+`Decode` returns the original message, without the parity bits and the 0 bits added at the end. If a transmission has an odd number of 1 bits, it returns the error `wrong parity`. [Bitwise operators](#/basics/bitwise-operators) shows how to move and test the bits of a byte.

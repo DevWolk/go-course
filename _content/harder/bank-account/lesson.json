@@ -1,6 +1,7 @@
 {
   "title": "Bank Account",
   "kind": "exercise",
+  "race": true,
   "sources": [
     {
       "title": "Exercism Go track: Bank Account",

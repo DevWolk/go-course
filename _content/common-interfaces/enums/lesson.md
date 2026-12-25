@@ -94,8 +94,9 @@ determine the next state...
 }
 ```
 
+The program prints:
+
 ```
-$ go run enums.go
 connected
 idle
 ```

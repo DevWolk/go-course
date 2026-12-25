@@ -1,7 +1,5 @@
 package main
 
-// This is an auto-generated file. Do not change it manually. Run the generator to update the file.
-// See https://github.com/exercism/go#synchronizing-tests-and-instructions
 // Source: exercism/problem-specifications
 // Commit: 7b49ec4 [pig-latin] reimplement a test which had an incorrect value (#2699)
 

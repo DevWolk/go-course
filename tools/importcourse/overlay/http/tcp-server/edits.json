@@ -18,5 +18,10 @@
     "file": "code/main.go",
     "old": "net.Listen(\"tcp\", \":8090\")",
     "new": "net.Listen(\"tcp\", \"localhost:8090\")"
+  },
+  {
+    "file": "lesson.md",
+    "old": "Run the TCP server in the background.\n\n```\n$ go run tcp-server.go &\n",
+    "new": "Run the TCP server in the background, in the directory of the lesson.\n\n```\n$ go run . &\n"
   }
 ]

@@ -1,8 +1,6 @@
 // This file contains tests from the shared problem specifications repo.
 package main
 
-// This is an auto-generated file. Do not change it manually. Run the generator to update the file.
-// See https://github.com/exercism/go#synchronizing-tests-and-instructions
 // Source: exercism/problem-specifications
 // Commit: 99cdcba [list-ops] Add a reverse test with an odd-length list
 

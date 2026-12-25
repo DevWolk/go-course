@@ -31,6 +31,6 @@ Here are examples of integers as 32-bit values, and the variable length quantiti
 
 ## Implementation
 
-Both functions work on a sequence of numbers: `EncodeVarint` writes their encodings one after another, and `DecodeVarint` reads them all back. `DecodeVarint` returns an error when the input ends in the middle of a number: its last byte has bit #7 set.
+Both functions work on a sequence of numbers: `EncodeVarint` writes their encodings one after another, and `DecodeVarint` reads them all back. `DecodeVarint` returns an error when the input ends in the middle of a number: its last byte has bit #7 set. [Bitwise operators](#/basics/bitwise-operators) shows how to test and set a bit and how to take seven bits out of a number.
 
 [vlq]: https://en.wikipedia.org/wiki/Variable-length_quantity

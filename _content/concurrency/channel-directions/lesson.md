@@ -37,7 +37,8 @@ func main() {
 }
 ```
 
+The program prints:
+
 ```
-$ go run channel-directions.go
 passed message
 ```

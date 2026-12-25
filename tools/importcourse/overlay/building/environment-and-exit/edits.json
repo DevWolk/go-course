@@ -11,7 +11,7 @@
   },
   {
     "file": "lesson.md",
-    "old": "for `FOO` that we set in the program, but that\n`BAR` is empty.\n\n```\n$ go run environment-variables.go\nFOO: 1\nBAR: \n```\n",
-    "new": "for `FOO` that we set in the program, but that\n`BAR` is not set.\n\n```\n$ go run environment-variables.go\nFOO: 1\nBAR: \nBAR is not set\n```\n"
+    "old": "for `FOO` that we set in the program, but that\n`BAR` is empty.\n\nThe program prints:\n\n```\nFOO: 1\nBAR: \n```\n",
+    "new": "for `FOO` that we set in the program, but that\n`BAR` is not set.\n\nThe program prints:\n\n```\nFOO: 1\nBAR: \nBAR is not set\n```\n"
   }
 ]

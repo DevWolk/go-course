@@ -185,6 +185,28 @@ func TestToMainRenamesOnlyThePackageClause(t *testing.T) {
 	}
 }
 
+func TestTidyFilesDropsTheGeneratorNoteFromTests(t *testing.T) {
+	t.Parallel()
+
+	const name = "cases_test.go"
+
+	code := map[string][]byte{name: []byte(`package main
+
+// This is an auto-generated file. Do not change it manually. Run the generator to update the file.
+// See https://github.com/exercism/go#synchronizing-tests-and-instructions
+// Source: exercism/problem-specifications
+
+type testCase struct{ }
+`)}
+
+	tidyFiles(code, nil)
+
+	want := "package main\n\n// Source: exercism/problem-specifications\n\ntype testCase struct{ }\n"
+	if got := string(code[name]); got != want {
+		t.Fatalf("tests:\n%s\nwant:\n%s", got, want)
+	}
+}
+
 func TestTidyDropsStockComments(t *testing.T) {
 	t.Parallel()
 

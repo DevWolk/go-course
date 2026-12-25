@@ -1,7 +1,5 @@
 package main
 
-// This is an auto-generated file. Do not change it manually. Run the generator to update the file.
-// See https://github.com/exercism/go#synchronizing-tests-and-instructions
 // Source: exercism/problem-specifications
 // Commit: dc0574a Adding a fourth canonical exercise to the 'resistor color' series (#2682)
 

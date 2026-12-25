@@ -141,8 +141,9 @@ read as an option.
 The spawned programs return output that is the same
 as if we had run them directly from the command-line.
 
+The program prints:
+
 ```
-$ go run spawning-processes.go 
 > date
 Thu 05 May 2022 10:10:12 PM PDT
 ```

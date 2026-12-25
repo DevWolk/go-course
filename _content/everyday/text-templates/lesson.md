@@ -109,7 +109,7 @@ the range block `{{.}}` is set to the current item of the iteration.
 }
 ```
 
-Run prints:
+The program prints:
 
 ```
 Value: some text

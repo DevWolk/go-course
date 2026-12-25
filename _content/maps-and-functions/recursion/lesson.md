@@ -47,8 +47,9 @@ knows which function to call with `fib` here.
 }
 ```
 
+The program prints:
+
 ```
-$ go run recursion.go 
 5040
 13
 ```

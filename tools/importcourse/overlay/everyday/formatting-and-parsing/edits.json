@@ -11,16 +11,6 @@
   },
   {
     "file": "lesson.md",
-    "old": "```\n$ go run string-formatting.go\n",
-    "new": "The program prints:\n\n```\n"
-  },
-  {
-    "file": "lesson.md",
-    "old": "```\n$ go run number-parsing.go \n",
-    "new": "The program prints:\n\n```\n"
-  },
-  {
-    "file": "lesson.md",
     "old": "strconv.ParseInt: parsing \"wat\": invalid syntax",
     "new": "strconv.Atoi: parsing \"wat\": invalid syntax"
   },

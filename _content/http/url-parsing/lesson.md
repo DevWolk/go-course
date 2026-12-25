@@ -83,8 +83,9 @@ if you only want the first value.
 Running our URL parsing program shows all the different
 pieces that we extracted.
 
+The program prints:
+
 ```
-$ go run url-parsing.go 
 postgres
 user:pass
 user

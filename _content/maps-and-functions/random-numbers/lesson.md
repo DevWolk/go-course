@@ -67,8 +67,9 @@ numbers.
 
 Some of the numbers differ from run to run.
 
+The program prints:
+
 ```
-$ go run random-numbers.go
 68,56
 0.8090228139659177
 5.840125017402497,6.937056298890035

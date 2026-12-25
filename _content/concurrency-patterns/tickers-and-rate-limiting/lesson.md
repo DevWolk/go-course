@@ -53,8 +53,9 @@ channel. We'll stop ours after 1600ms.
 When we run this program the ticker should tick 3 times
 before we stop it.
 
+The program prints:
+
 ```
-$ go run tickers.go
 Tick at 2012-09-23 11:29:56.487625 -0700 PDT
 Tick at 2012-09-23 11:29:56.988063 -0700 PDT
 Tick at 2012-09-23 11:29:57.488076 -0700 PDT
@@ -161,8 +162,9 @@ of `burstyLimiter`.
 Running our program we see the first batch of requests
 handled once every ~200 milliseconds as desired.
 
+The program prints:
+
 ```
-$ go run rate-limiting.go
 request 1 2012-10-19 00:38:18.687438 +0000 UTC
 request 2 2012-10-19 00:38:18.887471 +0000 UTC
 request 3 2012-10-19 00:38:19.087238 +0000 UTC

@@ -1,7 +1,5 @@
 package main
 
-// This is an auto-generated file. Do not change it manually. Run the generator to update the file.
-// See https://github.com/exercism/go#synchronizing-tests-and-instructions
 // Source: exercism/problem-specifications
 // Commit: 03f8331 line-up: add test cases for ordinal numbers that are multiples of 11/12/13 and update the descriptions (#2672)
 

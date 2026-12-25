@@ -142,8 +142,9 @@ Running our program shows that the goroutine-based
 state management example completes about 80,000
 total operations.
 
+The program prints:
+
 ```
-$ go run stateful-goroutines.go
 readOps: 71708
 writeOps: 7177
 ```

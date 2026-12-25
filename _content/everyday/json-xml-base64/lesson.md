@@ -184,8 +184,9 @@ or HTTP request bodies is done with `json.UnmarshalRead`.
 }
 ```
 
+The program prints:
+
 ```
-$ go run json.go
 true
 1
 2.34
@@ -308,8 +309,9 @@ to nest all `plant`s under `<parent><child>...`
 }
 ```
 
+The program prints:
+
 ```
-$ go run xml.go
  <plant id="27">
    <name>Coffee</name>
    <origin>Ethiopia</origin>
@@ -403,8 +405,9 @@ The string encodes to slightly different values with the
 standard and URL base64 encoders (trailing `+` vs `-`)
 but they both decode to the original string as desired.
 
+The program prints:
+
 ```
-$ go run base64-encoding.go
 YWJjMTIzIT8kKiYoKSctPUB+
 abc123!?$*&()'-=@~
 

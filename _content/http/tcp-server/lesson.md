@@ -97,10 +97,10 @@ demonstrating two-way communication.
 }
 ```
 
-Run the TCP server in the background.
+Run the TCP server in the background, in the directory of the lesson.
 
 ```
-$ go run tcp-server.go &
+$ go run . &
 ```
 
 Send data and capture the response using netcat.

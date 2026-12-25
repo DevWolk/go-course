@@ -89,8 +89,9 @@ be made relative to base.
 }
 ```
 
+The program prints:
+
 ```
-$ go run file-paths.go
 p: dir1/dir2/filename
 dir1/filename
 dir1/filename
@@ -235,8 +236,9 @@ func visit(path string, d fs.DirEntry, err error) error {
 }
 ```
 
+The program prints:
+
 ```
-$ go run directories.go
 Listing subdir/parent
   child true
   file2 false

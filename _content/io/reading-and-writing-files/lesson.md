@@ -253,8 +253,9 @@ end instead, open the file with `os.O_APPEND`.
 
 Try running the file-writing code.
 
+The program prints:
+
 ```
-$ go run writing-files.go 
 wrote 5 bytes
 wrote 7 bytes
 wrote 9 bytes

@@ -28,9 +28,8 @@ Goroutines and channels start at [Goroutines](#/concurrency/goroutines); waiting
 
 Implement `Frequency` first: it counts the letters of one text, in lower case, and skips digits, white space and punctuation. Then make `ConcurrentFrequency` call it for each text in its own goroutine and merge the results.
 
-The tests cannot tell a concurrent solution from a sequential one; both pass. Two things help you check your work outside the course, in a copy of the lesson on your machine:
+The tests cannot tell a concurrent solution from a sequential one; both pass. Check runs them with the [race detector](#/concurrency-patterns/locks-and-atomics), so a data race, for example two goroutines writing to one map, fails the test.
 
-- `go test -race` reports a data race, for example two goroutines writing to one map.
-- `go test -bench .` runs `BenchmarkSequentialFrequency` and `BenchmarkConcurrentFrequency`. They are not a like-for-like pair: the sequential one counts all the texts joined into one string, the concurrent one counts the texts separately.
+To compare the speed, run `go test -bench .` in the lesson's directory ([Go local](#/welcome/go-local)). It runs `BenchmarkSequentialFrequency` and `BenchmarkConcurrentFrequency`. They are not a like-for-like pair: the sequential one counts all the texts joined into one string, the concurrent one counts the texts separately.
 
 Adapted from the [Exercism Go track](https://github.com/exercism/go/tree/dafded5b8d89b1d289053efb9a7b2783a22a07b0/exercises/practice/parallel-letter-frequency), MIT licence.
