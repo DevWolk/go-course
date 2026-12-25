@@ -22,12 +22,20 @@ func requireKey(key string) func(http.Handler) http.Handler {
 
 // statusRecorder is a ResponseWriter that remembers the status code.
 type statusRecorder struct {
-	http.ResponseWriter // Header and Write come from the embedded writer
+	http.ResponseWriter // Header comes from the embedded writer
 	status              int
+	sent                bool // the client has the status; later codes change nothing
 }
 
 func (s *statusRecorder) WriteHeader(code int) {
-	// TODO: remember code, then pass it on to the embedded ResponseWriter.
+	// TODO: remember the first code from 200 up, then pass every code on to
+	// the embedded ResponseWriter.
+}
+
+// Write sends status 200 when the handler has not called WriteHeader.
+func (s *statusRecorder) Write(b []byte) (int, error) {
+	s.sent = true
+	return s.ResponseWriter.Write(b)
 }
 
 // Unwrap lets http.ResponseController reach the wrapped writer.

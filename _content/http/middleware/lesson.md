@@ -34,10 +34,14 @@ Nested calls get hard to read, so code often has a helper such as `chain(h, a, b
 type statusRecorder struct {
 	http.ResponseWriter
 	status int
+	sent   bool
 }
 ```
 
-Embedding gives the wrapper `Header` and `Write` from the real writer, so the wrapper only has to define `WriteHeader`. One detail: when a handler calls `Write` without `WriteHeader`, the promoted `Write` is the real writer's method, which sends 200 itself without going through the wrapper's `WriteHeader`. So the recorded status has to start at 200.
+Embedding gives the wrapper the `Header` method of the real writer. The wrapper defines `WriteHeader` to see the code. Two details:
+
+- A handler that calls `Write` without `WriteHeader`, or writes nothing at all, sends 200 without going through the wrapper's `WriteHeader`. So the recorded status has to start at 200.
+- Only the first status reaches the client. The server ignores a `WriteHeader` call after the first one or after `Write` ([Handlers](#/http/handlers)). This happens when a handler has written part of the body and then calls `http.Error`: the client has got 200, and a recorder that keeps the last code logs 500. So the wrapper also defines `Write`, notes in `sent` that the status is out, and keeps `status` as it is from then on. The exception is a 1xx code such as 103 Early Hints, which the server sends ahead of the real status.
 
 A wrapper hides any other methods the real writer has. A handler that streams with `w.(http.Flusher)` finds no `Flush` on `statusRecorder`, and the assertion fails. `http.NewResponseController(w)` gets around this: it calls `Unwrap() http.ResponseWriter` on wrappers until it finds a writer with the method. Give your wrappers an `Unwrap` method, as `statusRecorder` has.
 
@@ -50,6 +54,6 @@ A wrapper hides any other methods the real writer has. A handler that streams wi
 ## Your task
 
 1. `requireKey`: answer 401 Unauthorized and stop when the `X-API-Key` header is not the key.
-2. `statusRecorder.WriteHeader`: remember the code and pass it on.
+2. `statusRecorder.WriteHeader`: remember the first code from 200 up, unless `Write` ran before it, and pass every code on, so that the server can report the extra call.
 3. `logRequests`: start the recorded status at 200.
 4. `chain`: wrap `h` so that `chain(h, a, b)` is `a(b(h))`.

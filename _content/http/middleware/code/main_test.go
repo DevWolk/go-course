@@ -92,6 +92,24 @@ func TestLogRequests(t *testing.T) {
 			want:    http.StatusNoContent,
 			hint:    "statusRecorder.WriteHeader must remember the code",
 		},
+		{
+			name: "WriteHeader twice", method: "POST", path: "/e",
+			handler: func(w http.ResponseWriter, _ *http.Request) {
+				w.WriteHeader(http.StatusCreated)
+				w.WriteHeader(http.StatusInternalServerError)
+			},
+			want: http.StatusCreated,
+			hint: "the client gets only the first code; remember that one and set sent",
+		},
+		{
+			name: "http.Error after the body has started", method: "GET", path: "/f",
+			handler: func(w http.ResponseWriter, _ *http.Request) {
+				fmt.Fprintln(w, "half of the page")
+				http.Error(w, "broken", http.StatusInternalServerError)
+			},
+			want: http.StatusOK,
+			hint: "Write has already sent 200; when sent is true, leave status alone",
+		},
 	}
 
 	for _, tt := range tests {
@@ -112,6 +130,22 @@ func TestLogRequests(t *testing.T) {
 				t.Errorf("the client got status %d; want %d. statusRecorder.WriteHeader must pass the code on to the embedded ResponseWriter.", got, tt.want)
 			}
 		})
+	}
+}
+
+// The recorder in httptest takes the 103 for the final status, so this test
+// looks only at the log.
+func TestLogSkipsEarlyHints(t *testing.T) {
+	var buf bytes.Buffer
+
+	h := logRequests(log.New(&buf, "", 0))(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		w.WriteHeader(http.StatusEarlyHints)
+		w.WriteHeader(http.StatusNotFound)
+	}))
+	h.ServeHTTP(httptest.NewRecorder(), httptest.NewRequestWithContext(t.Context(), http.MethodGet, "/g", nil))
+
+	if want := "GET /g 404\n"; buf.String() != want {
+		t.Errorf("a handler that sends 103 Early Hints and then 404 logged %q; want %q. A 1xx code is not the final status: do not set sent for it.", buf.String(), want)
 	}
 }
 
