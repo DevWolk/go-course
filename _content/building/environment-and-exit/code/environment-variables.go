@@ -21,6 +21,14 @@ func exampleEnvironmentVariables() {
 	fmt.Println("FOO:", os.Getenv("FOO"))
 	fmt.Println("BAR:", os.Getenv("BAR"))
 
+	// `os.Getenv` cannot tell a variable that is missing
+	// from one that is set to an empty string. The second
+	// result of `os.LookupEnv` reports whether the key is
+	// present.
+	if _, ok := os.LookupEnv("BAR"); !ok {
+		fmt.Println("BAR is not set")
+	}
+
 	// Use `os.Environ` to list all key/value pairs in the
 	// environment. This returns a slice of strings in the
 	// form `KEY=value`. You can `strings.SplitN` them to

@@ -1,0 +1,17 @@
+[
+  {
+    "file": "code/environment-variables.go",
+    "old": "\tfmt.Println(\"BAR:\", os.Getenv(\"BAR\"))\n",
+    "new": "\tfmt.Println(\"BAR:\", os.Getenv(\"BAR\"))\n\n\t// `os.Getenv` cannot tell a variable that is missing\n\t// from one that is set to an empty string. The second\n\t// result of `os.LookupEnv` reports whether the key is\n\t// present.\n\tif _, ok := os.LookupEnv(\"BAR\"); !ok {\n\t\tfmt.Println(\"BAR is not set\")\n\t}\n"
+  },
+  {
+    "file": "lesson.md",
+    "old": "fmt.Println(\"BAR:\", os.Getenv(\"BAR\"))\n```\n",
+    "new": "fmt.Println(\"BAR:\", os.Getenv(\"BAR\"))\n```\n\n`os.Getenv` cannot tell a variable that is missing\nfrom one that is set to an empty string. The second\nresult of `os.LookupEnv` reports whether the key is\npresent.\n\n```go\nif _, ok := os.LookupEnv(\"BAR\"); !ok {\n\tfmt.Println(\"BAR is not set\")\n}\n```\n"
+  },
+  {
+    "file": "lesson.md",
+    "old": "for `FOO` that we set in the program, but that\n`BAR` is empty.\n\n```\n$ go run environment-variables.go\nFOO: 1\nBAR: \n```\n",
+    "new": "for `FOO` that we set in the program, but that\n`BAR` is not set.\n\n```\n$ go run environment-variables.go\nFOO: 1\nBAR: \nBAR is not set\n```\n"
+  }
+]

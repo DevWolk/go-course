@@ -4,10 +4,12 @@
 package main
 
 import (
+	"context"
 	"errors"
 	"fmt"
 	"io"
 	"os/exec"
+	"time"
 )
 
 func main() {
@@ -46,6 +48,17 @@ func main() {
 		}
 	}
 
+	// These calls wait for as long as the program runs.
+	// `exec.CommandContext` sets a limit: it kills the
+	// process when the context ends.
+	ctx, cancel := context.WithTimeout(context.Background(), 100*time.Millisecond)
+	defer cancel()
+
+	err = exec.CommandContext(ctx, "sleep", "10").Run()
+	fmt.Println("> sleep 10")
+	fmt.Println(err)
+	fmt.Println(ctx.Err())
+
 	// Next we'll look at a slightly more involved case
 	// where we pipe data to the external process on its
 	// `stdin` and collect the results from its `stdout`.
@@ -76,7 +89,9 @@ func main() {
 	// argument array, vs. being able to just pass in one
 	// command-line string. If you want to spawn a full
 	// command with a string, you can use `bash`'s `-c`
-	// option:
+	// option. Do this only with a string that is fixed in
+	// your program: the shell runs every command it finds
+	// in the string.
 	lsCmd := exec.Command("bash", "-c", "ls -a -l -h")
 	lsOut, err := lsCmd.Output()
 	if err != nil {

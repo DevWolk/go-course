@@ -28,6 +28,17 @@ fmt.Println("FOO:", os.Getenv("FOO"))
 fmt.Println("BAR:", os.Getenv("BAR"))
 ```
 
+`os.Getenv` cannot tell a variable that is missing
+from one that is set to an empty string. The second
+result of `os.LookupEnv` reports whether the key is
+present.
+
+```go
+if _, ok := os.LookupEnv("BAR"); !ok {
+	fmt.Println("BAR is not set")
+}
+```
+
 Use `os.Environ` to list all key/value pairs in the
 environment. This returns a slice of strings in the
 form `KEY=value`. You can `strings.SplitN` them to
@@ -44,12 +55,13 @@ get the key and value. Here we print all the keys.
 
 Running the program shows that we pick up the value
 for `FOO` that we set in the program, but that
-`BAR` is empty.
+`BAR` is not set.
 
 ```
 $ go run environment-variables.go
 FOO: 1
 BAR: 
+BAR is not set
 ```
 
 The list of keys in the environment will depend on your

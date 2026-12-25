@@ -5,10 +5,12 @@ processes.
 package main
 
 import (
+	"context"
 	"errors"
 	"fmt"
 	"io"
 	"os/exec"
+	"time"
 )
 
 func main() {
@@ -57,6 +59,21 @@ if err != nil {
 }
 ```
 
+These calls wait for as long as the program runs.
+`exec.CommandContext` sets a limit: it kills the
+process when the context ends
+([Timeouts, deadlines and causes](#/context/deadlines)).
+
+```go
+ctx, cancel := context.WithTimeout(context.Background(), 100*time.Millisecond)
+defer cancel()
+
+err = exec.CommandContext(ctx, "sleep", "10").Run()
+fmt.Println("> sleep 10")
+fmt.Println(err)
+fmt.Println(ctx.Err())
+```
+
 Next we'll look at a slightly more involved case
 where we pipe data to the external process on its
 `stdin` and collect the results from its `stdout`.
@@ -96,7 +113,9 @@ provide an explicitly delineated command and
 argument array, vs. being able to just pass in one
 command-line string. If you want to spawn a full
 command with a string, you can use `bash`'s `-c`
-option:
+option. Do this only with a string that is fixed in
+your program: the shell runs every command it finds
+in the string.
 
 ```go
 	lsCmd := exec.Command("bash", "-c", "ls -a -l -h")
@@ -108,6 +127,16 @@ option:
 	fmt.Println(string(lsOut))
 }
 ```
+
+Never put input from outside into such a string. With
+`name` set to `x; rm notes.txt`,
+`exec.Command("bash", "-c", "grep hello "+name)` runs
+`rm` as well. Pass the input as an argument of its own
+instead: `exec.Command("grep", "--", "hello", name)`
+starts no shell, and `grep` looks for a file with that
+whole text as its name. The `--` tells `grep` that no
+options follow; without it, a name such as `-r` would be
+read as an option.
 
 The spawned programs return output that is the same
 as if we had run them directly from the command-line.
@@ -123,6 +152,9 @@ an error message and non-zero return code.
 
 ```
 command exit rc = 1
+> sleep 10
+signal: killed
+context deadline exceeded
 > grep hello
 hello grep
 

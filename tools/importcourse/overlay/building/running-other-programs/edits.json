@@ -18,5 +18,45 @@
     "file": "lesson.md",
     "old": "    - We capture any output from stdout into an `io.ReadCloser` and then we `Start` the command and then wait for all the data to be read by calling `Wait`. In between those two calls we decode the data into our `Payload` struct.",
     "new": "    - We capture any output from stdout into an `io.ReadCloser`, `Start` the command, decode the data into our `Payload` struct, and then call `Wait` for the command to exit. `Wait` closes the pipe, so all reads must finish before it."
+  },
+  {
+    "file": "code/main.go",
+    "old": "import (\n\t\"errors\"\n\t\"fmt\"\n\t\"io\"\n\t\"os/exec\"\n)\n",
+    "new": "import (\n\t\"context\"\n\t\"errors\"\n\t\"fmt\"\n\t\"io\"\n\t\"os/exec\"\n\t\"time\"\n)\n"
+  },
+  {
+    "file": "code/main.go",
+    "old": "\t// Next we'll look at a slightly more involved case\n",
+    "new": "\t// These calls wait for as long as the program runs.\n\t// `exec.CommandContext` sets a limit: it kills the\n\t// process when the context ends.\n\tctx, cancel := context.WithTimeout(context.Background(), 100*time.Millisecond)\n\tdefer cancel()\n\n\terr = exec.CommandContext(ctx, \"sleep\", \"10\").Run()\n\tfmt.Println(\"> sleep 10\")\n\tfmt.Println(err)\n\tfmt.Println(ctx.Err())\n\n\t// Next we'll look at a slightly more involved case\n"
+  },
+  {
+    "file": "code/main.go",
+    "old": "\t// command with a string, you can use `bash`'s `-c`\n\t// option:\n",
+    "new": "\t// command with a string, you can use `bash`'s `-c`\n\t// option. Do this only with a string that is fixed in\n\t// your program: the shell runs every command it finds\n\t// in the string.\n"
+  },
+  {
+    "file": "lesson.md",
+    "old": "import (\n\t\"errors\"\n\t\"fmt\"\n\t\"io\"\n\t\"os/exec\"\n)\n",
+    "new": "import (\n\t\"context\"\n\t\"errors\"\n\t\"fmt\"\n\t\"io\"\n\t\"os/exec\"\n\t\"time\"\n)\n"
+  },
+  {
+    "file": "lesson.md",
+    "old": "Next we'll look at a slightly more involved case\n",
+    "new": "These calls wait for as long as the program runs.\n`exec.CommandContext` sets a limit: it kills the\nprocess when the context ends\n([Timeouts, deadlines and causes](#/context/deadlines)).\n\n```go\nctx, cancel := context.WithTimeout(context.Background(), 100*time.Millisecond)\ndefer cancel()\n\nerr = exec.CommandContext(ctx, \"sleep\", \"10\").Run()\nfmt.Println(\"> sleep 10\")\nfmt.Println(err)\nfmt.Println(ctx.Err())\n```\n\nNext we'll look at a slightly more involved case\n"
+  },
+  {
+    "file": "lesson.md",
+    "old": "command with a string, you can use `bash`'s `-c`\noption:\n",
+    "new": "command with a string, you can use `bash`'s `-c`\noption. Do this only with a string that is fixed in\nyour program: the shell runs every command it finds\nin the string.\n"
+  },
+  {
+    "file": "lesson.md",
+    "old": "The spawned programs return output that is the same\n",
+    "new": "Never put input from outside into such a string. With\n`name` set to `x; rm notes.txt`,\n`exec.Command(\"bash\", \"-c\", \"grep hello \"+name)` runs\n`rm` as well. Pass the input as an argument of its own\ninstead: `exec.Command(\"grep\", \"--\", \"hello\", name)`\nstarts no shell, and `grep` looks for a file with that\nwhole text as its name. The `--` tells `grep` that no\noptions follow; without it, a name such as `-r` would be\nread as an option.\n\nThe spawned programs return output that is the same\n"
+  },
+  {
+    "file": "lesson.md",
+    "old": "command exit rc = 1\n> grep hello\nhello grep\n",
+    "new": "command exit rc = 1\n> sleep 10\nsignal: killed\ncontext deadline exceeded\n> grep hello\nhello grep\n"
   }
 ]
