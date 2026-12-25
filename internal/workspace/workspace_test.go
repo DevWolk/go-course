@@ -85,6 +85,152 @@ func TestPrepareKeepsEditsAndRefreshesReadOnlyFiles(t *testing.T) {
 	}
 }
 
+// prepared prepares l and returns its directory.
+func prepared(t *testing.T, s *workspace.Store, l *content.Lesson) string {
+	t.Helper()
+
+	dir, err := s.Prepare(l)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	return dir
+}
+
+const (
+	startV1 = "package main // start\n"
+	startV2 = "package main // start v2\n"
+	mine    = "package main // mine\n"
+)
+
+func TestPrepareUpdatesStartingCodeTheLearnerHasNotChanged(t *testing.T) {
+	t.Parallel()
+
+	s := open(t)
+	l := testLesson()
+	name := filepath.Join(prepared(t, s, l), "main.go")
+
+	l.Files[0].Data = []byte(startV2)
+	prepared(t, s, l)
+
+	if got := read(t, name); got != startV2 {
+		t.Fatalf("main.go = %q, want the newer starting code", got)
+	}
+}
+
+func TestPrepareKeepsAnEditWhenTheStartingCodeChanges(t *testing.T) {
+	t.Parallel()
+
+	s := open(t)
+	l := testLesson()
+	name := filepath.Join(prepared(t, s, l), "main.go")
+
+	if err := s.Save(l, "main.go", []byte(mine)); err != nil {
+		t.Fatal(err)
+	}
+
+	l.Files[0].Data = []byte(startV2)
+	prepared(t, s, l)
+
+	if got := read(t, name); got != mine {
+		t.Fatalf("main.go = %q, want the learner's edit", got)
+	}
+
+	// After Reset the file is starting code again and follows the lesson.
+	if err := s.Reset(l); err != nil {
+		t.Fatal(err)
+	}
+
+	if got := read(t, name); got != startV2 {
+		t.Fatalf("main.go after Reset = %q, want the newer starting code", got)
+	}
+
+	l.Files[0].Data = []byte("package main // start v3\n")
+	prepared(t, s, l)
+
+	if got := read(t, name); got != "package main // start v3\n" {
+		t.Fatalf("main.go = %q, want the update after Reset", got)
+	}
+}
+
+// An open page still shows the old starting code when the course is updated;
+// what the learner types there is saved.
+func TestSaveIfAcceptsAnEditOfOlderStartingCode(t *testing.T) {
+	t.Parallel()
+
+	s := open(t)
+	l := testLesson()
+	name := filepath.Join(prepared(t, s, l), "main.go")
+
+	l.Files[0].Data = []byte(startV2)
+
+	if _, err := s.SaveIf(l, "main.go", []byte(mine), workspace.Version([]byte(startV1))); err != nil {
+		t.Fatal(err)
+	}
+
+	prepared(t, s, l)
+
+	if got := read(t, name); got != mine {
+		t.Fatalf("main.go = %q, want the learner's edit", got)
+	}
+}
+
+func TestPrepareRemovesFilesTheLessonNoLongerHas(t *testing.T) {
+	t.Parallel()
+
+	s := open(t)
+	l := testLesson()
+	l.Files = append(l.Files,
+		content.File{Name: "old.go", Data: []byte("package main\n"), Editable: true},
+		content.File{Name: "old_test.go", Data: []byte("package main\n")},
+		content.File{Name: "edited.go", Data: []byte("package main\n"), Editable: true})
+	dir := prepared(t, s, l)
+
+	if err := s.Save(l, "edited.go", []byte(mine)); err != nil {
+		t.Fatal(err)
+	}
+
+	if err := os.WriteFile(filepath.Join(dir, "notes.go"), []byte(mine), 0o600); err != nil {
+		t.Fatal(err)
+	}
+
+	l.Files = l.Files[:3]
+	prepared(t, s, l)
+	prepared(t, s, l)
+
+	for name, want := range map[string]bool{"main.go": true, "old.go": false, "old_test.go": false, "edited.go": true, "notes.go": true} {
+		if _, err := os.Stat(filepath.Join(dir, name)); (err == nil) != want {
+			t.Errorf("%s: %v, want it there: %v", name, err, want)
+		}
+	}
+}
+
+// watch runs a lesson again when an editable file has a new modification time,
+// and every run prepares the lesson.
+func TestPrepareDoesNotTouchCurrentStartingCode(t *testing.T) {
+	t.Parallel()
+
+	s := open(t)
+	l := testLesson()
+	name := filepath.Join(prepared(t, s, l), "main.go")
+	old := time.Now().Add(-time.Hour).Truncate(time.Second)
+
+	if err := os.Chtimes(name, old, old); err != nil {
+		t.Fatal(err)
+	}
+
+	prepared(t, s, l)
+
+	info, err := os.Stat(name)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	if !info.ModTime().Equal(old) {
+		t.Fatalf("main.go was written again at %v", info.ModTime())
+	}
+}
+
 func TestSaveRefusesReadOnlyAndUnknownFiles(t *testing.T) {
 	t.Parallel()
 

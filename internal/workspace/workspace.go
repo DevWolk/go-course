@@ -11,6 +11,7 @@ import (
 	"errors"
 	"fmt"
 	"io/fs"
+	"maps"
 	"os"
 	"path"
 	"path/filepath"
@@ -84,9 +85,24 @@ type ConflictError struct {
 
 func (e *ConflictError) Error() string { return "the file changed since it was read" }
 
+// startFile holds, in each lesson directory, the version of every lesson file
+// as the course wrote it. A file that still has that version was not changed
+// by the learner, so a newer lesson may replace or remove it.
+const startFile = ".start.json"
+
 // Prepare makes the lesson directory buildable: go.mod, current read-only
-// files, and editable files that do not exist yet. Existing edits are kept.
-func (s *Store) Prepare(l *content.Lesson) (string, error) {
+// files, and the starting code in every editable file the learner has not
+// changed. Edits are kept.
+func (s *Store) Prepare(l *content.Lesson) (string, error) { return s.prepare(l, purpose{}) }
+
+// purpose says what a lesson directory is prepared for, when that changes
+// which files are the learner's.
+type purpose struct {
+	saving string // the file about to be saved: the edit is of the version that is there
+	reset  bool   // no file is
+}
+
+func (s *Store) prepare(l *content.Lesson, why purpose) (string, error) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 
@@ -105,21 +121,93 @@ func (s *Store) Prepare(l *content.Lesson) (string, error) {
 		return "", err
 	}
 
-	for _, f := range l.Files {
-		if f.Editable {
-			if _, err := root.Stat(f.Name); err == nil {
-				continue
-			} else if !errors.Is(err, os.ErrNotExist) {
-				return "", err
-			}
-		}
-
-		if err := writeFile(root, f.Name, f.Data); err != nil {
-			return "", err
-		}
+	if err := writeLesson(root, l, why); err != nil {
+		return "", err
 	}
 
 	return dir, nil
+}
+
+// writeLesson brings the lesson's files in root up to date and records what
+// the course wrote in startFile.
+func writeLesson(root *os.Root, l *content.Lesson, why purpose) error {
+	start := map[string]string{}
+	if err := readJSON(root, startFile, &start); err != nil {
+		return err
+	}
+
+	written := map[string]string{}
+
+	for _, f := range l.Files {
+		current, exists, err := fileVersion(root, f.Name)
+		if err != nil {
+			return err
+		}
+
+		written[f.Name] = Version(f.Data)
+
+		switch {
+		case exists && current == written[f.Name]: // up to date; a write would wake watch
+		case exists && f.Editable && !why.reset && (f.Name == why.saving || current != start[f.Name]):
+			written[f.Name] = start[f.Name] // the learner's
+		default:
+			if err := writeFile(root, f.Name, f.Data); err != nil {
+				return err
+			}
+		}
+	}
+
+	if err := removeOld(root, start, written); err != nil {
+		return err
+	}
+
+	if maps.Equal(start, written) {
+		return nil
+	}
+
+	return writeJSON(root, startFile, written)
+}
+
+// removeOld removes the files that the course wrote and the lesson no longer
+// has: they would be built with the current ones. A file the learner changed
+// stays, and stays recorded in written.
+func removeOld(root *os.Root, start, written map[string]string) error {
+	for name, version := range start {
+		if _, ok := written[name]; ok {
+			continue
+		}
+
+		current, exists, err := fileVersion(root, name)
+		if err != nil {
+			return err
+		}
+
+		switch {
+		case !exists:
+		case current == version:
+			if err := root.Remove(name); err != nil {
+				return err
+			}
+		default:
+			written[name] = version
+		}
+	}
+
+	return nil
+}
+
+// fileVersion returns the version of the file name in root, if it exists.
+func fileVersion(root *os.Root, name string) (version string, exists bool, err error) {
+	data, err := root.ReadFile(name)
+	if errors.Is(err, fs.ErrNotExist) {
+		return "", false, nil
+	}
+
+	if err != nil {
+		return "", false, err
+	}
+
+	return Version(data), true, nil
 }
 
 // Files returns the lesson's files as they are in the workspace.
@@ -165,7 +253,7 @@ func (s *Store) SaveIf(l *content.Lesson, name string, data []byte, base string)
 		return "", fmt.Errorf("%s: %w", name, ErrReadOnly)
 	}
 
-	dir, err := s.Prepare(l)
+	dir, err := s.prepare(l, purpose{saving: name})
 	if err != nil {
 		return "", err
 	}
@@ -200,23 +288,9 @@ func (s *Store) SaveIf(l *content.Lesson, name string, data []byte, base string)
 
 // Reset restores the editable files to the lesson's starting code.
 func (s *Store) Reset(l *content.Lesson) error {
-	dir, err := s.Prepare(l)
-	if err != nil {
-		return err
-	}
+	_, err := s.prepare(l, purpose{reset: true})
 
-	s.mu.Lock()
-	defer s.mu.Unlock()
-
-	for _, f := range l.Files {
-		if f.Editable {
-			if err := writeIn(dir, f.Name, f.Data); err != nil {
-				return err
-			}
-		}
-	}
-
-	return nil
+	return err
 }
 
 // Status is a lesson's progress.
@@ -255,12 +329,13 @@ func (s *Store) MarkDone(id string, at time.Time) error {
 
 	p[id] = Status{Done: true, At: at.UTC()}
 
-	data, err := json.MarshalIndent(p, "", "  ")
+	root, err := os.OpenRoot(s.root)
 	if err != nil {
 		return err
 	}
+	defer root.Close()
 
-	return writeIn(s.root, "progress.json", append(data, '\n'))
+	return writeJSON(root, "progress.json", p)
 }
 
 // lockProgress takes progress.lock, so that another gocourse process, such
@@ -318,20 +393,35 @@ func (s *Store) readProgress() (map[string]Status, error) {
 	}
 	defer root.Close()
 
-	data, err := root.ReadFile("progress.json")
-	if errors.Is(err, os.ErrNotExist) {
-		return p, nil
+	return p, readJSON(root, "progress.json", &p)
+}
+
+// readJSON decodes the file name in root into v and leaves v alone when there
+// is no such file.
+func readJSON(root *os.Root, name string, v any) error {
+	data, err := root.ReadFile(name)
+	if errors.Is(err, fs.ErrNotExist) {
+		return nil
 	}
 
 	if err != nil {
-		return nil, err
+		return err
 	}
 
-	if err := json.Unmarshal(data, &p); err != nil {
-		return nil, fmt.Errorf("progress.json: %w", err)
+	if err := json.Unmarshal(data, v); err != nil {
+		return fmt.Errorf("%s: %w", name, err)
 	}
 
-	return p, nil
+	return nil
+}
+
+func writeJSON(root *os.Root, name string, v any) error {
+	data, err := json.MarshalIndent(v, "", "  ")
+	if err != nil {
+		return err
+	}
+
+	return writeFile(root, name, append(data, '\n'))
 }
 
 func writeIn(dir, name string, data []byte) error {

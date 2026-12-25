@@ -29,6 +29,9 @@ Then open <http://127.0.0.1:3999/>. The first `make serve` builds the toolchain
 image, which takes a few minutes. Run `make serve` again after pulling changes:
 it rebuilds the course and restarts the server. Your code and progress are kept
 in `.cache/workspace` in the checkout; `make down` and `make clean` leave them.
+Starting code that you have not changed follows the lesson when it is updated.
+A file that you have edited stays yours, and Reset replaces it with the current
+starting code.
 To use another port, put `COURSE_PORT := 4000` in `.make/options.local.mk`.
 
 The same commands work from a terminal:
