@@ -129,9 +129,9 @@ func TestLogin(t *testing.T) {
 }
 
 func TestAdd(t *testing.T) {
-	const text = `say "hi" \ bye`
+	const text = "say \"hi\" \\ bye\a" // \a is valid in a Go string and not in JSON
 
-	call := "Add(ctx, `" + text + "`)"
+	call := fmt.Sprintf("Add(ctx, %q)", text)
 	api, got := fakeAPI(t, http.StatusCreated, `{"id": 7, "text": "stored"}`)
 	api.Token = "abc"
 

@@ -101,7 +101,7 @@ func TestFailedRequest(t *testing.T) {
 
 // race runs f and returns its results. It fails the test when f does not
 // return within two seconds: in these tests a correct racer returns at once
-// or after a 20ms timeout.
+// or within 200ms.
 func race(t *testing.T, f func() (string, error)) (string, error) {
 	t.Helper()
 

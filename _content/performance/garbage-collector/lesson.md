@@ -2,7 +2,7 @@ Go frees memory on the heap by itself. The *garbage collector* (GC) finds the va
 
 ## What it does
 
-A collection starts from the *roots*, which are the package variables and the stacks of all goroutines. It follows every pointer from there and marks what it finds. Everything unmarked is garbage. Most of this happens while the program runs; the program stops only for moments at the start and at the end of the marking. Values are never moved, so a pointer stays the same.
+A collection starts from the *roots*, which are the package variables and the stacks of all goroutines. It follows every pointer from there and marks what it finds. Everything unmarked is garbage. Most of this happens while the program runs; the program stops only for moments at the start and at the end of the marking. Values on the heap are never moved.
 
 Two things follow:
 

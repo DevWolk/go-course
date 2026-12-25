@@ -44,7 +44,7 @@ In the default mode of many databases, two such transactions can read the same b
 UPDATE accounts SET balance = balance - ? WHERE id = ? AND balance >= ?
 ```
 
-Or ask for a stricter mode with `&sql.TxOptions{Isolation: sql.LevelSerializable}` as the second argument of `BeginTx`. The database then refuses one of the two transactions with an error, and the program has to run it again from the start. `memdb` has only one mode: `Commit` fails if anything has changed since the transaction began.
+Or ask for a stricter mode with `&sql.TxOptions{Isolation: sql.LevelSerializable}` as the second argument of `BeginTx`. The database then refuses one of the two transactions with an error, and the program has to run it again from the start. `memdb` has only one mode, in which `Commit` fails if anything has changed since the transaction began. It refuses any other with `sql: driver does not support non-default isolation level`, so pass `nil` in the exercise.
 
 Keep transactions short. Don't call another service or wait for a user while one is open.
 

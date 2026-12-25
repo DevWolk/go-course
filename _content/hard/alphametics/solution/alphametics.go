@@ -29,10 +29,16 @@ func Solve(puzzle string) (map[string]int, error) {
 func parsePuzzle(puzzle string) (p *problem) {
 	var valueStrings []string
 	p = new(problem)
-	fields := strings.FieldsSeq(puzzle)
-	for field := range fields {
-		if field == "+" || field == "==" {
-			continue
+	// Words and operators alternate, and "==" stands before the last word.
+	fields := strings.Fields(puzzle)
+	if n := len(fields); n < 3 || n%2 == 0 || fields[n-2] != "==" {
+		return nil
+	}
+	for i, field := range fields {
+		if i%2 == 1 {
+			if field != "+" && i != len(fields)-2 {
+				return nil
+			}
 		} else {
 			valueStrings = append(valueStrings, field)
 			if len(field) > p.maxDigits {

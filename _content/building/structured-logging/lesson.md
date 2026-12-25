@@ -45,11 +45,11 @@ The levels are `Debug`, `Info`, `Warn` and `Error`. A handler leaves out records
 
 - `Level` is the minimum. Give it a `*slog.LevelVar` to change the level while the program runs, for example with `level.Set(slog.LevelDebug)`.
 - `AddSource: true` adds the file and line of the call.
-- `ReplaceAttr` is a function that sees every attribute before it is written and returns the one to write. It can rename a key, hide a secret, or drop an attribute by returning `slog.Attr{}`. It is called for the time, the level and the message as well, and for the attributes inside a group.
+- `ReplaceAttr` is a function that sees every attribute before it is written and returns the one to write. It can rename a key, hide a secret, or drop an attribute by returning `slog.Attr{}`. It is called for the time, the level and the message as well, and for the attributes inside a group, but not for the fields of a struct that is logged as one value.
 
 The arguments of a call are computed even when its record is left out. Do not call an expensive function in the arguments of `Debug`.
 
-A type can also decide by itself how it is logged, by implementing `slog.LogValuer`. A `Token` type whose `LogValue` returns `slog.StringValue("REDACTED")` stays secret in every log.
+A type can also decide by itself how it is logged, by implementing `slog.LogValuer`. A `Token` type whose `LogValue` returns `slog.StringValue("REDACTED")` is logged as `REDACTED` when the token is the value of an attribute. Inside a struct, a slice or a map it is printed as it is, so do not log a value that holds a secret somewhere inside.
 
 ## The default logger
 

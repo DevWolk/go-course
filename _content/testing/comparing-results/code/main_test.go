@@ -88,7 +88,7 @@ func TestDiff(t *testing.T) {
 // map is random, so unsorted lines would come out in the wanted order only by
 // chance.
 func TestDiffSorted(t *testing.T) {
-	got := map[string][]int{"build": {1}, "clean": {2}, "doc": {3}, "env": {4}, "vet": {5}, "work": {6}}
+	got := map[string][]int{"build": {1}, "clean": {2}, "doc": {3}, "env": {4}, "go": {7}, "go!": {8}, "vet": {5}, "work": {6}}
 	want := map[string][]int{"doc": {8}, "env": {9}, "fix": {1}, "fmt": {2}, "get": {3}}
 
 	lines := strings.Join([]string{
@@ -99,6 +99,8 @@ func TestDiffSorted(t *testing.T) {
 		`"fix": missing, want [1]`,
 		`"fmt": missing, want [2]`,
 		`"get": missing, want [3]`,
+		`"go": got [7], want no entry`,
+		`"go!": got [8], want no entry`,
 		`"vet": got [5], want no entry`,
 		`"work": got [6], want no entry`,
 	}, "\n")

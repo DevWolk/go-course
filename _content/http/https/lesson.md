@@ -45,7 +45,7 @@ transport.TLSClientConfig = &tls.Config{RootCAs: roots}
 client := &http.Client{Transport: transport, Timeout: 10 * time.Second}
 ```
 
-Clone `http.DefaultTransport` rather than starting from an empty `http.Transport`: the empty one has no timeouts for connecting, ignores the proxy settings in the environment, and does not use HTTP/2.
+Clone `http.DefaultTransport` rather than starting from an empty `http.Transport`: the empty one has no timeouts for connecting, ignores the proxy settings in the environment, and stops using HTTP/2 once you set `TLSClientConfig`.
 
 Do not set `InsecureSkipVerify: true` to make the error go away. The client then accepts any certificate, so anyone on the way can pose as the server, read the passwords and change the answers.
 

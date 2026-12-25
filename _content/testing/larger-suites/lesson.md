@@ -4,7 +4,7 @@ This lesson is about what a package needs when its tests grow: expected results 
 
 A *golden file* holds the expected output of a test. The test compares its result with the file instead of a string in the code. This suits long output, such as a report, a web page or generated code. For a short value, a string next to the call is easier to read.
 
-A flag writes the files, so nobody edits them by hand. A test file declares it like any program declares a flag:
+A flag writes the files, so nobody edits them by hand. A test file declares it like any program declares a flag ([Command-line arguments, flags and subcommands](#/building/command-line)). `flag.Bool` returns a pointer, so the test reads the value with `*update`:
 
 ```go
 var update = flag.Bool("update", false, "write the golden files instead of comparing with them")

@@ -32,6 +32,11 @@ var testCases = []testCase{
 		errorExpected: true,
 	},
 	{
+		description:   "the sum has to be a single word",
+		input:         "A + B == C + D",
+		errorExpected: true,
+	},
+	{
 		description: "puzzle with two digits final carry",
 		input:       "A + A + A + A + A + A + A + A + A + A + A + B == BCC",
 		expected:    map[string]int{"A": 9, "B": 1, "C": 0},

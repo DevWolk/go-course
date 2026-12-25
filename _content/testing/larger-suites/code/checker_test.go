@@ -59,6 +59,14 @@ func TestGoldenCompares(t *testing.T) {
 		}
 	})
 
+	t.Run("only the last newline differs", func(t *testing.T) {
+		inDirWith(t, newText+"\n")
+
+		if r := record(t, func(tb testing.TB) { golden(tb, "sum", newText, false) }); !r.failed {
+			t.Errorf("golden did not fail for the text %q although %s holds %q", newText, goldenFile, newText+"\n")
+		}
+	})
+
 	t.Run("no file", func(t *testing.T) {
 		t.Chdir(t.TempDir())
 
@@ -71,8 +79,8 @@ func TestGoldenCompares(t *testing.T) {
 		if !r.stopped {
 			t.Errorf("golden did not stop the test although %s does not exist. Use t.Fatal or t.Fatalf: "+
 				"there is nothing to compare with.", goldenFile)
-		} else if !r.mentions("sum.golden") {
-			t.Errorf("golden failed with %q; the message should include the error from os.ReadFile, which names the file", r.msgs)
+		} else if _, err := os.ReadFile(goldenFile); err != nil && !r.mentions(err.Error()) {
+			t.Errorf("golden failed with %q; the message should include the error from os.ReadFile, %q", r.msgs, err)
 		}
 
 		if _, err := os.Stat(goldenFile); !errors.Is(err, fs.ErrNotExist) {

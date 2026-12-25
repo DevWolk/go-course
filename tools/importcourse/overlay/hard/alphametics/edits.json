@@ -8,5 +8,20 @@
     "file": "code/cases_test.go",
     "old": "\t\tdescription: \"puzzle with two digits final carry\",\n",
     "new": "\t\tdescription:   \"a carry left over at the end makes the sum wrong\",\n\t\tinput:         \"A + B + B == B\",\n\t\terrorExpected: true,\n\t},\n\t{\n\t\tdescription: \"puzzle with two digits final carry\",\n"
+  },
+  {
+    "file": "lesson.md",
+    "old": "or more + operators, and one == operator; Solve",
+    "new": "or more + operators, and one == operator followed by a single word, the sum; Solve"
+  },
+  {
+    "file": "lesson.md",
+    "old": "Solve should return an error if there is no solution to the given puzzle.",
+    "new": "Solve should return an error if there is no solution to the given puzzle or if the puzzle does not have this form."
+  },
+  {
+    "file": "code/cases_test.go",
+    "old": "\t\tdescription: \"puzzle with two digits final carry\",\n",
+    "new": "\t\tdescription:   \"the sum has to be a single word\",\n\t\tinput:         \"A + B == C + D\",\n\t\terrorExpected: true,\n\t},\n\t{\n\t\tdescription: \"puzzle with two digits final carry\",\n"
   }
 ]

@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"log/slog"
 	"slices"
 	"strings"
@@ -111,6 +112,11 @@ func TestPayAll(t *testing.T) {
 
 	payAll(logger, payments, func(p Payment) error {
 		paid = append(paid, p.ID)
+
+		written := records(t, &buf)
+		if n := len(written); n == 0 || !strings.Contains(written[n-1], `"msg":"paying"`) || !strings.Contains(written[n-1], fmt.Sprintf(`"id":%d`, p.ID)) {
+			t.Errorf("payAll called pay for payment %d before it logged \"paying\" for it", p.ID)
+		}
 
 		if p.ID == 2 {
 			return errors.New("card declined")
