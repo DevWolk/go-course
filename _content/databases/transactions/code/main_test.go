@@ -22,7 +22,10 @@ func openBank(t *testing.T) (*sql.DB, *memdb.Database) {
 		t.Fatal(err)
 	}
 
-	t.Cleanup(func() { _ = db.Close() })
+	t.Cleanup(func() {
+		_ = db.Close()
+		memdb.Drop(t.Name())
+	})
 
 	for _, statement := range []string{
 		"CREATE TABLE accounts (id INTEGER PRIMARY KEY, owner TEXT NOT NULL, balance INTEGER NOT NULL)",

@@ -44,6 +44,15 @@ func Get(name string) *Database {
 	return d
 }
 
+// Drop forgets the database called name; the next connection to that name finds
+// an empty one.
+func Drop(name string) {
+	databasesMu.Lock()
+	defer databasesMu.Unlock()
+
+	delete(databases, name)
+}
+
 // OpenRows returns how many query results are not closed yet.
 func (d *Database) OpenRows() int {
 	d.mu.Lock()

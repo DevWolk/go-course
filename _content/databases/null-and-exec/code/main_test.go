@@ -19,7 +19,10 @@ func openContacts(t *testing.T) (*sql.DB, *memdb.Database) {
 		t.Fatal(err)
 	}
 
-	t.Cleanup(func() { _ = db.Close() })
+	t.Cleanup(func() {
+		_ = db.Close()
+		memdb.Drop(t.Name())
+	})
 
 	for _, statement := range []string{
 		"CREATE TABLE contacts (id INTEGER PRIMARY KEY, name TEXT NOT NULL, phone TEXT)",

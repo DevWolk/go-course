@@ -31,7 +31,7 @@ The context of `BeginTx` covers the whole transaction. When it ends before `Comm
 
 ## Two transactions at the same time
 
-A transaction does not make other transactions wait. This one reads a balance and then writes:
+A transaction does not by itself stop others from reading what it has read. This one reads a balance and then writes:
 
 ```go
 err := tx.QueryRowContext(ctx, "SELECT balance FROM accounts WHERE id = ?", from).Scan(&balance)

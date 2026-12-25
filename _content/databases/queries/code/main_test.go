@@ -20,7 +20,10 @@ func openShop(t *testing.T) (*sql.DB, *memdb.Database) {
 		t.Fatal(err)
 	}
 
-	t.Cleanup(func() { _ = db.Close() })
+	t.Cleanup(func() {
+		_ = db.Close()
+		memdb.Drop(t.Name())
+	})
 
 	for _, statement := range []string{
 		"CREATE TABLE orders (id INTEGER PRIMARY KEY, customer TEXT NOT NULL, total INTEGER)",
