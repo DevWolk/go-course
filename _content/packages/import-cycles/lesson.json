@@ -1,0 +1,30 @@
+{
+  "title": "Import cycles",
+  "kind": "example",
+  "reason": "lesson/cycle/customer and lesson/cycle/order import each other, which the go command refuses.",
+  "expect": "build-error",
+  "realCode": [
+    {
+      "title": "garminctl: internal/containers/application/inventory.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/containers/application/inventory.go#L32-L35",
+      "note": "Package application declares the interface it needs. internal/app implements it (application_inventory.go) and imports application; the import never goes the other way."
+    }
+  ],
+  "references": [
+    {
+      "title": "The Go Programming Language Specification: Import declarations",
+      "url": "https://go.dev/ref/spec#Import_declarations",
+      "note": "a package may not import itself, directly or indirectly"
+    },
+    {
+      "title": "Go Code Review Comments: Interfaces",
+      "url": "https://go.dev/wiki/CodeReviewComments#interfaces",
+      "note": "declare an interface in the package that uses it"
+    },
+    {
+      "title": "Command go: Test packages",
+      "url": "https://pkg.go.dev/cmd/go#hdr-Test_packages",
+      "note": "test files with the package suffix _test"
+    }
+  ]
+}

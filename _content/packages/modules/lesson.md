@@ -31,7 +31,19 @@ require (
 require golang.org/x/sync v0.24.0 // indirect
 ```
 
-`// indirect` marks a module that no package of this module imports directly; one of your dependencies needs it. `go mod tidy` keeps the direct requirements in one block and the indirect ones in a second. Other directives are rarer: `replace` swaps a module for another version or a local directory, `exclude` skips a version, and `retract` marks versions of your own module that should not be used.
+`// indirect` marks a module that no package of this module imports directly; one of your dependencies needs it. `go mod tidy` keeps the direct requirements in one block and the indirect ones in a second.
+
+**`toolchain`** names a Go version to use when the installed one is older, such as `toolchain go1.27.5`. The go command then downloads it, unless `GOTOOLCHAIN=local` is set. It is a suggestion for people who work on this module, while the `go` line is a minimum for everyone who uses it: modules that depend on yours ignore the `toolchain` line.
+
+**`tool`** (Go 1.24) names a command that the project runs but does not import:
+
+```
+tool golang.org/x/tools/cmd/stringer
+```
+
+`go get -tool golang.org/x/tools/cmd/stringer` adds this line and the `require` lines with the versions. `go tool stringer` then builds and runs that version, so everyone on the project uses the same one. [Generating code with go generate](#/building/go-generate) shows a common use.
+
+Other directives are rarer: `replace` swaps a module for another version or a local directory (for work on several modules at once, see [Workspaces and private modules](#/packages/workspaces)), `exclude` skips a version, and `retract` marks versions of your own module that should not be used.
 
 ## Versions
 

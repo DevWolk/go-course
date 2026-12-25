@@ -53,6 +53,10 @@
       "url": "https://go.dev/ref/mod#go-mod-tidy"
     },
     {
+      "title": "Go Modules Reference: tool directive",
+      "url": "https://go.dev/ref/mod#go-mod-file-tool"
+    },
+    {
       "title": "Go Toolchains",
       "url": "https://go.dev/doc/toolchain",
       "note": "what the go line requires and when the go command downloads a newer toolchain"

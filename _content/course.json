@@ -229,7 +229,9 @@
             {"slug": "regular-expressions", "from": ["gobyexample:regular-expressions", "exercism:parsing-log-files"]},
             {"slug": "text-templates", "from": ["gobyexample:text-templates"]},
             {"slug": "time", "from": ["gobyexample:time", "gobyexample:epoch", "gobyexample:time-formatting-parsing", "exercism:booking-up-for-beauty"]},
-            {"slug": "json-xml-base64", "from": ["gobyexample:json", "gobyexample:xml", "gobyexample:base64-encoding"]}
+            "time-zones-and-durations",
+            {"slug": "json-xml-base64", "from": ["gobyexample:json", "gobyexample:xml", "gobyexample:base64-encoding"]},
+            "json-in-practice"
           ]
         },
         {
@@ -243,7 +245,9 @@
             "registry",
             "constructors",
             "internal",
+            "import-cycles",
             "modules",
+            "workspaces",
             "naming"
           ]
         },

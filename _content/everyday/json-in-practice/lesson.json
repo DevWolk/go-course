@@ -1,0 +1,42 @@
+{
+  "title": "JSON in practice",
+  "kind": "exercise",
+  "realCode": [
+    {
+      "title": "garminctl: internal/containers/connect/ui/http/http.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/containers/connect/ui/http/http.go#L130-L143",
+      "note": "Upload and Download are *bool: a direction that the request does not name is on, and only an explicit false turns it off."
+    },
+    {
+      "title": "garminctl: internal/containers/settings/models.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/containers/settings/models.go#L40-L46",
+      "note": "ArrayIndex is a *int with omitempty: nil means that the field is not an array, and element 0 is still written."
+    }
+  ],
+  "references": [
+    {
+      "title": "Package encoding/json: Marshal",
+      "url": "https://pkg.go.dev/encoding/json#Marshal",
+      "note": "every option of the json struct tag"
+    },
+    {
+      "title": "Package encoding/json: Unmarshal",
+      "url": "https://pkg.go.dev/encoding/json#Unmarshal",
+      "note": "what null and a missing member do to a field"
+    },
+    {
+      "title": "Package encoding/json: Migrating to v2",
+      "url": "https://pkg.go.dev/encoding/json#hdr-Migrating_to_v2",
+      "note": "every difference between the two packages"
+    },
+    {
+      "title": "Package encoding: TextMarshaler",
+      "url": "https://pkg.go.dev/encoding#TextMarshaler"
+    },
+    {
+      "title": "Go 1.24 Release Notes: encoding/json",
+      "url": "https://go.dev/doc/go1.24#encodingjsonpkgencodingjson",
+      "note": "omitzero"
+    }
+  ]
+}

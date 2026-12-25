@@ -1,0 +1,48 @@
+{
+  "title": "Workspaces and private modules",
+  "kind": "text",
+  "realCode": [
+    {
+      "title": "garminctl: tools.mod",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/tools.mod#L5-L8",
+      "note": "golangci-lint and govulncheck are tool lines in a go.mod of their own, so their dependencies stay out of the program's go.mod; go tool -modfile=tools.mod runs them."
+    },
+    {
+      "title": "garminctl: .github/workflows/weekly.yml",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/.github/workflows/weekly.yml#L12-L25",
+      "note": "CI runs govulncheck every week as well as on each push."
+    }
+  ],
+  "references": [
+    {
+      "title": "Tutorial: Getting started with multi-module workspaces",
+      "url": "https://go.dev/doc/tutorial/workspaces"
+    },
+    {
+      "title": "Go Modules Reference: Workspaces",
+      "url": "https://go.dev/ref/mod#workspaces"
+    },
+    {
+      "title": "Go Modules Reference: Private modules",
+      "url": "https://go.dev/ref/mod#private-modules"
+    },
+    {
+      "title": "Go Modules Reference: Vendoring",
+      "url": "https://go.dev/ref/mod#vendoring"
+    },
+    {
+      "title": "Go Modules Reference: go mod verify",
+      "url": "https://go.dev/ref/mod#go-mod-verify"
+    },
+    {
+      "title": "Go FAQ: Why does \"go get\" use HTTPS when cloning a repository?",
+      "url": "https://go.dev/doc/faq#git_https",
+      "note": "how to give git your credentials"
+    },
+    {
+      "title": "Go Vulnerability Management",
+      "url": "https://go.dev/doc/security/vuln/",
+      "note": "govulncheck and the vulnerability database"
+    }
+  ]
+}

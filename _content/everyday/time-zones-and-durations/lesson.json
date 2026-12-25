@@ -1,0 +1,35 @@
+{
+  "title": "Time zones and durations",
+  "kind": "example",
+  "realCode": [
+    {
+      "title": "garminctl: internal/ship/fit/builder.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/fit/builder.go#L21-L24",
+      "note": "A FIT timestamp is a uint32 count of seconds: time.Duration(ts) * time.Second converts it before Add."
+    }
+  ],
+  "references": [
+    {
+      "title": "Package time: LoadLocation",
+      "url": "https://pkg.go.dev/time#LoadLocation",
+      "note": "where the time zone database is looked up"
+    },
+    {
+      "title": "Package time/tzdata",
+      "url": "https://pkg.go.dev/time/tzdata"
+    },
+    {
+      "title": "Package time: Time",
+      "url": "https://pkg.go.dev/time#Time",
+      "note": "why to compare with Equal"
+    },
+    {
+      "title": "Package time: ParseDuration",
+      "url": "https://pkg.go.dev/time#ParseDuration"
+    },
+    {
+      "title": "Package time: Time.AddDate",
+      "url": "https://pkg.go.dev/time#Time.AddDate"
+    }
+  ]
+}
