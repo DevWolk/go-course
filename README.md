@@ -1,6 +1,6 @@
 # Go, interactively
 
-An interactive Go course that runs on your machine, with 367 lessons: 230 in
+An interactive Go course that runs on your machine, with 398 lessons: 261 in
 the course and 137 practice problems. It starts with
 [A Tour of Go](https://go.dev/tour/), adds tests to the Tour's exercises, and
 continues with chapters the Tour does not cover, built on

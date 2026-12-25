@@ -182,7 +182,7 @@ PASS
 ok  	github.com/quii/learn-go-with-tests/synctest/v2	0.133s
 ```
 
-Passes, and instantly: `time.Sleep(6 * time.Second)` inside a bubble costs nothing in real time. Looks done. Let's just double-check it holds up under `-race`, out of habit:
+Passes, and instantly: `time.Sleep(6 * time.Second)` inside a bubble costs nothing in real time. Looks done. Let's just double-check it holds up under `-race`, the [race detector](#/concurrency-patterns/locks-and-atomics), out of habit:
 
 ```
 go test -race ./...
@@ -362,8 +362,10 @@ func TestNewAlerter(t *testing.T) {
 	synctest.Test(t, func(t *testing.T) {
 		alerter, alerts := NewAlerter()
 
+		start := time.Now()
 		alerter.ScheduleAlertAt(5*time.Second, 100)
 
+		synctest.Wait()
 		select {
 		case got := <-alerts:
 			t.Fatalf("did not expect an alert yet, got %q", got)
@@ -375,13 +377,19 @@ func TestNewAlerter(t *testing.T) {
 		if got != want {
 			t.Errorf("got %q, want %q", got, want)
 		}
+
+		if elapsed := time.Since(start); elapsed != 5*time.Second {
+			t.Errorf("the alert came after %v, want 5s", elapsed)
+		}
 	})
 }
 ```
 
-Notice what's gone: no `synctest.Wait()` anywhere, no custom type to guard a shared value, no `time.Sleep` at all. We don't need any of them any more.
+Notice what's gone: no custom type to guard a shared value, and no `time.Sleep` at all.
 
-The `select` with a `default` case ([Default selection](#/concurrency/default-selection)) never blocks: it either takes a ready case or falls through to `default` immediately. At this point virtual time is still sitting at zero, five whole (fake) seconds shy of the alert, so there's nothing to synchronize: of course nothing's arrived yet. And `got := <-alerts` doesn't need a nudge either: it's a plain blocking receive, so the bubble does exactly what it's designed to do: since the only thing anyone in the bubble is waiting on is that timer, fake time jumps straight to the moment it fires, wakes the `time.AfterFunc` goroutine, and unblocks our receive.
+The `select` with a `default` case ([Default selection](#/concurrency/default-selection)) never blocks: it either takes a ready case or falls through to `default` immediately. That is why `synctest.Wait()` comes first. An alerter that ignores the duration and sends at once does so in a new goroutine, which may not have run yet when the `select` looks, and the check would pass by accident. `Wait` returns only when every other goroutine in the bubble is durably blocked, so an alert that is sent too early is waiting on the channel by then. It does not move the clock.
+
+`got := <-alerts` needs no nudge: it's a plain blocking receive, so the bubble does exactly what it's designed to do: since the only thing anyone in the bubble is waiting on is that timer, fake time jumps straight to the moment it fires, wakes the `time.AfterFunc` goroutine, and unblocks our receive. Fake time moves only as far as it has to, so `time.Since(start)` is exactly five seconds, and the last check can use `!=`.
 
 Run this with `-race`, repeatedly. It stays green: there's no shared memory left to race over.
 
@@ -395,6 +403,7 @@ Compare this to the `SpyBlindAlerter` approach from the start of this lesson. Th
 * "Durably blocked": the condition that lets fake time advance, and why `sync.Mutex` deliberately doesn't count (but a channel receive does).
 * Sleeping "long enough" is not the same as synchronizing: even a generous, always-in-practice-correct sleep is still a real data race if nothing enforces the ordering.
 * `synctest.Wait()` orders the writes of the goroutines it waited for before your next read. It does not order a read you made earlier before a write that comes later, which is exactly what happened testing the "nothing has happened yet" case.
+* Before you check that nothing has happened yet, call `synctest.Wait()`, so that whatever could have happened already has.
 * A test surfacing a design problem, not just a bug, and fixing the design instead of reaching for a lock.
 
 ### Gotchas to watch for
@@ -412,4 +421,4 @@ Compare this to the `SpyBlindAlerter` approach from the start of this lesson. Th
 
 ## Your task
 
-The starting code declares `BlindAlerter` and `BlindAlerterFunc` and leaves two functions empty. Make `ScheduleAlertAt` call the function it is attached to, and make `NewAlerter` return an alerter and a channel: each scheduled alert sends "Blind is now N" on the channel once its duration has passed. `TestNewAlerter` is the final test from this lesson. It runs inside `synctest.Test`, so the five seconds pass instantly. `main.go` schedules a real 10 ms alert and prints it.
+The starting code declares `BlindAlerter` and `BlindAlerterFunc` and leaves two functions empty. Make `ScheduleAlertAt` call the function it is attached to, and make `NewAlerter` return an alerter and a channel: each scheduled alert sends "Blind is now N" on the channel once its duration has passed. `TestNewAlerter` is the final test from this lesson. It runs inside `synctest.Test`, so the five seconds pass instantly, and it fails when the alert comes too early or too late. `main.go` schedules a real 10 ms alert and prints it.
