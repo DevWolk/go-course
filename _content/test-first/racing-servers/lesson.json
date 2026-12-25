@@ -1,6 +1,7 @@
 {
   "title": "Racing servers with select",
   "kind": "exercise",
+  "race": true,
   "sources": [
     {
       "title": "Learn Go with Tests: Select",

@@ -1,6 +1,7 @@
 {
   "title": "The first error cancels the rest",
   "kind": "exercise",
+  "race": true,
   "realCode": [
     {
       "title": "garminctl: internal/ship/watchsession/epoch.go",

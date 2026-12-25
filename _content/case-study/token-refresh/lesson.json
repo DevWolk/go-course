@@ -1,6 +1,7 @@
 {
   "title": "Refresh a shared token once",
   "kind": "exercise",
+  "race": true,
   "sources": [
     {
       "title": "garminctl v0.6.5: internal/ship/gc/client.go",

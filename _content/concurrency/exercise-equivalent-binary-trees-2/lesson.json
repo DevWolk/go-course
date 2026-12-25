@@ -1,5 +1,6 @@
 {
   "kind": "exercise",
+  "race": true,
   "sources": [
     {
       "license": "BSD-3-Clause",

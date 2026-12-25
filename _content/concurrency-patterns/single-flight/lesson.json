@@ -1,6 +1,7 @@
 {
   "title": "Single-flight: one load, shared result",
   "kind": "exercise",
+  "race": true,
   "realCode": [
     {
       "title": "garminctl: internal/ship/gc/client.go",

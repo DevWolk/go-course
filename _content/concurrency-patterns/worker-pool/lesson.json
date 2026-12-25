@@ -1,6 +1,7 @@
 {
   "title": "Bounded concurrency: a worker pool",
   "kind": "exercise",
+  "race": true,
   "realCode": [
     {
       "title": "garminctl: internal/containers/health/wait.go",

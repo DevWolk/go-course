@@ -1,6 +1,7 @@
 {
   "title": "Pipelines: fan-out, fan-in and cancellation",
   "kind": "exercise",
+  "race": true,
   "references": [
     {
       "title": "The Go Blog: Go Concurrency Patterns: Pipelines and cancellation",

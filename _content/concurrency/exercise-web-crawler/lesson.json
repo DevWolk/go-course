@@ -1,5 +1,6 @@
 {
   "kind": "exercise",
+  "race": true,
   "references": [
     {
       "title": "Go by Example: WaitGroups",

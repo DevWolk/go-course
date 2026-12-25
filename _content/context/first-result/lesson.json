@@ -1,6 +1,7 @@
 {
   "title": "First answer wins",
   "kind": "exercise",
+  "race": true,
   "references": [
     {
       "title": "The Go Blog: Go Concurrency Patterns: Context",
