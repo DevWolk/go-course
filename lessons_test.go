@@ -104,7 +104,7 @@ func checkExercise(t *testing.T, r runner.Runner, l *content.Lesson) {
 	checkStart(t, r, l, start)
 	checkTestsBuild(t, l, start)
 
-	res, err := r.Test(t.Context(), start)
+	res, err := r.Test(t.Context(), start, l.Race)
 	if err != nil {
 		t.Fatal(err)
 	}

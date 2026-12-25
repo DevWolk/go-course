@@ -14,6 +14,7 @@ import (
 
 const (
 	mainGo    = "main.go"
+	testGo    = "main_test.go"
 	emptyMain = "package main\n\nfunc main() {}\n"
 )
 
@@ -71,6 +72,21 @@ func TestRunReportsBuildErrors(t *testing.T) {
 
 	if res.Passed || !res.BuildFailed || res.ExitCode == 0 || !strings.Contains(res.Output, "undefined") {
 		t.Fatalf("result = %+v, want a failed build that names the error", res)
+	}
+}
+
+func TestRunReportsAPackageOtherThanMainAsABuildFailure(t *testing.T) {
+	t.Parallel()
+
+	dir := module(t, map[string]string{mainGo: "package lesson\n\nfunc main() {}\n"})
+
+	res, err := runner.Runner{}.Run(t.Context(), dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	if res.Passed || !res.BuildFailed || !strings.Contains(res.Output, "no main packages to build") {
+		t.Fatalf("result = %+v, want a failed build that says there is no main package", res)
 	}
 }
 
@@ -168,7 +184,7 @@ func TestTestReportsEachTest(t *testing.T) {
 
 	dir := module(t, map[string]string{
 		mainGo: "package main\n\nfunc Add(a, b int) int { return a - b }\n\nfunc main() {}\n",
-		"main_test.go": `package main
+		testGo: `package main
 
 import "testing"
 
@@ -186,7 +202,7 @@ func TestSum(t *testing.T) {
 `,
 	})
 
-	res, err := runner.Runner{}.Test(t.Context(), dir)
+	res, err := runner.Runner{}.Test(t.Context(), dir, false)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -204,12 +220,104 @@ func TestSum(t *testing.T) {
 	}
 }
 
+// racyModule is a program whose test passes although two goroutines write the
+// same variable without a lock.
+func racyModule(t *testing.T) string {
+	t.Helper()
+
+	return module(t, map[string]string{
+		mainGo: "package main\n\nfunc main() {}\n",
+		testGo: `package main
+
+import (
+	"sync"
+	"testing"
+)
+
+func TestRacy(t *testing.T) {
+	var (
+		wg sync.WaitGroup
+		n  int
+	)
+
+	for range 2 {
+		wg.Go(func() { n = 1 })
+	}
+
+	wg.Wait()
+
+	if n != 1 {
+		t.Fatal(n)
+	}
+}
+`,
+	})
+}
+
+func TestTestFindsADataRaceOnlyWithTheRaceDetector(t *testing.T) {
+	t.Parallel()
+
+	dir := racyModule(t)
+
+	res, err := runner.Runner{}.Test(t.Context(), dir, false)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	if !res.Passed {
+		t.Fatalf("result = %+v, want a pass without the race detector", res)
+	}
+
+	res, err = runner.Runner{}.Test(t.Context(), dir, true)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	if res.Passed || len(res.Tests) != 1 || !strings.Contains(res.Tests[0].Output, "DATA RACE") {
+		t.Fatalf("result = %+v, want the test to fail with a data race", res)
+	}
+}
+
+func TestTestRunsWithoutTheRaceDetectorWhereItIsMissing(t *testing.T) {
+	t.Parallel()
+
+	if _, err := exec.LookPath("sh"); err != nil {
+		t.Skip("no shell for a go command without -race")
+	}
+
+	for name, message := range map[string]string{
+		"no cgo":                "go: -race requires cgo; enable cgo by setting CGO_ENABLED=1",
+		"unsupported platform":  "-race is not supported on linux/386",
+		"no C compiler for cgo": `cgo: C compiler "gcc" not found: exec: "gcc": executable file not found in $PATH`,
+	} {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+
+			script := "#!/bin/sh\nfor a; do if [ \"$a\" = -race ]; then echo '" + message + "' >&2; exit 2; fi; done\nexec go \"$@\"\n"
+
+			goCmd := filepath.Join(t.TempDir(), "go")
+			if err := os.WriteFile(goCmd, []byte(script), 0o700); err != nil { //nolint:gosec // G306: the test runs this script
+				t.Fatal(err)
+			}
+
+			res, err := runner.Runner{Go: goCmd}.Test(t.Context(), racyModule(t), true)
+			if err != nil {
+				t.Fatal(err)
+			}
+
+			if !res.Passed || !strings.Contains(res.Output, "race detector is not available") {
+				t.Fatalf("result = %+v, want a pass and a note that the race detector is missing", res)
+			}
+		})
+	}
+}
+
 func TestTestWithoutTestsDoesNotPass(t *testing.T) {
 	t.Parallel()
 
 	dir := module(t, map[string]string{mainGo: emptyMain})
 
-	res, err := runner.Runner{}.Test(t.Context(), dir)
+	res, err := runner.Runner{}.Test(t.Context(), dir, false)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -223,11 +331,11 @@ func TestTestReportsBuildErrors(t *testing.T) {
 	t.Parallel()
 
 	dir := module(t, map[string]string{
-		mainGo:         emptyMain,
-		"main_test.go": "package main\n\nimport \"testing\"\n\nfunc TestX(t *testing.T) { Missing() }\n",
+		mainGo: emptyMain,
+		testGo: "package main\n\nimport \"testing\"\n\nfunc TestX(t *testing.T) { Missing() }\n",
 	})
 
-	res, err := runner.Runner{}.Test(t.Context(), dir)
+	res, err := runner.Runner{}.Test(t.Context(), dir, false)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -242,7 +350,7 @@ func TestTestKeepsResultsWhenOutputIsCapped(t *testing.T) {
 
 	dir := module(t, map[string]string{
 		mainGo: emptyMain,
-		"main_test.go": `package main
+		testGo: `package main
 
 import (
 	"fmt"
@@ -259,7 +367,7 @@ func TestQuiet(t *testing.T) {}
 `,
 	})
 
-	res, err := runner.Runner{MaxOutput: 4096}.Test(t.Context(), dir)
+	res, err := runner.Runner{MaxOutput: 4096}.Test(t.Context(), dir, false)
 	if err != nil {
 		t.Fatal(err)
 	}

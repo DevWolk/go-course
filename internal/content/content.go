@@ -85,6 +85,9 @@ type Lesson struct {
 	// it: an example that panics on purpose, or an exercise whose starting
 	// code fails in the way the exercise fixes. A solution always exits 0.
 	ExitCode int `json:"exitCode,omitempty"`
+	// Race makes Check run the tests with the race detector: the learner
+	// writes code that several goroutines run.
+	Race bool `json:"race,omitempty"`
 	// Reason says why Expect or ExitCode is set.
 	Reason     string `json:"reason,omitempty"`
 	Sources    []Link `json:"sources,omitempty"`
@@ -301,6 +304,7 @@ type lessonMeta struct {
 	Kind       Kind   `json:"kind"`
 	Expect     Expect `json:"expect"`
 	ExitCode   int    `json:"exitCode"`
+	Race       bool   `json:"race"`
 	Reason     string `json:"reason"`
 	Sources    []Link `json:"sources"`
 	RealCode   []Link `json:"realCode"`
@@ -436,6 +440,7 @@ func loadLesson(fsys fs.FS, chapter, dir string) (*Lesson, error) {
 		Kind:       meta.Kind,
 		Expect:     meta.Expect,
 		ExitCode:   meta.ExitCode,
+		Race:       meta.Race,
 		Reason:     meta.Reason,
 		Sources:    meta.Sources,
 		RealCode:   meta.RealCode,
@@ -529,6 +534,10 @@ func validateExpect(l *Lesson) []error {
 		errs = append(errs, fmt.Errorf("exitCode %d is not a program's exit status", l.ExitCode))
 	case l.ExitCode != 0 && l.Expect == ExpectBuildError:
 		errs = append(errs, errors.New("code that does not build has no exit status"))
+	}
+
+	if l.Race && l.Kind != KindExercise {
+		errs = append(errs, errors.New("only an exercise has tests to run with the race detector"))
 	}
 
 	if special := l.Expect != ExpectRuns || l.ExitCode != 0; special != (l.Reason != "") {

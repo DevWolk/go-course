@@ -222,6 +222,10 @@ func TestLoadRejectsBrokenLessons(t *testing.T) {
 			files: map[string]string{fMeta: `{"title":"T","kind":"example","expect":"tests-build-error","reason":"r"}`, fBody: "x", fMain: pkgMain},
 			want:  "only an exercise has tests",
 		},
+		"race detector for an example": {
+			files: map[string]string{fMeta: `{"title":"T","kind":"example","race":true}`, fBody: "x", fMain: pkgMain},
+			want:  "only an exercise has tests to run with the race detector",
+		},
 		"read-only test file": {
 			files: map[string]string{fMeta: `{"title":"T","kind":"exercise","readOnly":["main_test.go"]}`, fBody: "x", fMain: pkgMain, fTest: pkgMain, "solution/main.go": pkgMain},
 			want:  "readOnly: main_test.go is not an editable file",

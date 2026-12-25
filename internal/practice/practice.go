@@ -47,7 +47,7 @@ func Do(ctx context.Context, store *workspace.Store, r runner.Runner, l *content
 
 	run := r.Run
 	if check {
-		run = r.Test
+		run = func(ctx context.Context, dir string) (runner.Result, error) { return r.Test(ctx, dir, l.Race) }
 	}
 
 	res, err := run(ctx, dir)

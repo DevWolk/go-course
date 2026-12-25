@@ -63,9 +63,9 @@ func (r Runner) Run(ctx context.Context, dir string) (Result, error) {
 
 	defer func() { _ = os.RemoveAll(tmp) }()
 
-	exe := filepath.Join(tmp, "lesson")
-	if runtime.GOOS == "windows" {
-		exe += ".exe"
+	bin := filepath.Join(tmp, "bin")
+	if err := os.Mkdir(bin, 0o700); err != nil {
+		return Result{}, err
 	}
 
 	ctx, cancel := context.WithTimeout(ctx, r.timeout())
@@ -73,7 +73,9 @@ func (r Runner) Run(ctx context.Context, dir string) (Result, error) {
 
 	start := time.Now()
 
-	res, _, err := r.exec(ctx, run{dir: dir, combined: true, gotmp: tmp, name: r.goBin(), args: []string{"build", "-o", exe, "."}})
+	// With a directory for -o, go build refuses a package other than main;
+	// with a file name it writes a package archive there and succeeds.
+	res, _, err := r.exec(ctx, run{dir: dir, combined: true, gotmp: tmp, limit: r.timeout(), name: r.goBin(), args: []string{"build", "-o", bin + string(filepath.Separator), "."}})
 	if err != nil {
 		return res, err
 	}
@@ -87,7 +89,13 @@ func (r Runner) Run(ctx context.Context, dir string) (Result, error) {
 
 	built := res.Output
 
-	res, _, err = r.exec(ctx, run{dir: dir, combined: true, name: exe})
+	// The module path of every lesson is "lesson", which names the program.
+	exe := filepath.Join(bin, "lesson")
+	if runtime.GOOS == "windows" {
+		exe += ".exe"
+	}
+
+	res, _, err = r.exec(ctx, run{dir: dir, combined: true, limit: r.timeout(), name: exe})
 	if err != nil {
 		return res, err
 	}
@@ -99,10 +107,47 @@ func (r Runner) Run(ctx context.Context, dir string) (Result, error) {
 	return res, nil
 }
 
-// Test executes go test in dir and reports each test. The test binary gets
+// raceBuild is what a check with the race detector may take on top of the
+// time limit: the first one compiles the standard library again, which takes
+// close to half a minute on two CPUs for a lesson that uses net/http.
+const raceBuild = 2 * time.Minute
+
+// noRace says why a check ran without the race detector, which needs a
+// supported platform and, except on macOS, cgo with a C compiler.
+const noRace = "The race detector is not available here (it needs a C compiler such as gcc), so data races go unnoticed.\n"
+
+// Test executes go test in dir and reports each test, with the race detector
+// when race is set and this machine can build with it. The test binary gets
 // the same time limit, so it stops itself even where killing the go command
 // does not reach it.
-func (r Runner) Test(ctx context.Context, dir string) (Result, error) {
+func (r Runner) Test(ctx context.Context, dir string, race bool) (Result, error) {
+	if !race {
+		return r.test(ctx, dir, false)
+	}
+
+	res, err := r.test(ctx, dir, true)
+	if err != nil || !raceUnavailable(res) {
+		return res, err
+	}
+
+	res, err = r.test(ctx, dir, false)
+	res.Output = noRace + res.Output
+
+	return res, err
+}
+
+// raceUnavailable reports whether go test could not use -race on this machine.
+func raceUnavailable(res Result) bool {
+	if res.ExitCode == 0 || len(res.Tests) > 0 {
+		return false
+	}
+
+	return strings.Contains(res.Output, "-race requires cgo") ||
+		strings.Contains(res.Output, "-race is not supported on") ||
+		strings.Contains(res.Output, "cgo: C compiler ")
+}
+
+func (r Runner) test(ctx context.Context, dir string, race bool) (Result, error) {
 	tmp, err := os.MkdirTemp("", "gocourse-test")
 	if err != nil {
 		return Result{}, err
@@ -110,12 +155,18 @@ func (r Runner) Test(ctx context.Context, dir string) (Result, error) {
 
 	defer func() { _ = os.RemoveAll(tmp) }()
 
-	ctx, cancel := context.WithTimeout(ctx, r.timeout())
+	limit := r.timeout()
+	args := []string{"test", "-json", "-count=1", "-timeout=" + limit.String()}
+
+	if race {
+		args = append(args, "-race")
+		limit += raceBuild
+	}
+
+	ctx, cancel := context.WithTimeout(ctx, limit)
 	defer cancel()
 
-	args := []string{"test", "-json", "-count=1", "-timeout=" + r.timeout().String(), "."}
-
-	res, stdout, err := r.exec(ctx, run{dir: dir, testJSON: true, gotmp: tmp, name: r.goBin(), args: args})
+	res, stdout, err := r.exec(ctx, run{dir: dir, testJSON: true, race: race, gotmp: tmp, limit: limit, name: r.goBin(), args: append(args, ".")})
 	if err != nil {
 		return res, err
 	}
@@ -153,9 +204,11 @@ func (r Runner) goBin() string {
 // run describes one command: the go command or the program it built.
 type run struct {
 	dir      string
-	combined bool   // both streams in write order in Result.Output
-	testJSON bool   // stdout is go test -json; keep every result event
-	gotmp    string // GOTMPDIR for the go command, removed by the caller
+	combined bool          // both streams in write order in Result.Output
+	testJSON bool          // stdout is go test -json; keep every result event
+	race     bool          // the go command builds with the race detector
+	gotmp    string        // GOTMPDIR for the go command, removed by the caller
+	limit    time.Duration // what ctx allows, for the message when it is over
 	name     string
 	args     []string
 }
@@ -180,6 +233,10 @@ func (r Runner) exec(ctx context.Context, c run) (Result, string, error) {
 		"GOFLAGS=",
 		"CGO_ENABLED=0",
 	)
+	if c.race && runtime.GOOS != "darwin" {
+		cmd.Env = append(cmd.Env, "CGO_ENABLED=1") // -race needs cgo, except on macOS
+	}
+
 	if c.gotmp != "" {
 		// A killed go command leaves its work directory behind; here it
 		// goes with the caller's temporary directory.
@@ -230,7 +287,7 @@ func (r Runner) exec(ctx context.Context, c run) (Result, string, error) {
 	}
 
 	if res.TimedOut {
-		stderr.note("\nStopped after " + r.timeout().String() + ".\n")
+		stderr.note("\nStopped after " + c.limit.String() + ".\n")
 	}
 
 	res.Output = stderr.String()

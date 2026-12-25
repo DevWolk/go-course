@@ -156,8 +156,9 @@ _content/chapter/lesson/solution/        replacements for editable files
 ```
 
 `course.json` is the only place that orders the course and names its parts
-and chapters. A lesson ID is `chapter/lesson`, the two directory names, so
-moving a lesson in the layout keeps its ID and the learner's progress.
+and chapters. A lesson ID is `chapter/lesson`, the two directory names.
+Moving a lesson within its chapter keeps the learner's code and progress;
+moving it to another chapter gives it a new ID, and the lesson starts afresh.
 
 ```json
 {
@@ -208,6 +209,11 @@ Every other program ends on its own with status 0. An exercise needs tests in
 solution builds, passes the tests and its program exits 0. `make lessons`
 checks all of this.
 
+`"race": true` makes Check run an exercise's tests with the race detector, for
+exercises whose code several goroutines run. Where the detector is not
+available, which needs a C compiler on Linux and Windows, the tests run without
+it and the output says so. The Docker setup has it.
+
 Top-level `.go` files in `code/` other than tests are the learner's to edit.
 `"readOnly": ["common.go"]` keeps listed files read-only, such as the types an
 exercise's tests rely on.
@@ -233,4 +239,6 @@ change its commit in `sources.json`.
 An Exercism exercise ships without a program; its overlay adds `code/main.go`,
 which calls the learner's functions so that Run shows what they return. An
 `intro.md` in the overlay opens the lesson text in place of Exercism's
-introduction, with links to the lessons that teach the concepts it uses.
+introduction, with links to the lessons that teach the concepts it uses. The
+importer ends a practice problem with the names its test files declare, which
+the learner's code cannot declare again.
