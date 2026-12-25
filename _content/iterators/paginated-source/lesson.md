@@ -24,6 +24,7 @@ An iterator built this way runs again from page 1 each time a loop ranges over i
 1. Request page 1 when the loop asks for the first item, then yield the page's items in order. Request the next page only after the loop has taken every item of the current one and `more` was `true`. A page can be empty.
 2. When `fetch` returns an error, yield `""` and the error wrapped with the page number (`page 2: ...`, so that `errors.Is` still finds the original), then stop, whatever the loop answers.
 3. When `yield` returns `false`, return at once, without requesting more pages.
+4. Start from page 1 in every loop, also when two loops range over the same iterator value.
 
 The tests use a fake source that records the pages it was asked for, and they check that list along with the items and the error.
 

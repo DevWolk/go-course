@@ -185,3 +185,32 @@ func TestNoFetchBeforeRange(t *testing.T) {
 			p.requested)
 	}
 }
+
+// TestSecondLoop checks that each loop over one iterator value starts a new
+// walk from page 1.
+func TestSecondLoop(t *testing.T) {
+	p := &pager{t: t, pages: [][]string{{"a", "b"}, {"c"}}}
+	seq := All(p.fetch)
+
+	want := []string{"a", "b", "c"}
+
+	for _, loop := range []string{"first", "second"} {
+		p.requested = nil
+
+		var got []string
+
+		for item, err := range seq {
+			if err != nil {
+				t.Fatalf("%s loop over the same iterator: error %q; want none", loop, err)
+			}
+
+			got = append(got, item)
+		}
+
+		if !slices.Equal(got, want) || !slices.Equal(p.requested, []int{1, 2}) {
+			t.Fatalf("%s loop over the same iterator: items %q from pages %v; want %q from pages [1 2]. "+
+				"Declare the page number inside the function you return, so that each loop starts from page 1.",
+				loop, got, p.requested, want)
+		}
+	}
+}
