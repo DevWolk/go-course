@@ -1,0 +1,23 @@
+{
+  "title": "Queries and rows",
+  "kind": "exercise",
+  "references": [
+    {
+      "title": "Package database/sql: Rows",
+      "url": "https://pkg.go.dev/database/sql#Rows"
+    },
+    {
+      "title": "Accessing relational databases: Querying for data",
+      "url": "https://go.dev/doc/database/querying"
+    },
+    {
+      "title": "Accessing relational databases: Avoiding SQL injection risk",
+      "url": "https://go.dev/doc/database/sql-injection"
+    },
+    {
+      "title": "OWASP: SQL Injection Prevention Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html",
+      "note": "also what to do where a placeholder is not allowed"
+    }
+  ]
+}

@@ -387,6 +387,17 @@
           ]
         },
         {
+          "slug": "databases",
+          "title": "Databases",
+          "summary": "Use an SQL database through database/sql: connect with a driver, read rows without leaking connections, pass values as arguments, handle NULL, and change data in transactions.",
+          "lessons": [
+            "connecting",
+            "queries",
+            "null-and-exec",
+            "transactions"
+          ]
+        },
+        {
           "slug": "building",
           "title": "Building programs",
           "summary": "Programs as the operating system sees them, and what the go command does beyond go run: arguments and flags, environment and exit codes, logging with log and log/slog, running other programs, build constraints, embedded files, version stamps, vet, gofmt and go generate.",

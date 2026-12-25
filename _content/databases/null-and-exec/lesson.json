@@ -1,0 +1,31 @@
+{
+  "title": "Changing data and NULL",
+  "kind": "exercise",
+  "references": [
+    {
+      "title": "Package database/sql: Null",
+      "url": "https://pkg.go.dev/database/sql#Null"
+    },
+    {
+      "title": "Package database/sql: Result",
+      "url": "https://pkg.go.dev/database/sql#Result"
+    },
+    {
+      "title": "Accessing relational databases: Executing SQL statements that don't return data",
+      "url": "https://go.dev/doc/database/change-data"
+    },
+    {
+      "title": "Accessing relational databases: Handling nullable column values",
+      "url": "https://go.dev/doc/database/querying#nullable_columns"
+    },
+    {
+      "title": "github.com/lib/pq: LastInsertId",
+      "url": "https://pkg.go.dev/github.com/lib/pq#readme-lastinsertid",
+      "note": "a PostgreSQL driver on why it has none"
+    },
+    {
+      "title": "github.com/go-sql-driver/mysql: clientFoundRows",
+      "url": "https://github.com/go-sql-driver/mysql#clientfoundrows"
+    }
+  ]
+}

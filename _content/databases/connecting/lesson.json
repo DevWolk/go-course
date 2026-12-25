@@ -1,0 +1,27 @@
+{
+  "title": "Connecting to a database",
+  "kind": "example",
+  "references": [
+    {
+      "title": "Package database/sql: Open",
+      "url": "https://pkg.go.dev/database/sql#Open"
+    },
+    {
+      "title": "Package database/sql: DB.QueryRowContext",
+      "url": "https://pkg.go.dev/database/sql#DB.QueryRowContext"
+    },
+    {
+      "title": "Package database/sql/driver",
+      "url": "https://pkg.go.dev/database/sql/driver",
+      "note": "the interfaces that memdb implements"
+    },
+    {
+      "title": "Accessing relational databases: Opening a database handle",
+      "url": "https://go.dev/doc/database/open-handle"
+    },
+    {
+      "title": "Go Wiki: SQL Database Drivers",
+      "url": "https://go.dev/wiki/SQLDrivers"
+    }
+  ]
+}

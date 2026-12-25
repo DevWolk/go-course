@@ -1,0 +1,31 @@
+{
+  "title": "Transactions and the connection pool",
+  "kind": "exercise",
+  "references": [
+    {
+      "title": "Package database/sql: DB.BeginTx",
+      "url": "https://pkg.go.dev/database/sql#DB.BeginTx"
+    },
+    {
+      "title": "Package database/sql: DB.SetMaxOpenConns",
+      "url": "https://pkg.go.dev/database/sql#DB.SetMaxOpenConns"
+    },
+    {
+      "title": "Accessing relational databases: Executing transactions",
+      "url": "https://go.dev/doc/database/execute-transactions"
+    },
+    {
+      "title": "Accessing relational databases: Managing connections",
+      "url": "https://go.dev/doc/database/manage-connections"
+    },
+    {
+      "title": "Accessing relational databases: Canceling in-progress operations",
+      "url": "https://go.dev/doc/database/cancel-operations"
+    },
+    {
+      "title": "PostgreSQL: Transaction Isolation",
+      "url": "https://www.postgresql.org/docs/current/transaction-iso.html",
+      "note": "what concurrent transactions can see in each mode of one database"
+    }
+  ]
+}
