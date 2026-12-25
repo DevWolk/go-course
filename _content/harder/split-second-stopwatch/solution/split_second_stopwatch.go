@@ -27,14 +27,12 @@ type SplitSecondStopwatch struct {
 	laps     []int
 	elapsed  int
 	lapStart int
-	started  bool
 }
 
 func (sss *SplitSecondStopwatch) Start() error {
 	if sss.state == "running" {
 		return errors.New("cannot start an already running stopwatch")
 	}
-	sss.started = true
 	sss.state = "running"
 	return nil
 }
@@ -55,7 +53,6 @@ func (sss *SplitSecondStopwatch) Reset() error {
 	sss.state = "ready"
 	sss.elapsed = 0
 	sss.lapStart = 0
-	sss.started = false
 	return nil
 }
 

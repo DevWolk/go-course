@@ -13,5 +13,70 @@
     "file": "lesson.md",
     "old": "- `Reverse()`: reverse the linked list.\n",
     "new": "- `Reverse()`: reverse the linked list.\n- `Count() int`: return the number of nodes.\n- `Delete(v T) bool`: remove the first node that holds `v` and report whether there was one.\n"
+  },
+  {
+    "file": "lesson.md",
+    "old": "remove value from the back of the list.",
+    "new": "remove value from the back of the list; return an error if the list is empty."
+  },
+  {
+    "file": "lesson.md",
+    "old": "remove value from the front of the list.",
+    "new": "remove value from the front of the list; return an error if the list is empty."
+  },
+  {
+    "file": "code/linked_list_test.go",
+    "old": "[]string{\"push\", \"unshift\", \"delete\"}",
+    "new": "[]string{\"Push\", \"Unshift\", \"Delete\"}"
+  },
+  {
+    "file": "code/extra_cases_test.go",
+    "old": "\"PopFront() returned wrong, expected no error, got= %v\"",
+    "new": "\"Shift() returned an error, expected none, got= %v\""
+  },
+  {
+    "file": "code/extra_cases_test.go",
+    "old": "\"PopFront() returned wrong, expected= %v, got= %v\"",
+    "new": "\"Shift() returned a wrong value, expected= %v, got= %v\""
+  },
+  {
+    "file": "code/extra_cases_test.go",
+    "old": "\"PopBack() returned wrong, expected no error, got= %v\"",
+    "new": "\"Pop() returned an error, expected none, got= %v\""
+  },
+  {
+    "file": "code/extra_cases_test.go",
+    "old": "\"PopBack() returned wrong, expected= %v, got= %v\"",
+    "new": "\"Pop() returned a wrong value, expected= %v, got= %v\""
+  },
+  {
+    "file": "code/extra_cases_test.go",
+    "old": "\"PushFront only\"",
+    "new": "\"Unshift only\""
+  },
+  {
+    "file": "code/extra_cases_test.go",
+    "old": "\"PushBack only\"",
+    "new": "\"Push only\""
+  },
+  {
+    "file": "code/extra_cases_test.go",
+    "old": "\"PopFront only, pop some elements\"",
+    "new": "\"Shift only, remove some elements\""
+  },
+  {
+    "file": "code/extra_cases_test.go",
+    "old": "\"PopFront only, pop till empty\"",
+    "new": "\"Shift only, remove until empty\""
+  },
+  {
+    "file": "code/extra_cases_test.go",
+    "old": "\"PopBack only, pop some elements\"",
+    "new": "\"Pop only, remove some elements\""
+  },
+  {
+    "file": "code/extra_cases_test.go",
+    "old": "\"PopBack only, pop till empty\"",
+    "new": "\"Pop only, remove until empty\""
   }
 ]

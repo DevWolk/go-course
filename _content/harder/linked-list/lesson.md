@@ -51,9 +51,9 @@ Your `List[T]` should have the following methods:
 - `First() *Node[T]`: returns a pointer to the first node (head).
 - `Last() *Node[T]`: returns a pointer to the last node (tail).
 - `Push(v T)`: insert value at the back of the list.
-- `Pop() (T, error)`: remove value from the back of the list.
+- `Pop() (T, error)`: remove value from the back of the list; return an error if the list is empty.
 - `Unshift(v T)`: insert value at the front of the list.
-- `Shift() (T, error)`: remove value from the front of the list.
+- `Shift() (T, error)`: remove value from the front of the list; return an error if the list is empty.
 - `Reverse()`: reverse the linked list.
 - `Count() int`: return the number of nodes.
 - `Delete(v T) bool`: remove the first node that holds `v` and report whether there was one.

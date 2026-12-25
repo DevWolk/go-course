@@ -36,3 +36,7 @@ Given five dice and a category, calculate the score of the dice for that categor
 If the dice do **not** satisfy the requirements of a category, the score is zero.
 If, for example, _Four Of A Kind_ is entered in the _Yacht_ category, zero points are scored.
 A _Yacht_ scores zero if entered in the _Full House_ category.
+
+## Implementation
+
+The category that `Score` gets is the name from the table in lower case, such as `"full house"` or `"four of a kind"`.

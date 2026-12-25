@@ -133,4 +133,30 @@ func BenchmarkExpectedValue(b *testing.B) {
 	}
 }
 
-// Test set_* doesn't change original
+// TestSetBelowTheRootKeepsTheOriginalTree calls each Set method on a node below
+// the root: neither that node nor the path to it may change in the first tree.
+func TestSetBelowTheRootKeepsTheOriginalTree(t *testing.T) {
+	build := func() *Node {
+		return &Node{value: 1, left: &Node{value: 2, left: &Node{value: 3}, right: &Node{value: 4}}, right: &Node{value: 5}}
+	}
+	for name, set := range map[string]func(Zipper) Zipper{
+		"SetValue(9)":   func(z Zipper) Zipper { return z.SetValue(9) },
+		"SetLeft(nil)":  func(z Zipper) Zipper { return z.SetLeft(nil) },
+		"SetRight(nil)": func(z Zipper) Zipper { return z.SetRight(nil) },
+	} {
+		root := build()
+		left, err := NewZipper(root).Left()
+		if err != nil {
+			t.Fatalf("z.Left() returned an unexpected error, %v", err)
+		}
+		if left.Value() != 2 {
+			t.Fatalf("z.Left().Value() = %d, want 2", left.Value())
+		}
+		if got := set(left).ToTree(); TreeEqual(got, build()) {
+			t.Errorf("z.Left().%s.ToTree() is the same as the original tree", name)
+		}
+		if !TreeEqual(root, build()) {
+			t.Errorf("z.Left().%s changed the original tree to %s", name, root)
+		}
+	}
+}

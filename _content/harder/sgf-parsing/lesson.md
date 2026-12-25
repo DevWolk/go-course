@@ -81,5 +81,7 @@ between properties, nodes, etc will be in the tests.
 
 `Parse` returns the root `Node`, or an error for input that is not valid SGF. The tests compare trees with `reflect.DeepEqual`, which tells an empty map or slice from `nil`: a node without properties has an empty `Properties` map, and a node without children an empty `Children` slice.
 
+A property key is one or more uppercase letters, and at least one value in brackets follows it; anything else is an error.
+
 [sgf]: https://en.wikipedia.org/wiki/Smart_Game_Format
 [sgf-text]: https://www.red-bean.com/sgf/sgf4.html#text

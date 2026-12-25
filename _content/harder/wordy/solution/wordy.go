@@ -49,6 +49,9 @@ func Answer(q string) (a int, ok bool) {
 		case "multiplied":
 			a *= x
 		case "divided":
+			if x == 0 {
+				return a, ok
+			}
 			a /= x
 		default: // valid operator not found
 			return a, ok

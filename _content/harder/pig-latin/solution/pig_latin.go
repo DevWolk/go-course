@@ -1,36 +1,36 @@
 package main
 
-import (
-	"regexp"
-	"strings"
-)
+import "strings"
 
-var (
-	vowel     = regexp.MustCompile(`^([aeiou]|y[^aeiou]|xr)[a-z]*`)
-	cons      = regexp.MustCompile(`^([^aeiou]?qu|[^aeiou]+)([a-z]*)`)
-	containsy = regexp.MustCompile(`^([^aeiou]+)y([a-z]*)`)
-)
-
-// Sentence translates a whole sentence in piglatin
-func Sentence(s string) string {
-	sw := strings.Fields(s)
-	for i, w := range sw {
-		sw[i] = Word(strings.ToLower(w))
+// Sentence translates each word of a sentence into Pig Latin.
+func Sentence(sentence string) string {
+	words := strings.Fields(sentence)
+	for i, word := range words {
+		n := consonants(word)
+		words[i] = word[n:] + word[:n] + "ay"
 	}
-	return strings.Join(sw, " ")
+	return strings.Join(words, " ")
 }
 
-// Word translates a single word
-func Word(s string) (result string) {
-	// special case for y as a vowel
-	if containsy.MatchString(s) {
-		pos := containsy.FindStringSubmatchIndex(s)
-		return s[pos[3]:] + s[:pos[3]] + "ay"
+// consonants returns how many letters at the start of word move to its end.
+func consonants(word string) int {
+	if strings.HasPrefix(word, "xr") || strings.HasPrefix(word, "yt") {
+		return 0
 	}
-	if vowel.MatchString(s) {
-		result = s + "ay"
-	} else if x := cons.FindStringSubmatchIndex(s); x != nil {
-		result = s[x[3]:] + s[:x[3]] + "ay"
+	for i, letter := range word {
+		switch letter {
+		case 'a', 'e', 'i', 'o':
+			return i
+		case 'u':
+			if strings.HasSuffix(word[:i], "q") {
+				return i + 1 // "qu" moves as one consonant
+			}
+			return i
+		case 'y':
+			if i > 0 { // a vowel, except at the start of the word
+				return i
+			}
+		}
 	}
-	return result
+	return 0
 }

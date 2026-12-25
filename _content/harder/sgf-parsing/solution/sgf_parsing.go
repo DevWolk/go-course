@@ -16,7 +16,10 @@ func Parse(encoded string) (*Node, error) {
 	if len(s) == 0 {
 		return nil, errors.New("tree missing")
 	}
-	node, _, err := parseGameTree(s)
+	node, rest, err := parseGameTree(s)
+	if err == nil && rest != "" {
+		return nil, errors.New("unexpected input after the tree")
+	}
 	return node, err
 }
 

@@ -35,8 +35,8 @@ So for example the path from 6-9 (which in the first tree goes up to the root an
 
 This exercise involves taking an input tree and re-orientating it from the point of view of one of the nodes.
 
-[wiki-graph]: https://en.wikipedia.org/wiki/Tree_(graph_theory)
-[wiki-tree]: https://en.wikipedia.org/wiki/Graph_(discrete_mathematics)
+[wiki-graph]: https://en.wikipedia.org/wiki/Graph_(discrete_mathematics)
+[wiki-tree]: https://en.wikipedia.org/wiki/Tree_(graph_theory)
 
 ## Implementation Notes
 
@@ -77,6 +77,8 @@ Of course it's nice to leave it unmodified.
 
 Method `PathTo` takes two string arguments `from` and `to` which specify two nodes in the tree via their values.
 It should return the shortest path in the tree from the first to the second node.
+
+If a value is not in the tree, `FromPov` returns `nil` and `PathTo` returns an empty path.
 
 ## Names the tests use
 

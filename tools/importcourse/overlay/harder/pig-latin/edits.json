@@ -1,0 +1,12 @@
+[
+  {
+    "file": "lesson.md",
+    "old": "(starts with one consonant followed by `\"qu`\")",
+    "new": "(starts with one consonant followed by `\"qu\"`)"
+  },
+  {
+    "file": "lesson.md",
+    "old": "preceding the `\"y\"`to the end",
+    "new": "preceding the `\"y\"` to the end"
+  }
+]

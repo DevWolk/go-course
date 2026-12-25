@@ -42,6 +42,7 @@ func logMon(log chan string, nMsg chan int, t *testing.T) {
 
 // Same tests as step 2; single robot, but expect log messages on wall bumps.
 func TestOneStep3(t *testing.T) {
+	t.Parallel() // starts after the step 1 test
 	for i := 1; i <= len(testOneRobot); i++ {
 		log := make(chan string)
 		nMsg := make(chan int)
@@ -58,7 +59,7 @@ func TestOneStep3(t *testing.T) {
 		}
 		t.Logf("Script %q", scr)
 		go StartRobot3("Robbie", scr, act, log)
-		pls := <-rep
+		pls := awaitReport(t, rep)
 		lastTest := testOneRobot[i-1]
 		if len(pls) != 1 {
 			t.Fatalf("Got report on %d robots, want 1.", len(pls))
@@ -84,6 +85,7 @@ func TestOneStep3(t *testing.T) {
 }
 
 func TestNoName(t *testing.T) {
+	t.Parallel() // starts after the step 1 test
 	log := make(chan string)
 	nMsg := make(chan int)
 	go logMon(log, nMsg, t)
@@ -94,7 +96,7 @@ func TestNoName(t *testing.T) {
 		[]Step3Robot{{"", Step2Robot{N, Pos{1, 1}}}},
 		act, rep, log)
 	go StartRobot3("", "", act, log)
-	<-rep
+	awaitReport(t, rep)
 	close(log)
 	if n := <-nMsg; n != 1 {
 		t.Fatalf("Got %d messages, want 1.", n)
@@ -102,6 +104,7 @@ func TestNoName(t *testing.T) {
 }
 
 func TestSameName(t *testing.T) {
+	t.Parallel() // starts after the step 1 test
 	log := make(chan string)
 	nMsg := make(chan int)
 	go logMon(log, nMsg, t)
@@ -116,7 +119,7 @@ func TestSameName(t *testing.T) {
 		act, rep, log)
 	go StartRobot3("Daryl", "", act, log)
 	go StartRobot3("Daryl", "", act, log)
-	<-rep
+	awaitReport(t, rep)
 	close(log)
 	if n := <-nMsg; n != 1 {
 		t.Fatalf("Got %d messages, want 1.", n)
@@ -124,6 +127,7 @@ func TestSameName(t *testing.T) {
 }
 
 func TestSamePosition(t *testing.T) {
+	t.Parallel() // starts after the step 1 test
 	log := make(chan string)
 	nMsg := make(chan int)
 	go logMon(log, nMsg, t)
@@ -138,7 +142,7 @@ func TestSamePosition(t *testing.T) {
 		act, rep, log)
 	go StartRobot3("Matter", "", act, log)
 	go StartRobot3("Antimatter", "", act, log)
-	<-rep
+	awaitReport(t, rep)
 	close(log)
 	if n := <-nMsg; n != 1 {
 		t.Fatalf("Got %d messages, want 1.", n)
@@ -146,6 +150,7 @@ func TestSamePosition(t *testing.T) {
 }
 
 func TestOutsideRoom(t *testing.T) {
+	t.Parallel() // starts after the step 1 test
 	log := make(chan string)
 	nMsg := make(chan int)
 	go logMon(log, nMsg, t)
@@ -156,7 +161,7 @@ func TestOutsideRoom(t *testing.T) {
 		[]Step3Robot{{"Elvis", Step2Robot{N, Pos{2, 3}}}},
 		act, rep, log)
 	go StartRobot3("Elvis", "", act, log)
-	<-rep
+	awaitReport(t, rep)
 	close(log)
 	if n := <-nMsg; n != 1 {
 		t.Fatalf("Got %d messages, want 1.", n)
@@ -164,6 +169,7 @@ func TestOutsideRoom(t *testing.T) {
 }
 
 func TestBadCommand(t *testing.T) {
+	t.Parallel() // starts after the step 1 test
 	log := make(chan string)
 	nMsg := make(chan int)
 	go logMon(log, nMsg, t)
@@ -174,7 +180,7 @@ func TestBadCommand(t *testing.T) {
 		[]Step3Robot{{"Vgr", Step2Robot{N, Pos{0, 99}}}},
 		act, rep, log)
 	go StartRobot3("Vgr", "RET", act, log)
-	<-rep
+	awaitReport(t, rep)
 	close(log)
 	if n := <-nMsg; n != 1 {
 		t.Fatalf("Got %d messages, want 1.", n)
@@ -182,6 +188,7 @@ func TestBadCommand(t *testing.T) {
 }
 
 func TestBadRobot(t *testing.T) {
+	t.Parallel() // starts after the step 1 test
 	log := make(chan string)
 	nMsg := make(chan int)
 	go logMon(log, nMsg, t)
@@ -192,7 +199,7 @@ func TestBadRobot(t *testing.T) {
 		[]Step3Robot{{"Data", Step2Robot{N, Pos{0, 0}}}},
 		act, rep, log)
 	go StartRobot3("Lore", "A", act, log)
-	<-rep
+	awaitReport(t, rep)
 	close(log)
 	if n := <-nMsg; n != 1 {
 		t.Fatalf("Got %d messages, want 1.", n)
@@ -200,6 +207,7 @@ func TestBadRobot(t *testing.T) {
 }
 
 func TestThree(t *testing.T) { // no bumping
+	t.Parallel() // starts after the step 1 test
 	log := make(chan string)
 	nMsg := make(chan int)
 	go logMon(log, nMsg, t)
@@ -216,7 +224,7 @@ func TestThree(t *testing.T) { // no bumping
 			{"roomba", Step2Robot{S, Pos{8, 4}}},
 		},
 		act, rep, log)
-	pls := <-rep
+	pls := awaitReport(t, rep)
 	if len(pls) != 3 {
 		t.Fatalf("Got report on %d robots, want 3.", len(pls))
 	}
@@ -245,6 +253,7 @@ exp:
 }
 
 func TestBattle(t *testing.T) {
+	t.Parallel() // starts after the step 1 test
 	log := make(chan string)
 	nMsg := make(chan int)
 	go logMon(log, nMsg, t)
@@ -259,7 +268,7 @@ func TestBattle(t *testing.T) {
 			{"Phere", Step2Robot{W, Pos{9, 5}}},
 		},
 		act, rep, log)
-	<-rep
+	awaitReport(t, rep)
 	close(log)
 	if n := <-nMsg; n != 7 {
 		t.Fatalf("Got %d messages, want 7.", n)

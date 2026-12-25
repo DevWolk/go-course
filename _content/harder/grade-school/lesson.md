@@ -5,7 +5,7 @@ In the end, you should be able to:
 - Add a student's name to the roster for a grade:
   - "Add Jim to grade 2."
   - "OK."
-- Get a list of all students enrolled in a grade:
+- Get a list of all students enrolled in a grade, sorted by name:
   - "Which students are in grade 2?"
   - "We've only got Jim right now."
 - Get a sorted list of all students in all grades.
@@ -16,7 +16,7 @@ In the end, you should be able to:
     So the answer is: Anna, Barb, Charlie, Alex, Peter, Zoe, and Jim."
 
 Note that all our students only have one name (it's a small town, what do you want?), and each student cannot be added more than once to a grade or the roster.
-If a test attempts to add the same student more than once, your implementation should indicate that this is incorrect.
+If a test attempts to add the same student more than once, `Add` returns `false` and the roster stays as it is.
 
 ## Names the tests use
 

@@ -1,0 +1,12 @@
+[
+  {
+    "file": "solution/all_your_base.go",
+    "old": "import (\n\t\"errors\"\n\t\"math\"\n)\n",
+    "new": "import \"errors\"\n"
+  },
+  {
+    "file": "solution/all_your_base.go",
+    "old": "\tvar total int\n\n\tl := len(digits)\n\tfor i := l - 1; i >= 0; i-- {\n\t\ttotal += digits[l-1-i] * int(math.Pow(float64(base), float64(i)))\n\t}\n\n\treturn total\n",
+    "new": "\tvar total int\n\tfor _, d := range digits {\n\t\ttotal = total*base + d\n\t}\n\treturn total\n"
+  }
+]

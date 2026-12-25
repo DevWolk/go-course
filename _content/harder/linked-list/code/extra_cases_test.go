@@ -71,7 +71,7 @@ type pushPopTestCase[T comparable] struct {
 
 var pushPopTestCases = []pushPopTestCase[int] {
 	{
-		name: "PushFront only",
+		name: "Unshift only",
 		in:   []int{},
 		actions: []checkedAction[int]{
 			unshift(4),
@@ -82,7 +82,7 @@ var pushPopTestCases = []pushPopTestCase[int] {
 		expected: []int{1, 2, 3, 4},
 	},
 	{
-		name: "PushBack only",
+		name: "Push only",
 		in:   []int{},
 		actions: []checkedAction[int]{
 			push(1),
@@ -93,7 +93,7 @@ var pushPopTestCases = []pushPopTestCase[int] {
 		expected: []int{1, 2, 3, 4},
 	},
 	{
-		name: "PopFront only, pop some elements",
+		name: "Shift only, remove some elements",
 		in:   []int{1, 2, 3, 4},
 		actions: []checkedAction[int]{
 			shift(1, nil),
@@ -102,7 +102,7 @@ var pushPopTestCases = []pushPopTestCase[int] {
 		expected: []int{3, 4},
 	},
 	{
-		name: "PopFront only, pop till empty",
+		name: "Shift only, remove until empty",
 		in:   []int{1, 2, 3, 4},
 		actions: []checkedAction[int]{
 			shift(1, nil),
@@ -113,7 +113,7 @@ var pushPopTestCases = []pushPopTestCase[int] {
 		expected: []int{},
 	},
 	{
-		name: "PopBack only, pop some elements",
+		name: "Pop only, remove some elements",
 		in:   []int{1, 2, 3, 4},
 		actions: []checkedAction[int]{
 			pop(4, nil),
@@ -122,7 +122,7 @@ var pushPopTestCases = []pushPopTestCase[int] {
 		expected: []int{1, 2},
 	},
 	{
-		name: "PopBack only, pop till empty",
+		name: "Pop only, remove until empty",
 		in:   []int{1, 2, 3, 4},
 		actions: []checkedAction[int]{
 			pop(4, nil),
@@ -183,11 +183,11 @@ func shift[T comparable](expected T, expectedErr error) checkedAction[T] {
 	return func(t *testing.T, ll *List[T]) {
 		v, err := ll.Shift()
 		if err != expectedErr {
-			t.Errorf("PopFront() returned wrong, expected no error, got= %v", err)
+			t.Errorf("Shift() returned an error, expected none, got= %v", err)
 		}
 
 		if expectedErr == nil && v != expected {
-			t.Errorf("PopFront() returned wrong, expected= %v, got= %v", expected, v)
+			t.Errorf("Shift() returned a wrong value, expected= %v, got= %v", expected, v)
 		}
 	}
 }
@@ -196,11 +196,11 @@ func pop[T comparable](expected T, expectedErr error) checkedAction[T] {
 	return func(t *testing.T, ll *List[T]) {
 		v, err := ll.Pop()
 		if err != expectedErr {
-			t.Errorf("PopBack() returned wrong, expected no error, got= %v", err)
+			t.Errorf("Pop() returned an error, expected none, got= %v", err)
 		}
 
 		if expectedErr == nil && v != expected {
-			t.Errorf("PopBack() returned wrong, expected= %v, got= %v", expected, v)
+			t.Errorf("Pop() returned a wrong value, expected= %v, got= %v", expected, v)
 		}
 	}
 }

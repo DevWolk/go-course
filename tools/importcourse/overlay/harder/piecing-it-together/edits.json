@@ -1,0 +1,7 @@
+[
+  {
+    "file": "lesson.md",
+    "old": "A 4 by 3 jigsaw puzzle](https://assets.exercism.org/images/exercises/piecing-it-together/jigsaw-puzzle-4x3.svg)\n",
+    "new": "A 4 by 3 jigsaw puzzle](https://assets.exercism.org/images/exercises/piecing-it-together/jigsaw-puzzle-4x3.svg)\n\n## Implementation\n\nIn the `PuzzleDetails` that `JigsawData` gets, 0 or `\"\"` means that the part is unknown. `JigsawData` returns the details with every part filled in; `Inside` stays 0 when all pieces are border pieces. If the known parts fit more than one puzzle, it returns the error `Insufficient data`; if they fit none, `Contradictory data`.\n"
+  }
+]

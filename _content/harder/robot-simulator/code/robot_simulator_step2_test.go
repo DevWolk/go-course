@@ -30,6 +30,7 @@ var test2 = []struct {
 }
 
 func TestStep2(t *testing.T) {
+	t.Parallel() // starts after the step 1 test
 	// run incrementally longer tests
 	for i := 1; i <= len(test2); i++ {
 		cmd := make(chan Command)
@@ -38,10 +39,10 @@ func TestStep2(t *testing.T) {
 		go StartRobot(cmd, act)
 		go Room(Rect{Pos{1, 1}, Pos{2, 2}}, test2[0].Step2Robot, act, rep)
 		for j := 1; j < i; j++ {
-			cmd <- test2[j].Command
+			sendCommand(t, cmd, test2[j].Command)
 		}
 		close(cmd)
-		da := <-rep
+		da := awaitReport(t, rep)
 		last := i - 1
 		want := test2[last].Step2Robot
 		if da.Pos != want.Pos {

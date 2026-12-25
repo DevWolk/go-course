@@ -1,0 +1,12 @@
+[
+  {
+    "file": "code/spiral_matrix_test.go",
+    "old": "\t\"reflect\"\n",
+    "new": "\t\"slices\"\n"
+  },
+  {
+    "file": "code/spiral_matrix_test.go",
+    "old": "!reflect.DeepEqual(got, tc.expected)",
+    "new": "!slices.EqualFunc(got, tc.expected, slices.Equal)"
+  }
+]

@@ -69,7 +69,7 @@ func checkDoublyLinkedList[T comparable](t *testing.T, ll *List[T], expected []T
 func TestList(t *testing.T) {
 	for _, tc := range testCases {
 		t.Run(tc.description, func(t *testing.T) {
-			hasInput := []string{"push", "unshift", "delete"}
+			hasInput := []string{"Push", "Unshift", "Delete"}
 
 			list := NewList[int]()
 			var calls []string

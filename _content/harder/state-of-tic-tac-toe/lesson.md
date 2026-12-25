@@ -15,7 +15,7 @@ There are 3 potential game states:
 - The game ended in a **draw**.
 - The game ended in a **win**.
 
-If the given board is invalid, throw an appropriate error.
+If the given board is invalid, return an appropriate error.
 
 If a board meets the following conditions, it is invalid:
 

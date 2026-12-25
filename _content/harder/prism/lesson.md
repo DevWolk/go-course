@@ -38,3 +38,9 @@ This crystal refracts the beam by 45°, changing its direction to 45°.
 The beam continues into empty space beyond the array.
 
 [Figure: "A graph showing the path of a laser beam refracted through three prisms."](https://assets.exercism.org/images/exercises/prism/laser_path-light.svg)
+
+## Implementation
+
+`FindSequence` returns the IDs of the crystals in the order in which the beam hits them; the beam can hit a crystal more than once. Angles are in degrees.
+
+The coordinates in the tests are rounded, so the beam does not pass exactly through every crystal it hits. Count a crystal as hit when it lies ahead and less than 0.1 from the line of the beam.

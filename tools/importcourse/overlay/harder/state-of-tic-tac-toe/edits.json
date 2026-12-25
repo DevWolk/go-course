@@ -1,0 +1,17 @@
+[
+  {
+    "file": "lesson.md",
+    "old": "throw an appropriate error",
+    "new": "return an appropriate error"
+  },
+  {
+    "file": "solution/state_of_tic_tac_toe.go",
+    "old": "\t\"errors\"\n",
+    "new": "\t\"errors\"\n\t\"slices\"\n"
+  },
+  {
+    "file": "solution/state_of_tic_tac_toe.go",
+    "old": "\tallCombos := rows\n\tallCombos = append(allCombos, cols...)\n\tallCombos = append(allCombos, diags...)\n",
+    "new": "\tallCombos := slices.Concat(rows, cols, diags)\n"
+  }
+]

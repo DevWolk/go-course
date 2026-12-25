@@ -26,7 +26,7 @@ func NewReadWriteCounter(readwriter io.ReadWriter) ReadWriteCounter {
 }
 
 func (rc *readCounter) Read(p []byte) (int, error) {
-	return 0, nil // TODO: implement
+	return 0, io.EOF // TODO: implement
 }
 
 func (rc *readCounter) ReadCount() (int64, int) {

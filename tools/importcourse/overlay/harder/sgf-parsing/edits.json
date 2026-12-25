@@ -2,6 +2,11 @@
   {
     "file": "lesson.md",
     "old": "between properties, nodes, etc will be in the tests.\n",
-    "new": "between properties, nodes, etc will be in the tests.\n\n## Implementation\n\n`Parse` returns the root `Node`, or an error for input that is not valid SGF. The tests compare trees with `reflect.DeepEqual`, which tells an empty map or slice from `nil`: a node without properties has an empty `Properties` map, and a node without children an empty `Children` slice.\n"
+    "new": "between properties, nodes, etc will be in the tests.\n\n## Implementation\n\n`Parse` returns the root `Node`, or an error for input that is not valid SGF. The tests compare trees with `reflect.DeepEqual`, which tells an empty map or slice from `nil`: a node without properties has an empty `Properties` map, and a node without children an empty `Children` slice.\n\nA property key is one or more uppercase letters, and at least one value in brackets follows it; anything else is an error.\n"
+  },
+  {
+    "file": "solution/sgf_parsing.go",
+    "old": "\tnode, _, err := parseGameTree(s)\n\treturn node, err\n",
+    "new": "\tnode, rest, err := parseGameTree(s)\n\tif err == nil && rest != \"\" {\n\t\treturn nil, errors.New(\"unexpected input after the tree\")\n\t}\n\treturn node, err\n"
   }
 ]

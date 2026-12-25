@@ -3,5 +3,15 @@
     "file": "lesson.md",
     "old": "The Zipper provides a functional way to nagivate a `Node` tree.\n",
     "new": "The Zipper provides a functional way to navigate a `Node` tree, a binary tree.\nIn Go its operations are `NewZipper` (focus on the root), `ToTree`, `Value`, `Left` and `Right` (move the focus to a child), `Up` (move it to the parent), `SetValue`, and `SetLeft` and `SetRight` (replace a subtree of the focus node).\n"
+  },
+  {
+    "file": "lesson.md",
+    "old": "For example given a rose tree (where each node contains a value and a list of child nodes) a zipper might support these operations:\n\n- `from_tree` (get a zipper out of a rose tree, the focus is on the root node)\n- `to_tree` (get the rose tree out of the zipper)\n- `value` (get the value of the focus node)\n- `prev` (move the focus to the previous child of the same parent,\n  returns a new zipper)\n- `next` (move the focus to the next child of the same parent, returns a\n  new zipper)\n- `up` (move the focus to the parent, returns a new zipper)\n- `set_value` (set the value of the focus node, returns a new zipper)\n- `insert_before` (insert a new subtree before the focus node, it\n  becomes the `prev` of the focus node, returns a new zipper)\n- `insert_after` (insert a new subtree after the focus node, it becomes\n  the `next` of the focus node, returns a new zipper)\n- `delete` (removes the focus node and all subtrees, focus moves to the\n  `next` node if possible otherwise to the `prev` node if possible,\n  otherwise to the parent node, returns a new zipper)\n\n",
+    "new": "In a binary tree the focus is one of the nodes. A zipper can move the focus to a child or back to the parent, read or change the node in focus, and give the whole tree back.\n\n"
+  },
+  {
+    "file": "code/zipper_test.go",
+    "old": "// Test set_* doesn't change original",
+    "new": "// TestSetBelowTheRootKeepsTheOriginalTree calls each Set method on a node below\n// the root: neither that node nor the path to it may change in the first tree.\nfunc TestSetBelowTheRootKeepsTheOriginalTree(t *testing.T) {\n\tbuild := func() *Node {\n\t\treturn &Node{value: 1, left: &Node{value: 2, left: &Node{value: 3}, right: &Node{value: 4}}, right: &Node{value: 5}}\n\t}\n\tfor name, set := range map[string]func(Zipper) Zipper{\n\t\t\"SetValue(9)\":   func(z Zipper) Zipper { return z.SetValue(9) },\n\t\t\"SetLeft(nil)\":  func(z Zipper) Zipper { return z.SetLeft(nil) },\n\t\t\"SetRight(nil)\": func(z Zipper) Zipper { return z.SetRight(nil) },\n\t} {\n\t\troot := build()\n\t\tleft, err := NewZipper(root).Left()\n\t\tif err != nil {\n\t\t\tt.Fatalf(\"z.Left() returned an unexpected error, %v\", err)\n\t\t}\n\t\tif left.Value() != 2 {\n\t\t\tt.Fatalf(\"z.Left().Value() = %d, want 2\", left.Value())\n\t\t}\n\t\tif got := set(left).ToTree(); TreeEqual(got, build()) {\n\t\t\tt.Errorf(\"z.Left().%s.ToTree() is the same as the original tree\", name)\n\t\t}\n\t\tif !TreeEqual(root, build()) {\n\t\t\tt.Errorf(\"z.Left().%s changed the original tree to %s\", name, root)\n\t\t}\n\t}\n}"
   }
 ]

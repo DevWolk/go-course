@@ -1,0 +1,17 @@
+[
+  {
+    "file": "lesson.md",
+    "old": "- Get a list of all students enrolled in a grade:\n",
+    "new": "- Get a list of all students enrolled in a grade, sorted by name:\n"
+  },
+  {
+    "file": "lesson.md",
+    "old": "If a test attempts to add the same student more than once, your implementation should indicate that this is incorrect.",
+    "new": "If a test attempts to add the same student more than once, `Add` returns `false` and the roster stays as it is."
+  },
+  {
+    "file": "solution/grade_school.go",
+    "old": "type Grade struct {\n\tLevel    int\n\tStudents []string\n}\n\n",
+    "new": ""
+  }
+]

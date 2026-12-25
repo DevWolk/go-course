@@ -96,9 +96,6 @@ func (tr *Tree) PathTo(from, to string) []string {
 	if tr == nil {
 		return nil
 	}
-	if from == to {
-		return []string{to}
-	}
 	tr1 := tr.FromPov(from)
 	if tr1 == nil {
 		return nil

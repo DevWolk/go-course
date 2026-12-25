@@ -72,3 +72,7 @@ There is an odd number of 1 bits again, so the parity bit is 1.
 The last transmission in the sequence becomes `11100001` (or `E1` in hex).
 
 The entire transmission sequence for this message is `11000000 00000000 01110001 00011011 11100001` (or `C0 00 71 1B E1` in hex).
+
+## Implementation
+
+`Decode` returns the original message, without the parity bits and the 0 bits added at the end. If a transmission has an odd number of 1 bits, it returns the error `wrong parity`.

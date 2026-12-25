@@ -15,6 +15,9 @@ func Render(markdown string) string {
 	var itemList []string
 	html := strings.Builder{}
 	for line := range strings.SplitSeq(markdown, "\n") {
+		if line == "" {
+			continue
+		}
 		if line[0] == listItemMarker {
 			itemList = append(itemList, fmt.Sprintf("<li>%s</li>", renderHTML(line[2:])))
 			continue
@@ -25,7 +28,7 @@ func Render(markdown string) string {
 		if line[0] == headingMarker {
 			headerWeight := getHeadingWeight(line)
 			if headerWeight != -1 {
-				html.WriteString(fmt.Sprintf("<h%d>%s</h%d>", headerWeight, line[headerWeight+1:], headerWeight))
+				html.WriteString(fmt.Sprintf("<h%d>%s</h%d>", headerWeight, renderHTML(line[headerWeight+1:]), headerWeight))
 			} else {
 				html.WriteString(fmt.Sprintf("<p>%s</p>", line))
 			}

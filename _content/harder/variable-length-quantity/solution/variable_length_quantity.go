@@ -37,7 +37,7 @@ func EncodeVarint(input []uint32) []byte {
 func DecodeVarint(input []byte) ([]uint32, error) {
 	var numbers []uint32
 	// The last byte must not set the more bit.
-	if input[len(input)-1]&moreBit != 0 {
+	if len(input) > 0 && input[len(input)-1]&moreBit != 0 {
 		return nil, errors.New("invalid input")
 	}
 	var number uint32

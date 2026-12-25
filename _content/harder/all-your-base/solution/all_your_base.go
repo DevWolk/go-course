@@ -1,9 +1,6 @@
 package main
 
-import (
-	"errors"
-	"math"
-)
+import "errors"
 
 // ConvertToBase converts given digits in input base to given output base
 func ConvertToBase(inputBase int, inputDigits []int, outputBase int) ([]int, error) {
@@ -24,12 +21,9 @@ func ConvertToBase(inputBase int, inputDigits []int, outputBase int) ([]int, err
 
 func toCanonicalBase(base int, digits []int) int {
 	var total int
-
-	l := len(digits)
-	for i := l - 1; i >= 0; i-- {
-		total += digits[l-1-i] * int(math.Pow(float64(base), float64(i)))
+	for _, d := range digits {
+		total = total*base + d
 	}
-
 	return total
 }
 

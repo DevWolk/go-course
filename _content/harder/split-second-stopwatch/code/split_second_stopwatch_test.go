@@ -75,7 +75,7 @@ func TestTime(t *testing.T) {
 					t.Fatalf("%s = %q, want %q", st.commandHistory(), actual, operation.expected)
 				}
 
-				if len(operation.expectedPrevLaps) != 0 && !slices.Equal(previousLaps, operation.expectedPrevLaps) {
+				if operation.command == "PreviousLaps" && !slices.Equal(previousLaps, operation.expectedPrevLaps) {
 					t.Fatalf("%s = %q, want %q", st.commandHistory(), previousLaps, operation.expectedPrevLaps)
 				}
 			}

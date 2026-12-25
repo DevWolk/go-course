@@ -8,8 +8,8 @@ func pyth(a, b, c int) bool {
 
 func Range(min, max int) (ts []Triplet) {
 	for a := min; a <= max; a++ {
-		for b := a; b <= max; b++ {
-			for c := b; c <= max; c++ {
+		for b := a + 1; b <= max; b++ {
+			for c := b + 1; c <= max; c++ {
 				if pyth(a, b, c) {
 					ts = append(ts, Triplet{a, b, c})
 				}

@@ -1,0 +1,7 @@
+[
+  {
+    "file": "solution/wordy.go",
+    "old": "\t\tcase \"divided\":\n\t\t\ta /= x\n",
+    "new": "\t\tcase \"divided\":\n\t\t\tif x == 0 {\n\t\t\t\treturn a, ok\n\t\t\t}\n\t\t\ta /= x\n"
+  }
+]

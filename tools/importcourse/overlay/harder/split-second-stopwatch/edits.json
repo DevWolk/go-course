@@ -1,0 +1,27 @@
+[
+  {
+    "file": "lesson.md",
+    "old": "| Reset   | Stopped     | Ready     | Reset current lap and clear previous laps                |\n",
+    "new": "| Reset   | Stopped     | Ready     | Reset current lap and clear previous laps                |\n\n## Implementation\n\nThe stopwatch does not read a clock: `AdvanceTime` tells it how much time has passed, and it counts that time only while it is running. Every time is a string of hours, minutes and seconds, such as `\"01:23:45\"`.\n\n`State` returns `\"ready\"`, `\"running\"` or `\"stopped\"`. `CurrentLap` returns the time of the current lap, `Total` the time of all laps including the current one, and `PreviousLaps` the recorded laps, oldest first.\n\nA command that is not in the table for the current state changes nothing and returns an error:\n\n- `Start`: `cannot start an already running stopwatch`\n- `Stop`: `cannot stop a stopwatch that is not running`\n- `Lap`: `cannot lap a stopwatch that is not running`\n- `Reset`: `cannot reset a stopwatch that is not stopped`\n"
+  },
+  {
+    "file": "code/split_second_stopwatch_test.go",
+    "old": "if len(operation.expectedPrevLaps) != 0 && !slices.Equal(",
+    "new": "if operation.command == \"PreviousLaps\" && !slices.Equal("
+  },
+  {
+    "file": "solution/split_second_stopwatch.go",
+    "old": "\tlapStart int\n\tstarted  bool\n",
+    "new": "\tlapStart int\n"
+  },
+  {
+    "file": "solution/split_second_stopwatch.go",
+    "old": "\tsss.started = true\n",
+    "new": ""
+  },
+  {
+    "file": "solution/split_second_stopwatch.go",
+    "old": "\tsss.started = false\n",
+    "new": ""
+  }
+]

@@ -49,6 +49,10 @@ The aspect ratio is 1.333333... (4/3).
 
 [Figure: A 4 by 3 jigsaw puzzle](https://assets.exercism.org/images/exercises/piecing-it-together/jigsaw-puzzle-4x3.svg)
 
+## Implementation
+
+In the `PuzzleDetails` that `JigsawData` gets, 0 or `""` means that the part is unknown. `JigsawData` returns the details with every part filled in; `Inside` stays 0 when all pieces are border pieces. If the known parts fit more than one puzzle, it returns the error `Insufficient data`; if they fit none, `Contradictory data`.
+
 ## Names the tests use
 
 The test files are part of the same package and already declare `Equal`. Give your own declarations other names, or the tests do not build.

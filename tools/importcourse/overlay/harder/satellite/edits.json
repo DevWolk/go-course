@@ -1,0 +1,12 @@
+[
+  {
+    "file": "lesson.md",
+    "old": "Note: the first item in the pre-order traversal is always the root.\n",
+    "new": "Note: the first item in the pre-order traversal is always the root.\n\n## Implementation\n\nTwo empty traversals give a `nil` tree and no error. Traversals that cannot come from one tree give an error whose message starts with one of these texts:\n\n- `traversals must have the same length`\n- `traversals must have the same elements`\n- `traversals must contain unique items`\n"
+  },
+  {
+    "file": "solution/satellite.go",
+    "old": "\tleft, _ := TreeFromTraversals(preorderLeft, inorderLeft)\n\tright, _ := TreeFromTraversals(preorderRight, inorderRight)\n",
+    "new": "\tleft, err := TreeFromTraversals(preorderLeft, inorderLeft)\n\tif err != nil {\n\t\treturn nil, err\n\t}\n\tright, err := TreeFromTraversals(preorderRight, inorderRight)\n\tif err != nil {\n\t\treturn nil, err\n\t}\n"
+  }
+]

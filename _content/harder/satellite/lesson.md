@@ -22,6 +22,14 @@ i   x
 
 Note: the first item in the pre-order traversal is always the root.
 
+## Implementation
+
+Two empty traversals give a `nil` tree and no error. Traversals that cannot come from one tree give an error whose message starts with one of these texts:
+
+- `traversals must have the same length`
+- `traversals must have the same elements`
+- `traversals must contain unique items`
+
 [wiki]: https://en.wikipedia.org/wiki/Tree_traversal
 
 ## Names the tests use

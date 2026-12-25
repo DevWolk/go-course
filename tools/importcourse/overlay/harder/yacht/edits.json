@@ -3,5 +3,10 @@
     "file": "solution/yacht.go",
     "old": "// Package yacht is a sample solution to the yacht exercise for go\npackage main\n",
     "new": "package main\n"
+  },
+  {
+    "file": "lesson.md",
+    "old": "A _Yacht_ scores zero if entered in the _Full House_ category.\n",
+    "new": "A _Yacht_ scores zero if entered in the _Full House_ category.\n\n## Implementation\n\nThe category that `Score` gets is the name from the table in lower case, such as `\"full house\"` or `\"four of a kind\"`.\n"
   }
 ]

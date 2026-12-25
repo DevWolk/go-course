@@ -45,7 +45,13 @@ func TreeFromTraversals(preorder, inorder []string) (*Node, error) {
 	preorderLeft := preorder[1 : len(inorderLeft)+1]
 	preorderRight := preorder[len(inorderLeft)+1:]
 
-	left, _ := TreeFromTraversals(preorderLeft, inorderLeft)
-	right, _ := TreeFromTraversals(preorderRight, inorderRight)
+	left, err := TreeFromTraversals(preorderLeft, inorderLeft)
+	if err != nil {
+		return nil, err
+	}
+	right, err := TreeFromTraversals(preorderRight, inorderRight)
+	if err != nil {
+		return nil, err
+	}
 	return &Node{Value: root, Left: left, Right: right}, nil
 }

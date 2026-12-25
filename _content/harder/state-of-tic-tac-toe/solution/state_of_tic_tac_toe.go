@@ -2,6 +2,7 @@ package main
 
 import (
 	"errors"
+	"slices"
 	"strings"
 )
 
@@ -29,9 +30,7 @@ func StateOfTicTacToe(board []string) (State, error) {
 		return "", errors.New("wrong turn order: X went twice")
 	}
 
-	allCombos := rows
-	allCombos = append(allCombos, cols...)
-	allCombos = append(allCombos, diags...)
+	allCombos := slices.Concat(rows, cols, diags)
 
 	for _, row := range allCombos {
 		if row == "XXX" {

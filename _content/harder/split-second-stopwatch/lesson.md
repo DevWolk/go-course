@@ -24,6 +24,19 @@ What commands can be used depends on which state the stopwatch is in:
 | Lap     | Running     | Running   | Add current lap to previous laps, then reset current lap |
 | Reset   | Stopped     | Ready     | Reset current lap and clear previous laps                |
 
+## Implementation
+
+The stopwatch does not read a clock: `AdvanceTime` tells it how much time has passed, and it counts that time only while it is running. Every time is a string of hours, minutes and seconds, such as `"01:23:45"`.
+
+`State` returns `"ready"`, `"running"` or `"stopped"`. `CurrentLap` returns the time of the current lap, `Total` the time of all laps including the current one, and `PreviousLaps` the recorded laps, oldest first.
+
+A command that is not in the table for the current state changes nothing and returns an error:
+
+- `Start`: `cannot start an already running stopwatch`
+- `Stop`: `cannot stop a stopwatch that is not running`
+- `Lap`: `cannot lap a stopwatch that is not running`
+- `Reset`: `cannot reset a stopwatch that is not stopped`
+
 ## Names the tests use
 
 The test files are part of the same package and already declare `operation`. Give your own declarations other names, or the tests do not build.

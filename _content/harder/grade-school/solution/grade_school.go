@@ -5,11 +5,6 @@ import (
 	"slices"
 )
 
-type Grade struct {
-	Level    int
-	Students []string
-}
-
 type School map[int][]string
 
 func New() *School {

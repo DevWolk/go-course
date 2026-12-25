@@ -44,6 +44,7 @@ Your program will receive the initial configuration of two players' decks and mu
 - The moment when a player collects cards from the central pile is called a **trick**.
 - If a player has all the cards in their possession after a trick, the game **ends**.
 - The game **enters a loop** as soon as the decks are identical to what they were earlier during the game, **not** counting number cards!
+  Compare the decks at the start of a round, and only with rounds that the same player started: when the other player starts, the same decks can lead to a different game.
 
 ## Examples
 

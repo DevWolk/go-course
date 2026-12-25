@@ -26,12 +26,7 @@ The robot then receives a number of instructions, at which point the testing fac
 
 Tests are separated into 3 steps.
 
-Check runs the tests of all three steps, and the step 2 test runs first. Until `StartRobot` and `Room` work, it waits for a report that never comes, and Check stops at its 30-second limit. To run the tests of some steps only, use the `-tags` option of `go test` in the lesson's directory ([Build constraints](#/building/build-constraints) explains tags):
-
-```bash
-go test -tags step1          # run just step 1 tests.
-go test -tags 'step1 step2'  # run step1 and step2 tests
-```
+Check runs the step 1 test first, then the tests of steps 2 and 3 together. `TestStep1` can pass on its own. Until `Room` and `Room3` send their final report, the tests of their step fail after waiting 2 seconds for it. The `//go:build` lines at the top of the test files belong to the `-tags` option of `go test` ([Build constraints](#/building/build-constraints)), which Check does not use.
 
 You are given the source file defs.go which defines a number of things the test program requires.
 It is organized into three sections by step.
@@ -87,4 +82,4 @@ Messages must be sent on the log channel for
 
 ## Names the tests use
 
-The test files are part of the same package and already declare `logMon`. Give your own declarations other names, or the tests do not build.
+The test files are part of the same package and already declare `awaitReport`, `logMon`, `sendCommand`, `waitLimit`. Give your own declarations other names, or the tests do not build.

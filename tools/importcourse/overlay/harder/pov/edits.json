@@ -1,0 +1,17 @@
+[
+  {
+    "file": "lesson.md",
+    "old": "[wiki-graph]: https://en.wikipedia.org/wiki/Tree_(graph_theory)\n[wiki-tree]: https://en.wikipedia.org/wiki/Graph_(discrete_mathematics)",
+    "new": "[wiki-graph]: https://en.wikipedia.org/wiki/Graph_(discrete_mathematics)\n[wiki-tree]: https://en.wikipedia.org/wiki/Tree_(graph_theory)"
+  },
+  {
+    "file": "lesson.md",
+    "old": "It should return the shortest path in the tree from the first to the second node.\n",
+    "new": "It should return the shortest path in the tree from the first to the second node.\n\nIf a value is not in the tree, `FromPov` returns `nil` and `PathTo` returns an empty path.\n"
+  },
+  {
+    "file": "solution/pov.go",
+    "old": "\tif from == to {\n\t\treturn []string{to}\n\t}\n",
+    "new": ""
+  }
+]

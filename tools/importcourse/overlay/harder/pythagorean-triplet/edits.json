@@ -1,0 +1,7 @@
+[
+  {
+    "file": "solution/pythagorean_triplet.go",
+    "old": "\t\tfor b := a; b <= max; b++ {\n\t\t\tfor c := b; c <= max; c++ {",
+    "new": "\t\tfor b := a + 1; b <= max; b++ {\n\t\t\tfor c := b + 1; c <= max; c++ {"
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "file": "lesson.md",
+    "old": "- If two individuals are not connected, return a value that represents \"no known relationship.\"\n  Please see the test cases for the actual implementation.\n",
+    "new": "- `DegreeOfSeparation` returns the degree and `true`, or 0 and `false` if the two individuals are not connected.\n"
+  },
+  {
+    "file": "code/relative_distance_test.go",
+    "old": "t.Fatalf(\"DegreeOfSeparation(%#v), ok = %t, want: ok = %t\", tc.tree, ok, tc.expectedOk)",
+    "new": "t.Fatalf(\"DegreeOfSeparation(%#v, %q, %q), ok = %t, want: ok = %t\", tc.tree, tc.personA, tc.personB, ok, tc.expectedOk)"
+  },
+  {
+    "file": "code/relative_distance_test.go",
+    "old": "t.Fatalf(\"DegreeOfSeparation(%#v) = %d, want: %d\", tc.tree, actual, tc.expectedDegree)",
+    "new": "t.Fatalf(\"DegreeOfSeparation(%#v, %q, %q) = %d, want: %d\", tc.tree, tc.personA, tc.personB, actual, tc.expectedDegree)"
+  }
+]

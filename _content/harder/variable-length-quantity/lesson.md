@@ -29,4 +29,8 @@ Here are examples of integers as 32-bit values, and the variable length quantiti
 0FFFFFFF          FF FF FF 7F
 ```
 
+## Implementation
+
+Both functions work on a sequence of numbers: `EncodeVarint` writes their encodings one after another, and `DecodeVarint` reads them all back. `DecodeVarint` returns an error when the input ends in the middle of a number: its last byte has bit #7 set.
+
 [vlq]: https://en.wikipedia.org/wiki/Variable-length_quantity
