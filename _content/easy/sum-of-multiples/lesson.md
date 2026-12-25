@@ -28,3 +28,7 @@ To calculate the energy points earned by the player, we need to find all the uni
 - Combine the sets and remove duplicates: `{3, 5, 6, 9, 10, 12, 15, 18}`
 - Sum the unique multiples: `3 + 5 + 6 + 9 + 10 + 12 + 15 + 18 = 78`
 - Therefore, the player earns **78** energy points for completing level 20 and finding the two magical items with base values of 3 and 5.
+
+## Implementation
+
+A base value can be 0. Its only multiple is 0, so it adds nothing. Skip it: a loop that adds 0 to get the next multiple never ends, and `i % 0` panics.

@@ -22,4 +22,4 @@ For example:
 
 ## Implementation
 
-The starting code declares `DNA` as a string type and `Histogram` as a map from nucleotide to count. Implement the `Counts` method: it returns the histogram of the strand, or an error if the strand contains an invalid nucleotide.
+The starting code declares `DNA` as a string type and `Histogram` as a map from nucleotide to count. Implement the `Counts` method: it returns the histogram of the strand, or an error if the strand contains an invalid nucleotide. The histogram has an entry for each of the four nucleotides: one that does not occur has the count 0.

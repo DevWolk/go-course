@@ -1,0 +1,17 @@
+[
+  {
+    "file": "solution/armstrong_numbers.go",
+    "old": "import \"math\"\n\n",
+    "new": ""
+  },
+  {
+    "file": "solution/armstrong_numbers.go",
+    "old": "\t\tremainder := n % 10\n\t\tsum += int(math.Pow(float64(remainder), float64(pow)))\n",
+    "new": "\t\tsum += power(n%10, pow)\n"
+  },
+  {
+    "file": "solution/armstrong_numbers.go",
+    "old": "// IsNumber returns true for an armstrong number\n",
+    "new": "// power returns base to the power of exp. math.Pow returns a float64, which\n// cannot hold every integer above 1<<53.\nfunc power(base, exp int) int {\n\tresult := 1\n\tfor range exp {\n\t\tresult *= base\n\t}\n\treturn result\n}\n\n// IsNumber returns true for an armstrong number\n"
+  }
+]

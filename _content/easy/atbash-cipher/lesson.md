@@ -23,3 +23,7 @@ All text will be encoded as lowercase letters.
 - Encoding `x123 yes` gives `c123b vh`
 - Decoding `gvhg` gives `test`
 - Decoding `gsvjf rxpyi ldmul cqfnk hlevi gsvoz abwlt` gives `thequickbrownfoxjumpsoverthelazydog`
+
+## Implementation
+
+Write the encoding only: `Atbash` returns the ciphertext in groups of five characters. This exercise has no function for decoding.

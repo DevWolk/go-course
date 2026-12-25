@@ -1,18 +1,25 @@
 package main
 
 import (
-	"regexp"
 	"strings"
+	"unicode"
 )
 
+// Abbreviate returns the first letter of every word of s in upper case.
+// Whitespace and hyphens separate words; other punctuation is ignored.
 func Abbreviate(s string) string {
-	regex := regexp.MustCompile("[A-Z]+[a-z']*|[a-z]+")
-	words := regex.FindAllString(s, -1)
+	words := strings.FieldsFunc(s, func(r rune) bool {
+		return r == '-' || unicode.IsSpace(r)
+	})
 
-	var abbr []string
+	var b strings.Builder
 	for _, word := range words {
-		abbr = append(abbr, string(word[0]))
+		for _, r := range word {
+			if unicode.IsLetter(r) {
+				b.WriteRune(unicode.ToUpper(r))
+				break
+			}
+		}
 	}
-
-	return strings.ToUpper(strings.Join(abbr, ""))
+	return b.String()
 }

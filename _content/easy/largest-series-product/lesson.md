@@ -26,3 +26,7 @@ Let's work through an example, with the input `"63915"`.
   - The product of the series `"915"` is 45 (`9 × 1 × 5 = 45`)
 - 162 is bigger than both 27 and 45, so the largest series product of `"63915"` is from the series `"639"`.
   So the answer is **162**.
+
+## Implementation
+
+`LargestSeriesProduct` returns an error if the span is negative or longer than the input, or if the input contains a character that is not a digit.

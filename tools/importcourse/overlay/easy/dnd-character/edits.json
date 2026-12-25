@@ -8,5 +8,10 @@
     "file": "solution/dnd_character.go",
     "old": "return rand.Intn(6) + 1",
     "new": "return rand.IntN(6) + 1"
+  },
+  {
+    "file": "lesson.md",
+    "old": "https://di.ku.dk/Ansatte/?pure=da%2Fpublications%2Ftroll-a-language-for-specifying-dicerolls(84a45ff0-068b-11df-825d-000ea68e967b)%2Fexport.html",
+    "new": "https://topps.diku.dk/torbenm/troll.msp"
   }
 ]

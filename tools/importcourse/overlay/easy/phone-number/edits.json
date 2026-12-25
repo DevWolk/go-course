@@ -13,5 +13,20 @@
     "file": "solution/phone_number.go",
     "old": "fmt.Errorf(\"Phone number %q is invalid\", s)",
     "new": "fmt.Errorf(\"phone number %q is invalid\", s)"
+  },
+  {
+    "file": "solution/phone_number.go",
+    "old": "import (\n\t\"fmt\"\n\t\"unicode\"\n)\n",
+    "new": "import \"fmt\"\n"
+  },
+  {
+    "file": "solution/phone_number.go",
+    "old": "if !unicode.IsDigit(c) {",
+    "new": "if c < '0' || c > '9' {"
+  },
+  {
+    "file": "solution/phone_number.go",
+    "old": "it is good if 1st digit is not 1 and 3 digit exchange begins with 2..9",
+    "new": "it is good if the area code and the exchange code begin with 2..9"
   }
 ]

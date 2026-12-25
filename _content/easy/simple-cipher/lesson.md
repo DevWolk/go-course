@@ -59,6 +59,8 @@ func NewShift(distance int) Cipher { }
 func NewVigenere(key string) Cipher { }
 ```
 
+`NewCaesar` returns the shift cipher with the distance 3.
+
 Argument for `NewShift` must be in the range 1 to 25 or -1 to -25.
 Zero is disallowed.
 For invalid arguments `NewShift` returns nil.

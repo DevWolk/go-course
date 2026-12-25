@@ -3,5 +3,10 @@
     "file": "lesson.md",
     "old": "There'll be no green bottles hanging on the wall.\n```\n",
     "new": "There'll be no green bottles hanging on the wall.\n```\n\n## Implementation\n\nThe test file declares a helper function named `Title`. It exists only when the tests are built, so your code cannot call it, and a `Title` of your own would stop the tests from building. Capitalize a word another way, for example with `strings.ToUpper` on its first letter.\n"
+  },
+  {
+    "file": "code/bottle_song_test.go",
+    "old": "// The copy is here because strings.Title is deprecated but we still\n// want to use this function as the alternative would require us to support\n// external dependencies which we don't yet (tracking issue https://github.com/exercism/go/issues/2379).\n// Students should still be able to use strings.Title if they want.\n",
+    "new": "// The copy is here because strings.Title is deprecated.\n"
   }
 ]

@@ -1,11 +1,19 @@
 package main
 
-import "math"
-
 func order(n int) (result int) {
 	for n != 0 {
 		result++
 		n /= 10
+	}
+	return result
+}
+
+// power returns base to the power of exp. math.Pow returns a float64, which
+// cannot hold every integer above 1<<53.
+func power(base, exp int) int {
+	result := 1
+	for range exp {
+		result *= base
 	}
 	return result
 }
@@ -16,8 +24,7 @@ func IsNumber(n int) bool {
 	pow := order(n)
 	sum := 0
 	for n != 0 {
-		remainder := n % 10
-		sum += int(math.Pow(float64(remainder), float64(pow)))
+		sum += power(n%10, pow)
 		n /= 10
 	}
 	return originalNumber == sum

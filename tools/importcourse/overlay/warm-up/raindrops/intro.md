@@ -1,4 +1,4 @@
-The exercises in this chapter come from the Exercism Go track; each one keeps Exercism's tests unchanged.
+The exercises in this chapter come from the Exercism Go track, with its tests. Where those tests miss something the text asks for, a `course_test.go` adds it.
 
 Raindrops is a slightly more complex version of the FizzBuzz challenge, a classic interview question.
 

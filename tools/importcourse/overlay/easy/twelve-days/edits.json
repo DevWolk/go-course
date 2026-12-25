@@ -1,0 +1,7 @@
+[
+  {
+    "file": "lesson.md",
+    "old": "The lyrics your code returns should _exactly_ match the full song text shown below.\n",
+    "new": "The lyrics your code returns should _exactly_ match the full song text shown below, except that there are no empty lines between the verses: `Song` joins the verses with a single `\\n`. Neither `Verse` nor `Song` ends with a newline.\n"
+  }
+]

@@ -1,0 +1,7 @@
+[
+  {
+    "file": "lesson.md",
+    "old": "- Decoding `gsvjf rxpyi ldmul cqfnk hlevi gsvoz abwlt` gives `thequickbrownfoxjumpsoverthelazydog`\n",
+    "new": "- Decoding `gsvjf rxpyi ldmul cqfnk hlevi gsvoz abwlt` gives `thequickbrownfoxjumpsoverthelazydog`\n\n## Implementation\n\nWrite the encoding only: `Atbash` returns the ciphertext in groups of five characters. This exercise has no function for decoding.\n"
+  }
+]

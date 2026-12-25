@@ -14,3 +14,11 @@ func All(n int, s string) (r []string) {
 func UnsafeFirst(n int, s string) string {
 	return s[:n]
 }
+
+// First is the bonus exercise.
+func First(n int, s string) (first string, ok bool) {
+	if n <= 0 || n > len(s) {
+		return "", false
+	}
+	return s[:n], true
+}

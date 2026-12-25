@@ -1,0 +1,17 @@
+[
+  {
+    "file": "solution/rotational_cipher.go",
+    "old": "import (\n\t\"unicode\"\n)\n\n",
+    "new": ""
+  },
+  {
+    "file": "solution/rotational_cipher.go",
+    "old": "if unicode.IsUpper(ru) {",
+    "new": "if ru >= 'A' && ru <= 'Z' {"
+  },
+  {
+    "file": "solution/rotational_cipher.go",
+    "old": "if unicode.IsLower(ru) {",
+    "new": "if ru >= 'a' && ru <= 'z' {"
+  }
+]

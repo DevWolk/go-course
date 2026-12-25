@@ -1,0 +1,7 @@
+[
+  {
+    "file": "lesson.md",
+    "old": "  So the answer is **162**.\n",
+    "new": "  So the answer is **162**.\n\n## Implementation\n\n`LargestSeriesProduct` returns an error if the span is negative or longer than the input, or if the input contains a character that is not a digit.\n"
+  }
+]

@@ -3,16 +3,14 @@ package main
 import "strings"
 
 func Valid(id string) bool {
-	if len(strings.TrimSpace(id)) == 1 {
+	id = strings.ReplaceAll(id, " ", "")
+	if len(id) <= 1 {
 		return false
 	}
 
 	d := make([]int, 0, len(id))
 
 	for _, r := range id {
-		if r == ' ' {
-			continue
-		}
 		if r < '0' || r > '9' {
 			return false
 		}

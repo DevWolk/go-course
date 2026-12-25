@@ -19,10 +19,7 @@ func TestRecite(t *testing.T) {
 }
 
 // Title is a copy of strings.Title function of the stdlib.
-// The copy is here because strings.Title is deprecated but we still
-// want to use this function as the alternative would require us to support
-// external dependencies which we don't yet (tracking issue https://github.com/exercism/go/issues/2379).
-// Students should still be able to use strings.Title if they want.
+// The copy is here because strings.Title is deprecated.
 func Title(s string) string {
 	// Use a closure here to remember state.
 	// Hackish but effective. Depends on Map scanning in order and calling

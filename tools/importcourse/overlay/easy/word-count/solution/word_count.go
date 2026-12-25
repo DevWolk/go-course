@@ -20,8 +20,9 @@ func WordCount(phrase string) Frequency {
 	return freq
 }
 
-// allow for apostrophes in words
-var reNormalize = regexp.MustCompile(`[^\w']`)
+// reNormalize matches what separates words. Apostrophes can be part of a word;
+// \w would not do for the rest, because it includes the underscore.
+var reNormalize = regexp.MustCompile(`[^a-z0-9']`)
 
 func normalize(phrase string) string {
 	phrase = strings.ToLower(phrase)

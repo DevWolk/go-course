@@ -1,0 +1,7 @@
+[
+  {
+    "file": "lesson.md",
+    "old": "- Therefore, the player earns **78** energy points for completing level 20 and finding the two magical items with base values of 3 and 5.\n",
+    "new": "- Therefore, the player earns **78** energy points for completing level 20 and finding the two magical items with base values of 3 and 5.\n\n## Implementation\n\nA base value can be 0. Its only multiple is 0, so it adds nothing. Skip it: a loop that adds 0 to get the next multiple never ends, and `i % 0` panics.\n"
+  }
+]

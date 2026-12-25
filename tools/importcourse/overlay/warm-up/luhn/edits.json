@@ -1,0 +1,12 @@
+[
+  {
+    "file": "solution/luhn.go",
+    "old": "\tif len(strings.TrimSpace(id)) == 1 {\n",
+    "new": "\tid = strings.ReplaceAll(id, \" \", \"\")\n\tif len(id) <= 1 {\n"
+  },
+  {
+    "file": "solution/luhn.go",
+    "old": "\t\tif r == ' ' {\n\t\t\tcontinue\n\t\t}\n",
+    "new": ""
+  }
+]

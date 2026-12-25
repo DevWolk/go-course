@@ -13,5 +13,10 @@
     "file": "code/simple_cipher.go",
     "old": "// Define the shift and vigenere types here.\n// Both types should satisfy the Cipher interface.\n",
     "new": "// shift and vigenere implement Cipher. You may change their underlying types.\n"
+  },
+  {
+    "file": "lesson.md",
+    "old": "Argument for `NewShift` must be in the range 1 to 25 or -1 to -25.\n",
+    "new": "`NewCaesar` returns the shift cipher with the distance 3.\n\nArgument for `NewShift` must be in the range 1 to 25 or -1 to -25.\n"
   }
 ]

@@ -2,6 +2,21 @@
   {
     "file": "lesson.md",
     "old": "## Bonus exercise\n\nOnce you get `go test` passing, try `go test -tags asktoomuch`.\nThis uses a _build tag_ to enable a test that wasn't enabled before.\nBuild tags allow for the selection of files to be used by the package.\nIn our case it will control which test files are used.\nYou can read more about those at [the Go documentation](https://golang.org/pkg/go/build/#hdr-Build_Constraints).\n\nYou may notice that you can't make this _asktoomuch_ test happy.\nWe need a way to signal that in some cases you can't take the first N characters of the string.\nUnsafeFirst can't do that since it only returns a string.\n\nTo fix that, let's add another return value to the function.\nDefine `First(int, string) (first string, ok bool)` and test with `go test -tags first`.\n\nThe `ok bool` second return argument is a common and idiomatic pattern in Go.\nFor example you see it in [Map lookups](https://blog.golang.org/go-maps-in-action) and [type assertions](https://tour.golang.org/methods/15).\n",
-    "new": "## Bonus exercise\n\n`UnsafeFirst` has no way to say that `s` is shorter than `n`: it only returns a string. Add a second result: define `First(n int, s string) (first string, ok bool)`, where `ok` is false when there is no such substring.\n\n`first_test.go` tests `First`, but only when the `first` build tag is set ([Build constraints](#/building/build-constraints)), so Check does not run it. Run `go test -tags first` in the lesson's directory.\n\nThe `ok bool` second result is a common and idiomatic pattern in Go. You have seen it in [map lookups](#/maps-and-functions/mutating-maps) and [type assertions](#/interfaces/type-assertions).\n"
+    "new": "## Bonus exercise\n\n`UnsafeFirst` has no way to say that `s` is shorter than `n`: it only returns a string. Add a second result: define `First(n int, s string) (first string, ok bool)`, where `ok` is false when `All` would return no substrings.\n\n`first_test.go` tests `First`, but only when the `first` build tag is set ([Build constraints](#/building/build-constraints)), so Check does not run it. Run it in the directory that the course shows below the output as \"Your files\". With the Docker setup, open a shell that has Go with `make bash` first:\n\n```sh\ncd .cache/workspace/lessons/easy/series\ngo test -tags first\n```\n\nThe `ok bool` second result is a common and idiomatic pattern in Go. You have seen it in [map lookups](#/maps-and-functions/mutating-maps) and [type assertions](#/interfaces/type-assertions).\n"
+  },
+  {
+    "file": "lesson.md",
+    "old": "And if you ask for a 6-digit series from a 5-digit string, you deserve whatever you get.\n",
+    "new": "A 5-digit string has no 6-digit series.\n"
+  },
+  {
+    "file": "lesson.md",
+    "old": "Define two functions: (Two? Yes, sometimes we ask more out of Go.)\n\nAll returns a list of all substrings of s with length n.\n\n`All(n int, s string) []string`\n\nUnsafeFirst returns the first substring of s with length n.\n\n`UnsafeFirst(n int, s string) string`\n",
+    "new": "Implement two functions:\n\n- `All(n int, s string) []string` returns all substrings of `s` with length `n`. There are none when `n` is less than 1 or greater than the length of `s`.\n- `UnsafeFirst(n int, s string) string` returns the first substring of `s` with length `n`. The tests call it only when there is one.\n"
+  },
+  {
+    "file": "solution/series.go",
+    "old": "func UnsafeFirst(n int, s string) string {\n\treturn s[:n]\n}\n",
+    "new": "func UnsafeFirst(n int, s string) string {\n\treturn s[:n]\n}\n\n// First is the bonus exercise.\nfunc First(n int, s string) (first string, ok bool) {\n\tif n <= 0 || n > len(s) {\n\t\treturn \"\", false\n\t}\n\treturn s[:n], true\n}\n"
   }
 ]
