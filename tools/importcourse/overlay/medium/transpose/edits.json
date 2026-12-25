@@ -3,5 +3,10 @@
     "file": "solution/transpose.go",
     "old": "\tmax := maxLen(m)\n\tt := make([]string, max)\n",
     "new": "\twidth := maxLen(m)\n\tt := make([]string, width)\n"
+  },
+  {
+    "file": "lesson.md",
+    "old": "the corresponding output row should contain the spaces in its right-most column(s).\n",
+    "new": "the corresponding output row should contain the spaces in its right-most column(s).\n\nThe input is ASCII text, so every character is one byte ([Strings and runes](#/everyday/strings-and-runes)).\n"
   }
 ]
