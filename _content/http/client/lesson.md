@@ -24,7 +24,9 @@ req.Header.Set("Accept", "application/json")
 resp, err := client.Do(req)
 ```
 
-When the context ends, `Do` returns at once with an error that matches `context.DeadlineExceeded` or `context.Canceled` under `errors.Is`. A request stopped by the client's `Timeout` also matches `context.DeadlineExceeded`, and its message says `Client.Timeout exceeded`.
+When the context ends, `Do` returns at once with an error that wraps `context.Cause(ctx)`; reading `resp.Body` fails the same way. Usually the cause is `context.DeadlineExceeded` or `context.Canceled`, and `errors.Is` finds it. If the context was made with `WithCancelCause` or `WithTimeoutCause` and has a cause of its own ([Timeouts, deadlines and causes](#/context/deadlines)), `errors.Is` finds that cause and neither of the two. `ctx.Err()` still returns one of them, so check it when you need to know whether the context ended.
+
+A request stopped by the client's `Timeout` also matches `context.DeadlineExceeded`, and its message says `Client.Timeout exceeded`.
 
 ## Always close the body
 
