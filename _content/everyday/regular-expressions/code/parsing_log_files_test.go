@@ -22,6 +22,26 @@ func TestIsValidLine(t *testing.T) {
 			expected:    true,
 		},
 		{
+			description: "Valid TRC message",
+			text:        "[TRC] entering the parser",
+			expected:    true,
+		},
+		{
+			description: "Valid DBG message",
+			text:        "[DBG] 3 lines in the buffer",
+			expected:    true,
+		},
+		{
+			description: "Valid WRN message",
+			text:        "[WRN] The disk is almost full",
+			expected:    true,
+		},
+		{
+			description: "Valid FTL message",
+			text:        "[FTL] The disk is full",
+			expected:    true,
+		},
+		{
 			description: "Invalid ERR message",
 			text:        "Any old [ERR] text",
 			expected:    false,
@@ -180,6 +200,11 @@ func TestTagWithUserName(t *testing.T) {
 				"[INF] Users can login again after 23:00.",
 				"[DBG] We need to check that user names are at least 6 chars long.",
 			},
+		},
+		{
+			description: "line that starts with User",
+			lines:       []string{"User Bob3 logged in."},
+			expected:    []string{"[USR] Bob3 User Bob3 logged in."},
 		},
 	}
 	for _, tc := range tests {

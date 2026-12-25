@@ -1,5 +1,7 @@
 ## String Formatting
 
+The lesson's files hold the exercise at the end, not the programs before it; to run one of those, join its pieces in the [Go Playground](https://go.dev/play/).
+
 Go offers excellent support for string formatting in
 the `printf` tradition. Here are some examples of
 common string formatting tasks.
@@ -133,6 +135,9 @@ spaces.
 fmt.Printf("width1: |%6d|%6d|\n", 12, 345)
 ```
 
+A `0` before the width pads with zeros instead of
+spaces: `fmt.Printf("%06d", 12)` prints `000012`.
+
 You can also specify the width of printed floats,
 though usually you'll also want to restrict the
 decimal precision at the same time with the
@@ -179,8 +184,9 @@ You can format+print to `io.Writers` other than
 }
 ```
 
+The program prints:
+
 ```
-$ go run string-formatting.go
 struct1: {1 2}
 struct2: {x:1 y:2}
 struct3: main.point{x:1, y:2}
@@ -274,14 +280,15 @@ Parse functions return an error on bad input.
 }
 ```
 
+The program prints:
+
 ```
-$ go run number-parsing.go 
 1.234
 123
 456
 789
 135
-strconv.ParseInt: parsing "wat": invalid syntax
+strconv.Atoi: parsing "wat": invalid syntax
 ```
 
 URLs have a parser of their own: [URL Parsing](#/http/url-parsing).

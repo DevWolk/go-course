@@ -109,8 +109,9 @@ the range block `{{.}}` is set to the current item of the iteration.
 }
 ```
 
+Run prints:
+
 ```
-$ go run templates.go 
 Value: some text
 Value: 5
 Value: [Go Rust C++ C#]

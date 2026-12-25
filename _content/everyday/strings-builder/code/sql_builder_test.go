@@ -1,6 +1,7 @@
 package main
 
 import (
+	"runtime"
 	"slices"
 	"testing"
 )
@@ -119,6 +120,46 @@ func TestBuildBatchInserts(t *testing.T) {
 			}
 		})
 	}
+}
+
+// TestLongStatements builds statements with many columns and measures the
+// memory that takes. s += part copies all of s for every part, so its cost
+// grows with the square of the length; a strings.Builder stays far below the
+// limit.
+func TestLongStatements(t *testing.T) {
+	const (
+		n     = 2000
+		limit = 1 << 20 // bytes; the statements are 16 and 34 KB long
+	)
+
+	columns := make([]string, n)
+	row := make([]ColumnValue, n)
+
+	for i := range n {
+		columns[i] = "column"
+		row[i] = ColumnValue{Column: "column", Value: "value"}
+	}
+
+	const hint = "Write the parts to a strings.Builder: s += part copies the whole string every time."
+
+	if got := allocated(func() { BuildSelectQuery("t", columns) }); got > limit {
+		t.Errorf("BuildSelectQuery with %d columns allocated %d KB; want at most %d KB. %s", n, got>>10, limit>>10, hint)
+	}
+
+	if got := allocated(func() { BuildBatchInserts("t", [][]ColumnValue{row}) }); got > limit {
+		t.Errorf("BuildBatchInserts with %d columns allocated %d KB; want at most %d KB. %s", n, got>>10, limit>>10, hint)
+	}
+}
+
+// allocated returns how many bytes f allocates.
+func allocated(f func()) uint64 {
+	var before, after runtime.MemStats
+
+	runtime.ReadMemStats(&before)
+	f()
+	runtime.ReadMemStats(&after)
+
+	return after.TotalAlloc - before.TotalAlloc
 }
 
 func BenchmarkBuildSelectQuery(b *testing.B) {

@@ -1,5 +1,7 @@
 ## Time
 
+The lesson's files hold the exercise at the end, not the programs before it; to run one of those, join its pieces in the [Go Playground](https://go.dev/play/).
+
 Go offers extensive support for times and durations;
 here are some examples.
 
@@ -90,8 +92,9 @@ duration.
 }
 ```
 
+The program prints:
+
 ```
-$ go run time.go
 2012-10-31 15:50:13.793654 +0000 UTC
 2009-11-17 20:34:58.651387237 +0000 UTC
 2009
@@ -158,8 +161,9 @@ since the epoch into the corresponding `time`.
 }
 ```
 
+The program prints:
+
 ```
-$ go run epoch.go 
 2012-10-31 16:13:58.292387 +0000 UTC
 1351700038
 1351700038292
@@ -240,8 +244,9 @@ explaining the parsing problem.
 }
 ```
 
+The program prints:
+
 ```
-$ go run time-formatting-parsing.go 
 2014-04-15T18:00:15-07:00
 2012-11-01 22:08:41 +0000 +0000
 6:00PM
@@ -306,7 +311,7 @@ AnniversaryDate()
 // => 2020-09-15 00:00:00 +0000 UTC
 ```
 
-**Note:** the return value is a `time.Time` and the time of day doesn't matter.
+**Note:** the return value is a `time.Time` at midnight UTC, 00:00:00, as in the example.
 
 ### Hints
 

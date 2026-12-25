@@ -3,5 +3,15 @@
     "file": "lesson.md",
     "old": "// => please replace '👍' with '👍'\"",
     "new": "// => please replace '👍' with '👍'"
+  },
+  {
+    "file": "lesson.md",
+    "old": "is a good\nintroduction to the topic.\n",
+    "new": "is a good\nintroduction to the topic.\n\nThe lesson's files hold the exercise at the end, not the program below; to run it, join its pieces in the [Go Playground](https://go.dev/play/).\n"
+  },
+  {
+    "file": "lesson.md",
+    "old": "```\n$ go run strings-and-runes.go\n",
+    "new": "The program prints:\n\n```\n"
   }
 ]

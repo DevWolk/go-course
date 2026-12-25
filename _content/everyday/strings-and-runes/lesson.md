@@ -7,6 +7,8 @@ an integer that represents a Unicode code point.
 [This Go blog post](https://go.dev/blog/strings) is a good
 introduction to the topic.
 
+The lesson's files hold the exercise at the end, not the program below; to run it, join its pieces in the [Go Playground](https://go.dev/play/).
+
 ```go
 package main
 
@@ -99,8 +101,9 @@ can compare a `rune` value to a rune literal directly.
 }
 ```
 
+The program prints:
+
 ```
-$ go run strings-and-runes.go
 Len: 18
 e0 b8 aa e0 b8 a7 e0 b8 b1 e0 b8 aa e0 b8 94 e0 b8 b5 
 Rune count: 6

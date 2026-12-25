@@ -3,5 +3,30 @@
     "file": "lesson.md",
     "old": "Next we'll look at another common parsing task: URLs.",
     "new": "URLs have a parser of their own: [URL Parsing](#/http/url-parsing)."
+  },
+  {
+    "file": "lesson.md",
+    "old": "## String Formatting\n",
+    "new": "## String Formatting\n\nThe lesson's files hold the exercise at the end, not the programs before it; to run one of those, join its pieces in the [Go Playground](https://go.dev/play/).\n"
+  },
+  {
+    "file": "lesson.md",
+    "old": "```\n$ go run string-formatting.go\n",
+    "new": "The program prints:\n\n```\n"
+  },
+  {
+    "file": "lesson.md",
+    "old": "```\n$ go run number-parsing.go \n",
+    "new": "The program prints:\n\n```\n"
+  },
+  {
+    "file": "lesson.md",
+    "old": "strconv.ParseInt: parsing \"wat\": invalid syntax",
+    "new": "strconv.Atoi: parsing \"wat\": invalid syntax"
+  },
+  {
+    "file": "lesson.md",
+    "old": "fmt.Printf(\"width1: |%6d|%6d|\\n\", 12, 345)\n```\n",
+    "new": "fmt.Printf(\"width1: |%6d|%6d|\\n\", 12, 345)\n```\n\nA `0` before the width pads with zeros instead of\nspaces: `fmt.Printf(\"%06d\", 12)` prints `000012`.\n"
   }
 ]

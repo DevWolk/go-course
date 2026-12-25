@@ -8,5 +8,15 @@
     "file": "lesson.md",
     "old": "CleanUpMessage(message)",
     "new": "CleanupMessage(message)"
+  },
+  {
+    "file": "lesson.md",
+    "old": "to give you a sense of the package.\n",
+    "new": "to give you a sense of the package.\n\nThe lesson's files hold the exercise at the end, not the program below; to run it, join its pieces in the [Go Playground](https://go.dev/play/).\n"
+  },
+  {
+    "file": "lesson.md",
+    "old": "```\n$ go run string-functions.go\n",
+    "new": "The program prints:\n\n```\n"
   }
 ]

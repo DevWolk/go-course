@@ -18,5 +18,40 @@
     "file": "code/sql_builder_test.go",
     "old": "\t\t{\n\t\t\tname:  \"Single row with single column\",\n\t\t\ttable: \"tags\",",
     "new": "\t\t{\n\t\t\tname:  \"Empty row is skipped\",\n\t\t\ttable: \"users\",\n\t\t\trows: [][]ColumnValue{\n\t\t\t\t{{Column: \"name\", Value: \"Alice\"}},\n\t\t\t\t{},\n\t\t\t\t{{Column: \"name\", Value: \"Bob\"}},\n\t\t\t},\n\t\t\twant: []string{\n\t\t\t\t\"INSERT INTO users (name) VALUES ('Alice');\",\n\t\t\t\t\"INSERT INTO users (name) VALUES ('Bob');\",\n\t\t\t},\n\t\t},\n\t\t{\n\t\t\tname:  \"Single row with single column\",\n\t\t\ttable: \"tags\","
+  },
+  {
+    "file": "lesson.md",
+    "old": "//   \"INSERT INTO products (title, price) VALUES ('Magazine', '15');\"\n// ]\n```\n",
+    "new": "//   \"INSERT INTO products (title, price) VALUES ('Magazine', '15');\"\n// ]\n```\n\nThe exercise puts the values into the SQL text only because its subject is building strings.\nDo not do this in a program that talks to a database: a value such as `O'Brien` ends the quoted string early and breaks the statement, and a value that an attacker chose can change what the statement does ([SQL injection](https://go.dev/doc/database/sql-injection)).\nReal code, here with package `database/sql`, writes a placeholder where each value goes and passes the values separately, so the database never reads them as SQL:\n\n```go\ndb.ExecContext(ctx, \"INSERT INTO products (title, price) VALUES (?, ?)\", \"Book\", \"100\")\n```\n\nThe placeholder is `?` for MySQL and SQLite and `$1`, `$2` for PostgreSQL.\nA table or column name cannot be a placeholder; choose it from a fixed list in the program.\n"
+  },
+  {
+    "file": "lesson.md",
+    "old": "- Note that you are not required nor expected to handle any meta characters or SQL sanitization here. You can safely append the column names directly using `sb.WriteString(col)`.",
+    "new": "- Append the column names as they are, with `sb.WriteString(col)`: here they come from the program, not from a user."
+  },
+  {
+    "file": "lesson.md",
+    "old": "- Just like with the SELECT queries, do not worry about escaping special characters or preventing SQL injections within the column values. Treat the input strings as safe to use directly.",
+    "new": "- Append the values as they are: no value in the tests has a quote in it."
+  },
+  {
+    "file": "lesson.md",
+    "old": "Implement the `BuildSelectQuery` function.\n",
+    "new": "Implement the `BuildSelectQuery` function with a `strings.Builder`.\n"
+  },
+  {
+    "file": "lesson.md",
+    "old": "Implement the `BuildBatchInserts` function.\n",
+    "new": "Implement the `BuildBatchInserts` function, also with a `strings.Builder`.\n"
+  },
+  {
+    "file": "code/sql_builder_test.go",
+    "old": "import (\n\t\"slices\"\n\t\"testing\"\n)\n",
+    "new": "import (\n\t\"runtime\"\n\t\"slices\"\n\t\"testing\"\n)\n"
+  },
+  {
+    "file": "code/sql_builder_test.go",
+    "old": "func BenchmarkBuildSelectQuery(b *testing.B) {",
+    "new": "// TestLongStatements builds statements with many columns and measures the\n// memory that takes. s += part copies all of s for every part, so its cost\n// grows with the square of the length; a strings.Builder stays far below the\n// limit.\nfunc TestLongStatements(t *testing.T) {\n\tconst (\n\t\tn     = 2000\n\t\tlimit = 1 << 20 // bytes; the statements are 16 and 34 KB long\n\t)\n\n\tcolumns := make([]string, n)\n\trow := make([]ColumnValue, n)\n\n\tfor i := range n {\n\t\tcolumns[i] = \"column\"\n\t\trow[i] = ColumnValue{Column: \"column\", Value: \"value\"}\n\t}\n\n\tconst hint = \"Write the parts to a strings.Builder: s += part copies the whole string every time.\"\n\n\tif got := allocated(func() { BuildSelectQuery(\"t\", columns) }); got > limit {\n\t\tt.Errorf(\"BuildSelectQuery with %d columns allocated %d KB; want at most %d KB. %s\", n, got>>10, limit>>10, hint)\n\t}\n\n\tif got := allocated(func() { BuildBatchInserts(\"t\", [][]ColumnValue{row}) }); got > limit {\n\t\tt.Errorf(\"BuildBatchInserts with %d columns allocated %d KB; want at most %d KB. %s\", n, got>>10, limit>>10, hint)\n\t}\n}\n\n// allocated returns how many bytes f allocates.\nfunc allocated(f func()) uint64 {\n\tvar before, after runtime.MemStats\n\n\truntime.ReadMemStats(&before)\n\tf()\n\truntime.ReadMemStats(&after)\n\n\treturn after.TotalAlloc - before.TotalAlloc\n}\n\nfunc BenchmarkBuildSelectQuery(b *testing.B) {"
   }
 ]

@@ -8,7 +8,7 @@ var (
 	fieldSeparator = regexp.MustCompile(`<[*~=-]*>`)
 	quotedPassword = regexp.MustCompile(`(?i)".*password.*"`)
 	endOfLine      = regexp.MustCompile(`end-of-line\d+`)
-	userName       = regexp.MustCompile(`\sUser\s+(\S+)`)
+	userName       = regexp.MustCompile(`User\s+(\S+)`)
 )
 
 func IsValidLine(text string) bool {

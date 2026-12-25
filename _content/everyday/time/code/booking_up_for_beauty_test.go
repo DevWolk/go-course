@@ -58,6 +58,9 @@ func TestIsAfternoonAppointment(t *testing.T) {
 		{description: "IsAfternoonAppointment 1", in: "Thursday, May 13, 2010 20:32:00", want: false},
 		{description: "IsAfternoonAppointment 2", in: "Friday, March 8, 1974 12:02:02", want: true},
 		{description: "IsAfternoonAppointment 3", in: "Friday, September 9, 2112 11:59:59", want: false},
+		{description: "noon is in the afternoon", in: "Monday, June 6, 2005 12:00:00", want: true},
+		{description: "one second before 18:00", in: "Monday, June 6, 2005 17:59:59", want: true},
+		{description: "18:00 is no longer in the afternoon", in: "Monday, June 6, 2005 18:00:00", want: false},
 	}
 	for _, tc := range tests {
 		t.Run(tc.description, func(t *testing.T) {

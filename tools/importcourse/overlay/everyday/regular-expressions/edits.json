@@ -3,5 +3,25 @@
     "file": "lesson.md",
     "old": "- You can make expression matching case sensitive by prefixing the regular expression with `(?i)`.",
     "new": "- You can make expression matching case-insensitive by prefixing the regular expression with `(?i)`."
+  },
+  {
+    "file": "lesson.md",
+    "old": "Here are some examples of  common regexp-related tasks\nin Go.\n",
+    "new": "Here are some examples of  common regexp-related tasks\nin Go.\n\nThe lesson's files hold the exercise at the end, not the program below; to run it, join its pieces in the [Go Playground](https://go.dev/play/).\n"
+  },
+  {
+    "file": "lesson.md",
+    "old": "```\n$ go run regular-expressions.go\n",
+    "new": "The program prints:\n\n```\n"
+  },
+  {
+    "file": "code/parsing_log_files_test.go",
+    "old": "\t\t\tdescription: \"Invalid ERR message\",\n",
+    "new": "\t\t\tdescription: \"Valid TRC message\",\n\t\t\ttext:        \"[TRC] entering the parser\",\n\t\t\texpected:    true,\n\t\t},\n\t\t{\n\t\t\tdescription: \"Valid DBG message\",\n\t\t\ttext:        \"[DBG] 3 lines in the buffer\",\n\t\t\texpected:    true,\n\t\t},\n\t\t{\n\t\t\tdescription: \"Valid WRN message\",\n\t\t\ttext:        \"[WRN] The disk is almost full\",\n\t\t\texpected:    true,\n\t\t},\n\t\t{\n\t\t\tdescription: \"Valid FTL message\",\n\t\t\ttext:        \"[FTL] The disk is full\",\n\t\t\texpected:    true,\n\t\t},\n\t\t{\n\t\t\tdescription: \"Invalid ERR message\",\n"
+  },
+  {
+    "file": "code/parsing_log_files_test.go",
+    "old": "\t\t\t\t\"[DBG] We need to check that user names are at least 6 chars long.\",\n\t\t\t},\n\t\t},\n",
+    "new": "\t\t\t\t\"[DBG] We need to check that user names are at least 6 chars long.\",\n\t\t\t},\n\t\t},\n\t\t{\n\t\t\tdescription: \"line that starts with User\",\n\t\t\tlines:       []string{\"User Bob3 logged in.\"},\n\t\t\texpected:    []string{\"[USR] Bob3 User Bob3 logged in.\"},\n\t\t},\n"
   }
 ]

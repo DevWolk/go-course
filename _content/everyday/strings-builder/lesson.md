@@ -53,7 +53,7 @@ Now, he needs your help to refactor the utility using Go's `strings.Builder` to 
 
 ## 1. Generate SELECT Queries
 
-Implement the `BuildSelectQuery` function.
+Implement the `BuildSelectQuery` function with a `strings.Builder`.
 It takes a table name (`string`) and a slice of column names (`[]string`).
 It should return a fully formed SQL `SELECT` statement ending with a semicolon.
 If the columns slice is empty or `nil`, the query should fall back to using the `*` wildcard to select all columns.
@@ -69,7 +69,7 @@ BuildSelectQuery("orders", nil)
 
 ## 2. Generate Batch INSERT Statements
 
-Implement the `BuildBatchInserts` function.
+Implement the `BuildBatchInserts` function, also with a `strings.Builder`.
 It takes a table name (`string`) and a two-dimensional slice representing database rows (`[][]ColumnValue`).
 Each element in a row links a specific column name to its string value.
 The function must return a slice of individual `INSERT` SQL strings.
@@ -97,6 +97,17 @@ BuildBatchInserts("products", rows)
 // ]
 ```
 
+The exercise puts the values into the SQL text only because its subject is building strings.
+Do not do this in a program that talks to a database: a value such as `O'Brien` ends the quoted string early and breaks the statement, and a value that an attacker chose can change what the statement does ([SQL injection](https://go.dev/doc/database/sql-injection)).
+Real code, here with package `database/sql`, writes a placeholder where each value goes and passes the values separately, so the database never reads them as SQL:
+
+```go
+db.ExecContext(ctx, "INSERT INTO products (title, price) VALUES (?, ?)", "Book", "100")
+```
+
+The placeholder is `?` for MySQL and SQLite and `$1`, `$2` for PostgreSQL.
+A table or column name cannot be a placeholder; choose it from a fixed list in the program.
+
 ## Hints
 
 ### 1. Generate SELECT Queries
@@ -104,11 +115,11 @@ BuildBatchInserts("products", rows)
 - Remember that you don't need to initialize the builder with a constructor or literal.
   A simple `var sb strings.Builder` is immediately operational.
 - Make sure to handle the case where the `columns` slice is empty or `nil` by appending the wildcard `*` symbol.
-- Note that you are not required nor expected to handle any meta characters or SQL sanitization here. You can safely append the column names directly using `sb.WriteString(col)`.
+- Append the column names as they are, with `sb.WriteString(col)`: here they come from the program, not from a user.
 
 ### 2. Generate Batch INSERT Statements
 
 - Use one builder per statement: declare it in the loop, or call `Reset()` at the start of each iteration; both start from an empty buffer.
 - Don't forget that string values in the SQL `VALUES` clause need to be explicitly enclosed in single quotes `'`.
   You can use `WriteByte('\'')` to cleanly add them.
-- Just like with the SELECT queries, do not worry about escaping special characters or preventing SQL injections within the column values. Treat the input strings as safe to use directly.
+- Append the values as they are: no value in the tests has a quote in it.

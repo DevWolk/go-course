@@ -2,6 +2,8 @@ Go offers built-in support for [regular expressions](https://en.wikipedia.org/wi
 Here are some examples of  common regexp-related tasks
 in Go.
 
+The lesson's files hold the exercise at the end, not the program below; to run it, join its pieces in the [Go Playground](https://go.dev/play/).
+
 ```go
 package main
 
@@ -127,8 +129,9 @@ text with a given function.
 }
 ```
 
+The program prints:
+
 ```
-$ go run regular-expressions.go
 true
 true
 peach

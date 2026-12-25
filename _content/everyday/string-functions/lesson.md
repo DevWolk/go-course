@@ -2,6 +2,8 @@ The standard library's `strings` package provides many
 useful string-related functions. Here are some examples
 to give you a sense of the package.
 
+The lesson's files hold the exercise at the end, not the program below; to run it, join its pieces in the [Go Playground](https://go.dev/play/).
+
 ```go
 package main
 
@@ -44,8 +46,9 @@ package docs.
 }
 ```
 
+The program prints:
+
 ```
-$ go run string-functions.go
 Contains:   true
 Count:      2
 HasPrefix:  true

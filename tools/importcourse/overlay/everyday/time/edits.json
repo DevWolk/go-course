@@ -8,5 +8,35 @@
     "file": "code/booking_up_for_beauty_test.go",
     "old": "\t\t{description: \"Description 3\", in: \"4/4/2012 16:45:00\", want: \"You have an appointment on Wednesday, April 4, 2012, at 16:45.\"},",
     "new": "\t\t{description: \"Description 3\", in: \"4/4/2012 16:45:00\", want: \"You have an appointment on Wednesday, April 4, 2012, at 16:45.\"},\n\t\t{description: \"Description 4\", in: \"6/6/2005 10:05:00\", want: \"You have an appointment on Monday, June 6, 2005, at 10:05.\"},"
+  },
+  {
+    "file": "lesson.md",
+    "old": "## Time\n",
+    "new": "## Time\n\nThe lesson's files hold the exercise at the end, not the programs before it; to run one of those, join its pieces in the [Go Playground](https://go.dev/play/).\n"
+  },
+  {
+    "file": "lesson.md",
+    "old": "```\n$ go run time.go\n",
+    "new": "The program prints:\n\n```\n"
+  },
+  {
+    "file": "lesson.md",
+    "old": "```\n$ go run epoch.go \n",
+    "new": "The program prints:\n\n```\n"
+  },
+  {
+    "file": "lesson.md",
+    "old": "```\n$ go run time-formatting-parsing.go \n",
+    "new": "The program prints:\n\n```\n"
+  },
+  {
+    "file": "lesson.md",
+    "old": "**Note:** the return value is a `time.Time` and the time of day doesn't matter.",
+    "new": "**Note:** the return value is a `time.Time` at midnight UTC, 00:00:00, as in the example."
+  },
+  {
+    "file": "code/booking_up_for_beauty_test.go",
+    "old": "\t\t{description: \"IsAfternoonAppointment 3\", in: \"Friday, September 9, 2112 11:59:59\", want: false},\n",
+    "new": "\t\t{description: \"IsAfternoonAppointment 3\", in: \"Friday, September 9, 2112 11:59:59\", want: false},\n\t\t{description: \"noon is in the afternoon\", in: \"Monday, June 6, 2005 12:00:00\", want: true},\n\t\t{description: \"one second before 18:00\", in: \"Monday, June 6, 2005 17:59:59\", want: true},\n\t\t{description: \"18:00 is no longer in the afternoon\", in: \"Monday, June 6, 2005 18:00:00\", want: false},\n"
   }
 ]
