@@ -3,6 +3,8 @@ package main
 import (
 	"fmt"
 	"runtime"
+	"slices"
+	"strconv"
 	"strings"
 	"testing"
 	"time"
@@ -40,7 +42,18 @@ func TestYourTestCatchesBugs(t *testing.T) {
 
 	for _, bug := range bugs {
 		t.Run(bug.name, func(t *testing.T) {
-			r := record(func(tb testing.TB) { testReverse(tb, bug.reverse) })
+			var wrong []call // calls of the broken Reverse that returned a wrong result
+
+			reverse := func(s string) string {
+				got := bug.reverse(s)
+				if want := reversed(s); got != want {
+					wrong = append(wrong, call{in: s, got: got, want: want})
+				}
+
+				return got
+			}
+
+			r := record(func(tb testing.TB) { testReverse(tb, reverse) })
 
 			switch {
 			case r == nil:
@@ -52,13 +65,24 @@ func TestYourTestCatchesBugs(t *testing.T) {
 			case r.panic == nil && len(r.msgs) == 0:
 				t.Errorf("your test fails for a Reverse that %s, but prints no message. "+
 					"Report the failure with t.Errorf and say what was wrong.", bug.name)
-			case r.panic == nil && !r.mentions("want"):
-				t.Errorf("your test fails for a Reverse that %s with %q. "+
-					"Say what you got and what you want, for example: "+
+			case r.panic == nil && !r.describes(wrong):
+				t.Errorf("your test fails for a Reverse that %s with the message %q. "+
+					"A message should contain the input, the result and the value you want, for example: "+
 					`Reverse("abcd") = "dbca", want "dcba"`, bug.name, r.msgs[0])
 			}
 		})
 	}
+}
+
+// call is one call of a broken Reverse and the result a correct one returns.
+type call struct{ in, got, want string }
+
+// reversed is a correct Reverse that does not depend on your main.go.
+func reversed(s string) string {
+	r := []rune(s)
+	slices.Reverse(r)
+
+	return string(r)
 }
 
 func swapEnds(s string) string {
@@ -114,14 +138,25 @@ func (r *recorder) report(msg string) {
 	r.msgs = append(r.msgs, msg)
 }
 
-func (r *recorder) mentions(s string) bool {
+// describes reports whether a message contains the input, the result and the
+// wanted value of one of the calls.
+func (r *recorder) describes(calls []call) bool {
 	for _, m := range r.msgs {
-		if strings.Contains(m, s) {
-			return true
+		for _, c := range calls {
+			if contains(m, c.in) && contains(m, c.got) && contains(m, c.want) {
+				return true
+			}
 		}
 	}
 
 	return false
+}
+
+// contains reports whether msg contains s as %s, %q or %+q prints it.
+func contains(msg, s string) bool {
+	return strings.Contains(msg, s) ||
+		strings.Contains(msg, strconv.Quote(s)) ||
+		strings.Contains(msg, strconv.QuoteToASCII(s))
 }
 
 // record runs f with a recorder in a new goroutine, as the testing package

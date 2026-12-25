@@ -9,8 +9,8 @@ import (
 
 const defaultTimeout = 10 * time.Second
 
-// Racer returns whichever of the URLs a and b answers a GET request first.
-// It gives up after 10 seconds.
+// Racer returns whichever of the URLs a and b answers a GET request first. A
+// failed request is not an answer. Racer gives up after 10 seconds.
 func Racer(a, b string) (winner string, err error) {
 	return ConfigurableRacer(a, b, defaultTimeout)
 }
@@ -29,16 +29,17 @@ func ConfigurableRacer(a, b string, timeout time.Duration) (winner string, err e
 }
 
 // ping requests url in a new goroutine and returns a channel that is closed
-// when the request is done.
+// when url answers. When the request fails, the channel stays open.
 func ping(url string) chan struct{} {
 	ch := make(chan struct{})
 
 	go func() {
 		resp, err := http.Get(url)
-		if err == nil {
-			resp.Body.Close()
+		if err != nil {
+			return
 		}
 
+		resp.Body.Close()
 		close(ch)
 	}()
 

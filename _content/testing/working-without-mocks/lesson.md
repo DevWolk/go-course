@@ -211,7 +211,7 @@ We needed to use **fakes**. By modelling our dependencies as stateful APIs with 
 
 Using fakes, **we can make assertions based on the final states of the respective systems rather than relying on complicated spying**. We'd ask each fake what records it held for the customer and assert they were updated. This feels more natural; if we manually checked our system, we would query those APIs to check their state, not inspect our request logs to see if we sent particular JSON payloads.
 
-`assert` and `expect` in these snippets are small test helpers, like the ones in [Helpers, t.Error and t.Fatal](#/testing/helpers).
+`assert` and `expect` in these snippets are the book's own assertion helpers, which keep the snippets short. In your own tests, prefer an `if` with a precise message, for the reasons in [Helpers, t.Error and t.Fatal](#/testing/helpers).
 
 ```go
 // take our lego-bricks and assemble the system for the test

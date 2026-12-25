@@ -42,7 +42,7 @@
   {
     "file": "lesson.md",
     "old": "```go\n// take our lego-bricks and assemble the system for the test",
-    "new": "`assert` and `expect` in these snippets are small test helpers, like the ones in [Helpers, t.Error and t.Fatal](#/testing/helpers).\n\n```go\n// take our lego-bricks and assemble the system for the test"
+    "new": "`assert` and `expect` in these snippets are the book's own assertion helpers, which keep the snippets short. In your own tests, prefer an `if` with a precise message, for the reasons in [Helpers, t.Error and t.Fatal](#/testing/helpers).\n\n```go\n// take our lego-bricks and assemble the system for the test"
   },
   {
     "file": "lesson.md",

@@ -54,4 +54,4 @@ Use helpers for setup and for preparing input. Don't build a set of `assertEqual
 1. `readTestdata(t, name)`: a helper that returns the contents of `testdata/name`. When the file cannot be read, it stops the test with a message that includes the error. Call `t.Helper()` before you report anything.
 2. `testParseEntry(t, parse)`: the body of a test for `parse`, as in [Writing a test](#/testing/first-test). Read `warn.log` with your helper, parse it and check that you get level `WARN` and message `disk almost full`.
 
-`checker_test.go` runs `readTestdata` with an existing and a missing file, and `testParseEntry` with three broken parsers. One of them gets both fields wrong: your messages must show both wrong values.
+`checker_test.go` runs `readTestdata` with an existing and a missing file, `testParseEntry` in a directory without `warn.log`, and `testParseEntry` with three broken parsers. One of them gets both fields wrong: your messages must show both wrong values.

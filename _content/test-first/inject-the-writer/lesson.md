@@ -64,6 +64,8 @@ The starting code is at the red step. `Greet` already takes an `io.Writer`, but 
 1. Make `TestGreet` pass: write the greeting to `w`.
 2. Make `TestGreetHandler` pass. `http.ResponseWriter` is an `io.Writer` too, so the handler can pass its `w` straight to `Greet`. The name comes from the query string: `r.URL.Query().Get("name")`.
 
+An HTTP server calls a *handler* such as `GreetHandler` for each request: `r` is the request, and what the handler writes to `w` is sent to the client. [Handlers](#/http/handlers) and [Testing handlers with httptest](#/http/httptest) explain both in detail.
+
 The handler test calls `GreetHandler` directly, with an `httptest.ResponseRecorder` in place of the network. The recorder is an `http.ResponseWriter` that keeps the status and the body for the test to check. A handler that never calls `WriteHeader` answers 200, and the recorder reports that too.
 
 *Adapted from the "Dependency Injection" chapter of Learn Go with Tests (MIT licence).*

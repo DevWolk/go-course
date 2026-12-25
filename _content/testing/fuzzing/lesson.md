@@ -54,3 +54,5 @@ The fuzzer found this bug. Running `go test -fuzz=FuzzJoinSplit` on this code pr
 ```
 
 That file is in this lesson's `testdata/fuzz/FuzzJoinSplit/`, so Check runs it next to the three seeds, and it fails. Fix `Join`: a backslash inside a field has to be escaped too, or `Split` reads it as the start of an escape.
+
+The failing input is one case of the bug, not the whole bug. If `Split` accepted a backslash at the end of the line, this input would pass and `C:\temp` would still come back as `C:temp`. `TestJoinSplitBackslash` checks fields with a backslash in other places. When you fix a bug that the fuzzer found, run the fuzzer again afterwards.

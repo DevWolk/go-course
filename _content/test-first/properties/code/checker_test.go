@@ -3,10 +3,14 @@ package main
 import (
 	"fmt"
 	"runtime"
+	"slices"
 	"strings"
 	"testing"
 	"time"
 )
+
+const sharedMistake = "the two functions make the same mistake, so the round trip still works. " +
+	"Also check that toRoman(n) never has a symbol four times in a row, here "
 
 // TestYourTestCatchesBugs runs testRomanProperties with broken pairs of
 // converters. For each of them, your test has to report a failure.
@@ -31,10 +35,21 @@ func TestYourTestCatchesBugs(t *testing.T) {
 		},
 		{
 			name:     "both write 4 as IIII and 9 as VIIII",
-			toRoman:  additiveRoman,
-			toArabic: addSymbols,
-			hint: "the two functions make the same mistake, so the round trip still works. " +
-				"Also check that toRoman(n) never has the same symbol four times in a row",
+			toRoman:  romanWithout("IV", "IX"),
+			toArabic: ConvertToArabic,
+			hint:     sharedMistake + "IIII",
+		},
+		{
+			name:     "both write 40 as XXXX and 90 as LXXXX",
+			toRoman:  romanWithout("XL", "XC"),
+			toArabic: ConvertToArabic,
+			hint:     sharedMistake + "XXXX",
+		},
+		{
+			name:     "both write 400 as CCCC and 900 as DCCCC",
+			toRoman:  romanWithout("CD", "CM"),
+			toArabic: ConvertToArabic,
+			hint:     sharedMistake + "CCCC",
 		},
 	}
 
@@ -75,22 +90,25 @@ func withoutThousands(n uint16) string {
 	return ConvertToRoman(n % 1000)
 }
 
-// additiveRoman writes n without the subtractive pairs: 4 is IIII.
-func additiveRoman(n uint16) string {
-	var b strings.Builder
+// romanWithout returns a converter that does not know the given subtractive
+// pairs: without IV, 4 is IIII. ConvertToArabic reads IIII as 4.
+func romanWithout(pairs ...string) func(uint16) string {
+	return func(n uint16) string {
+		var b strings.Builder
 
-	for _, numeral := range allRomanNumerals {
-		if len(numeral.Symbol) > 1 {
-			continue
+		for _, numeral := range allRomanNumerals {
+			if slices.Contains(pairs, numeral.Symbol) {
+				continue
+			}
+
+			for n >= numeral.Value {
+				b.WriteString(numeral.Symbol)
+				n -= numeral.Value
+			}
 		}
 
-		for n >= numeral.Value {
-			b.WriteString(numeral.Symbol)
-			n -= numeral.Value
-		}
+		return b.String()
 	}
-
-	return b.String()
 }
 
 // recorder stands in for *testing.T when the checker runs your code. It

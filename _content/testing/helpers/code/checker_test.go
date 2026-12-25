@@ -105,6 +105,34 @@ func TestYourTestCatchesBugs(t *testing.T) {
 	}
 }
 
+// TestYourTestReadsTheFile runs testParseEntry in a directory without
+// testdata/warn.log.
+func TestYourTestReadsTheFile(t *testing.T) {
+	t.Chdir(t.TempDir())
+
+	var lines []string // lines that testParseEntry passed to parse
+
+	r := record(func(tb testing.TB) {
+		testParseEntry(tb, func(line string) (Entry, error) {
+			lines = append(lines, line)
+
+			return ParseEntry(line)
+		})
+	})
+	if r.done(t) {
+		return
+	}
+
+	switch {
+	case len(lines) > 0:
+		t.Errorf("without testdata/warn.log, testParseEntry still called parse with %q. "+
+			"Get the line from readTestdata(t, %q), which stops the test when the file is missing.", lines[0], "warn.log")
+	case !r.stopped || !r.helper:
+		t.Errorf("without testdata/warn.log, testParseEntry was not stopped by your helper. "+
+			"Read the file with readTestdata(t, %q).", "warn.log")
+	}
+}
+
 // recorder stands in for *testing.T when the checker runs your code. It
 // records what your code reports instead of failing the real test.
 type recorder struct {

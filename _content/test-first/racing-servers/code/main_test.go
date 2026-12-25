@@ -62,6 +62,43 @@ func TestConfigurableRacer(t *testing.T) {
 	})
 }
 
+func TestFailedRequest(t *testing.T) {
+	t.Parallel()
+
+	t.Run("is not an answer", func(t *testing.T) {
+		t.Parallel()
+
+		failing, stalled := newFailingServer(t), newStalledServer(t)
+
+		winner, err := race(t, func() (string, error) {
+			return ConfigurableRacer(failing.URL, stalled.URL, 200*time.Millisecond)
+		})
+
+		if err == nil {
+			t.Errorf("ConfigurableRacer(failing, stalled, 200ms) = %q, nil; want an error. The request to failing "+
+				"(%s) returns an error and the one to stalled never ends, so nobody answered. "+
+				"Check the error from http.Get before you signal an answer.", winner, failing.URL)
+		}
+	})
+
+	t.Run("does not end the race", func(t *testing.T) {
+		t.Parallel()
+
+		failing, slow := newFailingServer(t), newSlowServer(t)
+
+		winner, err := race(t, func() (string, error) { return Racer(failing.URL, slow.URL) })
+
+		if err != nil {
+			t.Fatalf("Racer(failing, slow) returned the error %q; want the slow URL and no error. "+
+				"When one request fails, keep waiting for the other.", err)
+		}
+
+		if winner != slow.URL {
+			t.Errorf("Racer(failing, slow) = %q; want the slow URL %q, the only server that answers", winner, slow.URL)
+		}
+	})
+}
+
 // race runs f and returns its results. It fails the test when f does not
 // return within two seconds: in these tests a correct racer returns at once
 // or after a 20ms timeout.
@@ -96,6 +133,32 @@ func newFastServer(t *testing.T) *httptest.Server {
 	t.Helper()
 
 	s := httptest.NewServer(http.HandlerFunc(func(http.ResponseWriter, *http.Request) {}))
+	t.Cleanup(s.Close)
+
+	return s
+}
+
+// newSlowServer starts a test server that answers after 50ms, when a request
+// to a failing server has normally failed already.
+func newSlowServer(t *testing.T) *httptest.Server {
+	t.Helper()
+
+	s := httptest.NewServer(http.HandlerFunc(func(http.ResponseWriter, *http.Request) {
+		time.Sleep(50 * time.Millisecond)
+	}))
+	t.Cleanup(s.Close)
+
+	return s
+}
+
+// newFailingServer starts a test server that closes the connection without an
+// answer, so http.Get returns an error.
+func newFailingServer(t *testing.T) *httptest.Server {
+	t.Helper()
+
+	s := httptest.NewServer(http.HandlerFunc(func(http.ResponseWriter, *http.Request) {
+		panic(http.ErrAbortHandler) // net/http closes the connection and logs nothing
+	}))
 	t.Cleanup(s.Close)
 
 	return s

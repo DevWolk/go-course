@@ -9,8 +9,8 @@ import (
 
 const defaultTimeout = 10 * time.Second
 
-// Racer returns whichever of the URLs a and b answers a GET request first.
-// It gives up after 10 seconds.
+// Racer returns whichever of the URLs a and b answers a GET request first. A
+// failed request is not an answer. Racer gives up after 10 seconds.
 func Racer(a, b string) (winner string, err error) {
 	return ConfigurableRacer(a, b, defaultTimeout)
 }

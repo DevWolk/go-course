@@ -49,7 +49,7 @@ config := &quick.Config{
 
 Write `testRomanProperties` in `main.go` with `quick.Check`: one check for the round trip, one for "no symbol four times in a row". `strings.Contains(roman, "IIII")` finds a run of `I`; check `X`, `C` and `M` the same way. Report each error from `quick.Check` with `t.Errorf`.
 
-`TestRomanProperties` runs your test with the real converters, so it must pass. `checker_test.go` runs it with three broken pairs, including one where both functions share a mistake, and it must fail for each.
+`TestRomanProperties` runs your test with the real converters, so it must pass. `checker_test.go` runs it with five broken pairs, and it must fail for each. In three of them both functions share a mistake, once each with `IIII`, `XXXX` and `CCCC`.
 
 ## Properties and fuzzing
 

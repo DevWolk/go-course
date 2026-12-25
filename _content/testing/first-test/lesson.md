@@ -57,4 +57,4 @@ func testReverse(t testing.TB, reverse func(string) string)
 - `TestReverse` in `main_test.go` calls `testReverse(t, Reverse)`. `Reverse` is correct, so your checks must pass.
 - `checker_test.go` calls `testReverse` with four broken versions of `Reverse` and a recorder in place of `t`. Your test must report a failure for each of them. A test that cannot fail does not test anything.
 
-Write checks in `testReverse` that pass for `Reverse` and fail for the broken versions. Each message should name the input, the result and the value you want. Press Check; a failing case says which broken version your test missed.
+Write checks in `testReverse` that pass for `Reverse` and fail for the broken versions. Each message has to contain the input, the result and the value you want, as in the example above: the checker looks for these three values. Press Check; a failing case says which broken version your test missed, or shows a message that leaves something out.

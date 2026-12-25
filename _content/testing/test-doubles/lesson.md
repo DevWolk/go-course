@@ -25,6 +25,8 @@ For code that sleeps or uses timers, Go 1.25 added `testing/synctest`: inside `s
 
 ## Faking HTTP
 
+`net/http` has its own chapter later; [HTTP clients](#/http/client) explains requests and responses, and [Testing handlers with httptest](#/http/httptest) the test server. For this lesson it is enough that a client sends an `*http.Request` and gets an `*http.Response`.
+
 `http.Client` sends every request through its `Transport`, an `http.RoundTripper`:
 
 ```go

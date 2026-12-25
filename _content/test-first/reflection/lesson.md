@@ -113,7 +113,7 @@ if got[0] != expected {
 ```
 === RUN   TestWalk
 --- FAIL: TestWalk (0.00s)
-    reflection_test.go:23: got 'I still can't believe South Korea beat Germany 2-0 to put them last in their group', want 'Chris'
+    reflection_test.go:23: got "I still can't believe South Korea beat Germany 2-0 to put them last in their group", want "Chris"
 FAIL
 ```
 
@@ -399,8 +399,9 @@ Add this case
 
 ```
 === RUN   TestWalk/pointers_to_things
-panic: reflect: call of reflect.Value.NumField on ptr Value [recovered]
-    panic: reflect: call of reflect.Value.NumField on ptr Value
+--- FAIL: TestWalk (0.00s)
+    --- FAIL: TestWalk/pointers_to_things (0.00s)
+panic: reflect: call of reflect.Value.NumField on ptr Value [recovered, repanicked]
 ```
 
 ## Write enough code to make it pass
@@ -483,8 +484,9 @@ Next, we need to cover slices.
 
 ```
 === RUN   TestWalk/slices
-panic: reflect: call of reflect.Value.NumField on slice Value [recovered]
-    panic: reflect: call of reflect.Value.NumField on slice Value
+--- FAIL: TestWalk (0.00s)
+    --- FAIL: TestWalk/slices (0.00s)
+panic: reflect: call of reflect.Value.NumField on slice Value [recovered, repanicked]
 ```
 
 ## Write the minimal amount of code for the test to run and check the failing test output
@@ -550,6 +552,14 @@ func walk(x interface{}, fn func(input string)) {
 ```
 
 Looking much better! If it's a struct or a slice we iterate over its values calling `walk` on each one. Otherwise, if it's a `reflect.String` we can call `fn`.
+
+This step is not a pure refactoring, although the tests still pass. Before it, `walk` read a string field with `field.String()`, which works for an unexported field too. Now every field goes through `Interface()`, which `reflect` does not allow for an unexported field. `walk(struct{ name string }{"Chris"}, fn)` called `fn` with `Chris` before; now it panics:
+
+```
+panic: reflect.Value.Interface: cannot return value obtained from unexported field or method
+```
+
+No test has a struct with an unexported field, so no test shows the change. The versions below and the solution behave the same way. A `walk` that has to accept such structs can skip every field whose `CanInterface()` returns false.
 
 Still, to me it feels like it could be better. There's repetition of the operation of iterating over fields/values and then calling `walk` but conceptually they're the same.
 

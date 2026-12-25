@@ -28,5 +28,25 @@
     "file": "lesson.md",
     "old": "- This only covered a small aspect of reflection. [The Go blog has an excellent post covering more details](https://blog.golang.org/laws-of-reflection).",
     "new": "- This only covered a small aspect of reflection. [The Go blog has an excellent post covering more details](https://go.dev/blog/laws-of-reflection).\n- `reflect` can also replace the index loops with iterators: `val.Fields()` (Go 1.26) yields each field of a struct with its value, `val.Seq2()` (Go 1.23) each index or key of a slice, array or map with its element, and `val.Seq()` each value received from a channel."
+  },
+  {
+    "file": "lesson.md",
+    "old": "got 'I still can't believe South Korea beat Germany 2-0 to put them last in their group', want 'Chris'",
+    "new": "got \"I still can't believe South Korea beat Germany 2-0 to put them last in their group\", want \"Chris\""
+  },
+  {
+    "file": "lesson.md",
+    "old": "=== RUN   TestWalk/pointers_to_things\npanic: reflect: call of reflect.Value.NumField on ptr Value [recovered]\n    panic: reflect: call of reflect.Value.NumField on ptr Value\n",
+    "new": "=== RUN   TestWalk/pointers_to_things\n--- FAIL: TestWalk (0.00s)\n    --- FAIL: TestWalk/pointers_to_things (0.00s)\npanic: reflect: call of reflect.Value.NumField on ptr Value [recovered, repanicked]\n"
+  },
+  {
+    "file": "lesson.md",
+    "old": "=== RUN   TestWalk/slices\npanic: reflect: call of reflect.Value.NumField on slice Value [recovered]\n    panic: reflect: call of reflect.Value.NumField on slice Value\n",
+    "new": "=== RUN   TestWalk/slices\n--- FAIL: TestWalk (0.00s)\n    --- FAIL: TestWalk/slices (0.00s)\npanic: reflect: call of reflect.Value.NumField on slice Value [recovered, repanicked]\n"
+  },
+  {
+    "file": "lesson.md",
+    "old": "Otherwise, if it's a `reflect.String` we can call `fn`.\n",
+    "new": "Otherwise, if it's a `reflect.String` we can call `fn`.\n\nThis step is not a pure refactoring, although the tests still pass. Before it, `walk` read a string field with `field.String()`, which works for an unexported field too. Now every field goes through `Interface()`, which `reflect` does not allow for an unexported field. `walk(struct{ name string }{\"Chris\"}, fn)` called `fn` with `Chris` before; now it panics:\n\n```\npanic: reflect.Value.Interface: cannot return value obtained from unexported field or method\n```\n\nNo test has a struct with an unexported field, so no test shows the change. The versions below and the solution behave the same way. A `walk` that has to accept such structs can skip every field whose `CanInterface()` returns false.\n"
   }
 ]
