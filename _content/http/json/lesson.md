@@ -2,6 +2,8 @@ Most HTTP APIs take JSON in the request body and answer with JSON. The request b
 
 ## Reading the body
 
+This lesson uses `encoding/json`, like most existing code. [JSON, XML and Base64](#/everyday/json-xml-base64) introduces `encoding/json/v2` and lists how the two differ.
+
 `json.NewDecoder(r.Body).Decode(&v)` works, but by default it is lenient:
 
 - **No size limit.** A client can send a body of any size, and the decoder keeps reading it.
@@ -17,7 +19,13 @@ dec.DisallowUnknownFields()
 if err := dec.Decode(&in); err != nil {
 	return err
 }
-if err := dec.Decode(new(any)); !errors.Is(err, io.EOF) {
+
+switch err := dec.Decode(new(any)); {
+case errors.Is(err, io.EOF):
+	return nil
+case err != nil:
+	return fmt.Errorf("after the JSON value: %w", err)
+default:
 	return errors.New("body must hold a single JSON value")
 }
 ```
@@ -26,9 +34,20 @@ if err := dec.Decode(new(any)); !errors.Is(err, io.EOF) {
 
 `DisallowUnknownFields` makes `Decode` fail with `json: unknown field "priorty"`.
 
-The second `Decode` must return `io.EOF`: white space after the value is fine, anything else is an error. `json.Unmarshal` on a byte slice does this check itself, but it needs the whole body in memory first.
+The second `Decode` must return `io.EOF`: white space after the value is fine, anything else is an error. Keep the error it returns. A small object followed by a lot of white space goes past the limit only here, and the handler needs the `*http.MaxBytesError` to answer 413. `dec.More()` cannot replace the second `Decode`: it returns false at a closing brace, so `{"title": "a"}}` would pass.
 
-Two more things the decoder does that surprise people: field names match without regard to case, so `{"Title": "x"}` fills the `title` field, and a field missing from the JSON keeps its zero value. Check required values yourself after decoding.
+`json.Unmarshal` on a byte slice does this check itself, but it needs the whole body in memory first.
+
+Two more things `encoding/json` does that surprise people: field names match without regard to case, so `{"Title": "x"}` fills the `title` field, and a field missing from the JSON keeps its zero value. Check required values yourself after decoding.
+
+With `encoding/json/v2` one call does the same work:
+
+```go
+body := http.MaxBytesReader(w, r.Body, maxBody)
+err := json.UnmarshalRead(body, &in, json.RejectUnknownMembers(true))
+```
+
+`UnmarshalRead` reads to the end of the body and refuses anything but white space after the value. `RejectUnknownMembers` is its `DisallowUnknownFields`. Names must match exactly, so `{"Title": "x"}` is an unknown member here, and a repeated name is an error.
 
 ## Choosing the status code
 

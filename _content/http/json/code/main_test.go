@@ -47,6 +47,10 @@ func TestCreate(t *testing.T) {
 			hint: "after the first value, Decode again and require io.EOF",
 		},
 		{
+			name: "brace after the object", body: `{"title": "a"}}`, wantStatus: http.StatusBadRequest,
+			hint: "dec.More() is false at a closing brace; Decode again and require io.EOF",
+		},
+		{
 			name: "cut-off JSON", body: `{"title": `, wantStatus: http.StatusBadRequest,
 		},
 		{
@@ -58,6 +62,10 @@ func TestCreate(t *testing.T) {
 		{
 			name: "too large", body: `{"title": "` + strings.Repeat("x", 2*maxBody) + `"}`, wantStatus: http.StatusRequestEntityTooLarge,
 			hint: "wrap r.Body with http.MaxBytesReader(w, r.Body, maxBody), then find *http.MaxBytesError with errors.AsType",
+		},
+		{
+			name: "too large because of white space", body: `{"title": "a"}` + strings.Repeat(" ", 2*maxBody), wantStatus: http.StatusRequestEntityTooLarge,
+			hint: "the first Decode stops after the object; when the second one fails, return its error wrapped with %w so that errors.AsType still finds the *http.MaxBytesError",
 		},
 		{
 			name: "blank title", body: `{"title": "  "}`, wantStatus: http.StatusUnprocessableEntity,

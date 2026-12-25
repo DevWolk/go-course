@@ -112,12 +112,16 @@ func decodeJSON(w http.ResponseWriter, r *http.Request, dst any) error {
 		return err
 	}
 
-	// A second Decode must hit the end of the body.
-	if err := dec.Decode(new(any)); !errors.Is(err, io.EOF) {
+	// A second Decode must hit the end of the body. It can also fail because
+	// the body is too large, so keep its error.
+	switch err := dec.Decode(new(any)); {
+	case errors.Is(err, io.EOF):
+		return nil
+	case err != nil:
+		return fmt.Errorf("after the JSON value: %w", err)
+	default:
 		return errors.New("body must hold a single JSON value")
 	}
-
-	return nil
 }
 
 // writeJSON answers with status and v encoded as JSON.

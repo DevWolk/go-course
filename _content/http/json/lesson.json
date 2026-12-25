@@ -33,6 +33,10 @@
       "note": "how JSON keys are matched to struct fields"
     },
     {
+      "title": "Package encoding/json/v2: UnmarshalRead",
+      "url": "https://pkg.go.dev/encoding/json/v2#UnmarshalRead"
+    },
+    {
       "title": "Package net/http: status code constants",
       "url": "https://pkg.go.dev/net/http#pkg-constants"
     }
