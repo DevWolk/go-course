@@ -1,4 +1,4 @@
-Go stops import cycles, but it does not stop a package from importing something it should not. garminctl has three areas under `internal`:
+Go stops [import cycles](#/packages/import-cycles), but it does not stop a package from importing something it should not. garminctl has three areas under `internal`:
 
 - `app` wires the process and the commands;
 - `containers/<feature>` holds one feature each, such as settings, apps or workouts, with its adapters for the CLI, HTTP and MCP under `ui/`;

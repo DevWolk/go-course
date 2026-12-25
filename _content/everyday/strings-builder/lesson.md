@@ -106,7 +106,7 @@ db.ExecContext(ctx, "INSERT INTO products (title, price) VALUES (?, ?)", "Book",
 ```
 
 The placeholder is `?` for MySQL and SQLite and `$1`, `$2` for PostgreSQL.
-A table or column name cannot be a placeholder; choose it from a fixed list in the program.
+A table or column name cannot be a placeholder; choose it from a fixed list in the program. [Queries and rows](#/databases/queries) shows an injection and the fix.
 
 ## Hints
 

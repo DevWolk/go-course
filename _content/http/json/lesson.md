@@ -2,7 +2,7 @@ Most HTTP APIs take JSON in the request body and answer with JSON. The request b
 
 ## Reading the body
 
-This lesson uses `encoding/json`, like most existing code. [JSON, XML and Base64](#/everyday/json-xml-base64) introduces `encoding/json/v2` and lists how the two differ.
+This lesson uses `encoding/json`, like most existing code. [JSON, XML and Base64](#/everyday/json-xml-base64) introduces `encoding/json/v2` and lists how the two differ; [JSON in practice](#/everyday/json-in-practice) covers the field tags.
 
 `json.NewDecoder(r.Body).Decode(&v)` works, but by default it is lenient:
 

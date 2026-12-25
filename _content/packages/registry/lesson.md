@@ -1,6 +1,6 @@
 The most common job for `init` is filling a *registry*: a package-level map that other code adds entries to at start-up. The standard library does this in two places you saw in the previous lesson:
 
-- `database/sql` keeps a map of drivers. A driver package calls `sql.Register("postgres", d)` from its `init`, and the program imports the driver with `_`.
+- `database/sql` keeps a map of drivers. A driver package calls `sql.Register("postgres", d)` from its `init`, and the program imports the driver with `_` ([Connecting to a database](#/databases/connecting)).
 - `image` keeps a list of formats that `image/png`, `image/jpeg` and `image/gif` add to from their `init` functions.
 
 Two rules from the previous lesson make this work. Package-level variables get their values before any `init` runs, so a map declared with `= map[string]T{}` exists by the time the first `init` calls `Register`. If you declare it as `var m map[string]T` instead, it is `nil`, and the first `Register` panics with `assignment to entry in nil map`, before `main` even starts.

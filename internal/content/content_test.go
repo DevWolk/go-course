@@ -2,6 +2,7 @@ package content_test
 
 import (
 	"fmt"
+	"maps"
 	"regexp"
 	"strings"
 	"testing"
@@ -50,6 +51,43 @@ var lessonLink = regexp.MustCompile(`\]\(#/([^)]*)\)`)
 
 // TestShippedLinksBetweenLessonsResolve checks every "#/chapter/lesson" link
 // in lesson text, so moving a lesson cannot leave a link behind.
+// TestShippedMemdbCopiesAreTheSame keeps the copies of the database driver
+// that each lesson of the Databases chapter carries from drifting apart.
+func TestShippedMemdbCopiesAreTheSame(t *testing.T) {
+	t.Parallel()
+
+	c, err := content.Load(course.Content())
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	copies := map[string]map[string]string{} // lesson ID -> file -> content
+
+	for _, l := range c.Lessons() {
+		for _, f := range l.Files {
+			if strings.HasPrefix(f.Name, "memdb/") {
+				if copies[l.ID] == nil {
+					copies[l.ID] = map[string]string{}
+				}
+
+				copies[l.ID][f.Name] = string(f.Data)
+			}
+		}
+	}
+
+	const first = "databases/connecting"
+
+	if len(copies[first]) == 0 || len(copies) < 2 {
+		t.Fatalf("%d lessons have memdb, %s has %d files of it; want several copies", len(copies), first, len(copies[first]))
+	}
+
+	for id, files := range copies {
+		if !maps.Equal(files, copies[first]) {
+			t.Errorf("code/memdb of %s differs from %s", id, first)
+		}
+	}
+}
+
 func TestShippedLinksBetweenLessonsResolve(t *testing.T) {
 	t.Parallel()
 
