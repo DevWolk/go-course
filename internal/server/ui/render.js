@@ -36,6 +36,13 @@ export function lessonFromHash(hash) {
   return match ? match[1] : '';
 }
 
+// startLesson returns the lesson to open when the address names none: the one
+// the learner had open last, unless the course no longer has it, or the first.
+export function startLesson(chapters, last) {
+  const known = chapters.some((chapter) => chapter.lessons.some((l) => l.id === last));
+  return known ? last : chapters[0].lessons[0].id;
+}
+
 // runSummary describes the result of Run or Check. A program that ends with
 // status 0 did what it should, and so did an example that fails to build or
 // ends with the exit status its lesson declares, such as a panic it shows on

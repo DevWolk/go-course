@@ -1,6 +1,6 @@
 // The course page: a table of contents, one lesson at a time, an editor for
 // the lesson's files and the output of Run and Check.
-import { outputNodes, lessonFromHash, progressText, playgroundText, chapterProgress, courseProgress, runSummary } from './render.js';
+import { outputNodes, lessonFromHash, progressText, playgroundText, chapterProgress, courseProgress, runSummary, startLesson } from './render.js';
 
 let token = document.querySelector('meta[name="course-token"]').content;
 const $ = (id) => document.getElementById(id);
@@ -287,7 +287,7 @@ async function run(test) {
   if (!lesson || state.busy || (test && lesson.kind !== 'exercise')) return;
   state.busy = true;
   setBusy(true);
-  $('summary').textContent = test ? 'Checking…' : 'Running…';
+  $('summary').textContent = !test ? 'Running…' : lesson.race ? 'Checking with the race detector; the first time takes longer…' : 'Checking…';
   $('output').replaceChildren();
   $('tests').replaceChildren();
   try {
@@ -480,8 +480,7 @@ function route() {
   }
   let last = null;
   try { last = localStorage.getItem('gocourse:last'); } catch { /* storage unavailable */ }
-  const first = state.course.chapters[0].lessons[0].id;
-  location.replace(`#/${last || first}`);
+  location.replace(`#/${startLesson(state.course.chapters, last)}`);
 }
 
 // ---- Actions ----

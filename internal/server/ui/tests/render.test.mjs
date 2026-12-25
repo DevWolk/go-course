@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { outputNodes, lessonFromHash, progressText, playgroundText, chapterProgress, courseProgress, runSummary } from '../render.js';
+import { outputNodes, lessonFromHash, progressText, playgroundText, chapterProgress, courseProgress, runSummary, startLesson } from '../render.js';
 
 const doc = {
   createElement(tag) {
@@ -30,6 +30,13 @@ test('an IMAGE line with other characters stays text', () => {
 test('empty output has no nodes', () => {
   assert.deepEqual(outputNodes('', doc), []);
   assert.deepEqual(outputNodes(undefined, doc), []);
+});
+
+test('the course opens at the last lesson only while the course has it', () => {
+  const chapters = [{ lessons: [{ id: 'a/one' }] }, { lessons: [{ id: 'b/two' }] }];
+  assert.equal(startLesson(chapters, 'b/two'), 'b/two');
+  assert.equal(startLesson(chapters, 'moved/two'), 'a/one');
+  assert.equal(startLesson(chapters, null), 'a/one');
 });
 
 test('lesson IDs come only from well-formed hashes', () => {

@@ -256,6 +256,8 @@ dialog::backdrop { background: rgb(0 0 0 / 0.4); overflow: hidden; overscroll-be
 .Toc-head {
   position: sticky;
   top: 0;
+  /* The rotated chapter markers are stacked in document order otherwise. */
+  z-index: 1;
   display: flex;
   align-items: center;
   justify-content: space-between;
