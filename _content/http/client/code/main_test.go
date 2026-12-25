@@ -35,6 +35,7 @@ func TestFetchUser(t *testing.T) {
 	})
 
 	srv := httptest.NewTestServer(t, mux)
+	client := newClient(srv) // sets srv.URL
 
 	tests := []struct {
 		name       string
@@ -61,7 +62,7 @@ func TestFetchUser(t *testing.T) {
 			ctx, cancel := context.WithTimeout(t.Context(), 5*time.Second)
 			defer cancel()
 
-			got, err := FetchUser(ctx, newClient(srv), srv.URL, tt.id)
+			got, err := FetchUser(ctx, client, srv.URL, tt.id)
 			call := fmt.Sprintf("FetchUser(ctx, client, srv.URL, %d)", tt.id)
 
 			switch {
@@ -97,11 +98,13 @@ func TestFetchUserStopsWithContext(t *testing.T) {
 	}))
 	t.Cleanup(func() { close(release) }) // runs before the server's own cleanup closes it
 
+	client := newClient(srv) // sets srv.URL
+
 	ctx, cancel := context.WithTimeout(t.Context(), 50*time.Millisecond)
 	defer cancel()
 
 	start := time.Now()
-	_, err := FetchUser(ctx, newClient(srv), srv.URL, 1)
+	_, err := FetchUser(ctx, client, srv.URL, 1)
 	took := time.Since(start)
 
 	if !errors.Is(err, context.DeadlineExceeded) {

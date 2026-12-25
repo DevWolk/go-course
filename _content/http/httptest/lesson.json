@@ -27,6 +27,11 @@
       "url": "https://pkg.go.dev/net/http/httptest#NewServer"
     },
     {
+      "title": "Package net/http/httptest: Server",
+      "url": "https://pkg.go.dev/net/http/httptest#Server",
+      "note": "in-memory and loopback servers, and when URL is set"
+    },
+    {
       "title": "Go Wiki: Go Test Comments",
       "url": "https://go.dev/wiki/TestComments"
     }

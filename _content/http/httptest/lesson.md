@@ -40,7 +40,20 @@ resp, err := srv.Client().Get(srv.URL + "/greet?name=Bob")
 
 `srv.Client()` returns a client set up for this server. `srv.Close` stops the server and waits until all outstanding requests have finished, so a handler that never returns makes `Close` hang. Handlers in tests should stop when `r.Context()` is done.
 
-In a test, prefer `httptest.NewTestServer(t, handler)`, added in Go 1.27. It serves over an in-memory network, fails the test when the handler panics and shuts the server down when the test ends, so it needs no `t.Cleanup`. `NewServer` is what code written before Go 1.27 uses, and what a program without a `t` has to use.
+In a test, prefer `httptest.NewTestServer(t, handler)`, added in Go 1.27. It serves over an in-memory network, fails the test when the handler panics and shuts the server down when the test ends, so it needs no `t.Cleanup`:
+
+```go
+srv := httptest.NewTestServer(t, mux)
+client := srv.Client() // the first call to Client sets srv.URL
+
+resp, err := client.Get(srv.URL + "/greet?name=Bob")
+```
+
+- `srv.URL` is empty until the first call to `Client`, `Start` or `StartTLS`. Take the client first, in a statement of its own. In a single call such as `fetch(srv.Client(), srv.URL)`, Go does not say whether the field is read before or after `Client` runs.
+- Only `srv.Client()` reaches the in-memory server, and it sends every request there, whatever the host. `srv.URL` is `http://example.com`, so any other client goes to the real example.com.
+- When the code under test brings its own client, call `srv.Start()`. The server then listens on 127.0.0.1 like one from `NewServer`.
+
+`NewServer` is what code written before Go 1.27 uses, and what a program without a `t` has to use.
 
 ## In this course
 
