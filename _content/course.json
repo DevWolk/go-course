@@ -358,7 +358,7 @@
         {
           "slug": "http",
           "title": "Networking and HTTP",
-          "summary": "A TCP server, then HTTP servers and clients with net/http: handlers, routing, JSON, middleware, tests with httptest, URL parsing, client timeouts and graceful shutdown.",
+          "summary": "A TCP server, then HTTP servers and clients with net/http: handlers, routing, JSON, middleware, tests with httptest, URL parsing, client timeouts, forms, cookies, HTTPS and graceful shutdown.",
           "lessons": [
             {"slug": "tcp-server", "from": ["gobyexample:tcp-server"]},
             "handlers",
@@ -368,17 +368,21 @@
             "middleware",
             {"slug": "url-parsing", "from": ["gobyexample:url-parsing"]},
             "client",
+            "sending-requests",
+            "cookies",
+            "https",
             "shutdown"
           ]
         },
         {
           "slug": "building",
           "title": "Building programs",
-          "summary": "Programs as the operating system sees them, and what the go command does beyond go run: arguments and flags, environment and exit codes, logging, running other programs, build constraints, embedded files, version stamps, vet, gofmt and go generate.",
+          "summary": "Programs as the operating system sees them, and what the go command does beyond go run: arguments and flags, environment and exit codes, logging with log and log/slog, running other programs, build constraints, embedded files, version stamps, vet, gofmt and go generate.",
           "lessons": [
             {"slug": "command-line", "from": ["gobyexample:command-line-arguments", "gobyexample:command-line-flags", "gobyexample:command-line-subcommands"]},
             {"slug": "environment-and-exit", "from": ["gobyexample:environment-variables", "gobyexample:exit"]},
             {"slug": "logging", "from": ["gobyexample:logging"]},
+            "structured-logging",
             {"slug": "running-other-programs", "from": ["gobyexample:spawning-processes", "lgwt:os-exec"]},
             "build-constraints",
             "reading-constraints",

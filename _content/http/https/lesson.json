@@ -1,0 +1,31 @@
+{
+  "title": "HTTPS",
+  "kind": "example",
+  "references": [
+    {
+      "title": "Package net/http: Server.ListenAndServeTLS",
+      "url": "https://pkg.go.dev/net/http#Server.ListenAndServeTLS"
+    },
+    {
+      "title": "Package net/http: HTTP/2",
+      "url": "https://pkg.go.dev/net/http#hdr-HTTP_2"
+    },
+    {
+      "title": "Package crypto/tls: Config",
+      "url": "https://pkg.go.dev/crypto/tls#Config",
+      "note": "the comments on RootCAs, MinVersion and InsecureSkipVerify"
+    },
+    {
+      "title": "Package net/http/httptest: Server",
+      "url": "https://pkg.go.dev/net/http/httptest#Server"
+    },
+    {
+      "title": "Go source: crypto/tls/generate_cert.go",
+      "url": "https://go.dev/src/crypto/tls/generate_cert.go"
+    },
+    {
+      "title": "Let's Encrypt: How it works",
+      "url": "https://letsencrypt.org/how-it-works/"
+    }
+  ]
+}

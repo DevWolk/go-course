@@ -11,8 +11,6 @@ import (
 	"fmt"
 	"log"
 	"os"
-
-	"log/slog"
 )
 
 func main() {
@@ -62,16 +60,4 @@ func main() {
 
 	// This will actually show it on standard output.
 	fmt.Print("from buflog:", buf.String())
-
-	// The `slog` package provides
-	// _structured_ log output. For example, logging
-	// in JSON format is straightforward.
-	jsonHandler := slog.NewJSONHandler(os.Stderr, nil)
-	myslog := slog.New(jsonHandler)
-	myslog.Info("hi there")
-
-	// In addition to the message, `slog` output can
-	// contain an arbitrary number of key=value
-	// pairs.
-	myslog.Info("hello again", "key", "val", "age", 25)
 }

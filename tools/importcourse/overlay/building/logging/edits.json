@@ -8,5 +8,35 @@
     "file": "code/main.go",
     "old": "\t// `Fatal*` or `Panic*` will exit the program after\n\t// logging.",
     "new": "\t// `Fatal*` exit the program after logging, and\n\t// `Panic*` panic after logging."
+  },
+  {
+    "file": "code/main.go",
+    "old": "\t\"os\"\n\n\t\"log/slog\"\n)",
+    "new": "\t\"os\"\n)"
+  },
+  {
+    "file": "code/main.go",
+    "old": "\tfmt.Print(\"from buflog:\", buf.String())\n\n\t// The `slog` package provides\n\t// _structured_ log output. For example, logging\n\t// in JSON format is straightforward.\n\tjsonHandler := slog.NewJSONHandler(os.Stderr, nil)\n\tmyslog := slog.New(jsonHandler)\n\tmyslog.Info(\"hi there\")\n\n\t// In addition to the message, `slog` output can\n\t// contain an arbitrary number of key=value\n\t// pairs.\n\tmyslog.Info(\"hello again\", \"key\", \"val\", \"age\", 25)\n}",
+    "new": "\tfmt.Print(\"from buflog:\", buf.String())\n}"
+  },
+  {
+    "file": "lesson.md",
+    "old": "\t\"os\"\n\n\t\"log/slog\"\n)",
+    "new": "\t\"os\"\n)"
+  },
+  {
+    "file": "lesson.md",
+    "old": "[log/slog](https://pkg.go.dev/log/slog) package for\nstructured output.\n",
+    "new": "[log/slog](https://pkg.go.dev/log/slog) package for\nstructured output, which\n[Structured logging with log/slog](#/building/structured-logging)\nexplains.\n"
+  },
+  {
+    "file": "lesson.md",
+    "old": "```go\nfmt.Print(\"from buflog:\", buf.String())\n```\n\nThe `slog` package provides\n_structured_ log output. For example, logging\nin JSON format is straightforward.\n\n```go\njsonHandler := slog.NewJSONHandler(os.Stderr, nil)\nmyslog := slog.New(jsonHandler)\nmyslog.Info(\"hi there\")\n```\n\nIn addition to the message, `slog` output can\ncontain an arbitrary number of key=value\npairs.\n\n```go\n\tmyslog.Info(\"hello again\", \"key\", \"val\", \"age\", 25)\n}\n```\n\n",
+    "new": "```go\n\tfmt.Print(\"from buflog:\", buf.String())\n}\n```\n\n"
+  },
+  {
+    "file": "lesson.md",
+    "old": "from buflog:buf:2023/08/22 10:45:16 hello\n```\n\nThese are wrapped for clarity of presentation\non the website; in reality they are emitted\non a single line.\n\n```\n{\"time\":\"2023-08-22T10:45:16.904166391-07:00\",\n \"level\":\"INFO\",\"msg\":\"hi there\"}\n{\"time\":\"2023-08-22T10:45:16.904178985-07:00\",\n\t\"level\":\"INFO\",\"msg\":\"hello again\",\n\t\"key\":\"val\",\"age\":25}\n```\n",
+    "new": "from buflog:buf:2023/08/22 10:45:16 hello\n```\n"
   }
 ]

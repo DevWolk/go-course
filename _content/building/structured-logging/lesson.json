@@ -1,0 +1,34 @@
+{
+  "title": "Structured logging with log/slog",
+  "kind": "exercise",
+  "realCode": [
+    {
+      "title": "garminctl: internal/ship/web/server.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/web/server.go#L257-L267",
+      "note": "Middleware logs each API request with its method, address and duration as attributes."
+    },
+    {
+      "title": "garminctl: internal/ship/ciqstore/cache_test.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/ciqstore/cache_test.go#L31-L37",
+      "note": "The code under test logs through the default logger, so the test swaps it for one that writes to a buffer and restores it in t.Cleanup."
+    }
+  ],
+  "references": [
+    {
+      "title": "Package log/slog",
+      "url": "https://pkg.go.dev/log/slog"
+    },
+    {
+      "title": "Package log/slog: HandlerOptions",
+      "url": "https://pkg.go.dev/log/slog#HandlerOptions"
+    },
+    {
+      "title": "Package log/slog: LogValuer",
+      "url": "https://pkg.go.dev/log/slog#LogValuer"
+    },
+    {
+      "title": "The Go Blog: Structured Logging with slog",
+      "url": "https://go.dev/blog/slog"
+    }
+  ]
+}

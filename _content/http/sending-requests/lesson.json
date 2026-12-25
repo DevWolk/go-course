@@ -1,0 +1,42 @@
+{
+  "title": "Sending JSON, forms and headers",
+  "kind": "exercise",
+  "readOnly": [
+    "service.go"
+  ],
+  "realCode": [
+    {
+      "title": "garminctl: internal/ship/gc/client.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/gc/client.go#L505-L542",
+      "note": "A form built with url.Values goes into the body of a POST with its Content-Type; the response body is closed and read through a limit."
+    },
+    {
+      "title": "garminctl: internal/ship/ciqstore/store.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/ciqstore/store.go#L220-L238",
+      "note": "One helper for every GET: it encodes the query, sets User-Agent and Accept, and closes the body."
+    }
+  ],
+  "references": [
+    {
+      "title": "Package net/url: Values",
+      "url": "https://pkg.go.dev/net/url#Values"
+    },
+    {
+      "title": "Package net/http: NewRequestWithContext",
+      "url": "https://pkg.go.dev/net/http#NewRequestWithContext"
+    },
+    {
+      "title": "Package net/http: Client.PostForm",
+      "url": "https://pkg.go.dev/net/http#Client.PostForm"
+    },
+    {
+      "title": "Package net/http: Request.ParseForm",
+      "url": "https://pkg.go.dev/net/http#Request.ParseForm"
+    },
+    {
+      "title": "Package net/http: Request",
+      "url": "https://pkg.go.dev/net/http#Request",
+      "note": "the comments on Header, Host, Form and PostForm"
+    }
+  ]
+}

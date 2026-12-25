@@ -1,0 +1,34 @@
+{
+  "title": "Cookies and cross-site requests",
+  "kind": "example",
+  "realCode": [
+    {
+      "title": "garminctl: internal/ship/httpx/security.go",
+      "url": "https://github.com/DevWolk/garminctl/blob/v0.6.5/internal/ship/httpx/security.go#L11-L64",
+      "note": "The same check written by hand: it compares Origin with Host and reads Sec-Fetch-Site. It is stricter than CrossOriginProtection, because some GET endpoints of this server act on the watch."
+    }
+  ],
+  "references": [
+    {
+      "title": "Package net/http: Cookie",
+      "url": "https://pkg.go.dev/net/http#Cookie"
+    },
+    {
+      "title": "Package net/http: CrossOriginProtection",
+      "url": "https://pkg.go.dev/net/http#CrossOriginProtection"
+    },
+    {
+      "title": "Package crypto/rand: Text",
+      "url": "https://pkg.go.dev/crypto/rand#Text"
+    },
+    {
+      "title": "MDN: Set-Cookie",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie",
+      "note": "what browsers do with each attribute"
+    },
+    {
+      "title": "MDN: Cross-site request forgery (CSRF)",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/Security/Attacks/CSRF"
+    }
+  ]
+}
