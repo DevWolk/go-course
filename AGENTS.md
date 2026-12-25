@@ -23,10 +23,14 @@ in `_content/`. See README.md for the layout and the lesson format.
   `make go-update`. Lesson code uses the forms of that release
   (`make lessonfix`), and a newer form only after the lesson that introduces
   it. A lesson that keeps an older form on purpose is listed in
-  `internal/lessonfix/keep.json` with the reason.
+  `tools/lessonfix/fix/keep.json` with the reason.
 - Imported or adapted material keeps a `sources` link with its licence.
   "In real code" links point to a tagged garminctl release with line anchors
   that were checked against that tag.
+- The code follows Porto: `docs/architecture.md` says what goes into `app`,
+  `containers` and `ship`, and `tests/architecture` enforces it. Read it before
+  you add a package, an action or an adapter. Whatever a learner can do is one
+  action, and every interface that offers it calls that action.
 - The server runs code on the learner's machine: keep the loopback-only
   listener, the Host check and the API token.
 - Web UI work follows modern web guidance; keep the UI free of npm and

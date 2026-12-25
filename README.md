@@ -128,7 +128,7 @@ make go-update VERSION=1.28.0   # new image, go.mod files, go fix over the lesso
 
 `go fix` rewrites lesson code to the forms of that release. A lesson keeps an
 older form when it is the lesson's subject or when the code is bad on purpose;
-`internal/lessonfix/keep.json` lists these lessons with the reason. Code uses
+`tools/lessonfix/fix/keep.json` lists these lessons with the reason. Code uses
 a newer form only after the lesson that introduces it. After an update, read
 the release notes for lessons worth adding.
 
@@ -137,16 +137,19 @@ the release notes for lessons worth adding.
 - `_content/`: the course: `course.json` and one directory per chapter and
   lesson. The `_` prefix keeps the go tool away from the lesson code; each
   lesson builds as its own module `lesson`.
-- `cmd/gocourse`: the command.
-- `internal/content`: loads and validates the course.
-- `internal/workspace`: the learner's files and progress.
-- `internal/runner`: `go run` and `go test` with a timeout and an output cap.
-- `internal/practice`: runs or checks a lesson and records progress, for every front end.
-- `internal/server`: the local web UI and its JSON API.
-- `internal/tutor`: the MCP server for AI assistants.
-- `internal/lessonfix`, `tools/lessonfix`: `go fix` over the lessons.
+- `cmd/gocourse`: the command; `internal/app` wires it.
+- `internal/containers`: one directory per feature, with its behaviour and, in
+  `ui/`, what the web page, the terminal and AI assistants see of it.
+- `internal/ship`: what the features share, such as running Go code, files on
+  disk and the web server with the page.
+- `tests/architecture`, `tests/contracts`: the rules of the design, and what
+  each interface returns.
+- `tools/lessonfix`: `go fix` over the lessons.
 - `tools/importcourse`: builds the imported lessons from upstream sources and
   applies `overlay/`, the course's additions to them.
+
+[docs/architecture.md](docs/architecture.md) explains the design and says where
+to add things.
 
 ### Lesson format
 
