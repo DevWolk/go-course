@@ -14,7 +14,7 @@ When you call a generic function you rarely write the type arguments. The compil
 
 Inference has limits:
 
-- **A type parameter that appears only in the result** cannot be inferred. `Decode([]byte(...))` fails with `in call to Decode, cannot infer T`. Write the type argument: `Decode[config](data)`.
+- **A type parameter that appears only in the result** cannot be inferred. `Decode` in the example, which reads [JSON](#/everyday/json-xml-base64), is such a function: `Decode([]byte(...))` fails with `in call to Decode, cannot infer T`. Write the type argument: `Decode[config](data)`.
 - **Untyped constants** take part. If they are of different kinds, as in `Both(1, 2.5)`, Go 1.21 and later pick the type that the expression `1 + 2.5` would have, `float64`.
 - **Partial type arguments.** You can give the first type arguments and let the compiler infer the rest, but not the other way round. `Convert[float64](3)` sets `To` and infers `From` as `int` from the constant 3. So put the type parameters a caller must write first.
 
@@ -24,6 +24,6 @@ Inference has limits:
 
 ## Instantiation without a call
 
-`Filter[Names]` with no call gives an ordinary function value of type `func(Names, func(string) bool) Names`; the compiler infers `E` here too. A generic function has to be instantiated before you can store it: `g := Filter` fails with `cannot use generic function Filter without instantiation`. When the variable has a function type, that type supplies the type arguments, so `var keep func(Names, func(string) bool) Names = Filter` compiles. Since Go 1.27 the same works wherever a generic function meets a function type: in a conversion such as `F(Filter)`, as a struct field or map element, as an argument or as a result.
+`Filter[Names]` with no call gives an ordinary function value of type `func(Names, func(string) bool) Names`; the compiler infers `E` here too. A generic function has to be instantiated before you can store it: `g := Filter` fails with `cannot use generic function Filter without instantiation`. When the variable has a function type, that type supplies the type arguments, so `var keep func(Names, func(string) bool) Names = Filter` compiles. An argument and a result work the same way: `Filter` can be passed to a parameter, or returned as a result, of that function type. Since Go 1.27 it also works in the other places where a generic function meets a function type: a conversion such as `F(Filter)`, a struct field, an element of a slice, array or map, and a channel send.
 
 Run the example and compare each `%T` line with the comment above it.
