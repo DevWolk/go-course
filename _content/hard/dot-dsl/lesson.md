@@ -28,7 +28,7 @@ graph {
 }
 ```
 
-- The text starts with `graph {` and ends with `}`. Every statement in between ends with `;`, and lines that start with `//` or `#` are comments.
+- The text starts with `graph {` and ends with `}`. Every statement in between has a line of its own and ends with `;`. Lines that start with `//` or `#` are comments.
 - `[key=value]` on its own sets an attribute of the whole graph.
 - `a` or `a [key=value]` declares a node, with optional attributes.
 - `a -- b -- c [key=value]` declares the nodes and an edge between each pair of neighbours, all with the attributes. An edge is stored under a key with the two names in order, `{a b}`, so `b -- a` refers to the same edge.

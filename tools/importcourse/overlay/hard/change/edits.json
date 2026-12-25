@@ -1,7 +1,12 @@
 [
   {
-    "file": "solution/change.go",
-    "old": "// Package change demonstrates making change with fewest number of coins.\npackage main\n",
-    "new": "package main\n"
+    "file": "lesson.md",
+    "old": "or [5, 10, 25].\n",
+    "new": "or [5, 10, 25].\n\n## Implementation\n\n`Change(coins, target)` returns the coins in ascending order.\nEvery coin value can be used any number of times.\nAn amount of 0 needs no coins: return an empty slice.\nReturn an error if `target` is negative or if no combination of coins adds up to it.\n"
+  },
+  {
+    "file": "code/cases_test.go",
+    "old": "\t\tdescription:    \"no coins make 0 change\",\n",
+    "new": "\t\tdescription:    \"the fewest coins use two values twice\",\n\t\tcoins:          []int{1, 7, 9, 20},\n\t\ttarget:         52,\n\t\tvalid:          true,\n\t\texpectedChange: []int{7, 7, 9, 9, 20},\n\t},\n\t{\n\t\tdescription:    \"no coins make 0 change\",\n"
   }
 ]

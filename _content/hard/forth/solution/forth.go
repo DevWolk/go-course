@@ -47,6 +47,9 @@ func Forth(input []string) (result []int, err error) {
 		}
 		// Perform any operators from that phrase, updating stack.
 		for _, opr := range opList {
+			if opr.id == opEndDef {
+				return nil, errEndWithoutDef
+			}
 			err = opr.fn(&stack)
 			if err != nil {
 				return nil, err
@@ -129,8 +132,8 @@ var builtinOps = map[string]operatorTyp{
 	"-":    {subtract, opSub},
 	"*":    {multiply, opMul},
 	"/":    {divide, opDiv},
-	"DUP":  {dup, opDrop},
-	"DROP": {drop, opDup},
+	"DUP":  {dup, opDup},
+	"DROP": {drop, opDrop},
 	"SWAP": {swap, opSwap},
 	"OVER": {over, opOver},
 	":":    {nil, opUserDef},
@@ -234,4 +237,5 @@ var (
 	errDivideByZero      = errors.New("attempt to divide by zero")
 	errEmptyUserDef      = errors.New("empty user definition")
 	errInvalidUserDef    = errors.New("invalid user def word")
+	errEndWithoutDef     = errors.New("; without a definition")
 )

@@ -3,5 +3,20 @@
     "file": "lesson.md",
     "old": "Its factors are `(91, 99)`.",
     "new": "Its factors are `(91, 99)`.\n\n## Implementation\n\n`Products(fmin, fmax)` returns the smallest and the largest palindrome product of two factors in the range `[fmin, fmax]`, and an error starting with \"min must be <= max\" when `fmin > fmax`. A `Product` holds the palindrome and every pair of factors that gives it, smaller factor first, in ascending order. When the range has no palindrome product, return zero `Product` values.\n\nThe test file also holds bonus tests about negative factors. A constant in that read-only file switches them off, so they do not run here."
+  },
+  {
+    "file": "code/palindrome_products_test.go",
+    "old": "\t\"reflect\"\n\t\"strings\"\n",
+    "new": "\t\"slices\"\n\t\"strings\"\n"
+  },
+  {
+    "file": "code/palindrome_products_test.go",
+    "old": "tc.errorMsg, err.Error())\n\t\t\t\t}\n\t\t\t} else",
+    "new": "tc.errorMsg, err.Error())\n\t\t\t\t}\n\t\t\t\treturn\n\t\t\t} else"
+  },
+  {
+    "file": "code/palindrome_products_test.go",
+    "old": "\t\t\t\tif len(want.Factorizations) > 0 && // option to skip test\n\t\t\t\t\t!reflect.DeepEqual(have, want) {\n",
+    "new": "\t\t\t\tif have.Product != want.Product || !slices.Equal(have.Factorizations, want.Factorizations) {\n"
   }
 ]

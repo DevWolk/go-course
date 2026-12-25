@@ -1,0 +1,12 @@
+[
+  {
+    "file": "lesson.md",
+    "old": "Each hand should be a string in the same format as given to you initially as input.\n",
+    "new": "Each hand should be a string in the same format as given to you initially as input.\n\nA rank is `2` to `10`, `J`, `Q`, `K` or `A`, and a suit is one of `♤`, `♡`, `♢` and `♧`.\nTied hands keep the order of the input.\n`BestHand` returns an error if a hand does not consist of exactly five valid cards.\n"
+  },
+  {
+    "file": "solution/poker.go",
+    "old": "\tif first == Ace {\n\t\tfor i := 1; i < len(counts); i++ { //nolint // false positive\n\t\t\tif counts[i].rank != 6-i {\n\t\t\t\tgoto normal\n\t\t\t}\n\t\t\treturn true\n\t\t}\n\t}\nnormal:\n",
+    "new": "\tif first == Ace && counts[1].rank == 5 {\n\t\t// The four different ranks after the Ace are 5, 4, 3 and 2.\n\t\treturn true\n\t}\n"
+  }
+]

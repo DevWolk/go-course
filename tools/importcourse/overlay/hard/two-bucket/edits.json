@@ -8,5 +8,10 @@
     "file": "lesson.md",
     "old": "the resulting goal bucket(\"one\" or two\"),",
     "new": "the resulting goal bucket (\"one\" or \"two\"),"
+  },
+  {
+    "file": "lesson.md",
+    "old": "Return an error for any invalid parameter or no solution is possible.",
+    "new": "Return an error for any invalid parameter, or when no solution is possible."
   }
 ]

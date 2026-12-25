@@ -35,6 +35,29 @@ func TestRoll(t *testing.T) {
 	}
 }
 
+func TestRefusedRollDoesNotCount(t *testing.T) {
+	g := NewGame()
+	for range 2 {
+		if err := g.Roll(5); err != nil {
+			t.Fatalf("Roll(5) returned unexpected error: %v", err)
+		}
+		if err := g.Roll(6); err == nil {
+			t.Fatal("Roll(6) after Roll(5) expected an error, got nil")
+		}
+		if err := g.Roll(3); err != nil {
+			t.Fatalf("Roll(3) after Roll(5) and a refused Roll(6) returned unexpected error: %v", err)
+		}
+	}
+	for range 16 {
+		if err := g.Roll(0); err != nil {
+			t.Fatalf("Roll(0) returned unexpected error: %v", err)
+		}
+	}
+	if score, err := g.Score(); score != 16 || err != nil {
+		t.Fatalf("Score() after two frames of 5, 3 with a refused roll in each and then zeros = %d, %v, want: 16, <nil>", score, err)
+	}
+}
+
 func TestScore(t *testing.T) {
 	for _, tc := range scoreTestCases {
 		t.Run(tc.description, func(t *testing.T) {

@@ -1,0 +1,17 @@
+[
+  {
+    "file": "solution/book_store.go",
+    "old": "\torganize(books)\n\treturn cost(books, 0)",
+    "new": "\tbooks = slices.Clone(books) // organize reorders the slice\n\torganize(books)\n\treturn cost(books, 0)"
+  },
+  {
+    "file": "solution/book_store.go",
+    "old": "\t\"math\"\n\t\"sort\"\n",
+    "new": "\t\"math\"\n\t\"slices\"\n\t\"sort\"\n"
+  },
+  {
+    "file": "solution/book_store.go",
+    "old": "ss := make([]kv, len(freq))",
+    "new": "ss := make([]kv, 0, len(freq))"
+  }
+]

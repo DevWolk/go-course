@@ -194,15 +194,10 @@ func isStraight(counts []rankCount) bool {
 		return false
 	}
 	first := counts[0].rank
-	if first == Ace {
-		for i := 1; i < len(counts); i++ { //nolint // false positive
-			if counts[i].rank != 6-i {
-				goto normal
-			}
-			return true
-		}
+	if first == Ace && counts[1].rank == 5 {
+		// The four different ranks after the Ace are 5, 4, 3 and 2.
+		return true
 	}
-normal:
 	for i := 1; i < len(counts); i++ {
 		if counts[i].rank != first-i {
 			return false

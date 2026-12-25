@@ -29,6 +29,11 @@ var testCases = []testCase{
 		errorExpected: true,
 	},
 	{
+		description:   "a carry left over at the end makes the sum wrong",
+		input:         "A + B + B == B",
+		errorExpected: true,
+	},
+	{
 		description: "puzzle with two digits final carry",
 		input:       "A + A + A + A + A + A + A + A + A + A + A + B == BCC",
 		expected:    map[string]int{"A": 9, "B": 1, "C": 0},

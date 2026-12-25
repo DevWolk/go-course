@@ -86,7 +86,7 @@ var testCases = []testCase{
 		expected:    "2014-11-03T08:00:00",
 	},
 	{
-		description: "4M in the ninth month translates to the first workday of the fourth month of next year",
+		description: "4M in the eleventh month translates to the first workday of the fourth month of next year",
 		start:       "2019-11-18T15:15:00",
 		delivery:    "4M",
 		expected:    "2020-04-01T08:00:00",

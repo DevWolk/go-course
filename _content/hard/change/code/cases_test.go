@@ -78,6 +78,13 @@ var testCases = []testCase{
 		expectedChange: []int{10, 10},
 	},
 	{
+		description:    "the fewest coins use two values twice",
+		coins:          []int{1, 7, 9, 20},
+		target:         52,
+		valid:          true,
+		expectedChange: []int{7, 7, 9, 9, 20},
+	},
+	{
 		description:    "no coins make 0 change",
 		coins:          []int{1, 5, 10, 21, 25},
 		target:         0,

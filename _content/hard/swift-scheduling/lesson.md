@@ -51,3 +51,9 @@ There are two variable delivery date description patterns:
 > 2. April/May/June
 > 3. July/August/September
 > 4. October/November/December.
+
+## Implementation
+
+`DeliveryDate(start, delivery)` takes the start of the meeting and the description, and returns the delivery date.
+Both dates are strings such as `"2012-02-13T09:00:00"`; [Time](#/everyday/time) shows how to parse and format them.
+You may assume that the description is valid, and that a meeting that uses `"EOW"` starts on a workday.

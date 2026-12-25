@@ -35,6 +35,8 @@ func TestTerritory(t *testing.T) {
 				} else if err.Error() != tc.expectedErr {
 					t.Fatalf("%s returned error %v, want error %s", call, err, tc.expectedErr)
 				}
+			} else if tc.expectedErr != "" {
+				t.Fatalf("%s returned no error, want error %s", call, tc.expectedErr)
 			} else if owner != tc.owner || !territoryEqual(territory, tc.territory) {
 				t.Fatalf("%s\ngot:  (%q, %#v, %v),\nwant: (%q, %#v, <nil>)", call, owner, territory, err, tc.owner, tc.territory)
 			}
@@ -45,7 +47,7 @@ func TestTerritory(t *testing.T) {
 func TestTerritories(t *testing.T) {
 	for _, tc := range allTerritoriesTestCases {
 		t.Run(tc.description, func(t *testing.T) {
-			if actual := NewGame(tc.input).Territories(); !(slices.Equal(actual.Black, tc.expected.Black) && slices.Equal(actual.White, tc.expected.White) && slices.Equal(actual.None, tc.expected.None)) {
+			if actual := NewGame(tc.input).Territories(); !(territoryEqual(actual.Black, tc.expected.Black) && territoryEqual(actual.White, tc.expected.White) && territoryEqual(actual.None, tc.expected.None)) {
 				t.Fatalf("NewGame(%#v).Territories()\ngot:  %#v,\nwant: %#v", tc.input, actual, tc.expected)
 			}
 		})

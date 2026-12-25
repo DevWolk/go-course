@@ -1,0 +1,37 @@
+[
+  {
+    "file": "code/react_test.go",
+    "old": "\tcallbacks map[string]int\n}",
+    "new": "\tcallbacks map[string]int\n\tcalls     map[string]int // how often each callback ran during a SetValue\n}"
+  },
+  {
+    "file": "code/react_test.go",
+    "old": "\t\tcallbacks: make(map[string]int),\n",
+    "new": "\t\tcallbacks: make(map[string]int),\n\t\tcalls:     make(map[string]int),\n"
+  },
+  {
+    "file": "code/react_test.go",
+    "old": "\t\t\tdelete(rt.callbacks, key)\n\t\t}\n",
+    "new": "\t\t\tdelete(rt.callbacks, key)\n\t\t}\n\t\tclear(rt.calls)\n"
+  },
+  {
+    "file": "code/react_test.go",
+    "old": "\t\tinputCell.SetValue(op.value)\n",
+    "new": "\t\tinputCell.SetValue(op.value)\n\t\tfor name, n := range rt.calls {\n\t\t\tif n > 1 {\n\t\t\t\treturn fmt.Errorf(\"%s.SetValue(%d) called callback %s %d times, want once\", op.cell, op.value, name, n)\n\t\t\t}\n\t\t}\n"
+  },
+  {
+    "file": "code/react_test.go",
+    "old": "AddCallback(func(x int) {rt.callbacks[op.name] = x})",
+    "new": "AddCallback(func(x int) {\n\t\t\trt.callbacks[op.name] = x\n\t\t\trt.calls[op.name]++\n\t\t})"
+  },
+  {
+    "file": "solution/react.go",
+    "old": "\tbv := newBitv(len(r.cells))\n",
+    "new": "\tbv := newBitv(len(r.cells))\n\tvar changed []*cell\n"
+  },
+  {
+    "file": "solution/react.go",
+    "old": "\t\t\tfor _, cb := range c.observers {\n\t\t\t\tcb(c.value)\n\t\t\t}\n\t\t\tfor _, ord := range c.consumers {\n\t\t\t\tbv.set(uint(ord))\n\t\t\t}\n\t\t}\n\t}\n",
+    "new": "\t\t\tchanged = append(changed, c)\n\t\t\tfor _, ord := range c.consumers {\n\t\t\t\tbv.set(uint(ord))\n\t\t\t}\n\t\t}\n\t}\n\t// Every cell has its new value now, so a callback that reads\n\t// another cell sees the new stable state.\n\tfor _, c := range changed {\n\t\tfor _, cb := range c.observers {\n\t\t\tcb(c.value)\n\t\t}\n\t}\n"
+  }
+]

@@ -1,0 +1,12 @@
+[
+  {
+    "file": "lesson.md",
+    "old": "[hex]: https://en.wikipedia.org/wiki/Hex_%28board_game%29\n",
+    "new": "[hex]: https://en.wikipedia.org/wiki/Hex_%28board_game%29\n\n## Implementation\n\n`ResultOf` receives the board without the spaces, one string for each row.\nIt returns `\"X\"`, `\"O\"`, or an empty string when nobody has won.\nThe tests use valid boards only and expect a `nil` error.\n"
+  },
+  {
+    "file": "solution/connect.go",
+    "old": "// ResultOf evaluates the board and return the winner, \"black\" or\n// \"white\". If there's no winnner ResultOf returns \"\".\n",
+    "new": "// ResultOf evaluates the board and returns the winner, \"X\" (black) or\n// \"O\" (white). If there is no winner ResultOf returns \"\".\n"
+  }
+]

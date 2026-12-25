@@ -1,0 +1,7 @@
+[
+  {
+    "file": "lesson.md",
+    "old": "- 1,234 → one thousand two hundred thirty-four\n",
+    "new": "- 1,234 → one thousand two hundred thirty-four\n\n`Say` returns the words and `true`, or an empty string and `false` for a number below 0 or above 999,999,999,999.\n"
+  }
+]

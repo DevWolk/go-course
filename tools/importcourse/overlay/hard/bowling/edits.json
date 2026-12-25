@@ -2,6 +2,11 @@
   {
     "file": "lesson.md",
     "old": "Write code to keep track of the score of a game of bowling.\nIt should support two operations:\n\n- `roll(pins : int)` is called each time the player rolls a ball.\n  The argument is the number of pins knocked down.\n- `score() : int` is called only at the very end of the game.\n  It returns the total score for that game.",
-    "new": "Write code to keep track of the score of a game of bowling.\n`NewGame` starts a game, which supports two operations:\n\n- `Roll(pins int) error` is called each time the player rolls a ball.\n  The argument is the number of pins knocked down.\n  It returns an error for a roll that cannot happen: a negative number of pins, more pins than are standing, or a roll after the game is over.\n- `Score() (int, error)` is called at the end of the game.\n  It returns the total score for that game, or an error if the game is not over yet."
+    "new": "Write code to keep track of the score of a game of bowling.\n`NewGame` starts a game, which supports two operations:\n\n- `Roll(pins int) error` is called each time the player rolls a ball.\n  The argument is the number of pins knocked down.\n  It returns an error for a roll that cannot happen: a negative number of pins, more pins than are standing, or a roll after the game is over.\n  A roll that returns an error does not count: the player rolls again.\n- `Score() (int, error)` is called at the end of the game.\n  It returns the total score for that game, or an error if the game is not over yet."
+  },
+  {
+    "file": "code/bowling_test.go",
+    "old": "func TestScore(t *testing.T) {",
+    "new": "func TestRefusedRollDoesNotCount(t *testing.T) {\n\tg := NewGame()\n\tfor range 2 {\n\t\tif err := g.Roll(5); err != nil {\n\t\t\tt.Fatalf(\"Roll(5) returned unexpected error: %v\", err)\n\t\t}\n\t\tif err := g.Roll(6); err == nil {\n\t\t\tt.Fatal(\"Roll(6) after Roll(5) expected an error, got nil\")\n\t\t}\n\t\tif err := g.Roll(3); err != nil {\n\t\t\tt.Fatalf(\"Roll(3) after Roll(5) and a refused Roll(6) returned unexpected error: %v\", err)\n\t\t}\n\t}\n\tfor range 16 {\n\t\tif err := g.Roll(0); err != nil {\n\t\t\tt.Fatalf(\"Roll(0) returned unexpected error: %v\", err)\n\t\t}\n\t}\n\tif score, err := g.Score(); score != 16 || err != nil {\n\t\tt.Fatalf(\"Score() after two frames of 5, 3 with a refused roll in each and then zeros = %d, %v, want: 16, <nil>\", score, err)\n\t}\n}\n\nfunc TestScore(t *testing.T) {"
   }
 ]

@@ -21,24 +21,18 @@ type Graph struct {
 
 // extractPropSection splits a line like "a -- b [prop=val]" into "a -- b" and "prop=val".
 func extractPropSection(line string) (string, string, error) {
-	// Parse the property, if any.
-	if !strings.ContainsAny(line, "[]") {
+	line, props, ok := strings.Cut(line, "[")
+	if !ok {
 		return line, "", nil
 	}
-	if strings.Count(line, "[") != 1 || strings.Count(line, "]") != 1 {
-		return "", "", fmt.Errorf("incorrect number of []")
-	}
-	if !strings.HasSuffix(line, "]") {
-		return "", "", fmt.Errorf("incorrectly placed ']'")
-	}
-	line, props, ok := strings.Cut(strings.TrimSuffix(line, "]"), "[")
-	if !ok || len(props) < 3 || !strings.Contains(props[1:len(props)-1], "=") {
+	props, ok = strings.CutSuffix(props, "]")
+	if !ok || props == "" {
 		return "", "", fmt.Errorf("badly formatted props")
 	}
 	return line, props, nil
 }
 
-// parseProp turns a prop like `foo=2` into `foo` and `int(5)`.
+// parseProp turns a prop like `foo=2` into `foo` and `int(2)`.
 // It handles bool, int, quoted strings and (as a fallback) unquoted strings.
 func parseProp(rawProp string) (string, any, error) {
 	propName, rawPropVal, hasProp := strings.Cut(rawProp, "=")
@@ -55,6 +49,8 @@ func parseProp(rawProp string) (string, any, error) {
 		propVal = v
 	} else if strings.HasPrefix(rawPropVal, `"`) && strings.HasSuffix(rawPropVal, `"`) {
 		propVal = strings.Trim(rawPropVal, `"`)
+	} else if strings.ContainsAny(rawPropVal, `[]" `) {
+		return "", nil, fmt.Errorf("badly formatted prop value")
 	} else {
 		propVal = rawPropVal
 	}
@@ -83,7 +79,7 @@ func extractNodes(line string) ([]string, error) {
 }
 
 // nodesToEdges takes a slice of nodes eg []string{"a", "b", "c"} and returns edges,
-// like []string{"{a b", "{b c}"}
+// like []string{"{a b}", "{b c}"}
 func nodesToEdges(nodes []string) []string {
 	if len(nodes) < 2 {
 		return nil
@@ -122,7 +118,7 @@ func setProp(keys []string, myMap map[string]Properties, prop string, value any)
 func (g *Graph) parseLine(line string) error {
 	// Check the line format.
 	line = strings.TrimSpace(line)
-	if strings.HasPrefix(line, "#") || strings.HasPrefix(line, "//") {
+	if line == "" || strings.HasPrefix(line, "#") || strings.HasPrefix(line, "//") {
 		return nil
 	}
 	if !strings.HasSuffix(line, ";") {

@@ -3,5 +3,30 @@
     "file": "solution/forth.go",
     "old": "// Package forth implements a tiny subset of the Forth language.\npackage main\n",
     "new": "package main\n"
+  },
+  {
+    "file": "lesson.md",
+    "old": "a number is a sequence of one or more (ASCII) digits, a word",
+    "new": "a number is a sequence of one or more (ASCII) digits with an optional `-` in front, a word"
+  },
+  {
+    "file": "lesson.md",
+    "old": "[forth]: https://en.wikipedia.org/wiki/Forth_%28programming_language%29\n",
+    "new": "[forth]: https://en.wikipedia.org/wiki/Forth_%28programming_language%29\n\n## Implementation\n\n`Forth` evaluates the strings in `input` one after another, with the same stack and the same definitions, and returns the stack, bottom value first.\n\nA definition may replace an existing word, built-in words included. It uses the words as they are defined at that point: if `foo` is replaced later, a word defined with the old `foo` does not change.\n\nReturn an error when the stack holds too few values for an operation, on a division by zero, for an unknown word and for a definition of a number.\n"
+  },
+  {
+    "file": "solution/forth.go",
+    "old": "\t\"DUP\":  {dup, opDrop},\n\t\"DROP\": {drop, opDup},\n",
+    "new": "\t\"DUP\":  {dup, opDup},\n\t\"DROP\": {drop, opDrop},\n"
+  },
+  {
+    "file": "solution/forth.go",
+    "old": "\t\tfor _, opr := range opList {\n\t\t\terr = opr.fn(&stack)\n",
+    "new": "\t\tfor _, opr := range opList {\n\t\t\tif opr.id == opEndDef {\n\t\t\t\treturn nil, errEndWithoutDef\n\t\t\t}\n\t\t\terr = opr.fn(&stack)\n"
+  },
+  {
+    "file": "solution/forth.go",
+    "old": "\terrInvalidUserDef    = errors.New(\"invalid user def word\")\n",
+    "new": "\terrInvalidUserDef    = errors.New(\"invalid user def word\")\n\terrEndWithoutDef     = errors.New(\"; without a definition\")\n"
   }
 ]

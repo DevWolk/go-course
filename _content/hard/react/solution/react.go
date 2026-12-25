@@ -92,6 +92,7 @@ func (r *reactor) trigger(start *cell) {
 	// This uses the fact that a cell with a lower ordinal cannot depend on a cell with
 	// a higher ordinal.
 	bv := newBitv(len(r.cells))
+	var changed []*cell
 	for _, ord := range start.consumers {
 		bv.set(uint(ord))
 	}
@@ -107,12 +108,17 @@ func (r *reactor) trigger(start *cell) {
 		oldValue := c.value
 		c.value = c.compute(vals)
 		if oldValue != c.value {
-			for _, cb := range c.observers {
-				cb(c.value)
-			}
+			changed = append(changed, c)
 			for _, ord := range c.consumers {
 				bv.set(uint(ord))
 			}
+		}
+	}
+	// Every cell has its new value now, so a callback that reads
+	// another cell sees the new stable state.
+	for _, c := range changed {
+		for _, cb := range c.observers {
+			cb(c.value)
 		}
 	}
 }

@@ -130,7 +130,8 @@ func (p *problem) isPuzzleSolution(values []int) bool {
 			return false
 		}
 	}
-	return true
+	// A carry left over means that the answer has too few digits.
+	return carry == 0
 }
 
 // puzzleMap creates a "by letter" map from the letterValues used.

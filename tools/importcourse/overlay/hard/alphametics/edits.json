@@ -3,5 +3,10 @@
     "file": "lesson.md",
     "old": "```go\nmap[string]int{\"M\":1, \"O\":0, \"N\":6, \"E\":5, \"Y\":2, \"S\":9, \"D\":7, \"R\":8}, nil\n```\n\n```text\n  S E N D\n  M O R E +\n-----------\nM O N E Y\n```\n\nReplacing these with valid numbers gives:\n\n```text\n  9 5 6 7\n  1 0 8 5 +\n-----------\n1 0 6 5 2\n```\n",
     "new": "```go\nmap[string]int{\"M\":1, \"O\":0, \"N\":6, \"E\":5, \"Y\":2, \"S\":9, \"D\":7, \"R\":8}, nil\n```\n"
+  },
+  {
+    "file": "code/cases_test.go",
+    "old": "\t\tdescription: \"puzzle with two digits final carry\",\n",
+    "new": "\t\tdescription:   \"a carry left over at the end makes the sum wrong\",\n\t\tinput:         \"A + B + B == B\",\n\t\terrorExpected: true,\n\t},\n\t{\n\t\tdescription: \"puzzle with two digits final carry\",\n"
   }
 ]

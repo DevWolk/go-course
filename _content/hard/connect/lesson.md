@@ -24,6 +24,12 @@ In the above example `O` has made a connection from left to right but nobody has
 
 [hex]: https://en.wikipedia.org/wiki/Hex_%28board_game%29
 
+## Implementation
+
+`ResultOf` receives the board without the spaces, one string for each row.
+It returns `"X"`, `"O"`, or an empty string when nobody has won.
+The tests use valid boards only and expect a `nil` error.
+
 ## Names the tests use
 
 The test files are part of the same package and already declare `prepare`. Give your own declarations other names, or the tests do not build.

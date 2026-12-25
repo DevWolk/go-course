@@ -28,6 +28,15 @@ For more information see [Wikipedia][go-wikipedia] or [Sensei's Library][go-sens
 [go-wikipedia]: https://en.wikipedia.org/wiki/Go_%28game%29
 [go-sensei]: https://senseis.xmp.net/
 
+## Implementation
+
+A board is a slice of rows. In a row, `B` is a black stone, `W` is a white stone and a space is an empty intersection. A coordinate is a pair `x, y`: the column and the row, both counted from 0.
+
+- `Territory(x, y)` returns the owner of the territory that includes the coordinate (`"BLACK"`, `"WHITE"` or `"NONE"`) and the coordinates of that territory. For a stone it returns `"NONE"` and no coordinates. For a coordinate that is not on the board it returns an error with the text `invalid coordinate`.
+- `Territories()` returns the coordinates of all the territories by owner.
+
+The order of the coordinates does not matter.
+
 ## Names the tests use
 
 The test files are part of the same package and already declare `cmpPair`, `territoryEqual`. Give your own declarations other names, or the tests do not build.

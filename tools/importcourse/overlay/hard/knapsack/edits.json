@@ -1,0 +1,12 @@
+[
+  {
+    "file": "solution/knapsack.go",
+    "old": "import \"math\"\n\n",
+    "new": ""
+  },
+  {
+    "file": "solution/knapsack.go",
+    "old": "int(math.Max(float64(knapsack[currentItem-1][currentItemWeight]), float64(items[currentItem-1].Value+knapsack[currentItem-1][currentItemWeight-items[currentItem-1].Weight])))",
+    "new": "max(knapsack[currentItem-1][currentItemWeight], items[currentItem-1].Value+knapsack[currentItem-1][currentItemWeight-items[currentItem-1].Weight])"
+  }
+]

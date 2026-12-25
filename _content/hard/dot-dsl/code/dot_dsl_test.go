@@ -44,13 +44,3 @@ func TestParse(t *testing.T) {
 		})
 	}
 }
-
-/*
-func BenchmarkValid(b *testing.B) {
-	for b.Loop() {
-		for _, tc := range testCases {
-			Valid(tc.input)
-		}
-	}
-}
-*/

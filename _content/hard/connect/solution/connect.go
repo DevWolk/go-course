@@ -167,8 +167,8 @@ func (b board) dump() {
 	}
 }
 
-// ResultOf evaluates the board and return the winner, "black" or
-// "white". If there's no winnner ResultOf returns "".
+// ResultOf evaluates the board and returns the winner, "X" (black) or
+// "O" (white). If there is no winner ResultOf returns "".
 func ResultOf(lines []string) (string, error) {
 	board, err := newBoard(lines)
 	if err != nil {

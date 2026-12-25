@@ -12,6 +12,7 @@ type ReactTest struct {
 	cells     map[string]Cell
 	cancelers map[string]Canceler
 	callbacks map[string]int
+	calls     map[string]int // how often each callback ran during a SetValue
 }
 
 func NewReactTest() ReactTest {
@@ -20,6 +21,7 @@ func NewReactTest() ReactTest {
 		cells:     make(map[string]Cell),
 		cancelers: make(map[string]Canceler),
 		callbacks: make(map[string]int),
+		calls:     make(map[string]int),
 	}
 }
 
@@ -55,8 +57,14 @@ func (rt ReactTest) Operate(op Operation) error {
 		for key := range rt.callbacks {
 			delete(rt.callbacks, key)
 		}
+		clear(rt.calls)
 		inputCell := rt.cells[op.cell].(InputCell)
 		inputCell.SetValue(op.value)
+		for name, n := range rt.calls {
+			if n > 1 {
+				return fmt.Errorf("%s.SetValue(%d) called callback %s %d times, want once", op.cell, op.value, name, n)
+			}
+		}
 		if len(op.wantCallbacks) != 0 {
 			if !maps.Equal(rt.callbacks, op.wantCallbacks) {
 				return fmt.Errorf("incorrect callbacks\nactual callbacks: %v\nexpected callbacks: %v", rt.callbacks, op.wantCallbacks)
@@ -69,7 +77,10 @@ func (rt ReactTest) Operate(op Operation) error {
 		}
 	case "AddCallback":
 		computeCell := rt.cells[op.cell].(ComputeCell)
-		rt.cancelers[op.name] = computeCell.AddCallback(func(x int) {rt.callbacks[op.name] = x})
+		rt.cancelers[op.name] = computeCell.AddCallback(func(x int) {
+			rt.callbacks[op.name] = x
+			rt.calls[op.name]++
+		})
 	case "Cancel":
 		rt.cancelers[op.name].Cancel()
 	case "Value":

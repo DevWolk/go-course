@@ -54,7 +54,7 @@ func Solve(sizeBucketOne,
 ```
 
 Solve returns four values: the resulting goal bucket ("one" or "two"), the number of moves/steps to achieve the goal amount, the liters left in the other bucket, and an error value.
-Return an error for any invalid parameter or no solution is possible.
+Return an error for any invalid parameter, or when no solution is possible.
 
 ## Names the tests use
 

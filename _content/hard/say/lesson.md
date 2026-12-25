@@ -13,3 +13,5 @@ Examples:
 - 12 → twelve
 - 123 → one hundred twenty-three
 - 1,234 → one thousand two hundred thirty-four
+
+`Say` returns the words and `true`, or an empty string and `false` for a number below 0 or above 999,999,999,999.

@@ -2,7 +2,7 @@ package main
 
 import (
 	"fmt"
-	"reflect"
+	"slices"
 	"strings"
 	"testing"
 )
@@ -122,13 +122,13 @@ func TestPalindromeProducts(t *testing.T) {
 				if !strings.HasPrefix(err.Error(), tc.errorMsg) {
 					t.Fatalf("Products(%d, %d) expected error with prefix %q, got: %q", tc.fmin, tc.fmax, tc.errorMsg, err.Error())
 				}
+				return
 			} else if err != nil {
 				t.Fatalf("Products(%d, %d) returned unexpected error: %v", tc.fmin, tc.fmax, err)
 			}
 
 			matchProd := func(field string, have, want Product) {
-				if len(want.Factorizations) > 0 && // option to skip test
-					!reflect.DeepEqual(have, want) {
+				if have.Product != want.Product || !slices.Equal(have.Factorizations, want.Factorizations) {
 					t.Fatalf("Products(%d, %d) [%s] = %v, want: %v", tc.fmin, tc.fmax, field, have, want)
 				}
 			}

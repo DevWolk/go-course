@@ -7,11 +7,41 @@
   {
     "file": "lesson.md",
     "old": "Our DSL is similar to the Graphviz dot language in that our DSL will be used to create graph data structures.\nHowever, unlike the DOT Language, our DSL will be an internal DSL for use only in our language.\n\n[Learn more about the difference between internal and external DSLs][fowler-dsl].\n",
-    "new": "Our DSL is similar to the Graphviz dot language in that our DSL will be used to create graph data structures.\n`Parse` reads a description like this one:\n\n```text\ngraph {\n    [title=\"Example\"];\n    a [color=green];\n    a -- b -- c [style=dotted];\n}\n```\n\n- The text starts with `graph {` and ends with `}`. Every statement in between ends with `;`, and lines that start with `//` or `#` are comments.\n- `[key=value]` on its own sets an attribute of the whole graph.\n- `a` or `a [key=value]` declares a node, with optional attributes.\n- `a -- b -- c [key=value]` declares the nodes and an edge between each pair of neighbours, all with the attributes. An edge is stored under a key with the two names in order, `{a b}`, so `b -- a` refers to the same edge.\n- A value is an `int`, a `bool`, a quoted string or a bare word, which is a string.\n- Node names are alphanumeric. For anything else, `Parse` returns an error.\n\nA node or edge without attributes has `nil` properties.\n"
+    "new": "Our DSL is similar to the Graphviz dot language in that our DSL will be used to create graph data structures.\n`Parse` reads a description like this one:\n\n```text\ngraph {\n    [title=\"Example\"];\n    a [color=green];\n    a -- b -- c [style=dotted];\n}\n```\n\n- The text starts with `graph {` and ends with `}`. Every statement in between has a line of its own and ends with `;`. Lines that start with `//` or `#` are comments.\n- `[key=value]` on its own sets an attribute of the whole graph.\n- `a` or `a [key=value]` declares a node, with optional attributes.\n- `a -- b -- c [key=value]` declares the nodes and an edge between each pair of neighbours, all with the attributes. An edge is stored under a key with the two names in order, `{a b}`, so `b -- a` refers to the same edge.\n- A value is an `int`, a `bool`, a quoted string or a bare word, which is a string.\n- Node names are alphanumeric. For anything else, `Parse` returns an error.\n\nA node or edge without attributes has `nil` properties.\n"
   },
   {
     "file": "lesson.md",
     "old": "[fowler-dsl]: https://martinfowler.com/bliki/DomainSpecificLanguage.html\n",
     "new": ""
+  },
+  {
+    "file": "code/dot_dsl_test.go",
+    "old": "\n/*\nfunc BenchmarkValid(b *testing.B) {\n\tfor b.Loop() {\n\t\tfor _, tc := range testCases {\n\t\t\tValid(tc.input)\n\t\t}\n\t}\n}\n*/\n",
+    "new": ""
+  },
+  {
+    "file": "solution/dot_dsl.go",
+    "old": "\t// Parse the property, if any.\n\tif !strings.ContainsAny(line, \"[]\") {\n\t\treturn line, \"\", nil\n\t}\n\tif strings.Count(line, \"[\") != 1 || strings.Count(line, \"]\") != 1 {\n\t\treturn \"\", \"\", fmt.Errorf(\"incorrect number of []\")\n\t}\n\tif !strings.HasSuffix(line, \"]\") {\n\t\treturn \"\", \"\", fmt.Errorf(\"incorrectly placed ']'\")\n\t}\n\tline, props, ok := strings.Cut(strings.TrimSuffix(line, \"]\"), \"[\")\n\tif !ok || len(props) < 3 || !strings.Contains(props[1:len(props)-1], \"=\") {\n\t\treturn \"\", \"\", fmt.Errorf(\"badly formatted props\")\n\t}\n\treturn line, props, nil\n",
+    "new": "\tline, props, ok := strings.Cut(line, \"[\")\n\tif !ok {\n\t\treturn line, \"\", nil\n\t}\n\tprops, ok = strings.CutSuffix(props, \"]\")\n\tif !ok || props == \"\" {\n\t\treturn \"\", \"\", fmt.Errorf(\"badly formatted props\")\n\t}\n\treturn line, props, nil\n"
+  },
+  {
+    "file": "solution/dot_dsl.go",
+    "old": "`foo=2` into `foo` and `int(5)`",
+    "new": "`foo=2` into `foo` and `int(2)`"
+  },
+  {
+    "file": "solution/dot_dsl.go",
+    "old": "\t} else {\n\t\tpropVal = rawPropVal\n\t}\n",
+    "new": "\t} else if strings.ContainsAny(rawPropVal, `[]\" `) {\n\t\treturn \"\", nil, fmt.Errorf(\"badly formatted prop value\")\n\t} else {\n\t\tpropVal = rawPropVal\n\t}\n"
+  },
+  {
+    "file": "solution/dot_dsl.go",
+    "old": "[]string{\"{a b\", \"{b c}\"}",
+    "new": "[]string{\"{a b}\", \"{b c}\"}"
+  },
+  {
+    "file": "solution/dot_dsl.go",
+    "old": "if strings.HasPrefix(line, \"#\") ||",
+    "new": "if line == \"\" || strings.HasPrefix(line, \"#\") ||"
   }
 ]

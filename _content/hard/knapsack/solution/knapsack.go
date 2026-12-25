@@ -1,7 +1,5 @@
 package main
 
-import "math"
-
 type Item struct {
 	Weight, Value int
 }
@@ -19,7 +17,7 @@ func Knapsack(maximumWeight int, items []Item) int {
 			if items[currentItem-1].Weight > currentItemWeight {
 				knapsack[currentItem][currentItemWeight] = knapsack[currentItem-1][currentItemWeight]
 			} else {
-				knapsack[currentItem][currentItemWeight] = int(math.Max(float64(knapsack[currentItem-1][currentItemWeight]), float64(items[currentItem-1].Value+knapsack[currentItem-1][currentItemWeight-items[currentItem-1].Weight])))
+				knapsack[currentItem][currentItemWeight] = max(knapsack[currentItem-1][currentItemWeight], items[currentItem-1].Value+knapsack[currentItem-1][currentItemWeight-items[currentItem-1].Weight])
 			}
 		}
 	}

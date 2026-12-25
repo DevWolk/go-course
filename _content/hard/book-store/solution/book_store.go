@@ -2,6 +2,7 @@ package main
 
 import (
 	"math"
+	"slices"
 	"sort"
 )
 
@@ -11,6 +12,7 @@ var discountTiers = [...]int{0, 5, 10, 20, 25}
 
 // Cost implements the book store exercise.
 func Cost(books []int) int {
+	books = slices.Clone(books) // organize reorders the slice
 	organize(books)
 	return cost(books, 0)
 }
@@ -31,7 +33,7 @@ func organize(books []int) {
 		freq[books[i]]++
 	}
 	// sort frequency in descending order
-	ss := make([]kv, len(freq))
+	ss := make([]kv, 0, len(freq))
 	for k, v := range freq {
 		ss = append(ss, kv{k, v})
 	}

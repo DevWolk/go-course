@@ -1,0 +1,17 @@
+[
+  {
+    "file": "lesson.md",
+    "old": "[go-sensei]: https://senseis.xmp.net/\n",
+    "new": "[go-sensei]: https://senseis.xmp.net/\n\n## Implementation\n\nA board is a slice of rows. In a row, `B` is a black stone, `W` is a white stone and a space is an empty intersection. A coordinate is a pair `x, y`: the column and the row, both counted from 0.\n\n- `Territory(x, y)` returns the owner of the territory that includes the coordinate (`\"BLACK\"`, `\"WHITE\"` or `\"NONE\"`) and the coordinates of that territory. For a stone it returns `\"NONE\"` and no coordinates. For a coordinate that is not on the board it returns an error with the text `invalid coordinate`.\n- `Territories()` returns the coordinates of all the territories by owner.\n\nThe order of the coordinates does not matter.\n"
+  },
+  {
+    "file": "code/go_counting_test.go",
+    "old": "\t\t\t} else if owner != tc.owner ||",
+    "new": "\t\t\t} else if tc.expectedErr != \"\" {\n\t\t\t\tt.Fatalf(\"%s returned no error, want error %s\", call, tc.expectedErr)\n\t\t\t} else if owner != tc.owner ||"
+  },
+  {
+    "file": "code/go_counting_test.go",
+    "old": "!(slices.Equal(actual.Black, tc.expected.Black) && slices.Equal(actual.White, tc.expected.White) && slices.Equal(actual.None, tc.expected.None))",
+    "new": "!(territoryEqual(actual.Black, tc.expected.Black) && territoryEqual(actual.White, tc.expected.White) && territoryEqual(actual.None, tc.expected.None))"
+  }
+]

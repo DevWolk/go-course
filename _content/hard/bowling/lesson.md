@@ -51,6 +51,7 @@ Write code to keep track of the score of a game of bowling.
 - `Roll(pins int) error` is called each time the player rolls a ball.
   The argument is the number of pins knocked down.
   It returns an error for a roll that cannot happen: a negative number of pins, more pins than are standing, or a roll after the game is over.
+  A roll that returns an error does not count: the player rolls again.
 - `Score() (int, error)` is called at the end of the game.
   It returns the total score for that game, or an error if the game is not over yet.
 

@@ -29,3 +29,10 @@ Determine the fewest number of coins to give a customer so that the sum of their
 
 - An amount of 15 with available coin values [1, 5, 10, 25, 100] should return one coin of value 5 and one coin of value 10, or [5, 10].
 - An amount of 40 with available coin values [1, 5, 10, 25, 100] should return one coin of value 5, one coin of value 10, and one coin of value 25, or [5, 10, 25].
+
+## Implementation
+
+`Change(coins, target)` returns the coins in ascending order.
+Every coin value can be used any number of times.
+An amount of 0 needs no coins: return an empty slice.
+Return an error if `target` is negative or if no combination of coins adds up to it.
