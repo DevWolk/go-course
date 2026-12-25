@@ -33,12 +33,21 @@ It tells a reader not to fix the file by hand, and tools look for it: `ast.IsGen
 
 `gen/main.go` reads `colors.txt` and writes `colors_gen.go`: a map from color names to RGB values. It builds the source as text without caring about layout and passes it through `format.Source`, which aligns the map and fails if the generator produced invalid Go. `main.go` holds the `//go:generate` line and prints the map.
 
-Run prints the colors from the `colors_gen.go` that is already there. The course cannot run `go generate`, but you can: `gocourse path building/go-generate` prints the lesson's directory. In a terminal there, add a line such as `danger #d32f2f` to `colors.txt`, then run
+Run prints the colors from the `colors_gen.go` that is already there. The course cannot run `go generate`, but you can. In the course's checkout, this prints the lesson's directory:
 
 ```
+make gocourse ARGS="path building/go-generate"
+```
+
+Add a line such as `danger #d32f2f` to `colors.txt` there. Then open a shell in the build container with `make bash`, go to the same directory and run the generator:
+
+```
+cd .cache/workspace/lessons/building/go-generate
 go generate -x .
 go run .
 ```
+
+If you run the course without Docker, use `gocourse path building/go-generate` and your own terminal.
 
 `go generate -x` prints `go run ./gen` as it runs it, and the new color appears in `colors_gen.go` and in the output. The course restores `colors.txt` and `gen/` to the lesson's version whenever it runs the lesson, so experiment with them in the terminal; Reset restores `colors_gen.go`.
 

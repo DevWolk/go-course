@@ -10,7 +10,7 @@ ok := expr.Eval(func(tag string) bool { ... })
 
 Where the line may appear matters as much as what it says. It counts only in the file's header: before the package clause, preceded by nothing but blank lines and other comments. A `//go:build` line after the package clause is not a constraint (the compiler rejects it as a misplaced directive), and the same text inside a string literal is just text. A file may have only one such line.
 
-The go command satisfies more tags than this exercise models. It also sets `cgo` when cgo is enabled, `gc` or `gccgo` for the compiler, `go1.1` through the current release, and architecture levels such as `amd64.v2`. A real tool would get the full list from `go/build`, as the previous lesson did with `build.Context.MatchFile`.
+The go command does two things that this exercise leaves out. It also accepts a `/* */` comment, such as a licence text, above the `//go:build` line; here only `//` comments count as part of the header. And it satisfies more tags. It sets `cgo` when cgo is enabled, `gc` or `gccgo` for the compiler, `go1.1` through the current release, and architecture levels such as `amd64.v2`. A real tool would get the full list from `go/build`, as the previous lesson did with `build.Context.MatchFile`.
 
 ## Your task
 
