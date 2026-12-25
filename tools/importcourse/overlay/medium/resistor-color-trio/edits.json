@@ -3,5 +3,15 @@
     "file": "lesson.md",
     "old": "In Resistor Color Duo you decoded the first two colors.",
     "new": "In [Resistor Color Duo](#/easy/resistor-color-duo) you decoded the first two colors."
+  },
+  {
+    "file": "lesson.md",
+    "old": "For example, an input of `\"orange\", \"orange\", \"orange\"` should return:\n\n> \"33 kiloohms\"\n",
+    "new": "For example, an input of `\"orange\", \"orange\", \"orange\"` should return:\n\n> \"33 kiloohms\"\n\n## Implementation\n\nThe units are `ohms`, `kiloohms`, `megaohms` and `gigaohms`, each 1000 times the one before. Use the largest unit that leaves a whole number: `\"orange\", \"orange\", \"red\"` is `\"3300 ohms\"`, not `\"3.3 kiloohms\"`. Ignore any colors after the third.\n"
+  },
+  {
+    "file": "code/resistor_color_trio_test.go",
+    "old": "// labelBench is intended",
+    "new": "func TestLabelIsWholeNumber(t *testing.T) {\n\tinput := []string{\"orange\", \"orange\", \"red\"}\n\tif got, want := Label(input), \"3300 ohms\"; got != want {\n\t\tt.Fatalf(\"Label(%+q) = %q, want %q\", input, got, want)\n\t}\n}\n\n// labelBench is intended"
   }
 ]

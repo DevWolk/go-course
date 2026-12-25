@@ -2,6 +2,11 @@
   {
     "file": "lesson.md",
     "old": "So the point at `[2, 1]` (row: 2, column: 1) is a great spot for a tree house.\n",
-    "new": "So the point at `[2, 1]` (row: 2, column: 1) is a great spot for a tree house.\n\n## Implementation\n\n`New` parses a matrix written as lines of space-separated numbers, one line per row. `Saddle` returns the positions of all saddle points as `Pair` values, in any order, with rows and columns counted from 1.\n\nThe comment at the top of the test file suggests reusing your code from [Matrix](#/medium/matrix): here, copy the parsing code into `saddle_points.go`; the notes about submitting and the package name do not apply.\n"
+    "new": "So the point at `[2, 1]` (row: 2, column: 1) is a great spot for a tree house.\n\n## Implementation\n\n`New` parses a matrix written as lines of space-separated numbers, one line per row. `Saddle` returns the positions of all saddle points as `Pair` values, in any order, with rows and columns counted from 1.\n\nYou can copy the parsing code from your solution of [Matrix](#/medium/matrix) into `saddle_points.go`. One case differs: an empty string is an empty matrix without saddle points, so `New(\"\")` must not return an error.\n"
+  },
+  {
+    "file": "code/saddle_points_test.go",
+    "old": "// Short cut!  Have you already done the matrix exercise?\n// If it seems helpful, copy your code from the matrix exercise\n// to this directory so you have access to it.  You can leave it as matrix.go\n// and start a new file saddle_points.go with additional code that completes\n// this exercise. If you do copy the matrix.go file, do not forget to submit both\n// saddle_points.go and matrix.go as part of your solution.\n// You will also need to update the package name.\n\n",
+    "new": ""
   }
 ]

@@ -65,8 +65,6 @@ func (m *Matrix) Cols() [][]int {
 	return c
 }
 
-// End of the section affected by the maintenance-note
-
 type Pair struct{ r, c int }
 
 func (m *Matrix) Saddle() (p []Pair) {

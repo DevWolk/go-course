@@ -11,6 +11,10 @@ So if you are told the white queen is at `c5` (zero-indexed at column 2, row 3) 
 You are also able to answer whether the queens can attack each other.
 In this case, that answer would be yes, they can, because both pieces share a diagonal.
 
+## Implementation
+
+`CanQueenAttack` takes the two positions as strings such as `"c5"`: a column from `a` to `h` and a row from `1` to `8`. It returns an error when a position is not on the board and when both queens are on the same square.
+
 ## Credit
 
 The chessboard image was made by [habere-et-dispertire][habere-et-dispertire] using LaTeX and the [chessboard package][chessboard-package] by Ulrike Fischer.

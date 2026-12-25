@@ -59,6 +59,10 @@ var errorTestCases = []errorTestCase{
 		description: "Invalid result 'dra'",
 		input:       "Devastating Donkeys;Allegoric Alaskians;dra",
 	},
+	{
+		description: "Too many fields",
+		input:       "Devastating Donkeys;Allegoric Alaskians;win;win",
+	},
 }
 
 func RunOneTest(t *testing.T, tc TestCase) {

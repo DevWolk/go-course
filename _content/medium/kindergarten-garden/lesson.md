@@ -72,6 +72,17 @@ VVCCGG`
 
 If the `children` argument is `nil`, use the list of children defined in the instructions above.
 If it is not `nil`, use the given value.
+`NewGarden` must not change the slice it is given.
+
+`NewGarden` returns an error when:
+
+- the diagram is not two rows, each starting with `\n`;
+- the rows have different lengths or an odd number of cups;
+- a cup has a letter other than `G`, `C`, `R` and `V`;
+- two children have the same name.
+
+`Plants` returns the names `grass`, `clover`, `radishes` and `violets`, first the two cups in the first row, then the two in the second row.
+For a child who is not in the garden the second result is `false`.
 
 ## Names the tests use
 

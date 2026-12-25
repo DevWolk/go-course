@@ -16,6 +16,7 @@ const _totalAlphabets = 26 // total number of letters in alphabet.
 
 // Encode encodes the provided message with the provided keys, using affine-cipher.
 func Encode(text string, a, b int) (string, error) {
+	a, b = normalize(a), normalize(b)
 	if gcd(a, _totalAlphabets) != 1 {
 		return "", errors.New("a and 26 must be coprime")
 	}
@@ -24,6 +25,7 @@ func Encode(text string, a, b int) (string, error) {
 
 // Decode decodes the provided encoded message with the provided keys, using affine-cipher.
 func Decode(text string, a, b int) (string, error) {
+	a, b = normalize(a), normalize(b)
 	if gcd(a, _totalAlphabets) != 1 {
 		return "", errors.New("a and 26 must be coprime")
 	}
@@ -57,6 +59,12 @@ func cipher(op operation, text string, a, b int) (string, error) {
 		output.WriteByte(opFunc(char, a, b))
 	}
 	return output.String(), nil
+}
+
+// normalize returns the number from 0 to 25 that is equal to n modulo 26. The
+// % operator alone gives a negative result for a negative n.
+func normalize(n int) int {
+	return (n%_totalAlphabets + _totalAlphabets) % _totalAlphabets
 }
 
 // gcd function finds the greatest common divisor for the numbers passed into it.

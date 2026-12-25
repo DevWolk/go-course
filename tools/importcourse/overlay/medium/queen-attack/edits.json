@@ -1,0 +1,7 @@
+[
+  {
+    "file": "lesson.md",
+    "old": "In this case, that answer would be yes, they can, because both pieces share a diagonal.\n",
+    "new": "In this case, that answer would be yes, they can, because both pieces share a diagonal.\n\n## Implementation\n\n`CanQueenAttack` takes the two positions as strings such as `\"c5\"`: a column from `a` to `h` and a row from `1` to `8`. It returns an error when a position is not on the board and when both queens are on the same square.\n"
+  }
+]

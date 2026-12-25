@@ -1,11 +1,3 @@
-// Short cut!  Have you already done the matrix exercise?
-// If it seems helpful, copy your code from the matrix exercise
-// to this directory so you have access to it.  You can leave it as matrix.go
-// and start a new file saddle_points.go with additional code that completes
-// this exercise. If you do copy the matrix.go file, do not forget to submit both
-// saddle_points.go and matrix.go as part of your solution.
-// You will also need to update the package name.
-
 package main
 
 import (

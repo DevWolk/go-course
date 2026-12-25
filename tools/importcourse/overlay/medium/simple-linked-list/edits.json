@@ -1,0 +1,7 @@
+[
+  {
+    "file": "lesson.md",
+    "old": "you should be able to reverse the list to play the songs in the opposite order.\n",
+    "new": "you should be able to reverse the list to play the songs in the opposite order.\n\n## Implementation\n\n- `New` adds the elements in the order given, and `Array` returns the elements in that order.\n- `Push` adds an element at the end of the list.\n- `Pop` removes the last element and returns it. `Peek` returns the last element and leaves it in the list. For an empty list both return an error with the text `list is empty`.\n- `Size` returns the number of elements.\n- `Reverse` returns a list with the elements in the opposite order.\n"
+  }
+]

@@ -27,7 +27,7 @@ func Build(records []Record) (*Node, error) {
 			return nil, fmt.Errorf("record %d occurs more than once", r.ID)
 		case r.ID == 0 && r.Parent != 0:
 			return nil, fmt.Errorf("root record has parent %d", r.Parent)
-		case r.ID != 0 && r.Parent >= r.ID:
+		case r.ID != 0 && (r.Parent < 0 || r.Parent >= r.ID):
 			return nil, fmt.Errorf("record %d has parent %d, which is not a lower id", r.ID, r.Parent)
 		}
 		seen[r.ID] = true

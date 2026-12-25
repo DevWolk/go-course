@@ -1,12 +1,9 @@
 // As ever, there are different ways to complete this exercise.
-// Try using using programmatic recursion to generate the verses of the song,
+// Try using programmatic recursion to generate the verses of the song,
 // thus reflecting the song's grammatical recursion.
 
 // While recursion isn't always the simplest or most efficient solution to a problem,
 // it's a powerful programming technique nonetheless.
-//
-// New to recursion? Here's a quick introduction:
-// https://www.golang-book.com/books/intro/7#section5
 
 package main
 

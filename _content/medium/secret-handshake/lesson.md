@@ -45,6 +45,8 @@ The secret handshake for 26 is therefore:
 jump, double blink
 ```
 
+You do not need to convert the number to a string of binary digits: the [bitwise operators](https://go.dev/ref/spec#Arithmetic_operators) `&` and `<<` can test one digit of a `uint`.
+
 > **Note**
 >
 > If you aren't sure what binary is or how it works, check out [this binary tutorial][intro-to-binary].

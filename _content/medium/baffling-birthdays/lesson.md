@@ -46,7 +46,7 @@ To do this, you need to:
 
 ## Implementation
 
-`SharedBirthday` reports whether at least two of the dates share a birthday. `RandomBirthdates(size)` returns `size` random birthdates in non-leap years. `EstimatedProbability(size)` returns the estimated probability of a shared birthday in a group of `size` people as a percentage, from 0 to 100; the tests accept an estimate within 2 percentage points.
+`SharedBirthday` reports whether at least two of the dates share a birthday. `RandomBirthdates(size)` returns `size` random birthdates in non-leap years. `EstimatedProbability(size)` returns the estimated probability of a shared birthday in a group of `size` people as a percentage, from 0 to 100; the tests accept an estimate within 2 percentage points. Simulate enough groups: with 1,000 of them the estimate for 23 people misses that range in about one run of five, with 20,000 practically never.
 
 ## Names the tests use
 

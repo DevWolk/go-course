@@ -3,7 +3,6 @@ package main
 import (
 	"reflect"
 	"slices"
-	"sort"
 	"testing"
 )
 
@@ -135,11 +134,11 @@ func TestNamesNotModified(t *testing.T) {
 	children := []string{"Samantha", "Patricia", "Xander", "Roger"}
 	cp := slices.Clone(children)
 	_, err := NewGarden("\nVCRRGVRG\nRVGCCGCV", cp)
-	if err != nil || sort.StringsAreSorted(cp) {
-		t.Fatalf("error in test setup: TestNamesNotModified requires valid garden and unsorted children")
+	if err != nil {
+		t.Fatalf("NewGarden returned unexpected error: %v", err)
 	}
 	if !reflect.DeepEqual(cp, children) {
-		t.Fatalf("NewGarden modified children argment. Arguments should not be modified.")
+		t.Fatalf("NewGarden changed the children argument to %q. Sort a copy of the slice instead.", cp)
 	}
 }
 

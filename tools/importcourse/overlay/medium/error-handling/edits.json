@@ -43,5 +43,15 @@
     "file": "solution/error_handling.go",
     "old": "\tr.Frob(input)\n\tif err != nil { // Set in recover handler\n\t\treturn err\n\t}\n\treturn nil\n",
     "new": "\tr.Frob(input)\n\treturn nil\n"
+  },
+  {
+    "file": "lesson.md",
+    "old": "`ResourceOpener opener` will be a function you may invoke directly `opener()` in an attempt to \"open\" the resource.",
+    "new": "`opener` is a function: call `opener()` to try to open the resource."
+  },
+  {
+    "file": "code/error_handling_test.go",
+    "old": "// Please review the README for this exercise carefully before implementation.\n",
+    "new": "// Read the lesson and common.go carefully before you start.\n"
   }
 ]

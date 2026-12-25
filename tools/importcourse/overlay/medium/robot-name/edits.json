@@ -3,5 +3,15 @@
     "file": "lesson.md",
     "old": "## Bonus test\n\nOnce you get `go test` passing, you will find that there is a test in the test suite named `TestCollisions` which is skipped by default since it can take a long time.\nThis test creates new robots until no more new names can be assigned to the robot.\n\nTo get the test to run, remove this line:\n\n```go\nt.Skip(\"skipping test as it can take a long time to run if solution is sub-optimal.\")\n```\n\nTo get this test to pass you'll have to ensure a robot's name has not been used before and that names can be allocated efficiently.\n",
     "new": "## Bonus test\n\nThe test file also has a test named `TestCollisions`, which creates robots until every possible name is taken. It is skipped, because a slow solution would exceed the time limit, and the test file is read-only, so it does not run here. It would pass only if a robot's name has not been used before and names are allocated efficiently.\n"
+  },
+  {
+    "file": "code/robot_name_test.go",
+    "old": "\t\"regexp\"\n\t\"testing\"\n",
+    "new": "\t\"regexp\"\n\t\"slices\"\n\t\"testing\"\n"
+  },
+  {
+    "file": "code/robot_name_test.go",
+    "old": "// Test 1000 names are unique",
+    "new": "// Ten random names are in alphabetical order about once in 3.6 million runs.\nfunc TestNamesAreNotSequential(t *testing.T) {\n\tnames := make([]string, 10)\n\tfor i := range names {\n\t\tnames[i] = New().getName(t, false)\n\t}\n\n\tif slices.IsSorted(names) {\n\t\tt.Errorf(\"Ten new robots got names in alphabetical order: %q. Want random names.\", names)\n\t}\n}\n\n// Test 1000 names are unique"
   }
 ]

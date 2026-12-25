@@ -41,4 +41,4 @@ Go's `math/big` package has a rational type, `big.Rat`; don't use it here.
 
 ## Implementation
 
-A `Rational` holds a numerator and a denominator; the tests write one as `Rational{a, b}`. Its methods `Reduce`, `Add`, `Sub`, `Mul`, `Div` and `Abs` return a new `Rational`. `Exprational(power int)` raises the rational number to an integer power, and `Expreal(base int)` raises `base` to the rational number and returns a `float64`.
+A `Rational` holds a numerator and a denominator; the tests write one as `Rational{a, b}`. Its methods `Reduce`, `Add`, `Sub`, `Mul`, `Div` and `Abs` return a new `Rational`. `Exprational(power int)` raises the rational number to an integer power, and `Expreal(base int)` raises `base` to the rational number and returns a `float64`. There is no method for raising a rational number to a real power.

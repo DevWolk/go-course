@@ -3,5 +3,15 @@
     "file": "lesson.md",
     "old": "[papyr]: https://papyr.com/hypertextbooks/grammar/ph_noun.htm\n",
     "new": "[papyr]: https://papyr.com/hypertextbooks/grammar/ph_noun.htm\n\n## Implementation\n\nThe comment at the top of the test file suggests generating the verses with recursion, which reflects the recursion in the song. [Recursion](#/maps-and-functions/recursion) introduces it.\n"
+  },
+  {
+    "file": "code/house_test.go",
+    "old": "// Try using using programmatic recursion",
+    "new": "// Try using programmatic recursion"
+  },
+  {
+    "file": "code/house_test.go",
+    "old": "// it's a powerful programming technique nonetheless.\n//\n// New to recursion? Here's a quick introduction:\n// https://www.golang-book.com/books/intro/7#section5\n",
+    "new": "// it's a powerful programming technique nonetheless.\n"
   }
 ]

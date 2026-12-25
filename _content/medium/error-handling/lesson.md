@@ -12,7 +12,7 @@ If you are new to Go errors or panics, [Defer](#/flowcontrol/defer) and [Panic o
 In this exercise you will be required to define a function `Use(opener ResourceOpener, input string) error` that opens a resource, calls `Frob(input)` on the result resource and then closes that resource (in all cases).
 Your function should properly handle errors and panics.
 
-`ResourceOpener opener` will be a function you may invoke directly `opener()` in an attempt to "open" the resource.
+`opener` is a function: call `opener()` to try to open the resource.
 It returns a `Resource` and an error value, [the usual Go way](#/errors/errors-are-values).
 
 See `common.go` for the definitions of `Resource`, `ResourceOpener`, `FrobError` and `TransientError`.

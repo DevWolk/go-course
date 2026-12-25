@@ -9,8 +9,14 @@ func abs(a int) int {
 	return a
 }
 
+// pow returns a to the power of b, for b >= 0. math.Pow works with float64
+// values, which cannot hold every int above 2^53 exactly.
 func pow(a, b int) int {
-	return int(math.Pow(float64(a), float64(b)))
+	result := 1
+	for range b {
+		result *= a
+	}
+	return result
 }
 
 // gcd calculates the Greatest Common Divisor of two integers using the Euclidean algorithm.

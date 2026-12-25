@@ -13,5 +13,10 @@
     "file": "lesson.md",
     "old": "+-- child3 (ID: 5, parent ID: 0)\n```\n",
     "new": "+-- child3 (ID: 5, parent ID: 0)\n```\n\n## Implementation\n\n`Build` returns the root node, with the children of every node sorted by ID, or `nil` for an empty list. It returns an error when the records do not follow the rules above: an ID is out of range or occurs twice, the root record's parent is not itself, or another record's parent ID is not lower than its own ID.\n"
+  },
+  {
+    "file": "code/tree_building_test.go",
+    "old": "\t\t\t} else if !nodeEqual(actual, tc.expected) {\n",
+    "new": "\t\t\t} else if err != nil {\n\t\t\t\tt.Fatalf(\"Build for test case %q returned unexpected error: %v\", tc.description, err)\n\t\t\t} else if !nodeEqual(actual, tc.expected) {\n"
   }
 ]

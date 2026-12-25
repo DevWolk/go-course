@@ -24,6 +24,10 @@ Note: a given score may include allergens **not** listed above (i.e. allergens t
 Your program should ignore those components of the score.
 For example, if the allergy score is 257, your program should only report the eggs (1) allergy.
 
+## Implementation
+
+`Allergies` returns the names of the items in any order, spelled as in the list above. Every value in the list is a power of two, so each item is one bit of the score. The [bitwise operators](https://go.dev/ref/spec#Arithmetic_operators) `&` and `<<` can test a bit.
+
 ## Names the tests use
 
 The test files are part of the same package and already declare `allergicToInput`, `sameSliceElements`, `sliceSet`, `stringSet`. Give your own declarations other names, or the tests do not build.

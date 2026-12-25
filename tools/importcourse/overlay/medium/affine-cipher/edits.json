@@ -23,5 +23,20 @@
     "file": "solution/affine_cipher.go",
     "old": "if char >= '1' && char <= '9' { // write numbers as it is.",
     "new": "if char >= '0' && char <= '9' { // write numbers as it is."
+  },
+  {
+    "file": "solution/affine_cipher.go",
+    "old": "func Encode(text string, a, b int) (string, error) {\n",
+    "new": "func Encode(text string, a, b int) (string, error) {\n\ta, b = normalize(a), normalize(b)\n"
+  },
+  {
+    "file": "solution/affine_cipher.go",
+    "old": "func Decode(text string, a, b int) (string, error) {\n",
+    "new": "func Decode(text string, a, b int) (string, error) {\n\ta, b = normalize(a), normalize(b)\n"
+  },
+  {
+    "file": "solution/affine_cipher.go",
+    "old": "// gcd function finds",
+    "new": "// normalize returns the number from 0 to 25 that is equal to n modulo 26. The\n// % operator alone gives a negative result for a negative n.\nfunc normalize(n int) int {\n\treturn (n%_totalAlphabets + _totalAlphabets) % _totalAlphabets\n}\n\n// gcd function finds"
   }
 ]

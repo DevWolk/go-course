@@ -1,0 +1,27 @@
+[
+  {
+    "file": "lesson.md",
+    "old": "If it is not `nil`, use the given value.\n",
+    "new": "If it is not `nil`, use the given value.\n`NewGarden` must not change the slice it is given.\n\n`NewGarden` returns an error when:\n\n- the diagram is not two rows, each starting with `\\n`;\n- the rows have different lengths or an odd number of cups;\n- a cup has a letter other than `G`, `C`, `R` and `V`;\n- two children have the same name.\n\n`Plants` returns the names `grass`, `clover`, `radishes` and `violets`, first the two cups in the first row, then the two in the second row.\nFor a child who is not in the garden the second result is `false`.\n"
+  },
+  {
+    "file": "code/kindergarten_garden.go",
+    "old": "// If the children argument is empty, use the list of children defined in the instructions.\n// If it is not empty, use the given value.\n",
+    "new": "// If the children argument is nil, use the list of children defined in the instructions.\n// If it is not nil, use the given value.\n"
+  },
+  {
+    "file": "code/kindergarten_garden_test.go",
+    "old": "\tif err != nil || sort.StringsAreSorted(cp) {\n\t\tt.Fatalf(\"error in test setup: TestNamesNotModified requires valid garden and unsorted children\")\n",
+    "new": "\tif err != nil {\n\t\tt.Fatalf(\"NewGarden returned unexpected error: %v\", err)\n"
+  },
+  {
+    "file": "code/kindergarten_garden_test.go",
+    "old": "NewGarden modified children argment. Arguments should not be modified.\")",
+    "new": "NewGarden changed the children argument to %q. Sort a copy of the slice instead.\", cp)"
+  },
+  {
+    "file": "code/kindergarten_garden_test.go",
+    "old": "\t\"sort\"\n",
+    "new": ""
+  }
+]

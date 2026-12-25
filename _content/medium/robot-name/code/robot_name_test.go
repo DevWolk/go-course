@@ -2,6 +2,7 @@ package main
 
 import (
 	"regexp"
+	"slices"
 	"testing"
 )
 
@@ -62,6 +63,18 @@ func TestResetName(t *testing.T) {
 	r.Reset()
 	if r.getName(t, false) == n1 {
 		t.Errorf(`Robot name not cleared on reset.  Still %q.`, n1)
+	}
+}
+
+// Ten random names are in alphabetical order about once in 3.6 million runs.
+func TestNamesAreNotSequential(t *testing.T) {
+	names := make([]string, 10)
+	for i := range names {
+		names[i] = New().getName(t, false)
+	}
+
+	if slices.IsSorted(names) {
+		t.Errorf("Ten new robots got names in alphabetical order: %q. Want random names.", names)
 	}
 }
 

@@ -1,0 +1,27 @@
+[
+  {
+    "file": "lesson.md",
+    "old": "The calculations produce the same result!\nAlice and Bob now share secret s.\n",
+    "new": "The calculations produce the same result!\nAlice and Bob now share secret s.\n\n## Implementation\n\nThe numbers in a real key exchange do not fit in an `int`, so the functions use [`*big.Int`](https://pkg.go.dev/math/big#Int) from `math/big`: an integer of any size, with methods in place of the operators.\n\nA private key must not be predictable. Take the random number from [`crypto/rand`](https://pkg.go.dev/crypto/rand), not from the pseudorandom `math/rand/v2`.\n"
+  },
+  {
+    "file": "code/diffie_hellman.go",
+    "old": "func PrivateKey(p *big.Int) *big.Int {\n\treturn nil //",
+    "new": "func PrivateKey(p *big.Int) *big.Int {\n\treturn new(big.Int) //"
+  },
+  {
+    "file": "code/diffie_hellman.go",
+    "old": "func PublicKey(private, p *big.Int, g int64) *big.Int {\n\treturn nil //",
+    "new": "func PublicKey(private, p *big.Int, g int64) *big.Int {\n\treturn new(big.Int) //"
+  },
+  {
+    "file": "code/diffie_hellman.go",
+    "old": "\treturn nil, nil //",
+    "new": "\treturn new(big.Int), new(big.Int) //"
+  },
+  {
+    "file": "code/diffie_hellman.go",
+    "old": "func SecretKey(private1, public2, p *big.Int) *big.Int {\n\treturn nil //",
+    "new": "func SecretKey(private1, public2, p *big.Int) *big.Int {\n\treturn new(big.Int) //"
+  }
+]

@@ -2,6 +2,11 @@
   {
     "file": "lesson.md",
     "old": "Assume that the programming language you are using does not have an implementation of rational numbers.",
-    "new": "Go's `math/big` package has a rational type, `big.Rat`; don't use it here.\n\n## Implementation\n\nA `Rational` holds a numerator and a denominator; the tests write one as `Rational{a, b}`. Its methods `Reduce`, `Add`, `Sub`, `Mul`, `Div` and `Abs` return a new `Rational`. `Exprational(power int)` raises the rational number to an integer power, and `Expreal(base int)` raises `base` to the rational number and returns a `float64`."
+    "new": "Go's `math/big` package has a rational type, `big.Rat`; don't use it here.\n\n## Implementation\n\nA `Rational` holds a numerator and a denominator; the tests write one as `Rational{a, b}`. Its methods `Reduce`, `Add`, `Sub`, `Mul`, `Div` and `Abs` return a new `Rational`. `Exprational(power int)` raises the rational number to an integer power, and `Expreal(base int)` raises `base` to the rational number and returns a `float64`. There is no method for raising a rational number to a real power."
+  },
+  {
+    "file": "solution/rational_numbers.go",
+    "old": "func pow(a, b int) int {\n\treturn int(math.Pow(float64(a), float64(b)))\n}\n",
+    "new": "// pow returns a to the power of b, for b >= 0. math.Pow works with float64\n// values, which cannot hold every int above 2^53 exactly.\nfunc pow(a, b int) int {\n\tresult := 1\n\tfor range b {\n\t\tresult *= a\n\t}\n\treturn result\n}\n"
   }
 ]

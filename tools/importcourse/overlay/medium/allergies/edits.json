@@ -8,5 +8,10 @@
     "file": "solution/allergies.go",
     "old": "\tindex := indexOf(allergens, allergen)\n\tx := uint(math.Pow(2.0, float64(index)))\n\treturn (i & x) > 0\n}\n\nfunc indexOf(slice []string, s string) int {\n\tfor p, v := range slice {\n\t\tif v == s {\n\t\t\treturn p\n\t\t}\n\t}\n\treturn -1\n}\n",
     "new": "\tindex := slices.Index(allergens, allergen)\n\treturn index >= 0 && i&(1<<index) != 0\n}\n"
+  },
+  {
+    "file": "lesson.md",
+    "old": "your program should only report the eggs (1) allergy.\n",
+    "new": "your program should only report the eggs (1) allergy.\n\n## Implementation\n\n`Allergies` returns the names of the items in any order, spelled as in the list above. Every value in the list is a power of two, so each item is one bit of the score. The [bitwise operators](https://go.dev/ref/spec#Arithmetic_operators) `&` and `<<` can test a bit.\n"
   }
 ]

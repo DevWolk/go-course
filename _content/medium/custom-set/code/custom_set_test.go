@@ -35,6 +35,12 @@ func TestNewFromSlice(t *testing.T) {
 		t.Fatalf(`NewFromSlice([]string{"a", "a"}) = %s, want %s.`, got, want)
 	}
 
+	// elements are escaped with Go syntax:
+	want = `{"a\"\n"}`
+	if got := NewFromSlice([]string{"a\"\n"}).String(); got != want {
+		t.Fatalf(`NewFromSlice([]string{"a\"\n"}) = %s, want %s.`, got, want)
+	}
+
 	// slice with two elements:
 	got := NewFromSlice([]string{"a", "b"}).String()
 	want1 := `{"a", "b"}`

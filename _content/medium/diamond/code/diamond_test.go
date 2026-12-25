@@ -75,6 +75,9 @@ func TestAllRowsIdenticalLettersExceptFirstAndLast(t *testing.T) {
 	requirement := func(char byte, rows []string) bool {
 		for i, row := range rows {
 			r := strings.TrimSpace(row)
+			if r == "" {
+				return false
+			}
 			if r[0] != r[len(r)-1] {
 				return false
 			}

@@ -9,6 +9,14 @@ Given a range of numbers (the song IDs), create a singly linked list.
 
 Given a singly linked list, you should be able to reverse the list to play the songs in the opposite order.
 
+## Implementation
+
+- `New` adds the elements in the order given, and `Array` returns the elements in that order.
+- `Push` adds an element at the end of the list.
+- `Pop` removes the last element and returns it. `Peek` returns the last element and leaves it in the list. For an empty list both return an error with the text `list is empty`.
+- `Size` returns the number of elements.
+- `Reverse` returns a list with the elements in the opposite order.
+
 > **Note**
 >
 > The linked list is a fundamental data structure in computer science, often used in the implementation of other data structures.

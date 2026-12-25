@@ -8,8 +8,6 @@ package main
 // Format the empty set as {}.
 type Set map[string]bool
 
-// Define the Set type here.
-
 func New() Set {
 	return nil // TODO: implement
 }

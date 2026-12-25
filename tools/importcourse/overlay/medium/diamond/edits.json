@@ -1,0 +1,12 @@
+[
+  {
+    "file": "lesson.md",
+    "old": "- The four corners (containing the spaces) are triangles.\n",
+    "new": "- The four corners (containing the spaces) are triangles.\n\n`Gen` returns the rows separated by newlines, with no newline after the last row. For a byte that is not an uppercase letter from `A` to `Z` it returns an error.\n"
+  },
+  {
+    "file": "code/diamond_test.go",
+    "old": "\t\t\tr := strings.TrimSpace(row)\n",
+    "new": "\t\t\tr := strings.TrimSpace(row)\n\t\t\tif r == \"\" {\n\t\t\t\treturn false\n\t\t\t}\n"
+  }
+]

@@ -6,17 +6,17 @@ import "math/big"
 // Private keys should be generated randomly.
 
 func PrivateKey(p *big.Int) *big.Int {
-	return nil // TODO: implement
+	return new(big.Int) // TODO: implement
 }
 
 func PublicKey(private, p *big.Int, g int64) *big.Int {
-	return nil // TODO: implement
+	return new(big.Int) // TODO: implement
 }
 
 func NewPair(p *big.Int, g int64) (*big.Int, *big.Int) {
-	return nil, nil // TODO: implement
+	return new(big.Int), new(big.Int) // TODO: implement
 }
 
 func SecretKey(private1, public2, p *big.Int) *big.Int {
-	return nil // TODO: implement
+	return new(big.Int) // TODO: implement
 }

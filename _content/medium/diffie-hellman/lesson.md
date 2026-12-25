@@ -34,6 +34,12 @@ Bob calculates
 The calculations produce the same result!
 Alice and Bob now share secret s.
 
+## Implementation
+
+The numbers in a real key exchange do not fit in an `int`, so the functions use [`*big.Int`](https://pkg.go.dev/math/big#Int) from `math/big`: an integer of any size, with methods in place of the operators.
+
+A private key must not be predictable. Take the random number from [`crypto/rand`](https://pkg.go.dev/crypto/rand), not from the pseudorandom `math/rand/v2`.
+
 ## Names the tests use
 
 The test files are part of the same package and already declare `_one`, `mph`. Give your own declarations other names, or the tests do not build.

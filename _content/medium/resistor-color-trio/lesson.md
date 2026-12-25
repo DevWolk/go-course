@@ -51,4 +51,8 @@ For example, an input of `"orange", "orange", "orange"` should return:
 
 > "33 kiloohms"
 
+## Implementation
+
+The units are `ohms`, `kiloohms`, `megaohms` and `gigaohms`, each 1000 times the one before. Use the largest unit that leaves a whole number: `"orange", "orange", "red"` is `"3300 ohms"`, not `"3.3 kiloohms"`. Ignore any colors after the third.
+
 [metric-prefix]: https://en.wikipedia.org/wiki/Metric_prefix

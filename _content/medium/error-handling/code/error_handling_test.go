@@ -5,7 +5,7 @@ import (
 	"testing"
 )
 
-// Please review the README for this exercise carefully before implementation.
+// Read the lesson and common.go carefully before you start.
 
 // Little helper to let us customize behavior of the resource on a per-test
 // basis.

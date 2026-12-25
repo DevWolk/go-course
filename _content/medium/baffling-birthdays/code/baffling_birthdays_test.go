@@ -13,7 +13,7 @@ func TestSharedBirthday(t *testing.T) {
 			var dates []time.Time
 			for _, d := range tc.input {
 				if date, err := time.Parse(time.DateOnly, d); err != nil {
-					t.Fatalf("Error parsing test data, %q; please report on https://forum.exercism.org/", d)
+					t.Fatalf("cannot parse the test data: %v", err)
 				} else {
 					dates = append(dates, date)
 				}
@@ -74,6 +74,9 @@ func TestRandomBirthdays_RandomMonths(t *testing.T) {
 	for _, date := range birthdates {
 		months[date.Month()]++
 	}
+	if len(months) != 12 {
+		t.Fatalf("RandomBirthdates(%d) has dates in %d different months; want all 12", randomSampleSize, len(months))
+	}
 	for month, count := range months {
 		if float64(count) < (1-errBand)*avg || float64(count) > (1+errBand)*avg {
 			t.Fatalf("RandomBirthdates(%d) has %d dates in %v; expected a uniform distribution (about %v per month)", randomSampleSize, count, month, avg)
@@ -88,6 +91,9 @@ func TestRandomBirthdays_RandomDays(t *testing.T) {
 	days := make(map[int]int)
 	for _, date := range birthdates {
 		days[date.Day()]++
+	}
+	if len(days) != 31 {
+		t.Fatalf("RandomBirthdates(%d) has dates on %d different days of the month; want all 31", randomSampleSize, len(days))
 	}
 	for day, count := range days {
 		wantFloat := 0.80 * randomSampleSize / 31

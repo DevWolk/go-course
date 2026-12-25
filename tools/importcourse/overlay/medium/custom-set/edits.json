@@ -1,0 +1,17 @@
+[
+  {
+    "file": "lesson.md",
+    "old": "How it works internally doesn't matter, as long as it behaves like a set of unique elements.\n",
+    "new": "How it works internally doesn't matter, as long as it behaves like a set of unique elements.\n\n## Implementation\n\nThe starting code declares `Set` as a map; you may choose another type.\n\n- `Subset(s1, s2)` reports whether every element of `s1` is also in `s2`.\n- `Disjoint(s1, s2)` reports whether the sets have no element in common.\n- `Difference(s1, s2)` returns the elements of `s1` that are not in `s2`.\n- `String` returns the elements in any order. The comment above `Set` gives the format; the verb `%q` ([String formatting and number parsing](#/everyday/formatting-and-parsing)) quotes and escapes a string.\n"
+  },
+  {
+    "file": "code/custom_set.go",
+    "old": "\n// Define the Set type here.\n",
+    "new": ""
+  },
+  {
+    "file": "code/custom_set_test.go",
+    "old": "\t// slice with two elements:\n",
+    "new": "\t// elements are escaped with Go syntax:\n\twant = `{\"a\\\"\\n\"}`\n\tif got := NewFromSlice([]string{\"a\\\"\\n\"}).String(); got != want {\n\t\tt.Fatalf(`NewFromSlice([]string{\"a\\\"\\n\"}) = %s, want %s.`, got, want)\n\t}\n\n\t// slice with two elements:\n"
+  }
+]

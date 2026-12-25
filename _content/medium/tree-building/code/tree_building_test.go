@@ -24,6 +24,8 @@ func TestBuildTree(t *testing.T) {
 				if err == nil {
 					t.Fatalf("Build returned %s but was expected to fail.", actual)
 				}
+			} else if err != nil {
+				t.Fatalf("Build for test case %q returned unexpected error: %v", tc.description, err)
 			} else if !nodeEqual(actual, tc.expected) {
 				t.Fatalf("Build for test case %q returned %s but was expected to return %s.",
 					tc.description, actual, tc.expected)

@@ -14,6 +14,13 @@ func TestLabel(t *testing.T) {
 	}
 }
 
+func TestLabelIsWholeNumber(t *testing.T) {
+	input := []string{"orange", "orange", "red"}
+	if got, want := Label(input), "3300 ohms"; got != want {
+		t.Fatalf("Label(%+q) = %q, want %q", input, got, want)
+	}
+}
+
 // labelBench is intended to be used in BenchmarkLabel to avoid compiler optimizations.
 var labelBench string
 

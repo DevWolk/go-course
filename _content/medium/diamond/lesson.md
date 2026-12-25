@@ -15,6 +15,8 @@ Given a letter, it prints a diamond starting with 'A', with the supplied letter 
 - The bottom half has the letters in descending order.
 - The four corners (containing the spaces) are triangles.
 
+`Gen` returns the rows separated by newlines, with no newline after the last row. For a byte that is not an uppercase letter from `A` to `Z` it returns an error.
+
 ## Examples
 
 In the following examples, spaces are indicated by `·` characters.
