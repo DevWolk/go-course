@@ -1,0 +1,27 @@
+{
+  "title": "Stack and heap",
+  "kind": "example",
+  "references": [
+    {
+      "title": "Go FAQ: How do I know whether a variable is allocated on the heap or the stack?",
+      "url": "https://go.dev/doc/faq#stack_or_heap"
+    },
+    {
+      "title": "A Guide to the Go Garbage Collector: Escape analysis",
+      "url": "https://go.dev/doc/gc-guide#Escape_analysis"
+    },
+    {
+      "title": "The Go Blog: Allocating on the Stack",
+      "url": "https://go.dev/blog/allocation-optimizations"
+    },
+    {
+      "title": "Package testing: AllocsPerRun",
+      "url": "https://pkg.go.dev/testing#AllocsPerRun"
+    },
+    {
+      "title": "Command compile",
+      "url": "https://pkg.go.dev/cmd/compile",
+      "note": "the flags that -gcflags passes on"
+    }
+  ]
+}

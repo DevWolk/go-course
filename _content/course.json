@@ -416,6 +416,17 @@
             "gofmt",
             "go-generate"
           ]
+        },
+        {
+          "slug": "performance",
+          "title": "Memory and performance",
+          "summary": "Where values live and what allocates, how the garbage collector works and what keeps memory in use, how to allocate less, and how to find the slow part of a program with a profile.",
+          "lessons": [
+            "stack-and-heap",
+            "garbage-collector",
+            "fewer-allocations",
+            "profiling"
+          ]
         }
       ]
     },

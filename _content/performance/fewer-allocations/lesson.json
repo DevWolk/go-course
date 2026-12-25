@@ -1,0 +1,27 @@
+{
+  "title": "Fewer allocations",
+  "kind": "exercise",
+  "references": [
+    {
+      "title": "Package strings: Builder.Grow",
+      "url": "https://pkg.go.dev/strings#Builder.Grow"
+    },
+    {
+      "title": "Package strconv: AppendInt",
+      "url": "https://pkg.go.dev/strconv#AppendInt"
+    },
+    {
+      "title": "Package io: Writer",
+      "url": "https://pkg.go.dev/io#Writer",
+      "note": "\"Implementations must not retain p.\""
+    },
+    {
+      "title": "Package sync: Pool",
+      "url": "https://pkg.go.dev/sync#Pool"
+    },
+    {
+      "title": "A Guide to the Go Garbage Collector: Eliminating heap allocations",
+      "url": "https://go.dev/doc/gc-guide#Eliminating_heap_allocations"
+    }
+  ]
+}

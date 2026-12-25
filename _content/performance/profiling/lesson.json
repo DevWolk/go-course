@@ -1,0 +1,36 @@
+{
+  "title": "Profiling",
+  "kind": "example",
+  "references": [
+    {
+      "title": "Package runtime/pprof",
+      "url": "https://pkg.go.dev/runtime/pprof"
+    },
+    {
+      "title": "Package net/http/pprof",
+      "url": "https://pkg.go.dev/net/http/pprof"
+    },
+    {
+      "title": "The Go Blog: Profiling Go Programs",
+      "url": "https://go.dev/blog/pprof"
+    },
+    {
+      "title": "Diagnostics",
+      "url": "https://go.dev/doc/diagnostics",
+      "note": "an overview of profiles, traces and the runtime's statistics"
+    },
+    {
+      "title": "pprof: documentation",
+      "url": "https://github.com/google/pprof/blob/main/doc/README.md",
+      "note": "every option and how to read the graph"
+    },
+    {
+      "title": "The Go Blog: More powerful Go execution traces",
+      "url": "https://go.dev/blog/execution-traces-2024"
+    },
+    {
+      "title": "The Go Blog: Flight Recorder in Go 1.25",
+      "url": "https://go.dev/blog/flight-recorder"
+    }
+  ]
+}

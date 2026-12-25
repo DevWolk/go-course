@@ -1,0 +1,24 @@
+{
+  "title": "The garbage collector",
+  "kind": "example",
+  "references": [
+    {
+      "title": "A Guide to the Go Garbage Collector",
+      "url": "https://go.dev/doc/gc-guide",
+      "note": "with interactive diagrams of GOGC and the memory limit"
+    },
+    {
+      "title": "Package runtime: Environment Variables",
+      "url": "https://pkg.go.dev/runtime#hdr-Environment_Variables",
+      "note": "GOGC, GOMEMLIMIT and the fields of the gctrace line"
+    },
+    {
+      "title": "Package runtime/debug: SetMemoryLimit",
+      "url": "https://pkg.go.dev/runtime/debug#SetMemoryLimit"
+    },
+    {
+      "title": "Package runtime/metrics: Supported metrics",
+      "url": "https://pkg.go.dev/runtime/metrics#hdr-Supported_metrics"
+    }
+  ]
+}
