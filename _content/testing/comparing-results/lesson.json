@@ -1,0 +1,35 @@
+{
+  "title": "Comparing slices, maps and structs",
+  "kind": "exercise",
+  "references": [
+    {
+      "title": "The Go Programming Language Specification: Comparison operators",
+      "url": "https://go.dev/ref/spec#Comparison_operators"
+    },
+    {
+      "title": "Package slices: Equal",
+      "url": "https://pkg.go.dev/slices#Equal"
+    },
+    {
+      "title": "Package maps: EqualFunc",
+      "url": "https://pkg.go.dev/maps#EqualFunc"
+    },
+    {
+      "title": "Package reflect: DeepEqual",
+      "url": "https://pkg.go.dev/reflect#DeepEqual"
+    },
+    {
+      "title": "Package time: Time",
+      "url": "https://pkg.go.dev/time#Time",
+      "note": "why == is not the way to compare two times"
+    },
+    {
+      "title": "Go Test Comments: Print Diffs",
+      "url": "https://go.dev/wiki/TestComments#print-diffs"
+    },
+    {
+      "title": "Package github.com/google/go-cmp/cmp",
+      "url": "https://pkg.go.dev/github.com/google/go-cmp/cmp"
+    }
+  ]
+}

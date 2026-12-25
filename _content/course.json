@@ -300,18 +300,20 @@
         {
           "slug": "testing",
           "title": "Testing",
-          "summary": "Write tests with the testing package: table-driven tests, helpers, cleanup, test doubles, examples, fuzz tests and benchmarks.",
+          "summary": "Write tests with the testing package: table-driven tests, helpers, comparing results, cleanup, test doubles, examples, fuzz tests, benchmarks and golden files.",
           "lessons": [
             "first-test",
             "table-tests",
             "helpers",
+            "comparing-results",
             "setup-and-cleanup",
             "test-doubles",
             {"slug": "synctest", "from": ["lgwt:revisiting-time-with-synctest:synctest/v5"]},
             {"slug": "working-without-mocks", "from": ["lgwt:working-without-mocks"]},
             "examples",
             "fuzzing",
-            "benchmarks"
+            "benchmarks",
+            "larger-suites"
           ]
         },
         {
@@ -358,6 +360,7 @@
             "waitgroup",
             "once",
             "locks-and-atomics",
+            "sync-map-and-cond",
             {"slug": "stateful-goroutines", "from": ["gobyexample:stateful-goroutines"]},
             "worker-pool",
             "timeouts-and-leaks",

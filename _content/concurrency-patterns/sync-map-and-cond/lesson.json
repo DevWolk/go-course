@@ -1,0 +1,23 @@
+{
+  "title": "sync.Map and sync.Cond",
+  "kind": "example",
+  "references": [
+    {
+      "title": "Package sync: Map",
+      "url": "https://pkg.go.dev/sync#Map"
+    },
+    {
+      "title": "Package sync: Cond",
+      "url": "https://pkg.go.dev/sync#Cond"
+    },
+    {
+      "title": "Package context: AfterFunc",
+      "url": "https://pkg.go.dev/context#AfterFunc",
+      "note": "the example \"Cond\" makes a waiting goroutine give up when a context is done"
+    },
+    {
+      "title": "The Go Memory Model: Additional synchronization mechanisms",
+      "url": "https://go.dev/ref/mem#more"
+    }
+  ]
+}

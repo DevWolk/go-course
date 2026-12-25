@@ -1,0 +1,32 @@
+{
+  "title": "Larger test suites: golden files, TestMain, slow tests",
+  "kind": "exercise",
+  "references": [
+    {
+      "title": "Package testing: Main",
+      "url": "https://pkg.go.dev/testing#hdr-Main"
+    },
+    {
+      "title": "Package testing: Short",
+      "url": "https://pkg.go.dev/testing#Short"
+    },
+    {
+      "title": "Package testing: T.Skip",
+      "url": "https://pkg.go.dev/testing#T.Skip"
+    },
+    {
+      "title": "Go 1.15 Release Notes: testing",
+      "url": "https://go.dev/doc/go1.15#testingpkgtesting",
+      "note": "TestMain no longer has to call os.Exit"
+    },
+    {
+      "title": "Command go: Build constraints",
+      "url": "https://pkg.go.dev/cmd/go#hdr-Build_constraints"
+    },
+    {
+      "title": "Command gofmt: gofmt_test.go",
+      "url": "https://go.dev/src/cmd/gofmt/gofmt_test.go",
+      "note": "golden files with an -update flag in the Go project"
+    }
+  ]
+}
