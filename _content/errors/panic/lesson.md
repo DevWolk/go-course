@@ -11,4 +11,21 @@ Many packages offer both forms. `regexp.Compile` returns an error and suits a pa
 
 `recover` stops a panic and returns the value that was passed to `panic`. It only has an effect when it is called directly by a deferred function, and it returns `nil` when there is no panic. Use it at a boundary where one failure should not end the whole program: `net/http` recovers a panic in a request handler and goes on serving other requests. Don't use `panic` and `recover` as a substitute for returning errors, and don't let a panic escape your package for something an error could report.
 
+`recover` stops only a panic of its own goroutine. A panic in a [goroutine](#/concurrency/goroutines) runs the deferred calls of that goroutine and no others, so the function that started it cannot recover it:
+
+```go
+func main() {
+	defer func() { fmt.Println("recovered:", recover()) }() // does not run
+
+	go func() {
+		var counts map[string]int
+		counts["go"]++
+	}()
+
+	select {} // wait
+}
+```
+
+The program ends with `panic: assignment to entry in nil map` and exit status 2, whatever the other goroutines are doing. The same happens in a server: `net/http` recovers a panic in the handler, but not in a goroutine that the handler started. A goroutine that runs code that may panic needs a deferred `recover` of its own, as `safely` below has.
+
 The example shows both sides: `MustCompile` for a fixed pattern, `Compile` for a pattern from outside, and a `safely` function that turns a panic in one job into an error and lets the next job run.

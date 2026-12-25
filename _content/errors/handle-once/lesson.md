@@ -9,6 +9,8 @@ if err != nil {
 }
 ```
 
+`log.Printf` formats like `fmt.Printf` and writes the line to standard error, with the time in front; [Logging](#/building/logging) covers package `log`.
+
 The caller cannot tell that the error was logged, so it logs it again, and so does its caller. One failure becomes several log lines, each with part of the story. The caller may even decide the error does not matter, because a retry worked, after the log has already recorded it as a failure.
 
 At each place, pick one:

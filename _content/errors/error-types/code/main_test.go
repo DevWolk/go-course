@@ -63,6 +63,7 @@ func TestRetryable(t *testing.T) {
 		{name: "503 Service Unavailable", err: status(503), want: true},
 		{name: "400 Bad Request", err: status(400), want: false},
 		{name: "404 Not Found", err: status(404), want: false},
+		{name: "431 Request Header Fields Too Large", err: status(431), want: false},
 		{name: "503 wrapped", err: fmt.Errorf("sync feed: %w", status(503)), want: true},
 		{name: "429 wrapped twice", err: fmt.Errorf("sync: %w", fmt.Errorf("feed: %w", status(429))), want: true},
 		{name: "404 wrapped", err: fmt.Errorf("sync feed: %w", status(404)), want: false},
