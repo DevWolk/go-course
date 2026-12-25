@@ -12,7 +12,7 @@
   {
     "file": "lesson.md",
     "old": "Add the card(s) specified in the `value` parameter at the top of the stack.",
-    "new": "Add the card(s) specified in the `values` parameter at the top of the stack."
+    "new": "Add the card(s) specified in the `values` parameter at the top of the stack.\nReturn a new slice, and leave the cards that the caller passed as they were."
   },
   {
     "file": "lesson.md",
@@ -48,5 +48,10 @@
     "file": "solution/card_tricks.go",
     "old": "func PrependItems(slice []int, values ...int) []int {\n\treturn append(values, slice...)\n}",
     "new": "func PrependItems(slice []int, values ...int) []int {\n\tresult := make([]int, 0, len(values)+len(slice))\n\tresult = append(result, values...)\n\treturn append(result, slice...)\n}"
+  },
+  {
+    "file": "code/card_tricks_test.go",
+    "old": "func TestRemoveItem(t *testing.T) {\n",
+    "new": "func TestPrependItemsKeepsTheCallersCards(t *testing.T) {\n\t// values is the start of a longer slice, so append(values, ...) has room\n\t// to write over the cards after it.\n\tdeck := []int{1, 2, 3, 4, 5}\n\tvalues := deck[:2]\n\tgot := PrependItems([]int{8, 9}, values...)\n\n\tif want := []int{1, 2, 8, 9}; !slices.Equal(got, want) {\n\t\tt.Errorf(\"PrependItems([]int{8, 9}, 1, 2) = %v, want %v\", got, want)\n\t}\n\tif want := []int{1, 2, 3, 4, 5}; !slices.Equal(deck, want) {\n\t\tt.Errorf(\"after PrependItems([]int{8, 9}, deck[:2]...) the caller's deck is %v, want %v: \"+\n\t\t\t\"append to a new slice, not to values, which shares its array with deck\", deck, want)\n\t}\n}\n\nfunc TestRemoveItem(t *testing.T) {\n"
   }
 ]

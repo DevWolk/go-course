@@ -1,0 +1,18 @@
+{
+  "title": "Break and continue",
+  "kind": "example",
+  "references": [
+    {
+      "title": "The Go Programming Language Specification: Break statements",
+      "url": "https://go.dev/ref/spec#Break_statements"
+    },
+    {
+      "title": "The Go Programming Language Specification: Continue statements",
+      "url": "https://go.dev/ref/spec#Continue_statements"
+    },
+    {
+      "title": "The Go Programming Language Specification: If statements",
+      "url": "https://go.dev/ref/spec#If_statements"
+    }
+  ]
+}

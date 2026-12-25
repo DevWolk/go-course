@@ -29,9 +29,19 @@ func TestShippedCourseLoads(t *testing.T) {
 		t.Fatalf("first lesson %s: prev %v, next %v", first.ID, prev, next)
 	}
 
-	for _, l := range lessons {
-		if len(l.Sources) == 0 && strings.HasPrefix(l.ID, "basics/") {
-			t.Errorf("%s: imported Tour lesson has no source link", l.ID)
+	lay, err := content.ReadLayout(course.Content())
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	for _, p := range lay.Parts {
+		for _, ch := range p.Chapters {
+			for _, entry := range ch.Lessons {
+				id := ch.Slug + "/" + entry.Slug
+				if l, ok := c.Lesson(id); len(entry.From) > 0 && (!ok || len(l.Sources) == 0) {
+					t.Errorf("%s: imported lesson has no source link", id)
+				}
+			}
 		}
 	}
 }

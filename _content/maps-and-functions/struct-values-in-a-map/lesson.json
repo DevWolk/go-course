@@ -1,0 +1,18 @@
+{
+  "title": "Changing a struct in a map",
+  "kind": "example",
+  "references": [
+    {
+      "title": "The Go Programming Language Specification: Assignment statements",
+      "url": "https://go.dev/ref/spec#Assignment_statements"
+    },
+    {
+      "title": "The Go Programming Language Specification: Address operators",
+      "url": "https://go.dev/ref/spec#Address_operators"
+    },
+    {
+      "title": "The Go Blog: Go maps in action",
+      "url": "https://go.dev/blog/maps"
+    }
+  ]
+}

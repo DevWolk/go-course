@@ -1,4 +1,4 @@
-This exercise uses [Methods](#/methods/methods) and [Pointer receivers](#/methods/pointer-receivers). It continues [Need For Speed](#/pointers-and-structs/need-for-speed). `fmt.Sprintf("Battery at %d%%", n)` returns a formatted string: `%d` prints an integer and `%%` a percent sign; [String formatting and number parsing](#/everyday/formatting-and-parsing) explains the verbs.
+This exercise uses [Methods](#/methods/methods) and [Pointer receivers](#/methods/pointer-receivers). It continues [Need For Speed](#/pointers-and-structs/need-for-speed). `fmt.Sprintf` returns formatted text as a string; [Printing with fmt](#/basics/printing) explains its verbs.
 
 In this exercise you'll be organizing races between various types of remote controlled cars.
 Each car has its own speed and battery drain characteristics.
@@ -81,17 +81,17 @@ car.CanFinish(trackDistance)
 
 ### 2. Display the distance driven
 
-- Create a [method][method] that has a receiver of type `Car`
+- Create a [method][method] with a receiver of type `*Car`, like `Drive`: the methods of one type should [use the same kind of receiver](#/methods/choosing-a-value-or-pointer-receiver)
 - Show the value of the _distance_ field
 
 ### 3. Display the battery percentage
 
-- Create a [method][method] that has a receiver of type `Car`
+- Create a [method][method] with a receiver of type `*Car`, like `Drive`: the methods of one type should [use the same kind of receiver](#/methods/choosing-a-value-or-pointer-receiver)
 - Show the value of the _battery_ field
 
 ### 4. Check if a remote car can finish a race
 
-- Remember the car has a [method][method] to retrieve the distance it has driven
+- Work out how many more times the car can drive with the battery it has, and how far that takes it
 - Consider what to do when the battery has been drained before reaching the finish line
 
 [method]: https://tour.golang.org/methods/1

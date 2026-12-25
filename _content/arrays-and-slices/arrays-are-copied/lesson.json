@@ -1,0 +1,18 @@
+{
+  "title": "Arrays are copied, slices share",
+  "kind": "example",
+  "references": [
+    {
+      "title": "The Go Programming Language Specification: Comparison operators",
+      "url": "https://go.dev/ref/spec#Comparison_operators"
+    },
+    {
+      "title": "Go FAQ: When are function parameters passed by value?",
+      "url": "https://go.dev/doc/faq#pass_by_value"
+    },
+    {
+      "title": "The Go Blog: Go Slices: usage and internals",
+      "url": "https://go.dev/blog/slices-intro"
+    }
+  ]
+}

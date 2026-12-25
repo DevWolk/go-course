@@ -1,1 +1,1 @@
-This exercise uses [Type assertions](#/interfaces/type-assertions), [Type switches](#/interfaces/type-switches) and [Type conversions](#/basics/type-conversions).
+This exercise uses [Type assertions](#/interfaces/type-assertions), [Type switches](#/interfaces/type-switches) and [Type conversions](#/basics/type-conversions). `fmt.Sprintf` with the verb `%.1f` formats a `float64` with one digit after the decimal point: `fmt.Sprintf("%.1f", 12.345)` returns `"12.3"` ([Printing with fmt](#/basics/printing)).

@@ -8,5 +8,45 @@
     "file": "solution/chessboard.go",
     "old": "\tcount := 0\n\tfor _, rank := range cb {\n\t\tfor range rank {\n\t\t\tcount++\n\t\t}\n\t}\n\treturn count",
     "new": "\tcount := 0\n\tfor _, file := range cb {\n\t\tcount += len(file)\n\t}\n\treturn count"
+  },
+  {
+    "file": "code/chessboard.go",
+    "old": "panic(\"Please implement CountInFile()\")",
+    "new": "return 0 // TODO: implement"
+  },
+  {
+    "file": "code/chessboard.go",
+    "old": "panic(\"Please implement CountInRank()\")",
+    "new": "return 0 // TODO: implement"
+  },
+  {
+    "file": "code/chessboard.go",
+    "old": "panic(\"Please implement CountAll()\")",
+    "new": "return 0 // TODO: implement"
+  },
+  {
+    "file": "code/chessboard.go",
+    "old": "panic(\"Please implement CountOccupied()\")",
+    "new": "return 0 // TODO: implement"
+  },
+  {
+    "file": "lesson.md",
+    "old": " 1 # _ _ _ _ _ _ # 1\n   A B C D E F G H\n```\n",
+    "new": " 1 # _ _ _ _ _ _ # 1\n   A B C D E F G H\n```\n\nA `#` marks an occupied square. In the examples below, `board` is this chessboard.\n"
+  },
+  {
+    "file": "lesson.md",
+    "old": "It should count the total number of occupied squares by ranging over a map.",
+    "new": "It should count the occupied squares by ranging over the squares of that file."
+  },
+  {
+    "file": "lesson.md",
+    "old": "It should count the total number of occupied squares by ranging over the given rank.",
+    "new": "It should count the occupied squares in the given rank: one square of every file."
+  },
+  {
+    "file": "lesson.md",
+    "old": "- You can iterate a [map][maps]\n",
+    "new": "- `board[file]` is the file with that name in the [map][maps]. If there is none, it is an empty `File`, and a loop over it does nothing.\n"
   }
 ]

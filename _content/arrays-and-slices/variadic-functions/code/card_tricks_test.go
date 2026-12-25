@@ -226,6 +226,22 @@ func TestPrependItems(t *testing.T) {
 	}
 }
 
+func TestPrependItemsKeepsTheCallersCards(t *testing.T) {
+	// values is the start of a longer slice, so append(values, ...) has room
+	// to write over the cards after it.
+	deck := []int{1, 2, 3, 4, 5}
+	values := deck[:2]
+	got := PrependItems([]int{8, 9}, values...)
+
+	if want := []int{1, 2, 8, 9}; !slices.Equal(got, want) {
+		t.Errorf("PrependItems([]int{8, 9}, 1, 2) = %v, want %v", got, want)
+	}
+	if want := []int{1, 2, 3, 4, 5}; !slices.Equal(deck, want) {
+		t.Errorf("after PrependItems([]int{8, 9}, deck[:2]...) the caller's deck is %v, want %v: "+
+			"append to a new slice, not to values, which shares its array with deck", deck, want)
+	}
+}
+
 func TestRemoveItem(t *testing.T) {
 	type args struct {
 		slice []int

@@ -1,0 +1,20 @@
+{
+  "title": "Unused variables and imports",
+  "kind": "example",
+  "expect": "build-error",
+  "reason": "The unused variable and the unused import are the errors the lesson shows.",
+  "references": [
+    {
+      "title": "The Go Programming Language Specification: Variable declarations",
+      "url": "https://go.dev/ref/spec#Variable_declarations"
+    },
+    {
+      "title": "The Go Programming Language Specification: Blank identifier",
+      "url": "https://go.dev/ref/spec#Blank_identifier"
+    },
+    {
+      "title": "Go FAQ: Can I stop these complaints about my unused variable/import?",
+      "url": "https://go.dev/doc/faq#unused_variables_and_imports"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+[
+  {
+    "file": "lesson.md",
+    "old": "Next, change the loop condition to stop once the value has stopped\nchanging (or only changes by a very small amount).\nSee if that's more or fewer than 10 iterations.",
+    "new": "Next, change the loop condition to stop once z changes by less than a small amount, such as `1e-10`.\n[`math.Abs`](https://go.dev/pkg/math/#Abs) returns the size of the change without its sign.\nDo not wait until z stops changing at all: for some values of x, 2 among them, the last steps alternate\nbetween two neighbouring `float64` values, and a loop that runs while `z != prev` never ends.\nSee if that's more or fewer than 10 iterations."
+  },
+  {
+    "file": "lesson.md",
+    "old": "How close are your function's results to the [math.Sqrt](https://go.dev/pkg/math/#Sqrt) in the standard library?",
+    "new": "How close are your function's results to the [math.Sqrt](https://go.dev/pkg/math/#Sqrt) in the standard library?\nThe tests call `Sqrt` with values from 0.000001 to 1000000 and accept a result that is within `1e-9` of `math.Sqrt`."
+  }
+]

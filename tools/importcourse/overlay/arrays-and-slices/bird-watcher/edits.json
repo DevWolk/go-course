@@ -8,5 +8,10 @@
     "file": "solution/bird_watcher.go",
     "old": "\tcount := 0\n\tfor i := range len(birdsPerDay) {\n\t\tcount += birdsPerDay[i]\n\t}\n\treturn count\n}",
     "new": "\tcount := 0\n\tfor _, birds := range birdsPerDay {\n\t\tcount += birds\n\t}\n\treturn count\n}"
+  },
+  {
+    "file": "lesson.md",
+    "old": "as an argument and returns the slice after correcting the counting mistake.",
+    "new": "as an argument and returns the slice after correcting the counting mistake.\nChange the numbers in the slice you are given and return that slice; do not make a new one."
   }
 ]

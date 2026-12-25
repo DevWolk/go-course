@@ -70,6 +70,16 @@ func TestDisplayDistance(t *testing.T) {
 			},
 			expected: "Driven 0 meters",
 		},
+		{
+			name: "Car that has driven 13 times",
+			car: Car{
+				speed:        5,
+				batteryDrain: 2,
+				battery:      74,
+				distance:     65,
+			},
+			expected: "Driven 65 meters",
+		},
 	}
 
 	for _, tc := range tests {
@@ -98,6 +108,16 @@ func TestDisplayBattery(t *testing.T) {
 				distance:     0,
 			},
 			expected: "Battery at 100%",
+		},
+		{
+			name: "Display battery percentage after 13 drives",
+			car: Car{
+				speed:        5,
+				batteryDrain: 2,
+				battery:      74,
+				distance:     65,
+			},
+			expected: "Battery at 74%",
 		},
 	}
 

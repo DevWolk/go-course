@@ -25,14 +25,14 @@ it is occupied. Once `File` is defined, other definitions can use it:
 ```go
 type Chessboard map[string]File
 
-board := Chessboard{
+small := Chessboard{
 	"A": File{true, false, true},
 	"B": File{false, true, false},
 }
 ```
 
 `Chessboard` maps file identifiers to `File` values. Without these type
-definitions, `board` would be a `map[string][]bool`, which says less about what
+definitions, `small` would be a `map[string][]bool`, which says less about what
 it represents.
 
 ## Instructions

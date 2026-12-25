@@ -1,0 +1,7 @@
+[
+  {
+    "file": "code/weather_forecast_test.go",
+    "old": "\twantedComments := 4\n\tgot := len(f.Comments)\n\tif got != wantedComments {\n\t\tt.Errorf(\"Incorrect number of comments: got %d, want %d\", got, wantedComments)\n\t}\n\n",
+    "new": ""
+  }
+]

@@ -125,6 +125,7 @@ fmt.Println(cards)
 ### 4. Add cards to the top of the stack
 
 Add the card(s) specified in the `values` parameter at the top of the stack.
+Return a new slice, and leave the cards that the caller passed as they were.
 
 ```go
 slice := []int{3, 2, 6, 4, 8}

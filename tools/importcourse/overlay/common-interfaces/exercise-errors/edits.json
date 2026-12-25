@@ -1,0 +1,7 @@
+[
+  {
+    "file": "lesson.md",
+    "old": "**Note:** A call to `fmt.Sprint(e)` inside the `Error` method will send the program into an infinite loop. You can avoid this",
+    "new": "**Note:** A call to `fmt.Sprint(e)` inside the `Error` method crashes the program with `fatal error: stack overflow`: the method calls itself again and again. You can avoid this"
+  }
+]

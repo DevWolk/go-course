@@ -11,17 +11,22 @@ func (e ErrNegativeSqrt) Error() string {
 	return fmt.Sprintf("cannot Sqrt negative number: %v", float64(e))
 }
 
-// delta is the change in z below which Sqrt stops improving its guess.
-const delta = 1e-6
+// delta is the change in z, relative to z, below which Sqrt stops. A relative
+// limit works for small and for large x.
+const delta = 1e-12
 
 func Sqrt(x float64) (float64, error) {
 	if x < 0 {
 		return 0, ErrNegativeSqrt(x)
 	}
-	z := x
-	n := 0.0
-	for math.Abs(n-z) > delta {
-		n, z = z, z-(z*z-x)/(2*z)
+	if x == 0 {
+		return 0, nil
+	}
+	z, prev := 1.0, 0.0
+	for math.Abs(z-prev) > delta*z {
+		prev = z
+		// The step z -= (z*z - x) / (2*z), written so that z*z cannot overflow.
+		z -= (z - x/z) / 2
 	}
 	return z, nil
 }

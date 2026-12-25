@@ -2,6 +2,11 @@ Go's `math/rand/v2` package provides
 [pseudorandom number](https://en.wikipedia.org/wiki/Pseudorandom_number_generator)
 generation.
 
+The code calls it `rand`: a last element such as `v2` in an import path is a major
+version, not the package name ([Modules](#/packages/modules) explains it). The older
+`math/rand`, which [Packages](#/basics/packages) imports, is also called `rand`, but
+some names differ: its `Intn` is `IntN` in `math/rand/v2`.
+
 ```go
 package main
 
@@ -118,7 +123,7 @@ Write a function `ShuffleAnimals` that returns a slice with the eight animals in
 
 #### 1. Roll a die
 
-This [article][yourbasic] shows how to generate integers in a certain range.
+[rand.IntN][intn]`(n)` returns a random `int` from `0` to `n-1`. Add a number to move the range: `5 + rand.IntN(3)` is 5, 6 or 7.
 
 #### 2. Generate wand energy
 
@@ -128,6 +133,6 @@ Function [rand.Float64][float64] returns a random `float64` `f` with `0.0 <= f <
 
 Create a slice with the eight animal strings, then call [rand.Shuffle][shuffle] to put it into a random order.
 
-[yourbasic]: https://yourbasic.org/golang/generate-number-random-range
+[intn]: https://pkg.go.dev/math/rand/v2#IntN
 [shuffle]: https://pkg.go.dev/math/rand/v2#Shuffle
 [float64]: https://pkg.go.dev/math/rand/v2#Float64

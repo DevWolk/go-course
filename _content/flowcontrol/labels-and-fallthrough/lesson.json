@@ -1,0 +1,18 @@
+{
+  "title": "Break, labels and fallthrough",
+  "kind": "example",
+  "references": [
+    {
+      "title": "The Go Programming Language Specification: Break statements",
+      "url": "https://go.dev/ref/spec#Break_statements"
+    },
+    {
+      "title": "The Go Programming Language Specification: Labeled statements",
+      "url": "https://go.dev/ref/spec#Labeled_statements"
+    },
+    {
+      "title": "The Go Programming Language Specification: Fallthrough statements",
+      "url": "https://go.dev/ref/spec#Fallthrough_statements"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "title": "Bitwise operators",
+  "kind": "exercise",
+  "references": [
+    {
+      "title": "The Go Programming Language Specification: Arithmetic operators",
+      "url": "https://go.dev/ref/spec#Arithmetic_operators"
+    },
+    {
+      "title": "The Go Programming Language Specification: Integer operators",
+      "url": "https://go.dev/ref/spec#Integer_operators"
+    },
+    {
+      "title": "The Go Programming Language Specification: Integer literals",
+      "url": "https://go.dev/ref/spec#Integer_literals"
+    },
+    {
+      "title": "The Go Programming Language Specification: Operator precedence",
+      "url": "https://go.dev/ref/spec#Operator_precedence"
+    },
+    {
+      "title": "Package fmt: Printing",
+      "url": "https://pkg.go.dev/fmt#hdr-Printing"
+    }
+  ]
+}

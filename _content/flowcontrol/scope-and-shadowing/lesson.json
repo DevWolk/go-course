@@ -1,0 +1,14 @@
+{
+  "title": "Scope and shadowing",
+  "kind": "example",
+  "references": [
+    {
+      "title": "The Go Programming Language Specification: Declarations and scope",
+      "url": "https://go.dev/ref/spec#Declarations_and_scope"
+    },
+    {
+      "title": "The Go Programming Language Specification: Short variable declarations",
+      "url": "https://go.dev/ref/spec#Short_variable_declarations"
+    }
+  ]
+}

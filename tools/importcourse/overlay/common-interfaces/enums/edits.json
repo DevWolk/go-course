@@ -8,5 +8,15 @@
     "file": "code/main.go",
     "old": "// constants. The special keyword [iota](https://go.dev/ref/spec#Iota)",
     "new": "// constants. The predeclared identifier [iota](https://go.dev/ref/spec#Iota)"
+  },
+  {
+    "file": "lesson.md",
+    "old": "If we have a value of type `int`, we cannot pass it to `transition` - the\ncompiler will complain about type mismatch. This provides some degree of\ncompile-time type safety for enums.",
+    "new": "A variable of type `int` cannot be passed to `transition`: the compiler\nreports a type mismatch. An untyped constant can: `transition(42)` compiles,\nbecause the constant becomes a `ServerState`, and panics in the `default` case."
+  },
+  {
+    "file": "code/main.go",
+    "old": "\t// If we have a value of type `int`, we cannot pass it to `transition` - the\n\t// compiler will complain about type mismatch. This provides some degree of\n\t// compile-time type safety for enums.",
+    "new": "\t// A variable of type `int` cannot be passed to `transition`: the compiler\n\t// reports a type mismatch. An untyped constant can: `transition(42)` compiles,\n\t// because the constant becomes a `ServerState`, and panics in the `default` case."
   }
 ]

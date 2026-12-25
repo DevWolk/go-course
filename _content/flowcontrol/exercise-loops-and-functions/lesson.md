@@ -25,11 +25,14 @@ z := 1.0
 z := float64(1)
 ```
 
-Next, change the loop condition to stop once the value has stopped
-changing (or only changes by a very small amount).
+Next, change the loop condition to stop once z changes by less than a small amount, such as `1e-10`.
+[`math.Abs`](https://go.dev/pkg/math/#Abs) returns the size of the change without its sign.
+Do not wait until z stops changing at all: for some values of x, 2 among them, the last steps alternate
+between two neighbouring `float64` values, and a loop that runs while `z != prev` never ends.
 See if that's more or fewer than 10 iterations.
 Try other initial guesses for z, like x, or x/2.
 How close are your function's results to the [math.Sqrt](https://go.dev/pkg/math/#Sqrt) in the standard library?
+The tests call `Sqrt` with values from 0.000001 to 1000000 and accept a result that is within `1e-9` of `math.Sqrt`.
 
 (**Note:** If you are interested in the details of the algorithm, the z² − x above
 is how far away z² is from where it needs to be (x), and the division by 2z is the derivative

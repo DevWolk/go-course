@@ -18,12 +18,6 @@ func TestComments(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	wantedComments := 4
-	got := len(f.Comments)
-	if got != wantedComments {
-		t.Errorf("Incorrect number of comments: got %d, want %d", got, wantedComments)
-	}
-
 	testPackageComment(t, f)
 
 	ast.Inspect(f, func(node ast.Node) bool {

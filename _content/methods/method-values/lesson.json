@@ -1,0 +1,14 @@
+{
+  "title": "Method values and method expressions",
+  "kind": "example",
+  "references": [
+    {
+      "title": "The Go Programming Language Specification: Method values",
+      "url": "https://go.dev/ref/spec#Method_values"
+    },
+    {
+      "title": "The Go Programming Language Specification: Method expressions",
+      "url": "https://go.dev/ref/spec#Method_expressions"
+    }
+  ]
+}

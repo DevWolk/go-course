@@ -2,7 +2,6 @@ package main
 
 import (
 	"fmt"
-	"sync"
 )
 
 type Fetcher interface {
@@ -11,52 +10,43 @@ type Fetcher interface {
 	Fetch(url string) (body string, urls []string, err error)
 }
 
-// visited is a set of URLs that is safe for concurrent use.
-type visited struct {
-	mu   sync.Mutex
-	urls map[string]bool
-}
-
-// add adds url to the set and reports whether it was not there before.
-func (v *visited) add(url string) bool {
-	v.mu.Lock()
-	defer v.mu.Unlock()
-	if v.urls[url] {
-		return false
-	}
-	v.urls[url] = true
-	return true
-}
-
-// Crawl uses fetcher to recursively crawl
-// pages starting with url, to a maximum of depth.
+// Crawl uses fetcher to crawl pages starting with url, to a maximum of depth.
+//
+// It goes level by level: it fetches all pages of a level in parallel and waits
+// for them before it starts on the pages they link to. So it reaches every page
+// over the shortest path.
 func Crawl(url string, depth int, fetcher Fetcher) {
-	crawl(url, depth, fetcher, &visited{urls: make(map[string]bool)})
+	level := []string{url}
+	// Only this goroutine uses seen, so the map needs no mutex.
+	seen := map[string]bool{url: true}
+	for ; depth > 0 && len(level) > 0; depth-- {
+		// Each fetch reports the links of its page.
+		links := make(chan []string)
+		for _, u := range level {
+			go func() { links <- fetch(u, fetcher) }()
+		}
+		var next []string
+		for range level {
+			for _, u := range <-links {
+				if !seen[u] {
+					seen[u] = true
+					next = append(next, u)
+				}
+			}
+		}
+		level = next
+	}
 }
 
-// crawl fetches url unless it is out of depth or already visited, then
-// crawls the pages it links to in parallel and waits for them.
-func crawl(url string, depth int, fetcher Fetcher, seen *visited) {
-	if depth <= 0 || !seen.add(url) {
-		return
-	}
+// fetch fetches one page, prints the result and returns the links on the page.
+func fetch(url string, fetcher Fetcher) []string {
 	body, urls, err := fetcher.Fetch(url)
 	if err != nil {
 		fmt.Println(err)
-		return
+		return nil
 	}
 	fmt.Printf("found: %s %q\n", url, body)
-	// Each child reports on done when it has finished.
-	done := make(chan struct{})
-	for _, u := range urls {
-		go func() {
-			crawl(u, depth-1, fetcher, seen)
-			done <- struct{}{}
-		}()
-	}
-	for range urls {
-		<-done
-	}
+	return urls
 }
 
 func main() {

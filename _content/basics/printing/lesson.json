@@ -1,0 +1,14 @@
+{
+  "title": "Printing with fmt",
+  "kind": "example",
+  "references": [
+    {
+      "title": "Package fmt: Printing",
+      "url": "https://pkg.go.dev/fmt#hdr-Printing"
+    },
+    {
+      "title": "Go by Example: String Formatting",
+      "url": "https://gobyexample.com/string-formatting"
+    }
+  ]
+}

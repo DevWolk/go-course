@@ -1,0 +1,7 @@
+[
+  {
+    "file": "lesson.md",
+    "old": "storing the sequence 1, 1, 2, 3, 5, 8, 13.\n",
+    "new": "storing the sequence 1, 1, 2, 3, 5, 8, 13:\n\n```\n      3                    8\n    /   \\                /   \\\n   1     8              3     13\n  / \\   / \\            / \\\n 1   2 5   13         1   5\n                     / \\\n                    1   2\n```\n"
+  }
+]

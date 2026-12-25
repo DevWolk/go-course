@@ -43,6 +43,7 @@ You do not know exactly where it was in between those days but definitely not in
 Your bird watcher intuition also tells you that the bird was in your garden on the first day that you tracked in your list.
 
 Given this new information, write a function `FixBirdCountLog` that takes a slice of birds counted per day as an argument and returns the slice after correcting the counting mistake.
+Change the numbers in the slice you are given and return that slice; do not make a new one.
 
 ```go
 birdsPerDay := []int{2, 5, 0, 7, 4, 1}

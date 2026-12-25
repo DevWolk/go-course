@@ -38,5 +38,25 @@
     "file": "lesson.md",
     "old": "[gobyexample]: https://gobyexample.com/random-numbers\n",
     "new": ""
+  },
+  {
+    "file": "lesson.md",
+    "old": "Go's `math/rand/v2` package provides\n[pseudorandom number](https://en.wikipedia.org/wiki/Pseudorandom_number_generator)\ngeneration.\n",
+    "new": "Go's `math/rand/v2` package provides\n[pseudorandom number](https://en.wikipedia.org/wiki/Pseudorandom_number_generator)\ngeneration.\n\nThe code calls it `rand`: a last element such as `v2` in an import path is a major\nversion, not the package name ([Modules](#/packages/modules) explains it). The older\n`math/rand`, which [Packages](#/basics/packages) imports, is also called `rand`, but\nsome names differ: its `Intn` is `IntN` in `math/rand/v2`.\n"
+  },
+  {
+    "file": "lesson.md",
+    "old": "This [article][yourbasic] shows how to generate integers in a certain range.",
+    "new": "[rand.IntN][intn]`(n)` returns a random `int` from `0` to `n-1`. Add a number to move the range: `5 + rand.IntN(3)` is 5, 6 or 7."
+  },
+  {
+    "file": "lesson.md",
+    "old": "[yourbasic]: https://yourbasic.org/golang/generate-number-random-range\n",
+    "new": "[intn]: https://pkg.go.dev/math/rand/v2#IntN\n"
+  },
+  {
+    "file": "code/animal_magic_test.go",
+    "old": "\tif !foundDifferent {\n\t\tt.Errorf(\"RollADie() always generates the same number: %d\", got)\n\t}\n}\n",
+    "new": "\tif !foundDifferent {\n\t\tt.Fatalf(\"RollADie() always generates the same number: %d\", got)\n\t}\n\n\t// A fair die misses a given number in 2000 rolls about once in 10^44 runs.\n\tconst rolls = 2000\n\tvar seen [21]bool\n\tfor range rolls {\n\t\tgot = RollADie()\n\t\tif got < 1 || got > 20 {\n\t\t\tt.Fatalf(\"RollADie() out of range: %d\", got)\n\t\t}\n\t\tseen[got] = true\n\t}\n\tfor n := 1; n <= 20; n++ {\n\t\tif !seen[n] {\n\t\t\tt.Errorf(\"RollADie() never returned %d in %d rolls; every number from 1 to 20 must be possible\", n, rolls)\n\t\t}\n\t}\n}\n"
   }
 ]

@@ -14,10 +14,10 @@ const tolerance = 1e-9
 const sqrtTimeout = 2 * time.Second
 
 func TestSqrt(t *testing.T) {
-	for _, x := range []float64{1, 2, 3, 4, 9, 0.25, 0.01, 100, 12345.678, 1e6} {
+	for _, x := range []float64{1, 2, 3, 4, 9, 0.25, 0.01, 100, 12345.678, 1e6, 1e-6} {
 		got, ok := callSqrt(x)
 		if !ok {
-			t.Fatalf("Sqrt(%v) did not return within %v: stop the loop once z stops changing (or changes very little)", x, sqrtTimeout)
+			t.Fatalf("Sqrt(%v) did not return within %v: end the loop once z changes by less than a small amount, such as 1e-10; it may never stop changing completely", x, sqrtTimeout)
 		}
 
 		if want := math.Sqrt(x); math.Abs(got-want) > tolerance {

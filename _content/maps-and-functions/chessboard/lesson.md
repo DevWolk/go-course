@@ -25,14 +25,14 @@ it is occupied. Once `File` is defined, other definitions can use it:
 ```go
 type Chessboard map[string]File
 
-board := Chessboard{
+small := Chessboard{
 	"A": File{true, false, true},
 	"B": File{false, true, false},
 }
 ```
 
 `Chessboard` maps file identifiers to `File` values. Without these type
-definitions, `board` would be a `map[string][]bool`, which says less about what
+definitions, `small` would be a `map[string][]bool`, which says less about what
 it represents.
 
 ## Instructions
@@ -58,10 +58,12 @@ Each square of the chessboard is identified by a letter-number pair:
    A B C D E F G H
 ```
 
+A `#` marks an occupied square. In the examples below, `board` is this chessboard.
+
 ## 1. Given a Chessboard and a File, count how many squares are occupied
 
 Implement the `CountInFile(board Chessboard, file string) int` function.
-It should count the total number of occupied squares by ranging over a map.
+It should count the occupied squares by ranging over the squares of that file.
 Return an integer.
 Return a count of zero (`0`) if the given file cannot be found in the map.
 
@@ -73,7 +75,7 @@ CountInFile(board, "A")
 ## 2. Given a Chessboard and a Rank, count how many squares are occupied
 
 Implement the `CountInRank(board Chessboard, rank int) int` function.
-It should count the total number of occupied squares by ranging over the given rank.
+It should count the occupied squares in the given rank: one square of every file.
 Return an integer.
 Return a count of zero (`0`) if the given rank is not a valid one (not between `1` and `8`, inclusive).
 
@@ -113,7 +115,7 @@ CountOccupied(board)
 
 ### 1. Given a Chessboard and a File, count how many squares are occupied
 
-- You can iterate a [map][maps]
+- `board[file]` is the file with that name in the [map][maps]. If there is none, it is an empty `File`, and a loop over it does nothing.
 - Check if the value is true.
   If it is increment.
   This is to count pieces.

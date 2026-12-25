@@ -44,6 +44,12 @@ func TestSame(t *testing.T) {
 		{treeOf(1, 2, 3, 4, 5, 6, 7, 8, 9, 10), treeOf(10, 9, 8, 7, 6, 5, 4, 3, 2, 1), true},
 		{treeOf(1, 2, 3, 4, 5, 6, 7, 8, 9, 10), treeOf(1, 2, 3, 4, 5, 6, 7, 8, 9, 11), false},
 		{treeOf(5, 3, 8, 1, 4, 7, 9, 2, 6, 10), treeOf(5, 3, 8, 0, 4, 7, 9, 2, 6, 10), false},
+		// Trees with fewer and more than 10 values, and of different sizes.
+		{treeOf(1, 2, 3), treeOf(3, 1, 2), true},
+		{treeOf(1, 2, 3), treeOf(1, 2, 3, 4), false},
+		{treeOf(-2, -1, 0), treeOf(-2, -1), false},
+		{treeOf(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11), treeOf(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12), false},
+		{treeOf(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11), treeOf(1, 2, 3, 4, 5, 6, 7, 8, 9, 10), false},
 	}
 
 	for _, tt := range tests {
@@ -100,7 +106,7 @@ func callSame(t *testing.T, t1, t2 *tree.Tree) bool {
 	case r := <-result:
 		return r
 	case <-time.After(waitLimit):
-		t.Fatalf("Same(%v, %v) did not return within %v: does it wait for a value nobody sends?", t1, t2, waitLimit)
+		t.Fatalf("Same(%v, %v) did not return within %v: does it wait for a value nobody sends? Trees can hold any number of values, so Walk has to close ch after the last one", t1, t2, waitLimit)
 		return false
 	}
 }

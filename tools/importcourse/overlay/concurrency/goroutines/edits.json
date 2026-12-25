@@ -2,6 +2,6 @@
   {
     "file": "lesson.md",
     "old": "although you won't need them much in Go as there are other primitives. (See the next slide.)",
-    "new": "although you won't need them much in Go as there are other primitives, such as [Channels](#/concurrency/channels)."
+    "new": "although you won't need them much in Go as there are other primitives, such as [Channels](#/concurrency/channels).\n\nWithout synchronization, two goroutines that use one variable at the same time, at least one of them writing, have a *data race*, and the result is undefined. [Mutex, RWMutex, atomics and the race detector](#/concurrency-patterns/locks-and-atomics) shows what goes wrong and how to find it.\n\nThe program ends when `main` returns; it does not wait for other goroutines. Both calls of `say` take equally long here, so the last `world` is sometimes missing from the output. [Waiting for goroutines: sync.WaitGroup](#/concurrency-patterns/waitgroup) shows how to wait."
   }
 ]

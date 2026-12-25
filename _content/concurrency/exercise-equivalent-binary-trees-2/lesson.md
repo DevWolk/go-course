@@ -12,7 +12,7 @@ go Walk(tree.New(1), ch)
 
 Then read and print 10 values from the channel. It should be the numbers 1, 2, 3, ..., 10.
 
-**3.** Implement the `Same` function using `Walk` to determine whether `t1` and `t2` store the same values.
+**3.** Implement the `Same` function using `Walk` to determine whether `t1` and `t2` store the same values. The trees can hold any number of values, and one can hold more than the other. So `Walk` should close the channel after the last value, and `Same` should check whether each channel is closed ([Range and Close](#/concurrency/range-and-close)).
 
 **4.** Test the `Same` function.
 

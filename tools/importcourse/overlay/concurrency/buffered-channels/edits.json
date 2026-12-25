@@ -1,0 +1,7 @@
+[
+  {
+    "file": "lesson.md",
+    "old": "Modify the example to overfill the buffer and see what happens.",
+    "new": "Modify the example to overfill the buffer and see what happens.\n\nWith a third send before the first receive, the program stops with `fatal error: all goroutines are asleep - deadlock!`. In a *deadlock*, goroutines wait for something that cannot happen any more: here `main` waits for a receive, and no other goroutine is there to receive. Go reports a deadlock only when every goroutine is blocked. While one of them can still run, the blocked ones wait without an error."
+  }
+]

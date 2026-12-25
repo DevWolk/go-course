@@ -55,9 +55,9 @@ func (ss ServerState) String() string {
 ```
 
 
-If we have a value of type `int`, we cannot pass it to `transition` - the
-compiler will complain about type mismatch. This provides some degree of
-compile-time type safety for enums.
+A variable of type `int` cannot be passed to `transition`: the compiler
+reports a type mismatch. An untyped constant can: `transition(42)` compiles,
+because the constant becomes a `ServerState`, and panics in the `default` case.
 
 ```go
 func main() {

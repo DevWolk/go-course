@@ -1,0 +1,18 @@
+{
+  "title": "Integer arithmetic",
+  "kind": "example",
+  "references": [
+    {
+      "title": "The Go Programming Language Specification: Arithmetic operators",
+      "url": "https://go.dev/ref/spec#Arithmetic_operators"
+    },
+    {
+      "title": "The Go Programming Language Specification: Integer overflow",
+      "url": "https://go.dev/ref/spec#Integer_overflow"
+    },
+    {
+      "title": "The Go Programming Language Specification: Min and max",
+      "url": "https://go.dev/ref/spec#Min_and_max"
+    }
+  ]
+}

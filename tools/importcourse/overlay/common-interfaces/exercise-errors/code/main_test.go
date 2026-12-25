@@ -60,7 +60,7 @@ func TestSqrtNegative(t *testing.T) {
 }
 
 func TestSqrt(t *testing.T) {
-	for _, x := range []float64{1, 2, 3, 4, 9, 0.25, 0.01, 100, 12345.678, 1e6} {
+	for _, x := range []float64{1, 2, 3, 4, 9, 0.25, 0.01, 100, 12345.678, 1e6, 1e-6} {
 		got, err := callSqrt(t, x)
 		if err != nil {
 			t.Errorf("Sqrt(%v) returned error %q, want nil: only negative numbers are an error", x, err)
@@ -99,7 +99,7 @@ func callSqrt(t *testing.T, x float64) (float64, error) {
 	case r := <-done:
 		return r.z, r.err
 	case <-time.After(sqrtTimeout):
-		t.Fatalf("Sqrt(%v) did not return within %v: stop the loop once z stops changing (or changes very little)", x, sqrtTimeout)
+		t.Fatalf("Sqrt(%v) did not return within %v: end the loop once z changes by less than a small amount, such as 1e-10; it may never stop changing completely", x, sqrtTimeout)
 		return 0, nil
 	}
 }

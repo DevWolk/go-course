@@ -22,7 +22,23 @@ func TestRollADie(t *testing.T) {
 		last = got
 	}
 	if !foundDifferent {
-		t.Errorf("RollADie() always generates the same number: %d", got)
+		t.Fatalf("RollADie() always generates the same number: %d", got)
+	}
+
+	// A fair die misses a given number in 2000 rolls about once in 10^44 runs.
+	const rolls = 2000
+	var seen [21]bool
+	for range rolls {
+		got = RollADie()
+		if got < 1 || got > 20 {
+			t.Fatalf("RollADie() out of range: %d", got)
+		}
+		seen[got] = true
+	}
+	for n := 1; n <= 20; n++ {
+		if !seen[n] {
+			t.Errorf("RollADie() never returned %d in %d rolls; every number from 1 to 20 must be possible", n, rolls)
+		}
 	}
 }
 

@@ -2,7 +2,7 @@
   {
     "file": "code/jedliks_toys.go",
     "old": "// The function body only needs to contain `panic(\"\")`.\n//\n// This will make the tests compile, but they will fail.",
-    "new": "// Give each body a zero-value return, such as `return 0` or `return nil`.\n//\n// This will make the tests and Run compile, but the tests will fail."
+    "new": "// Give each body a return with the zero value of its result type, such as\n// `return \"\"` or `return false`. Drive has no result, so its body can be empty.\n//\n// This will make the tests and Run compile, but the tests will fail."
   },
   {
     "file": "lesson.md",
@@ -18,5 +18,30 @@
     "file": "solution/jedliks_toys.go",
     "old": "// Drive drives the car one time. If there is not enough battry to drive on more time,\n// the car will not move but use the leftover battery.",
     "new": "// Drive drives the car once. When the battery is below the battery drain, the\n// car does not move and the battery stays as it is."
+  },
+  {
+    "file": "lesson.md",
+    "old": "- Create a [method][method] that has a receiver of type `Car`\n- Show the value of the _distance_ field",
+    "new": "- Create a [method][method] with a receiver of type `*Car`, like `Drive`: the methods of one type should [use the same kind of receiver](#/methods/choosing-a-value-or-pointer-receiver)\n- Show the value of the _distance_ field"
+  },
+  {
+    "file": "lesson.md",
+    "old": "- Create a [method][method] that has a receiver of type `Car`\n- Show the value of the _battery_ field",
+    "new": "- Create a [method][method] with a receiver of type `*Car`, like `Drive`: the methods of one type should [use the same kind of receiver](#/methods/choosing-a-value-or-pointer-receiver)\n- Show the value of the _battery_ field"
+  },
+  {
+    "file": "lesson.md",
+    "old": "- Remember the car has a [method][method] to retrieve the distance it has driven",
+    "new": "- Work out how many more times the car can drive with the battery it has, and how far that takes it"
+  },
+  {
+    "file": "code/jedliks_toys_test.go",
+    "old": "\t\t\texpected: \"Driven 0 meters\",\n\t\t},\n",
+    "new": "\t\t\texpected: \"Driven 0 meters\",\n\t\t},\n\t\t{\n\t\t\tname: \"Car that has driven 13 times\",\n\t\t\tcar: Car{\n\t\t\t\tspeed:        5,\n\t\t\t\tbatteryDrain: 2,\n\t\t\t\tbattery:      74,\n\t\t\t\tdistance:     65,\n\t\t\t},\n\t\t\texpected: \"Driven 65 meters\",\n\t\t},\n"
+  },
+  {
+    "file": "code/jedliks_toys_test.go",
+    "old": "\t\t\texpected: \"Battery at 100%\",\n\t\t},\n",
+    "new": "\t\t\texpected: \"Battery at 100%\",\n\t\t},\n\t\t{\n\t\t\tname: \"Display battery percentage after 13 drives\",\n\t\t\tcar: Car{\n\t\t\t\tspeed:        5,\n\t\t\t\tbatteryDrain: 2,\n\t\t\t\tbattery:      74,\n\t\t\t\tdistance:     65,\n\t\t\t},\n\t\t\texpected: \"Battery at 74%\",\n\t\t},\n"
   }
 ]
