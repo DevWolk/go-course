@@ -51,11 +51,24 @@ wg.Wait()
 
 Both limit concurrency to `n`. The semaphore version is shorter when you already have one goroutine per task, and it is easy to keep results in order by index. The worker version keeps the number of goroutines at `n` even for millions of jobs, and suits a stream of jobs that arrives over time.
 
+In both, wait for the running calls before you return, also when the context has ended. Otherwise they go on in the background and write their results while the caller already reads them. A panic in one call ends the whole program, not only that job ([Panic or return an error?](#/errors/panic)).
+
+## Choosing the limit
+
+The limit follows from what runs out first:
+
+- Work that computes: `runtime.GOMAXPROCS(0)`, the number of CPUs that run Go code at the same time. More goroutines than that only take turns.
+- Work that waits for something else, such as a server, a database or a disk: what the other side allows. Look for its documented number of connections or requests at once, and share it between all copies of your program.
+- Work that needs much memory or a file descriptor each: the amount you have divided by the need of one task.
+
+When no such number is known, start low, measure, and raise the limit until the total time stops falling or errors appear. Make the limit a parameter or a setting, as in `Pool`, because the right value differs between machines.
+
 ## Your task
 
 `Pool` calls `work` for every job, but it starts them all at once and ignores `ctx`.
 
 1. Allow at most `limit` calls of `work` at the same time, using a buffered channel as a semaphore.
 2. Once `ctx` is done, don't call `work` for any more jobs. Set such a job's `Err` to `ctx.Err()`. Remember that `select` picks at random when several cases are ready.
+3. Return only after every call of `work` that you started has returned.
 
 The tests count how many calls run at once with `sync/atomic` counters, so they can tell whether the limit is kept and whether it is used. Running `main` shows six 100ms jobs with limit 2 finishing in about 300ms.

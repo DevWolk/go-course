@@ -8,6 +8,7 @@ import (
 	"sync"
 	"sync/atomic"
 	"testing"
+	"testing/synctest"
 	"time"
 )
 
@@ -169,6 +170,48 @@ func TestPoolCancelled(t *testing.T) {
 		}
 
 		checkCancelled(t, results, map[int]bool{int(first.Load()): true})
+	})
+}
+
+// TestPoolWaitsForRunningWork cancels ctx while calls of work are running that
+// ignore it. It runs in a synctest bubble, where synctest.Wait returns once
+// every other goroutine is blocked, so it does not depend on timing.
+func TestPoolWaitsForRunningWork(t *testing.T) {
+	synctest.Test(t, func(t *testing.T) {
+		ctx, cancel := context.WithCancel(t.Context())
+		defer cancel()
+
+		var running atomic.Int32
+
+		release := make(chan struct{})
+		done := make(chan struct{})
+
+		go func() {
+			defer close(done)
+
+			Pool(ctx, []int{1, 2, 3, 4}, 2, func(_ context.Context, n int) (int, error) {
+				running.Add(1)
+				defer running.Add(-1)
+
+				<-release
+
+				return n, nil
+			})
+		}()
+
+		synctest.Wait() // work is running and blocked on release
+		cancel()
+		synctest.Wait() // Pool has done all it can before work returns
+
+		select {
+		case <-done:
+			t.Errorf("Pool returned after ctx was cancelled, while %d calls of work were still running. "+
+				"Wait for every goroutine you started, also when ctx is done.", running.Load())
+		default:
+		}
+
+		close(release)
+		<-done
 	})
 }
 

@@ -37,6 +37,8 @@ g.mu.Unlock()
 
 or a `sync.Once`, whose function runs only for the first caller. Store the error and cancel in the same step, so the error `Wait` returns and the context's cause are the same.
 
+A `Group` handles returned errors only: a panic in one of the functions ends the whole program ([Panic or return an error?](#/errors/panic)).
+
 `Wait` reads the error after `wg.Wait()` returns. Every write happened in a goroutine that has finished, so the read needs no lock.
 
 ## errgroup

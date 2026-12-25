@@ -71,31 +71,38 @@ func TestGroupFirstError(t *testing.T) {
 	}
 }
 
+// TestGroupManyErrors repeats the same round, because a Group that stores the
+// error and cancels in two separate steps gets only a few rounds wrong.
 func TestGroupManyErrors(t *testing.T) {
-	g, ctx := WithContext(t.Context())
-	start := make(chan struct{})
+	const (
+		rounds = 2000
+		n      = 50
+	)
 
-	const n = 50
+	for range rounds {
+		g, ctx := WithContext(t.Context())
+		start := make(chan struct{})
 
-	for i := range n {
-		g.Go(func() error {
-			<-start
+		for i := range n {
+			g.Go(func() error {
+				<-start
 
-			return fmt.Errorf("error %d", i)
-		})
-	}
+				return fmt.Errorf("error %d", i)
+			})
+		}
 
-	close(start) // all functions fail at about the same time
+		close(start) // all functions fail at about the same time
 
-	err := wait(t, g, "")
-	if err == nil {
-		t.Fatalf("Wait() = nil; want one of the %d errors", n)
-	}
+		err := wait(t, g, "")
+		if err == nil {
+			t.Fatalf("Wait() = nil; want one of the %d errors", n)
+		}
 
-	if cause := context.Cause(ctx); cause != err {
-		t.Errorf("Wait() = %q but context.Cause(ctx) = %v; both should be the same first error. "+
-			"Store the error and cancel with it in one step that only the first failing function performs, "+
-			"for example inside a sync.Once.", err, cause)
+		if cause := context.Cause(ctx); cause != err {
+			t.Fatalf("Wait() = %q but context.Cause(ctx) = %v; both should be the same first error. "+
+				"Store the error and cancel with it in one step that only the first failing function performs, "+
+				"for example inside a sync.Once.", err, cause)
+		}
 	}
 }
 

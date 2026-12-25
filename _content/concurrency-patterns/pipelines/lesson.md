@@ -38,7 +38,7 @@ go func() {
 return out
 ```
 
-The `wg.Wait()` runs in its own goroutine. Called directly, it would block the function before it returns `out`, and nobody would be reading `out` yet. Closing `out` before every forwarder has finished would make the next send panic.
+The `wg.Wait()` runs in its own goroutine. Called directly, it would block the function before it returns `out`, and nobody would be reading `out` yet. Closing `out` before every forwarder has finished would make the next send panic: `send on closed channel`. That holds when the context ends too, so close `out` after `wg.Wait()` in every case, never directly after `ctx.Done()`.
 
 ## Stopping early
 

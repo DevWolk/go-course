@@ -18,5 +18,15 @@
     "file": "code/rate-limiting.go",
     "old": "// channels, and [tickers](tickers).",
     "new": "// channels, and tickers."
+  },
+  {
+    "file": "lesson.md",
+    "old": "Tick at 2012-09-23 11:29:57.488076 -0700 PDT\nTicker stopped\n```\n",
+    "new": "Tick at 2012-09-23 11:29:57.488076 -0700 PDT\nTicker stopped\n```\n\nAt most one tick waits for the receiver. When handling a tick takes longer than the interval, the ticks in between are dropped, not queued: with an interval of 100ms and 250ms of work per tick, a loop handled 4 ticks in 1.1 seconds, not 11. So don't count ticks to measure time, read the clock instead. To keep up with every tick, do the slow work in another goroutine.\n"
+  },
+  {
+    "file": "lesson.md",
+    "old": "request 5 2012-10-19 00:38:20.887542 +0000 UTC\n```",
+    "new": "request 5 2012-10-19 00:38:20.887542 +0000 UTC\n```\n\nReal programs usually take [`golang.org/x/time/rate`](https://pkg.go.dev/golang.org/x/time/rate), which is part of the Go project but not of the standard library. `rate.NewLimiter(rate.Every(200*time.Millisecond), 3)` has the rate and the burst of `burstyLimiter`. Its `Wait(ctx)` blocks until the next event is allowed or `ctx` is done, and `Allow()` reports at once whether one is allowed now, for a server that answers \"too many requests\" instead of waiting."
   }
 ]

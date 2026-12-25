@@ -140,6 +140,28 @@ func TestMergeStopsWhenNobodyReads(t *testing.T) {
 	}
 }
 
+// TestMergeWaitsBeforeClosing calls Merge with a context that is already
+// cancelled and inputs that have values ready. A goroutine of Merge can then
+// still pick a value and send it, which panics if out is closed by then. That
+// takes some luck in each call, so the test makes many calls with many inputs.
+func TestMergeWaitsBeforeClosing(t *testing.T) {
+	t.Log("If this test ends with \"panic: send on closed channel\", Merge closed out while one of its goroutines " +
+		"could still send. Also after ctx is done, wait for all of them before you close out.")
+
+	ctx, cancel := context.WithCancel(t.Context())
+	cancel()
+
+	for range 500 {
+		ins := make([]<-chan int, 50)
+		for i := range ins {
+			ins[i] = from(1, 2, 3)
+		}
+
+		collect(t, startMerge(t, ctx, ins...), "Merge with a cancelled context",
+			"Close out once all goroutines that send on it have stopped.")
+	}
+}
+
 func TestFanOutFanIn(t *testing.T) {
 	ctx, cancel := context.WithCancel(t.Context())
 	defer cancel()
