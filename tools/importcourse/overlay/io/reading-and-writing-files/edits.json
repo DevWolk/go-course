@@ -23,5 +23,35 @@
     "file": "lesson.md",
     "old": "\n\nNext we'll look at applying some of the file I/O ideas\nwe've just seen to the `stdin` and `stdout` streams.\n",
     "new": "\n"
+  },
+  {
+    "file": "code/writing-files.go",
+    "old": "\t// It's idiomatic to defer a `Close` immediately\n\t// after opening a file.\n\tdefer f.Close()\n\n",
+    "new": ""
+  },
+  {
+    "file": "code/writing-files.go",
+    "old": "\tcheck(w.Flush())\n\n}\n",
+    "new": "\tcheck(w.Flush())\n\n\t// `Close` can report that data did not reach the\n\t// file, so check its error after writing.\n\tcheck(f.Close())\n\n\t// `os.Create` empties a file that exists. To add to\n\t// the end instead, open the file with `os.O_APPEND`.\n\t// `os.O_CREATE` creates the file if it is missing.\n\tf, err = os.OpenFile(path2, os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0644)\n\tcheck(err)\n\tn5, err := f.WriteString(\"appended\\n\")\n\tcheck(err)\n\tfmt.Printf(\"wrote %d bytes\\n\", n5)\n\tcheck(f.Close())\n}\n"
+  },
+  {
+    "file": "lesson.md",
+    "old": "It's idiomatic to defer a `Close` immediately\nafter opening a file.\n\n```go\ndefer f.Close()\n```\n\n",
+    "new": ""
+  },
+  {
+    "file": "lesson.md",
+    "old": "\tcheck(w.Flush())\n\n}\n```\n",
+    "new": "check(w.Flush())\n```\n\n`Close` can report that data did not reach the file, so\ncheck its error after writing. A plain `defer f.Close()`\nis fine for a file you only read, but here it would drop\nthat error. A function that returns an error can keep both\n`defer` and the error from `Close`, as `save` does in\n[Several errors at once: errors.Join](#/errors/joining-errors).\n\n```go\ncheck(f.Close())\n```\n\n`os.Create` empties a file that exists. To add to the\nend instead, open the file with `os.O_APPEND`.\n`os.O_CREATE` creates the file if it is missing.\n\n```go\n\tf, err = os.OpenFile(path2, os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0644)\n\tcheck(err)\n\tn5, err := f.WriteString(\"appended\\n\")\n\tcheck(err)\n\tfmt.Printf(\"wrote %d bytes\\n\", n5)\n\tcheck(f.Close())\n}\n```\n"
+  },
+  {
+    "file": "lesson.md",
+    "old": "wrote 9 bytes\n```\n",
+    "new": "wrote 9 bytes\nwrote 9 bytes\n```\n"
+  },
+  {
+    "file": "lesson.md",
+    "old": "writes\nbuffered\n```\n",
+    "new": "writes\nbuffered\nappended\n```\n"
   }
 ]

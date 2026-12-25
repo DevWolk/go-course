@@ -26,10 +26,6 @@ func exampleWritingFiles() {
 	f, err := os.Create(path2)
 	check(err)
 
-	// It's idiomatic to defer a `Close` immediately
-	// after opening a file.
-	defer f.Close()
-
 	// You can `Write` byte slices as you'd expect.
 	d2 := []byte{115, 111, 109, 101, 10}
 	n2, err := f.Write(d2)
@@ -55,4 +51,17 @@ func exampleWritingFiles() {
 	// been applied to the underlying writer.
 	check(w.Flush())
 
+	// `Close` can report that data did not reach the
+	// file, so check its error after writing.
+	check(f.Close())
+
+	// `os.Create` empties a file that exists. To add to
+	// the end instead, open the file with `os.O_APPEND`.
+	// `os.O_CREATE` creates the file if it is missing.
+	f, err = os.OpenFile(path2, os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0644)
+	check(err)
+	n5, err := f.WriteString("appended\n")
+	check(err)
+	fmt.Printf("wrote %d bytes\n", n5)
+	check(f.Close())
 }
