@@ -27,3 +27,7 @@ For more information see [Wikipedia][go-wikipedia] or [Sensei's Library][go-sens
 
 [go-wikipedia]: https://en.wikipedia.org/wiki/Go_%28game%29
 [go-sensei]: https://senseis.xmp.net/
+
+## Names the tests use
+
+The test files are part of the same package and already declare `cmpPair`, `territoryEqual`. Give your own declarations other names, or the tests do not build.

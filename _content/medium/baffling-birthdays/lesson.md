@@ -47,3 +47,7 @@ To do this, you need to:
 ## Implementation
 
 `SharedBirthday` reports whether at least two of the dates share a birthday. `RandomBirthdates(size)` returns `size` random birthdates in non-leap years. `EstimatedProbability(size)` returns the estimated probability of a shared birthday in a group of `size` people as a percentage, from 0 to 100; the tests accept an estimate within 2 percentage points.
+
+## Names the tests use
+
+The test files are part of the same package and already declare `isLeapYear`, `randomSampleSize`. Give your own declarations other names, or the tests do not build.

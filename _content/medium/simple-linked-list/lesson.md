@@ -19,3 +19,7 @@ Given a singly linked list, you should be able to reverse the list to play the s
 > If you want to dig deeper into linked lists, check out [this article][intro-linked-list] that explains it using nice drawings.
 >
 > [intro-linked-list]: https://medium.com/basecs/whats-a-linked-list-anyway-part-1-d8b7e6508b9d
+
+## Names the tests use
+
+The test files are part of the same package and already declare `Operation`, `array1To10`. Give your own declarations other names, or the tests do not build.

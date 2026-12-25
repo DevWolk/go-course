@@ -23,3 +23,7 @@ The boards look like this:
 In the above example `O` has made a connection from left to right but nobody has won since `O` didn't connect top and bottom.
 
 [hex]: https://en.wikipedia.org/wiki/Hex_%28board_game%29
+
+## Names the tests use
+
+The test files are part of the same package and already declare `prepare`. Give your own declarations other names, or the tests do not build.

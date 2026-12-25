@@ -48,3 +48,7 @@ E·······E
 ···B·B···
 ····A····
 ```
+
+## Names the tests use
+
+The test files are part of the same package and already declare `checkCorrect`, `config`, `correctChar`, `wrongChar`. Give your own declarations other names, or the tests do not build.

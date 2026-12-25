@@ -66,3 +66,7 @@ The images were created by [habere-et-dispertire][habere-et-dispertire] using [P
 
 [habere-et-dispertire]: https://exercism.org/profiles/habere-et-dispertire
 [pgf-tikz]: https://en.wikipedia.org/wiki/PGF/TikZ
+
+## Names the tests use
+
+The test files are part of the same package and already declare `BinarySearchTree.Data`, `BinarySearchTree.Size`, `expandPath`, `makeBst`. Give your own declarations other names, or the tests do not build.

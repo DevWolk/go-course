@@ -51,3 +51,7 @@ Additionally, a `Format()` function should produce the output
 and an `AreaCode()` function should output
 
 `613`
+
+## Names the tests use
+
+The test files are part of the same package and already declare `checkFunction`. Give your own declarations other names, or the tests do not build.

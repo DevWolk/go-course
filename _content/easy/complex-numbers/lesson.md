@@ -96,3 +96,7 @@ Given that you should not use built-in support for complex numbers, implement th
 - **conjugate** of a complex number
 - **absolute value** of a complex number
 - **exponentiation** of _e_ (the base of the natural logarithm) to a complex number
+
+## Names the tests use
+
+The test files are part of the same package and already declare `complexNumber`, `floatEqualityThreshold`, `floatingPointEquals`. Give your own declarations other names, or the tests do not build.

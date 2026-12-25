@@ -23,3 +23,7 @@ i   x
 Note: the first item in the pre-order traversal is always the root.
 
 [wiki]: https://en.wikipedia.org/wiki/Tree_traversal
+
+## Names the tests use
+
+The test files are part of the same package and already declare `FmtTree`, `TreesEqual`. Give your own declarations other names, or the tests do not build.

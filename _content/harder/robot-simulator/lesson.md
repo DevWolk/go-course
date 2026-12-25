@@ -84,3 +84,7 @@ Messages must be sent on the log channel for
 - An action from an unknown robot
 - A robot attempting to advance into a wall
 - A robot attempting to advance into another robot
+
+## Names the tests use
+
+The test files are part of the same package and already declare `logMon`. Give your own declarations other names, or the tests do not build.

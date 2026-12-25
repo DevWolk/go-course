@@ -15,3 +15,7 @@ In Go they are methods on `IntList`: `Append`, `Concat`, `Filter`, `Length`, `Ma
 - `reverse` (_given a list, return a list with all the original items, but in reversed order_).
 
 Note, the ordering in which arguments are passed to the fold functions is significant: `Foldl` calls `fn(accumulator, item)` for the items from left to right, and `Foldr` calls `fn(item, accumulator)` for the items from right to left.
+
+## Names the tests use
+
+The test files are part of the same package and already declare `String`, `sliceIntToStr`, `sliceString`. Give your own declarations other names, or the tests do not build.

@@ -35,3 +35,7 @@ Better Be Right Or Your Great Big Values Go Wrong.
 More information on the color encoding of resistors can be found in the [Electronic color code Wikipedia article][e-color-code].
 
 [e-color-code]: https://en.wikipedia.org/wiki/Electronic_color_code
+
+## Names the tests use
+
+The test files are part of the same package and already declare `makeMap`, `mapsEqual`. Give your own declarations other names, or the tests do not build.

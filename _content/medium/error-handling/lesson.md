@@ -31,3 +31,7 @@ There will be a few places in your `Use` function where errors may occur:
 
 Test for specific error types with `errors.AsType` ([Error types and errors.AsType](#/errors/error-types)) or a [type assertion](#/interfaces/type-assertions).
 A [named result](#/basics/named-return-values) lets a deferred function that recovers from a panic set the error `Use` returns.
+
+## Names the tests use
+
+The test files are part of the same package and already declare `hello`, `mockResource`. Give your own declarations other names, or the tests do not build.

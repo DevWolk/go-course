@@ -60,3 +60,7 @@ She's dead, of course!
 ```
 
 [cumulative-song]: https://en.wikipedia.org/wiki/Cumulative_song
+
+## Names the tests use
+
+The test files are part of the same package and already declare `diff`, `song`. Give your own declarations other names, or the tests do not build.

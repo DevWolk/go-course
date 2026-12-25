@@ -72,3 +72,7 @@ VVCCGG`
 
 If the `children` argument is `nil`, use the list of children defined in the instructions above.
 If it is not `nil`, use the given value.
+
+## Names the tests use
+
+The test files are part of the same package and already declare `lookup`. Give your own declarations other names, or the tests do not build.

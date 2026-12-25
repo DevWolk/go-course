@@ -58,3 +58,7 @@ Su Mo Tu We Th Fr Sa
 ```
 
 From this we find that the teenth Saturday is August 15, 1953.
+
+## Names the tests use
+
+The test files are part of the same package and already declare `weekName`. Give your own declarations other names, or the tests do not build.

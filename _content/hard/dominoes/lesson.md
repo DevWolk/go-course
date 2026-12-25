@@ -47,3 +47,7 @@ If the given input slice of dominoes cannot be arranged in a legal chain
 MakeChain may return nil for the chain result, but must return false for the ok result.
 
 Since there may be more than one legal chain arrangement for a given input list, when `ok` is true, the test program will check the chain for validity only.
+
+## Names the tests use
+
+The test files are part of the same package and already declare `copyDominoes`, `errChainIsNotLegalAdj`, `errChainIsNotLegalEnd`, `errChainSetNotSameAsInputSet`, `errWrongLengthChain`, `sortDominoes`, `verifyChain`. Give your own declarations other names, or the tests do not build.

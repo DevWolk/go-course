@@ -24,3 +24,7 @@ root (ID: 0, parent ID: 0)
 ## Implementation
 
 `Build` returns the root node, with the children of every node sorted by ID, or `nil` for an empty list. It returns an error when the records do not follow the rules above: an ID is out of range or occurs twice, the root record's parent is not itself, or another record's parent ID is not lower than its own ID.
+
+## Names the tests use
+
+The test files are part of the same package and already declare `Node.String`, `makeShallowRecords`, `makeTenTreeRecords`, `makeTwoTreeRecords`, `nodeEqual`, `shallowRecords`, `shuffleRecords`, `tenTreeRecords`, `twoTreeRecords`. Give your own declarations other names, or the tests do not build.

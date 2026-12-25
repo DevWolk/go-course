@@ -38,3 +38,7 @@ Its factors are `(91, 99)`.
 `Products(fmin, fmax)` returns the smallest and the largest palindrome product of two factors in the range `[fmin, fmax]`, and an error starting with "min must be <= max" when `fmin > fmax`. A `Product` holds the palindrome and every pair of factors that gives it, smaller factor first, in ascending order. When the range has no palindrome product, return zero `Product` values.
 
 The test file also holds bonus tests about negative factors. A constant in that read-only file switches them off, so they do not run here.
+
+## Names the tests use
+
+The test files are part of the same package and already declare `CacheResult`, `CachedProducts`, `bonusData`. Give your own declarations other names, or the tests do not build.

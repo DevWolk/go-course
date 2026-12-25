@@ -105,3 +105,7 @@ that lay in the house that Jack built.
 ## Implementation
 
 The comment at the top of the test file suggests generating the verses with recursion, which reflects the recursion in the song. [Recursion](#/maps-and-functions/recursion) introduces it.
+
+## Names the tests use
+
+The test files are part of the same package and already declare `song`. Give your own declarations other names, or the tests do not build.

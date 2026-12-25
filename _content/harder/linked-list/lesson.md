@@ -57,3 +57,7 @@ Your `List[T]` should have the following methods:
 - `Reverse()`: reverse the linked list.
 - `Count() int`: return the number of nodes.
 - `Delete(v T) bool`: remove the first node that holds `v` and report whether there was one.
+
+## Names the tests use
+
+The test files are part of the same package and already declare `List[T].debugString`, `Operation`, `checkDoublyLinkedList`, `checkedAction`, `pop`, `push`, `shift`, `unshift`. Give your own declarations other names, or the tests do not build.

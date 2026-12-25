@@ -23,3 +23,7 @@ What commands can be used depends on which state the stopwatch is in:
 | Stop    | Running     | Stopped   | Stop tracking time                                       |
 | Lap     | Running     | Running   | Add current lap to previous laps, then reset current lap |
 | Reset   | Stopped     | Ready     | Reset current lap and clear previous laps                |
+
+## Names the tests use
+
+The test files are part of the same package and already declare `operation`. Give your own declarations other names, or the tests do not build.

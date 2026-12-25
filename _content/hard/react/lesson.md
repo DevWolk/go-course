@@ -11,3 +11,7 @@ Call a cell’s callbacks when the cell’s value in a new stable state has chan
 ## Implementation Notes
 
 Note, for the purpose of this exercise you can assume all `Cell` objects are created by one of your `Create*()` functions.
+
+## Names the tests use
+
+The test files are part of the same package and already declare `CreateCell`, `Operation`. Give your own declarations other names, or the tests do not build.

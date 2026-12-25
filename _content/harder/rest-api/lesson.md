@@ -46,3 +46,7 @@ In Go, there is no HTTP or JSON: the starting code declares the `RestApi` interf
 [github-rest]: https://docs.github.com/en/rest
 [reddit-rest]: https://web.archive.org/web/20231202231149/https://www.reddit.com/dev/api/
 [restfulapi]: https://restfulapi.net/
+
+## Names the tests use
+
+The test files are part of the same package and already declare `UserEqual`, `UsersEqual`, `getApi`. Give your own declarations other names, or the tests do not build.

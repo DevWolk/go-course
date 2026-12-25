@@ -40,3 +40,7 @@ Use the following signature for func Search:
 ```go
 func Search(pattern string, flags, files []string) []string {
 ```
+
+## Names the tests use
+
+The test files are part of the same package and already declare `createFiles`, `deleteFiles`, `fileContentData`. Give your own declarations other names, or the tests do not build.

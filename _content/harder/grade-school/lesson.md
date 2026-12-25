@@ -17,3 +17,7 @@ In the end, you should be able to:
 
 Note that all our students only have one name (it's a small town, what do you want?), and each student cannot be added more than once to a grade or the roster.
 If a test attempts to add the same student more than once, your implementation should indicate that this is incorrect.
+
+## Names the tests use
+
+The test files are part of the same package and already declare `enrollment`, `maxLevel`, `minLevel`, `student`. Give your own declarations other names, or the tests do not build.

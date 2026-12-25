@@ -48,3 +48,7 @@ It has 4 columns and 3 rows.
 The aspect ratio is 1.333333... (4/3).
 
 [Figure: A 4 by 3 jigsaw puzzle](https://assets.exercism.org/images/exercises/piecing-it-together/jigsaw-puzzle-4x3.svg)
+
+## Names the tests use
+
+The test files are part of the same package and already declare `Equal`. Give your own declarations other names, or the tests do not build.

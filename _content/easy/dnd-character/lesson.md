@@ -37,3 +37,7 @@ Because constitution is 3, the constitution modifier is -4 and the hitpoints are
 > [troll]: https://di.ku.dk/Ansatte/?pure=da%2Fpublications%2Ftroll-a-language-for-specifying-dicerolls(84a45ff0-068b-11df-825d-000ea68e967b)%2Fexport.html
 
 [dnd]: https://en.wikipedia.org/wiki/Dungeons_%26_Dragons
+
+## Names the tests use
+
+The test files are part of the same package and already declare `assertCharacterAbilityScoreInRange`, `inAcceptedRange`. Give your own declarations other names, or the tests do not build.

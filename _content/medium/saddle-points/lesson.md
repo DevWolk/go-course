@@ -39,3 +39,7 @@ So the point at `[2, 1]` (row: 2, column: 1) is a great spot for a tree house.
 `New` parses a matrix written as lines of space-separated numbers, one line per row. `Saddle` returns the positions of all saddle points as `Pair` values, in any order, with rows and columns counted from 1.
 
 The comment at the top of the test file suggests reusing your code from [Matrix](#/medium/matrix): here, copy the parsing code into `saddle_points.go`; the notes about submitting and the package name do not apply.
+
+## Names the tests use
+
+The test files are part of the same package and already declare `eq`. Give your own declarations other names, or the tests do not build.

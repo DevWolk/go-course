@@ -77,3 +77,7 @@ Of course it's nice to leave it unmodified.
 
 Method `PathTo` takes two string arguments `from` and `to` which specify two nodes in the tree via their values.
 It should return the shortest path in the tree from the first to the second node.
+
+## Names the tests use
+
+The test files are part of the same package and already declare `treeEqual`, `treeSliceEqual`. Give your own declarations other names, or the tests do not build.

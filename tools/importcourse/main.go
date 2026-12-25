@@ -77,6 +77,9 @@ type imported struct {
 	id   string // chapter/lesson
 	dir  string // its directory under the content directory
 	from []string
+	// practice is set for a problem of a practice part, whose text leaves the
+	// learner to structure the code.
+	practice bool
 }
 
 func run(cfg config) error {
@@ -130,7 +133,7 @@ func imports(cfg config, lay *content.Layout) (lessons, tour, other []imported, 
 					continue
 				}
 
-				im := imported{id: ch.Slug + "/" + l.Slug, dir: filepath.Join(cfg.out, ch.Slug, l.Slug), from: l.From}
+				im := imported{id: ch.Slug + "/" + l.Slug, dir: filepath.Join(cfg.out, ch.Slug, l.Slug), from: l.From, practice: p.Practice}
 				lessons = append(lessons, im)
 
 				for _, f := range l.From {
@@ -161,6 +164,12 @@ func finish(cfg config, l imported) error {
 
 	if err := applyEdits(filepath.Join(overlay, "edits.json"), l.dir); err != nil {
 		return err
+	}
+
+	if l.practice {
+		if err := noteTestNames(l.dir); err != nil {
+			return err
+		}
 	}
 
 	if err := markExercise(l.dir); err != nil {

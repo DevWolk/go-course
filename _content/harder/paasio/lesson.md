@@ -9,3 +9,7 @@ The wrapper must report:
 - The total number of read/write operations.
 
 [paas]: https://en.wikipedia.org/wiki/Platform_as_a_service
+
+## Names the tests use
+
+The test files are part of the same package and already declare `nopReadWriter`, `nopReader`, `nopWriter`, `readWriter`. Give your own declarations other names, or the tests do not build.

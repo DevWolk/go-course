@@ -103,3 +103,7 @@ status: `"loop"`, cards: 8, tricks: 3
 >
 > For those who want to take on a more exciting challenge, the hunt for other records for the longest game with an end is still open.
 > There are 653,534,134,886,878,245,000 (approximately 654 quintillion) possibilities, and we haven't calculated them all yet!
+
+## Names the tests use
+
+The test files are part of the same package and already declare `Outcome.Equals`. Give your own declarations other names, or the tests do not build.

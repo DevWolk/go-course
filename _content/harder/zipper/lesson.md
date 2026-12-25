@@ -34,3 +34,7 @@ If the Zipper does not change values (i.e. no `Set*` method was called), the Zip
 When a `Set*` method is called, the new Zipper should have a new tree, leaving the original tree unchanged.
 
 Zipper calls that change the focus to an invalid `Node` should return an error.
+
+## Names the tests use
+
+The test files are part of the same package and already declare `Node.String`, `TreeEqual`, `operation`, `want`. Give your own declarations other names, or the tests do not build.

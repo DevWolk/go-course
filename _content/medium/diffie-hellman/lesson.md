@@ -33,3 +33,7 @@ Bob calculates
 
 The calculations produce the same result!
 Alice and Bob now share secret s.
+
+## Names the tests use
+
+The test files are part of the same package and already declare `_one`, `mph`. Give your own declarations other names, or the tests do not build.

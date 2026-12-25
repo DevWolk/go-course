@@ -53,3 +53,7 @@ Write code to keep track of the score of a game of bowling.
   It returns an error for a roll that cannot happen: a negative number of pins, more pins than are standing, or a roll after the game is over.
 - `Score() (int, error)` is called at the end of the game.
   It returns the total score for that game, or an error if the game is not over yet.
+
+## Names the tests use
+
+The test files are part of the same package and already declare `applyPreviousRolls`, `previousRollErrorMessage`. Give your own declarations other names, or the tests do not build.

@@ -40,3 +40,7 @@ A node or edge without attributes has `nil` properties.
 [dsl]: https://en.wikipedia.org/wiki/Domain-specific_language
 [dot-language]: https://en.wikipedia.org/wiki/DOT_(graph_description_language)
 [graphviz]: https://graphviz.org/
+
+## Names the tests use
+
+The test files are part of the same package and already declare `propsEqual`, `propsMapEqual`. Give your own declarations other names, or the tests do not build.

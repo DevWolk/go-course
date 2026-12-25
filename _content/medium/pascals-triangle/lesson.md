@@ -52,3 +52,7 @@ The other values all have two positions to consider.
 For example, the fifth row's (`1 4 6 4 1`) middle value is `6`, as the values to its left and right in the preceding row are `3` and `3`.
 
 [wikipedia]: https://en.wikipedia.org/wiki/Pascal%27s_triangle
+
+## Names the tests use
+
+The test files are part of the same package and already declare `format`, `getHelp`. Give your own declarations other names, or the tests do not build.
