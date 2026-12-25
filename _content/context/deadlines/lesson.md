@@ -32,4 +32,6 @@ cancel(errDisconnected)
 
 `ctx.Err()` still returns `context.Canceled`, so code that checks for it keeps working, and `context.Cause(ctx)` returns `errDisconnected`. `context.WithTimeoutCause` and `context.WithDeadlineCause` take the cause up front and use it when the deadline passes. When no cause was given, `context.Cause` returns the same as `ctx.Err()`, so you can always call it.
 
+A function that takes the context may return the cause instead of `ctx.Err()`. The HTTP client does: with the context above, `client.Do(req)` fails with `Get "http://...": watch disconnected`, and `errors.Is(err, context.Canceled)` is false for that error. A `WithTimeoutCause` context hides `context.DeadlineExceeded` in the same way. When you give a cause, check for the cause as well, or check `ctx.Err()` itself.
+
 Run the example. `work` waits on a timer and on `ctx.Done()`, as in [Honour cancellation](#/context/honour-cancellation), and wraps `ctx.Err()` in its error. `describe` finds the reason with `errors.Is`.

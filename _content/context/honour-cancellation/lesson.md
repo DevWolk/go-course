@@ -30,6 +30,7 @@ Change `Drain` so that:
 
 1. it checks the context before each job and returns `ctx.Err()` if it is done;
 2. it waits for the next job in a `select` that also watches `ctx.Done()`;
-3. it still returns `nil` when the channel is closed and every job was handled.
+3. it handles every job it has received, even if the context is cancelled right after the receive: that job is no longer in the channel, so dropping it would lose it;
+4. it still returns `nil` when the channel is closed and every job was handled.
 
 The tests run each case several times, because a `select` that picks at random can get one run right by luck.

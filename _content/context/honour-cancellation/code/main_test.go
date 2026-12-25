@@ -85,7 +85,8 @@ func TestDrain(t *testing.T) {
 			},
 			wantN:   1,
 			wantErr: context.Canceled,
-			hint:    "wait for the next job in a select that also has a case <-ctx.Done()",
+			hint: "wait for the next job in a select that also has a case <-ctx.Done(), and handle a job once you have " +
+				"received it: check ctx.Err() before the select, not between the receive and handle",
 		},
 		{
 			name: "deadline passes while waiting for a job",

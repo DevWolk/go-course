@@ -10,8 +10,8 @@ import (
 // It returns how many jobs it handled.
 //
 // When ctx is cancelled or its deadline passes, Drain stops before the next
-// job, even while it is waiting for one, and returns ctx.Err(). A job that
-// arrives after ctx is done is not handled.
+// job, even while it is waiting for one, and returns ctx.Err(). It takes no
+// more jobs from the channel, but it handles a job it has already received.
 func Drain(ctx context.Context, jobs <-chan string, handle func(string)) (int, error) {
 	n := 0
 
