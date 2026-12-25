@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"slices"
+	"strings"
 	"testing"
 )
 
@@ -193,23 +194,29 @@ func TestDecodeErrors(t *testing.T) {
 		name string
 		data []byte
 		want error
+		pos  string // where the bad record starts; "" when the header is at fault
 	}{
 		{name: "not FIT", data: []byte("hello, world, hello"), want: ErrNotFIT},
 		{name: "data size past the end", data: fitFile(14, defLE, dataLE)[:20], want: ErrTruncated},
-		{name: "data before its definition", data: fitFile(14, dataLE), want: ErrUndefined},
-		{name: "data for another local number", data: fitFile(14, defLE, dataBE), want: ErrUndefined},
-		{name: "definition cut in its fixed part", data: fitFile(14, defLE[:4]), want: ErrTruncated},
-		{name: "definition cut in its field list", data: fitFile(14, defLE[:10]), want: ErrTruncated},
-		{name: "data record cut short", data: fitFile(14, defLE, dataLE[:3]), want: ErrTruncated},
-		{name: "compressed timestamp header", data: fitFile(14, defLE, []byte{0x85, 7, 0x34, 0x12}), want: errors.ErrUnsupported},
-		{name: "developer fields", data: fitFile(14, []byte{0x60, 0, 0, 0, 0, 0, 0}), want: errors.ErrUnsupported},
+		{name: "data before its definition", data: fitFile(14, dataLE), want: ErrUndefined, pos: "14"},
+		{name: "data for another local number", data: fitFile(14, defLE, dataBE), want: ErrUndefined, pos: "26"},
+		{name: "definition cut in its fixed part", data: fitFile(14, defLE[:4]), want: ErrTruncated, pos: "14"},
+		{name: "definition cut in its field list", data: fitFile(14, defLE[:10]), want: ErrTruncated, pos: "14"},
+		{name: "data record cut short", data: fitFile(14, defLE, dataLE[:3]), want: ErrTruncated, pos: "26"},
+		{name: "compressed timestamp header", data: fitFile(14, defLE, []byte{0x85, 7, 0x34, 0x12}), want: errors.ErrUnsupported, pos: "26"},
+		{name: "developer fields", data: fitFile(14, []byte{0x60, 0, 0, 0, 0, 0, 0}), want: errors.ErrUnsupported, pos: "14"},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			_, err := Decode(tt.data)
 			if !errors.Is(err, tt.want) {
-				t.Errorf("Decode(% x) = %v; want an error that errors.Is matches with %v", tt.data, err, tt.want)
+				t.Fatalf("Decode(% x) = %v; want an error that errors.Is matches with %v", tt.data, err, tt.want)
+			}
+
+			if !strings.Contains(err.Error(), tt.pos) {
+				t.Errorf("Decode(% x) returned the error %q; it should name the byte where the record starts, %s, as in \"record at byte %s: ...\"",
+					tt.data, err, tt.pos, tt.pos)
 			}
 		})
 	}

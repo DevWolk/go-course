@@ -1,6 +1,8 @@
 package main
 
 import (
+	"errors"
+	"go/scanner"
 	"slices"
 	"strings"
 	"testing"
@@ -56,6 +58,11 @@ func TestFormatSyntaxError(t *testing.T) {
 
 	if !strings.HasPrefix(err.Error(), "broken.go") {
 		t.Errorf("Format(%q, ...) returned the error %q; it should start with the file name", "broken.go", err)
+	}
+
+	// go/format reports syntax errors as a scanner.ErrorList.
+	if _, ok := errors.AsType[scanner.ErrorList](err); !ok {
+		t.Errorf("Format(%q, ...) returned the error %q, which does not wrap the error from format.Source; build it with fmt.Errorf and %%w", "broken.go", err)
 	}
 }
 

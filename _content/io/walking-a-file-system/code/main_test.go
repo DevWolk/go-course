@@ -92,6 +92,21 @@ func TestSummarize(t *testing.T) {
 	}
 }
 
+func TestSummarizeEmptyFiles(t *testing.T) {
+	fsys := fstest.MapFS{"a/one.txt": {}, "a/two.txt": {}, "b.txt": {}}
+
+	got, err := Summarize(fsys, ".")
+	if err != nil {
+		t.Fatalf("Summarize returned error %v for a tree of empty files; want nil", err)
+	}
+
+	if got.Files != 3 || got.Bytes != 0 || got.Largest != "a/one.txt" {
+		t.Errorf("Summarize of the empty files a/one.txt, a/two.txt and b.txt: Files %d, Bytes %d, Largest %q; want 3, 0 and %q. "+
+			"All sizes are equal, so Largest is the first file walked, even though its size is 0.",
+			got.Files, got.Bytes, got.Largest, "a/one.txt")
+	}
+}
+
 func TestSummarizeMissingRoot(t *testing.T) {
 	_, err := Summarize(project, "no/such/dir")
 	if !errors.Is(err, fs.ErrNotExist) {
